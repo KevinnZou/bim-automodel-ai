@@ -171,8 +171,6 @@ def recognize(drawing, case_id, mode='rules', settings=None):
             comp['drawing_interpretation']=interpretation
         if r.get('derivation'):
             comp['geometry_derivation']=r['derivation']
-            for evidence in comp['dimension_evidence']:
-                evidence['calculation']+='; '+r['derivation']
         if schedule:
             comp['schedule_entity_id'] = schedule['entity']['entity_id']
             comp['source_schedule_category']=schedule['category']

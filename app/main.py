@@ -95,7 +95,12 @@ else:
                 st.write('图纸与编号关联：',understanding_log['status'])
                 st.write('候选处理建议：',understanding_log.get('decisions',{}))
                 if understanding_log.get('reason'):st.caption(understanding_log['reason'])
-                if understanding_log.get('repair'):st.write('按本地诊断复核：',understanding_log['repair'])
+                if understanding_log.get('repair'):
+                    repair=understanding_log['repair']
+                    st.write('按本地诊断复核：', '已采用修正' if repair.get('accepted') else '保留初始方案')
+                    if 'resolved_before' in repair:
+                        st.write(f'本地检查可建模构件：{repair["resolved_before"]} → {repair["resolved_after"]}')
+                    st.json(repair,expanded=False)
                 st.write('主动工具调用次数：',understanding_log.get('tool_call_count',0))
                 for call in understanding_log.get('calls',[]):
                     for event in call.get('tool_events',[]):

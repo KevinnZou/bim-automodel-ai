@@ -134,7 +134,8 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
             prompt_tokens=sum(u.get('prompt_tokens', 0) for u in usage) if all(u is not None for u in usage) else None,
             completion_tokens=sum(u.get('completion_tokens', 0) for u in usage) if all(u is not None for u in usage) else None,
             api_estimated_usd=sum(estimates) if all(v is not None for v in estimates) else None,
-            cost_basis='configured_rates_estimate_not_invoice' if calls else 'no_model_calls',
+            cost_basis=('configured_rates_estimate_not_invoice' if all(v is not None for v in estimates)
+                else 'rates_not_configured_or_usage_unavailable') if calls else 'no_model_calls',
             elapsed_seconds=case['elapsed_seconds'], human_minutes=None))
     write_csv(run / 'time_cost.csv', costs)
     (run / 'run.log').write_text('\n'.join(f'{c["case_id"]}: {c["status"]}; IFC={c["ifc_count"]}; unresolved={c["unresolved_count"]}; {c["elapsed_seconds"]}s' for c in manifest['cases']), encoding='utf-8')
