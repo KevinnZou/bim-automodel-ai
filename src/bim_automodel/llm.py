@@ -17,13 +17,17 @@ from .common import CATEGORIES, dump_json
 from .recognition import update_status
 
 ROOT = Path(__file__).resolve().parents[2]
-PROMPT = ROOT / 'prompts' / 'semantic-v1.txt'
+PROMPT = ROOT / 'prompts' / 'semantic-v2.txt'
 SCHEMA = {'type': 'object', 'required': ['candidates'], 'additionalProperties': False, 'properties': {
     'candidates': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False,
         'required': ['candidate_uid', 'category', 'confidence', 'evidence_entity_ids', 'reason'],
         'properties': {'candidate_uid': {'type': 'string'}, 'category': {'enum': [*CATEGORIES, 'unknown']},
             'confidence': {'type': 'number', 'minimum': 0, 'maximum': 1}, 'reason': {'type': 'string'},
             'evidence_entity_ids': {'type': 'array', 'items': {'type': 'string'}, 'minItems': 1}}}}}}
+
+
+class SourceCategoryConflict(ValueError):
+    pass
 
 
 def request_json(prompt,context,image_path,settings,accept,stage):
@@ -60,6 +64,9 @@ def request_json(prompt,context,image_path,settings,accept,stage):
             call.update(status='success',response=payload)
         except Exception as exc:
             call.update(status='failed',error_type=type(exc).__name__)
+            if isinstance(exc,SourceCategoryConflict):
+                call['failure_hint']='Proposed class contradicts the explicitly associated source schedule; existing predictions retained.'
+                body['messages'].append({'role':'user','content':'Previous output contradicted an explicitly associated source schedule category. Use source_schedule_category and its source evidence in each candidate. Re-evaluate all candidates and return complete JSON, without changing geometry.'})
             code=call.get('http_status')
             if code in (400,401,402,403,404):
                 call['failure_hint']={400:'Model or request format unsupported; verify image and JSON support.',
@@ -80,6 +87,9 @@ def apply_semantics(components, payload, known_ids):
             raise ValueError('Unknown or duplicate candidate ID')
         if not set(item['evidence_entity_ids']) <= set(known_ids):
             raise ValueError('Model cited unknown evidence IDs')
+        source_category=lookup[uid].get('source_schedule_category')
+        if source_category in CATEGORIES and item['category'] not in (source_category,'unknown'):
+            raise SourceCategoryConflict('Model class contradicts associated source schedule')
         seen.add(uid)
     if seen != set(lookup):
         raise ValueError('Model omitted candidates')
@@ -99,7 +109,7 @@ def enrich(components, drawing, image_path, log_path, allow_cloud=False, setting
     settings = settings or {}
     key, model = os.getenv('LLM_API_KEY'), os.getenv('LLM_MODEL')
     prompt = PROMPT.read_text(encoding='utf-8')
-    log = dict(status='not_run', prompt_version='semantic-v1', prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
+    log = dict(status='not_run', prompt_version='semantic-v2', prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
                model=model, calls=[], cache_used=False, geometry_from_llm=False)
     if not allow_cloud:
         log['reason'] = 'Cloud transmission not enabled; local rule output retained.'
@@ -114,7 +124,8 @@ def enrich(components, drawing, image_path, log_path, allow_cloud=False, setting
         all_ok = True
         for start in range(0,len(components),batch_size):
             batch=components[start:start+batch_size]
-            context={'candidates':[{k:c[k] for k in ('candidate_uid','label','category','source_entity_ids','layer')} for c in batch],'drawing_text':texts}
+            context={'candidates':[{k:c.get(k) for k in ('candidate_uid','label','category','source_entity_ids','layer',
+                'length_mm','width_mm','height_mm','z_mm','source_schedule_category','source_schedule_category_evidence')} for c in batch],'drawing_text':texts}
             calls=request_json(prompt,context,image_path,settings,lambda payload:apply_semantics(batch,payload,known),'semantic_classification')
             for call in calls:call['batch']=start//batch_size
             log['calls'].extend(calls)

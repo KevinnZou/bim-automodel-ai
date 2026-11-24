@@ -19,7 +19,7 @@ from .recognition import recognize, bind_topology
 from .ifc_export import export_ifc
 from .validation import create_ids, validate_ifc, mesh_figure
 from .preview import render_plan
-from .llm import enrich
+from .llm import enrich,PROMPT
 from .understanding import understand
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -42,7 +42,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
     run.mkdir(parents=True, exist_ok=False)
     shutil.copy2(config_path, run / 'config.yaml')
     shutil.copy2(DEFAULT_EVALUATION, run / 'evaluation.yaml')
-    shutil.copy2(ROOT / 'prompts/semantic-v1.txt', run / 'prompt.txt')
+    shutil.copy2(PROMPT, run / 'prompt.txt')
     shutil.copy2(ROOT / 'prompts/drawing-understanding-v1.txt',run/'drawing-understanding-prompt.txt')
     create_ids(run / 'minimum.ids')
     try:

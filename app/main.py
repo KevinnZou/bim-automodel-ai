@@ -61,7 +61,8 @@ with st.sidebar:
                 except Exception as exc:
                     st.error(f'运行未完成：{type(exc).__name__}: {exc}')
 
-runs=sorted([p for p in (ROOT/'outputs').glob('*') if (p/'manifest.json').exists()],reverse=True)
+runs=sorted([p for p in (ROOT/'outputs').glob('*') if (p/'manifest.json').exists()]
+    +[p.parent for p in (ROOT/'outputs').glob('comparison_*/runs/*/manifest.json')],key=lambda p:p.name,reverse=True)
 if not runs:
     st.info('选择左侧测试样例并点击“开始处理”。也可以上传支持的 DXF 图纸。')
     st.stop()
@@ -85,6 +86,17 @@ else:
     if case['llm_status']!='success':
         llm=json.loads((folder/'llm_log.json').read_text())
         st.caption(f'大模型状态：{llm["status"]}。{llm.get("reason", "")}')
+    if manifest.get('mode')=='fusion' and (folder/'llm_log.json').exists():
+        with st.expander('大模型处理过程',expanded=False):
+            model_log=json.loads((folder/'llm_log.json').read_text())
+            st.write('调用模型：',model_log.get('model'),'；实际请求次数：',len(model_log.get('calls',[])))
+            if (folder/'understanding_log.json').exists():
+                understanding_log=json.loads((folder/'understanding_log.json').read_text())
+                st.write('图纸与编号关联：',understanding_log['status'])
+                st.write('候选处理建议：',understanding_log.get('decisions',{}))
+                if understanding_log.get('reason'):st.caption(understanding_log['reason'])
+                if understanding_log.get('repair'):st.write('按本地诊断复核：',understanding_log['repair'])
+            st.caption('模型提出类别、编号关联和排除建议。尺寸读取、几何计算、IFC 导出和检查由本地程序完成。调用成功不等于全部识别正确。')
     view,plan,evidence,validation,downloads=st.tabs(['三维模型','图纸与识别','尺寸依据','校验报告','下载结果'])
     predictions=json.loads((folder/'predictions.json').read_text())
     with view:

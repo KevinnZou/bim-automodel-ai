@@ -169,6 +169,8 @@ def recognize(drawing, case_id, mode='rules', settings=None):
             comp['drawing_interpretation']=interpretation
         if schedule:
             comp['schedule_entity_id'] = schedule['entity']['entity_id']
+            comp['source_schedule_category']=schedule['category']
+            comp['source_schedule_category_evidence']=schedule.get('semantic_evidence',[schedule['entity']['entity_id']])
             comp['requested_host_label'] = schedule['host_label']
             for field in ('height_mm', 'z_mm'):
                 comp[field] = schedule[field]

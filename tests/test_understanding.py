@@ -107,3 +107,15 @@ def test_one_feedback_pass_and_conservative_plan_selection(monkeypatch,tmp_path,
     assert log['repair']['accepted'] is (not regressive)
     assert log['repair']['resolved_before']==12
     assert drawing['understanding_plan']==(initial if regressive else revised)
+
+
+def test_semantic_review_cannot_undo_explicit_source_category(tmp_path):
+    from bim_automodel.llm import apply_semantics,SourceCategoryConflict
+    drawing=import_case(ROOT/'data/ai_dev/ai_03_conflict_layer/case.yaml',tmp_path/'input')
+    drawing['understanding_plan']=known_test_plan(drawing,candidate_pool(drawing))
+    predicted=recognize(drawing,'test',mode='fusion');original=deepcopy(predicted)
+    payload={'candidates':[dict(candidate_uid=c['candidate_uid'],category=c['category'],confidence=.9,
+        evidence_entity_ids=c['source_entity_ids'],reason='source evidence') for c in predicted]}
+    next(p for p in payload['candidates'] if p['candidate_uid']==next(c['candidate_uid'] for c in predicted if c['label']=='B1'))['category']='column'
+    with pytest.raises(SourceCategoryConflict):apply_semantics(predicted,payload,{e['entity_id'] for e in drawing['entities']})
+    assert predicted==original
