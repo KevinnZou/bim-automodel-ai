@@ -6,6 +6,35 @@ from PIL import Image, ImageDraw, ImageFont
 from .common import COLORS
 
 
+def render_source_preview(source, output_dir):
+    """Render raw CAD coordinates without assigning a physical drawing unit.
+
+    Page dimensions control display resolution only; they do not calibrate CAD.
+    Use the direct PDF backend: MuPDF's SVG reader does not render SVG CSS reliably.
+    """
+    import ezdxf
+    from ezdxf.addons.drawing import Frontend, RenderContext, layout, pymupdf
+    from ezdxf.addons.drawing.config import Configuration, BackgroundPolicy, ColorPolicy
+    output_dir=Path(output_dir);output_dir.mkdir(parents=True,exist_ok=True)
+    document=ezdxf.readfile(source)
+    backend=pymupdf.PyMuPdfBackend()
+    config=Configuration(background_policy=BackgroundPolicy.WHITE,
+        color_policy=ColorPolicy.BLACK,lineweight_scaling=0,hatching_timeout=2)
+    Frontend(RenderContext(document),backend,config=config).draw_layout(document.modelspace())
+    page=layout.Page(180,540)
+    settings=layout.Settings(min_stroke_width=.1)
+    pdf=backend.get_pdf_bytes(page,settings=settings)
+    (output_dir/'source-preview.pdf').write_bytes(pdf)
+    target=output_dir/'source-preview.png'
+    # Backend export transforms its recorder in place; rasterize the saved PDF,
+    # rather than exporting the same recorder a second time at another scale.
+    import pymupdf as fitz
+    with fitz.open(stream=pdf,filetype='pdf') as rendered:
+        factor=min(140/72,3000/max(rendered[0].rect.width,rendered[0].rect.height,1))
+        rendered[0].get_pixmap(matrix=fitz.Matrix(factor,factor),alpha=False).save(target)
+    return target
+
+
 def font(size=18):
     for p in ['/Library/Fonts/Arial Unicode.ttf','/System/Library/Fonts/Supplemental/Arial.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf']:
         if Path(p).exists():

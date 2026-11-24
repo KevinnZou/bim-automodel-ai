@@ -4,6 +4,7 @@ import pandas as pd
 import streamlit as st
 from dotenv import load_dotenv
 from bim_automodel.pipeline import ROOT,run_batch
+from bim_automodel.dwg import conversion_capabilities
 from app.ui import navigate,steps,stored_runs,case_title,sample_zip,read_json
 
 
@@ -46,8 +47,10 @@ def new_model():
     with right:
         with st.container(key='upload-guide'):
             st.subheader('开始前，了解这三件事')
+            capabilities=conversion_capabilities()
+            dwg_copy='本机已就绪，上传后自动在本地转为 DXF；转换警告会保留。' if capabilities['available'] else '本机尚无转换器。可安装 ODA / LibreDWG，或先在 CAD 中另存为 DXF。'
             formats=[('DXF 可以直接上传','推荐格式。保留原图单位、构件编号与尺寸信息。'),
-                ('DWG 需要本机转换器','需安装 ODA 转换器；也可先在 CAD 中另存为 DXF。'),
+                ('DWG 自动转换已就绪' if capabilities['available'] else 'DWG 需要本机转换器',dwg_copy),
                 ('PDF 与多图 ZIP 查看格式说明','仅支持矢量 PDF；需用 case.yaml 提供比例标定，并与图纸一起压成 ZIP。扫描图暂不支持。')]
             st.html(''.join(f'<div class="format-row"><span class="num">{i}</span><div><strong>{title}</strong><p>{copy}</p></div></div>' for i,(title,copy) in enumerate(formats,1)))
             st.divider();st.subheader('建模方式')
@@ -96,7 +99,7 @@ def help_page():
     st.title('用三步完成建模');st.caption('建议先体验示例，熟悉结果页后再上传自己的图纸。')
     steps(3)
     st.subheader('1. 上传图纸')
-    st.write('推荐上传单位明确的 DXF。平面图和尺寸表分开时，把它们和 case.yaml 清单放进同一个 ZIP。DWG 需要本机 ODA 转换器；也可以先另存为 DXF。')
+    st.write('推荐上传单位明确的 DXF。平面图和尺寸表分开时，把它们和 case.yaml 清单放进同一个 ZIP。DWG 会由本机 ODA 或 LibreDWG 转换器转换；也可以先另存为 DXF。')
     st.subheader('2. 选择建模方式')
     st.write('智能辅助会让 DeepSeek 查看图纸预览、文字和候选图元，并调用局部检查工具；首次运行需要勾选发送许可。本地快速建模不调用模型。示例体验采用本地方式。')
     st.subheader('3. 查看并下载')

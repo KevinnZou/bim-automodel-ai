@@ -115,6 +115,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
                 limitation='Single-storey prototype; multiple plans require verified alignment; scanned PDFs and curved geometry are unsupported.')
         except Exception as exc:
             summary['error'] = f'{type(exc).__name__}: {exc}'
+            summary['error_code'] = getattr(exc,'code',None)
             (out / 'error.log').write_text(traceback.format_exc(), encoding='utf-8')
         summary['elapsed_seconds'] = round(time.perf_counter() - t0, 3)
         dump_json(out / 'summary.json', summary)

@@ -73,15 +73,51 @@ def results():
     else:selected=cases[0]['case_id']
     case=next(c for c in cases if c['case_id']==selected);folder=run/'cases'/selected
     a,b=st.columns([4,1],vertical_alignment='center')
-    a.title('模型已生成' if case['ifc_count'] and not case['unresolved_count'] else ('部分构件需要补充' if case['ifc_count'] else '图纸需要进一步处理'))
+    needs_units=case.get('error_code')=='UNIT_REQUIRED' or 'no declared units' in (case.get('error') or '')
+    a.title('图纸已读取，请确认单位' if needs_units else ('模型已生成' if case['ifc_count'] and not case['unresolved_count'] else ('部分构件需要补充' if case['ifc_count'] else '图纸需要进一步处理')))
     b.button('新建模型',width='stretch',on_click=navigate,args=('new',),key='result_new')
     st.caption(f'{case_title(case)} · '+('合成示例' if case['dataset_kind'].startswith('synthetic') else '上传图纸')+' · '+('智能辅助' if manifest['mode']=='fusion' else '本地建模'))
-    steps(3)
+    steps(1 if case['status']=='failed' else 3)
     if len(cases)>1:st.caption(f'本批次共 {len(cases)} 份图纸，已生成 {sum(c["ifc_count"] for c in cases)} 个构件。下方显示当前图纸。')
     if case['status']=='failed':
-        st.error('这份图纸没有完成处理。'+(case.get('error') or '请核对文件格式和单位。'))
+        error=case.get('error') or '';code=case.get('error_code')
+        # Older archived batches predate structured error codes.
+        if 'DWG conversion unavailable' in error:code='DWG_CONVERTER_MISSING'
+        if 'no declared units' in error:code='UNIT_REQUIRED'
+        messages={'DWG_CONVERTER_MISSING':'该次读取未找到本地 DWG 转换器，尚未进入图元识别或模型调用。',
+            'DWG_CONVERSION_FAILED':'DWG 转换未完成。请在 CAD 中另存为标准 DXF，或查看本地转换日志。',
+            'DWG_CONVERSION_TIMEOUT':'本地 DWG 转换超时。可先在 CAD 中另存为 DXF。',
+            'DWG_INVALID':'DWG 文件头不完整或格式不正确，请重新导出文件。',
+            'UNIT_REQUIRED':'图纸已读取，但没有声明绘图单位。请核实是毫米、厘米还是米，避免模型尺寸出错。'}
+        (st.warning if code=='UNIT_REQUIRED' else st.error)(messages.get(code,'这份图纸没有完成处理，请核对文件格式、单位和详细原因。'))
+        from bim_automodel.dwg import conversion_capabilities
+        from app.workspace import process
+        original=folder/'input'/case['source_file']
+        if code=='UNIT_REQUIRED':
+            plan_tab,units_tab=st.tabs(['图纸预览','确认单位并继续'])
+            with units_tab:
+                unit=st.selectbox('已核实的原图单位',['请选择','毫米（mm）','厘米（cm）','米（m）'])
+                if st.button('按已核实单位重新读取',type='primary',disabled=unit=='请选择' or not original.is_file()):
+                    process([original],unit_override={'毫米（mm）':'mm','厘米（cm）':'cm','米（m）':'m'}[unit])
+            with plan_tab:
+                previews=sorted((folder/'input').rglob('source-preview.png'))
+                if not previews:st.info('这条旧记录没有原图预览，可重新上传图纸读取。')
+                for preview in previews:
+                    st.subheader('原始图纸预览')
+                    pdf=preview.with_suffix('.pdf')
+                    if pdf.is_file():st.download_button('下载清晰预览 PDF',pdf.read_bytes(),file_name=f'{selected}_原图预览.pdf',mime='application/pdf',key=str(pdf))
+                    st.caption('可下载 PDF 放大核对。DWG 自定义对象可能存在转换差异，预览需与 CAD 原图对照。')
+                    st.image(str(preview),caption='按原图坐标显示，尚未确认实际单位；此处没有生成三维模型。',width='stretch')
+        elif code=='DWG_CONVERTER_MISSING' and conversion_capabilities()['available']:
+            st.success('本机转换器现已就绪，可以重新读取原文件。')
+            if st.button('重新读取这份图纸',type='primary',disabled=not original.is_file()):process([original])
+        with st.expander('查看详细原因'):st.code(error,language=None)
         st.button('查看格式帮助',on_click=navigate,args=('help',));return
     predictions=read_json(folder/'predictions.json');meshes=read_json(folder/'meshes.json')
+    conversion=folder/'input'/'converted'/'conversion.json'
+    if conversion.is_file():
+        record=read_json(conversion)
+        if record.get('warnings'):st.warning('已通过本地转换读取 DWG；转换器对部分自定义对象有兼容性提示，请与原图核对。')
     left,right=st.columns([2,1],gap='large')
     with right:
         with st.container(key='result-summary'):

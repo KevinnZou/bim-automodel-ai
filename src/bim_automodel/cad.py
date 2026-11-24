@@ -8,7 +8,9 @@ from ezdxf.math import Matrix44
 
 
 class DrawingError(ValueError):
-    pass
+    def __init__(self,message,code=None):
+        super().__init__(message)
+        self.code=code
 
 
 def parse_dxf(path, unit_override=None):
@@ -26,7 +28,7 @@ def parse_dxf(path, unit_override=None):
     source_units = int(doc.units)
     unit_code = {'mm': units.MM, 'm': units.M, 'cm': units.CM}.get(unit_override, source_units)
     if unit_code == 0:
-        raise DrawingError('DXF has no declared units. Specify --units mm/m/cm based on verified source information.')
+        raise DrawingError('DXF has no declared units. Specify --units mm/m/cm based on verified source information.',code='UNIT_REQUIRED')
     try:
         scale = float(units.conversion_factor(unit_code, units.MM))
     except Exception as exc:

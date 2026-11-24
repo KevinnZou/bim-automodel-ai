@@ -66,3 +66,38 @@ def test_help_is_reachable_and_cloud_is_explicit_opt_in():
     nav(ui,'new')
     next(r for r in ui.radio if r.label=='建模方式').set_value('本地快速建模').run()
     assert not ui.exception and not ui.checkbox
+
+
+def test_unit_required_result_shows_preview_and_requires_deliberate_unit(tmp_path):
+    from PIL import Image
+    case=dict(case_id='drawing',source_file='drawing.dwg',status='failed',ifc_count=0,
+        unresolved_count=0,dataset_kind='unverified',error='DrawingError: no declared units',error_code='UNIT_REQUIRED')
+    folder=tmp_path/'cases/drawing/input/converted';folder.mkdir(parents=True)
+    (folder.parent/'drawing.dwg').write_bytes(b'AC1024')
+    Image.new('RGB',(200,300),'white').save(folder/'source-preview.png')
+    (tmp_path/'manifest.json').write_text(json.dumps(dict(cases=[case],mode='expanded_rules',allow_cloud=False)))
+    ui=AppTest.from_file(ROOT/'app/main.py',default_timeout=90)
+    ui.session_state['page']='result';ui.session_state['active_run']=str(tmp_path)
+    ui.run()
+    assert not ui.exception and not ui.error
+    assert ui.title[0].value=='图纸已读取，请确认单位'
+    assert next(s for s in ui.selectbox if s.label=='已核实的原图单位').value=='请选择'
+    assert next(b for b in ui.button if b.label=='按已核实单位重新读取').disabled
+    assert any(s.value=='原始图纸预览' for s in ui.subheader)
+    assert not list(tmp_path.rglob('*.ifc'))
+
+
+def test_old_missing_converter_result_offers_retry_if_converter_is_now_installed(tmp_path,monkeypatch):
+    from bim_automodel import dwg
+    monkeypatch.setattr(dwg,'conversion_capabilities',lambda:dict(available=True))
+    folder=tmp_path/'cases/drawing/input';folder.mkdir(parents=True)
+    (folder/'drawing.dwg').write_bytes(b'AC1024')
+    case=dict(case_id='drawing',source_file='drawing.dwg',status='failed',ifc_count=0,
+        unresolved_count=0,dataset_kind='unverified',error='DrawingError: DWG conversion unavailable')
+    (tmp_path/'manifest.json').write_text(json.dumps(dict(cases=[case],mode='expanded_rules',allow_cloud=False)))
+    ui=AppTest.from_file(ROOT/'app/main.py',default_timeout=90)
+    ui.session_state['page']='result';ui.session_state['active_run']=str(tmp_path)
+    ui.run()
+    assert not ui.exception
+    assert any('现已就绪' in message.value for message in ui.success)
+    assert not next(b for b in ui.button if b.label=='重新读取这份图纸').disabled

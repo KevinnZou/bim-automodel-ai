@@ -61,26 +61,34 @@ def parse_pdf(path,calibration=None):
 
 
 def converter_status():
-    from ezdxf.addons import odafc
-    configured=os.getenv('ODA_CONVERTER')
-    if configured:
-        ezdxf.options.set('odafc-addon','win_exec_path' if os.name=='nt' else 'unix_exec_path',configured)
-    return odafc.is_installed()
+    # Retained for callers checking ODA specifically.
+    from .dwg import oda_available
+    return oda_available()
 
 
 def parse_source(path,unit_override=None,calibration=None,work_dir=None):
     path=Path(path)
     if path.suffix.lower()=='.pdf':return parse_pdf(path,calibration)
     if path.suffix.lower()=='.dwg':
-        from ezdxf.addons import odafc
-        if not converter_status():raise DrawingError('DWG conversion unavailable: install ODA File Converter and configure ODA_CONVERTER; no suffix renaming is performed.')
+        from .dwg import convert_dwg
         converted=Path(work_dir or tempfile.mkdtemp())/'converted'/f'{path.stem}.dxf'
-        converted.parent.mkdir(parents=True,exist_ok=True)
+        conversion=convert_dwg(path,converted)
         try:
-            document=odafc.readfile(path,audit=True)
-            document.saveas(converted)
-        except Exception as exc:raise DrawingError(f'DWG conversion failed: {type(exc).__name__}') from exc
-        result=parse_dxf(converted,unit_override)
+            result=parse_dxf(converted,unit_override)
+        except DrawingError as exc:
+            if exc.code=='UNIT_REQUIRED':
+                # Preview remains possible before a user can verify real-world scale.
+                from .preview import render_source_preview
+                try:
+                    render_source_preview(converted,converted.parent)
+                    conversion['preview_status']='success'
+                except Exception as preview_error:
+                    conversion['preview_status']='failed'
+                    conversion['preview_error_type']=type(preview_error).__name__
+                dump_json(converted.parent/'conversion.json',conversion)
+            raise
+        result['conversion']=conversion
+        result['warnings'].extend(conversion.get('warnings',[]))
         result['converted_source']=str(converted)
         result['original_source_file']=path.name
         for r in result['entities']:r['source_file']=path.name;r['converted_source_file']=converted.name
