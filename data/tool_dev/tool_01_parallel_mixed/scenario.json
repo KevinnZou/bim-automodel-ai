@@ -1,0 +1,7 @@
+{
+  "dataset_kind": "synthetic_dev",
+  "real_engineering_case": false,
+  "controlled_change": "W1 has two aligned uncapped lines on a generic layer; displaced W1/C3 labels and furniture distractor",
+  "rotation_deg": 0,
+  "reference_basis": "Independent original design geometry and explicit coordinate transform; never recognized output."
+}

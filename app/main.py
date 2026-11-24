@@ -18,11 +18,11 @@ st.caption('课程原型 · DXF → 构件与尺寸依据 → IFC → 校验与�
 
 with st.sidebar:
     st.header('输入与运行')
-    source_mode=st.radio('图纸来源',['合成测试样例','施工图风格样例','AI推理测试样例','压力测试场景','上传图纸'])
+    source_mode=st.radio('图纸来源',['合成测试样例','施工图风格样例','AI推理测试样例','工具调用与双线墙样例','压力测试场景','上传图纸'])
     paths=[]
     if source_mode!='上传图纸':
         st.info('合成图用于开发与演示，不计作真实工程案例。')
-        dataset={'合成测试样例':'synthetic_dev','施工图风格样例':'course_dev','AI推理测试样例':'ai_dev','压力测试场景':'stress_dev'}[source_mode]
+        dataset={'合成测试样例':'synthetic_dev','施工图风格样例':'course_dev','AI推理测试样例':'ai_dev','工具调用与双线墙样例':'tool_dev','压力测试场景':'stress_dev'}[source_mode]
         samples=discover_inputs(ROOT/'data'/dataset)
         names=[p.parent.name for p in samples]
         selected=st.multiselect('选择样例',names,default=names)
@@ -33,7 +33,7 @@ with st.sidebar:
     model_mode=st.radio('识别方案',['规则基线','扩展规则基线','仅图层基线','大模型辅助'])
     allow_cloud=False
     if model_mode=='大模型辅助':
-        st.caption('模型先理解图元与文字关联，再复核类别；本地程序计算尺寸并生成 IFC。密钥从本机配置读取。')
+        st.caption('模型可主动搜索原图文字、查看局部图形、调用本地检查，再提交构件关联方案；本地程序计算尺寸并生成 IFC。')
         st.caption('DeepSeek 官方接口使用 deepseek-flash。首次使用先检查连接，再用一张测试图运行。')
         allow_cloud=st.checkbox('允许发送本次图纸预览、候选图元及文字给配置的模型服务',value=False)
     units=st.selectbox('输入单位',['使用 DXF 声明','mm','cm','m'])
@@ -96,6 +96,13 @@ else:
                 st.write('候选处理建议：',understanding_log.get('decisions',{}))
                 if understanding_log.get('reason'):st.caption(understanding_log['reason'])
                 if understanding_log.get('repair'):st.write('按本地诊断复核：',understanding_log['repair'])
+                st.write('主动工具调用次数：',understanding_log.get('tool_call_count',0))
+                for call in understanding_log.get('calls',[]):
+                    for event in call.get('tool_events',[]):
+                        st.write(f'第 {call["attempt"]} 次请求 · {event["name"]} · {event["status"]}')
+                        st.json({'参数':event.get('arguments'),'结果':event.get('result')},expanded=False)
+                        view_file=event.get('result',{}).get('image_file')
+                        if view_file and (folder/view_file).is_file():st.image(str(folder/view_file),caption='模型主动查看的原图局部')
             st.caption('模型提出类别、编号关联和排除建议。尺寸读取、几何计算、IFC 导出和检查由本地程序完成。调用成功不等于全部识别正确。')
     view,plan,evidence,validation,downloads=st.tabs(['三维模型','图纸与识别','尺寸依据','校验报告','下载结果'])
     predictions=json.loads((folder/'predictions.json').read_text())
@@ -143,7 +150,7 @@ st.caption('预测与参考答案分开存放。评测使用同案例、同楼�
 reference_uploads=st.file_uploader('上传独立参考 CSV 或 JSON',type=['csv','json'],accept_multiple_files=True,key='references')
 a,b=st.columns(2)
 if a.button('评测当前批次的合成样例'):
-    refs=[ROOT/'data'/kind/c['case_id']/'reference.json' for c in cases for kind in ('synthetic_dev','course_dev','ai_dev','stress_dev') if c['dataset_kind'].startswith('synthetic')]
+    refs=[ROOT/'data'/kind/c['case_id']/'reference.json' for c in cases for kind in ('synthetic_dev','course_dev','ai_dev','tool_dev','stress_dev') if c['dataset_kind'].startswith('synthetic')]
     refs=[r for r in refs if r.exists()]
     if not refs:st.warning('当前批次没有对应的合成样例参考。')
     else:

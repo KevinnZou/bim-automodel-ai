@@ -30,7 +30,7 @@ class SourceCategoryConflict(ValueError):
     pass
 
 
-def request_json(prompt,context,image_path,settings,accept,stage):
+def request_json(prompt,context,image_path,settings,accept,stage,source_tools=None):
     """Bounded JSON request shared by drawing interpretation and semantic review.
 
     Caller must check opt-in and credentials first. `accept` validates before mutation.
@@ -44,9 +44,18 @@ def request_json(prompt,context,image_path,settings,accept,stage):
             {'type':'image_url','image_url':{'url':f'data:image/png;base64,{encoded}'}}]}])
     if urlsplit(endpoint).hostname=='api.deepseek.com':
         body.update(thinking={'type':'disabled'},max_tokens=8192 if stage=='drawing_understanding' else 6144)
-    calls=[]
-    for attempt in range(1,min(max(int(settings.get('max_attempts',2)),1),3)+1):
-        t0=time.perf_counter();call=dict(stage=stage,attempt=attempt);payload=None
+    calls=[];failures=0;tool_rounds=0;tool_count=0
+    max_attempts=min(max(int(settings.get('max_attempts',2)),1),3)
+    max_rounds=min(max(int(settings.get('max_tool_rounds',4)),0),6)
+    max_tools=min(max(int(settings.get('max_tool_calls',12)),0),24)
+    while failures<max_attempts:
+        tools_enabled=source_tools is not None and tool_rounds<max_rounds and tool_count<max_tools
+        if tools_enabled:
+            body['tools']=source_tools.definitions
+        elif 'tools' in body:
+            body.pop('tools')
+            body['messages'].append({'role':'user','content':'Tool budget reached. Return the complete final JSON association plan now using gathered source evidence. Keep unsupported items uncertain.'})
+        t0=time.perf_counter();call=dict(stage=stage,attempt=len(calls)+1);payload=None
         try:
             response=requests.post(endpoint,headers={'Authorization':f'Bearer {key}'},json=body,
                 timeout=(10,int(settings.get('timeout_seconds',45))))
@@ -59,10 +68,36 @@ def request_json(prompt,context,image_path,settings,accept,stage):
             call['request_id']=response.headers.get('x-request-id') or raw.get('id')
             call['finish_reason']=raw['choices'][0].get('finish_reason')
             if call['finish_reason']=='length':raise ValueError('Truncated model output')
-            payload=json.loads(raw['choices'][0]['message']['content'])
-            accept(payload)
-            call.update(status='success',response=payload)
+            message=raw['choices'][0]['message']
+            if message.get('tool_calls'):
+                if not tools_enabled:raise ValueError('Model requested tools after budget was exhausted')
+                requested=message['tool_calls']
+                body['messages'].append({'role':'assistant','content':message.get('content'), 'tool_calls':requested})
+                tool_rounds+=1;events=[];images=[]
+                for tool in requested:
+                    name=tool['function']['name'];args=None
+                    try:
+                        if tool_count>=max_tools:raise ValueError('Tool call budget reached')
+                        tool_count+=1
+                        args=json.loads(tool['function']['arguments'])
+                        result,local_image=source_tools.execute(name,args)
+                        if local_image:images.append(local_image)
+                        event=dict(name=name,arguments=args,status='success',result=result)
+                    except Exception as tool_error:
+                        result={'error':str(tool_error).replace(key or '\0','[redacted]')[:500]}
+                        event=dict(name=name,arguments=args,status='failed',result=result)
+                    events.append(event)
+                    body['messages'].append({'role':'tool','tool_call_id':tool['id'],'content':json.dumps(result,ensure_ascii=False)})
+                if images:
+                    body['messages'].append({'role':'user','content':[{'type':'text','text':'Local source views requested by your tools, in request order:'},
+                        *[{'type':'image_url','image_url':{'url':'data:image/png;base64,'+base64.b64encode(Path(p).read_bytes()).decode()}} for p in images]]})
+                call.update(status='tool_calls',tool_round=tool_rounds,tool_events=events)
+            else:
+                payload=json.loads(message['content'])
+                accept(payload)
+                call.update(status='success',response=payload)
         except Exception as exc:
+            failures+=1
             call.update(status='failed',error_type=type(exc).__name__)
             if isinstance(exc,(ValueError,ValidationError)) and not isinstance(exc,requests.RequestException):
                 feedback=str(exc).replace(key or '\0','[redacted]')[:500]
@@ -78,7 +113,9 @@ def request_json(prompt,context,image_path,settings,accept,stage):
                 call['failure_hint']={400:'Model or request format unsupported; verify image and JSON support.',
                     401:'Authentication rejected; check the locally configured API key.',402:'Account balance or payment required.',
                     403:'Account permission denied.',404:'Endpoint or model not found.'}[code]
-        call['elapsed_seconds']=round(time.perf_counter()-t0,3);calls.append(call)
+        call['elapsed_seconds']=round(time.perf_counter()-t0,3)
+        # Model/tool contents are untrusted and may echo a credential-shaped string.
+        calls.append(json.loads(json.dumps(call,ensure_ascii=False).replace(key or '\0','[redacted]')))
         if call['status']=='success' or call.get('http_status') in (400,401,402,403,404):break
     return calls
 

@@ -10,3 +10,6 @@ llm:
   max_candidates_per_request: 20
   understanding_max_candidates: 100
   understanding_max_texts: 600
+  source_tools: true
+  max_tool_rounds: 4
+  max_tool_calls: 12

@@ -43,3 +43,15 @@ def test_ai_challenges_with_equal_geometry_rule_baseline():
     next(b for b in app.button if b.label=='评测当前批次的合成样例').click().run()
     assert not app.exception
     assert any('f1' in df.value.columns for df in app.dataframe)
+
+
+def test_tool_fixtures_have_source_geometry_but_keep_unresolved_labels():
+    app=AppTest.from_file(ROOT/'app/main.py',default_timeout=90).run()
+    next(r for r in app.radio if r.label=='图纸来源').set_value('工具调用与双线墙样例').run()
+    next(r for r in app.radio if r.label=='识别方案').set_value('扩展规则基线').run()
+    next(b for b in app.button if b.label=='开始处理').click().run()
+    assert not app.exception
+    assert [m.value for m in app.metric[:3]]==['28','20','8']
+    next(b for b in app.button if b.label=='评测当前批次的合成样例').click().run()
+    assert not app.exception
+    assert any('f1' in df.value.columns for df in app.dataframe)

@@ -10,13 +10,13 @@ import hashlib,math,os,re
 from dotenv import load_dotenv
 from jsonschema import validate
 from .common import CATEGORIES,dump_json
-from .candidates import line_loops
-from .recognition import rectangle,recognize,SCHEDULE
+from .candidates import derived_candidates
+from .recognition import rectangle,recognize,bind_topology,SCHEDULE
 from .schedules import extract_tables
 from .preview import render_plan
 from .llm import ROOT,request_json
 
-PROMPT=ROOT/'prompts/drawing-understanding-v1.txt'
+PROMPT=ROOT/'prompts/drawing-understanding-v2.txt'
 SCHEMA={'type':'object','additionalProperties':False,'required':['candidates'],'properties':{
     'candidates':{'type':'array','items':{'type':'object','additionalProperties':False,
         'required':['candidate_uid','decision','category','label_entity_id','confidence','evidence_entity_ids','reason'],
@@ -28,7 +28,7 @@ SCHEMA={'type':'object','additionalProperties':False,'required':['candidates'],'
 
 def candidate_pool(drawing):
     result=[]
-    for entity in [*drawing['entities'],*line_loops(drawing,include_unknown=True)]:
+    for entity in [*drawing['entities'],*derived_candidates(drawing,include_unknown=True)]:
         if entity['type'] not in ('LWPOLYLINE','POLYLINE') or not entity.get('closed') or entity.get('curved') or entity.get('status')=='parse_error':continue
         geometry=rectangle(entity.get('points_mm',[]))
         if not geometry:continue
@@ -36,6 +36,7 @@ def candidate_pool(drawing):
         result.append(dict(candidate_uid=entity['uid'],preview_tag=f'P{len(result)+1:03}',
             source_file=entity.get('source_file',drawing['source_file']),layer=entity['layer'],
             source_entity_ids=entity.get('evidence_entity_ids') or [*entity.get('block_path',[]),entity['entity_id']],
+            derivation=entity.get('derivation','Source closed polyline'),
             center_mm=[sum(p[i] for p in points)/4 for i in (0,1)],**geometry))
     return result
 
@@ -78,6 +79,7 @@ def schedule_context(drawing):
 def local_diagnostics(plan,drawing):
     working=deepcopy(drawing);working['understanding_plan']=plan
     predicted=recognize(working,'diagnostic',mode='fusion')
+    bind_topology(predicted)
     unresolved=[{k:c.get(k) for k in ('candidate_uid','label','category','warnings','length_mm','width_mm')} for c in predicted if c['geometry_status']!='resolved']
     return sum(c['geometry_status']=='resolved' for c in predicted),unresolved
 
@@ -87,7 +89,7 @@ def understand(drawing,out,allow_cloud=False,settings=None):
     load_dotenv(ROOT/'.env',override=False)
     prompt=PROMPT.read_text(encoding='utf-8')
     log=dict(status='not_run',stage='drawing_understanding',model=os.getenv('LLM_MODEL'),calls=[],
-        prompt_version='drawing-understanding-v1',prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
+        prompt_version='drawing-understanding-v2',prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
         geometry_from_llm=False,cache_used=False)
     if not allow_cloud:log['reason']='Cloud transmission not enabled.'
     elif not os.getenv('LLM_API_KEY') or not os.getenv('LLM_MODEL'):log['reason']='Model credentials missing.'
@@ -107,8 +109,10 @@ def understand(drawing,out,allow_cloud=False,settings=None):
             dump_json(out/'candidate_pool.json',pool)
             preview=[dict(component_id=p['candidate_uid'],label=p['preview_tag'],category='unknown',footprint_mm=p['footprint_mm']) for p in pool]
             render_plan(drawing,preview,out/'understanding_preview.png')
+            from .source_tools import SourceTools
+            source_tools=SourceTools(drawing,pool,out) if settings.get('source_tools',True) else None
             log['calls']=request_json(prompt,context,out/'understanding_preview.png',settings,
-                lambda payload:validate_plan(payload,pool,drawing),'drawing_understanding')
+                lambda payload:validate_plan(payload,pool,drawing),'drawing_understanding',source_tools=source_tools)
             if log['calls'][-1]['status']=='success':
                 plan=log['calls'][-1]['response']
                 resolved,diagnostics=local_diagnostics(plan,drawing)
@@ -118,7 +122,7 @@ def understand(drawing,out,allow_cloud=False,settings=None):
                         'task':'Review these unresolved source associations using the explicit source schedule rows. Correct label and category relations only when supported. Return a complete plan for all candidates. Do not invent dimensions. Keep unsupported geometry uncertain.'}
                     dump_json(out/'understanding_repair_context.json',repair_context)
                     calls=request_json(prompt,repair_context,out/'understanding_preview.png',settings,
-                        lambda payload:validate_plan(payload,pool,drawing),'drawing_understanding_repair')
+                        lambda payload:validate_plan(payload,pool,drawing),'drawing_understanding_repair',source_tools=source_tools)
                     log['calls'].extend(calls)
                     if calls[-1]['status']=='success':
                         revised=calls[-1]['response'];new_resolved,new_diagnostics=local_diagnostics(revised,drawing)
@@ -132,5 +136,6 @@ def understand(drawing,out,allow_cloud=False,settings=None):
                     decisions=dict(Counter(r['decision'] for r in plan['candidates'])))
                 dump_json(out/'understanding_plan.json',plan)
             else:log.update(status='failed',reason='Invalid or unavailable model interpretation; original rules retained.')
+    log['tool_call_count']=sum(len(c.get('tool_events',[])) for c in log['calls'])
     dump_json(out/'understanding_log.json',log)
     return log

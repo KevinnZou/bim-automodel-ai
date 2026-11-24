@@ -43,7 +43,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
     shutil.copy2(config_path, run / 'config.yaml')
     shutil.copy2(DEFAULT_EVALUATION, run / 'evaluation.yaml')
     shutil.copy2(PROMPT, run / 'prompt.txt')
-    shutil.copy2(ROOT / 'prompts/drawing-understanding-v1.txt',run/'drawing-understanding-prompt.txt')
+    shutil.copy2(ROOT / 'prompts/drawing-understanding-v2.txt',run/'drawing-understanding-prompt.txt')
     create_ids(run / 'minimum.ids')
     try:
         commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, stderr=subprocess.DEVNULL, text=True).strip()

@@ -1,0 +1,8 @@
+case_id: tool_01_parallel_mixed
+storey_id: L1
+dataset_kind: synthetic_dev
+sheets:
+- file: plan.dxf
+  role: plan
+- file: schedule.dxf
+  role: schedule

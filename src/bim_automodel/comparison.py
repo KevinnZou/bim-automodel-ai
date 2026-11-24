@@ -42,7 +42,7 @@ def compare(paths,references,output_root=None,allow_cloud=False):
     dump_json(out/'comparison.json',dict(experiments=experiments,formal_engineering_evaluation=False,
         baseline='layer_baseline classifies by CAD layer only; dimensions still come from source schedules',
         rules='rules adds source schedule semantics and consistency checks',
-        expanded_rules='same unknown-layer LINE candidate pool as fusion; fixed nearest-label association; no model calls',
-        fusion='model associates source labels, filters candidates and interprets categories, followed by semantic review; numeric geometry stays source-derived'))
+        expanded_rules='same closed/unknown-layer LINE/aligned parallel pair candidate pool as fusion; fixed nearest-label association; no model calls',
+        fusion='model may query read-only source tools and local checks, associates labels/filters candidates, followed by semantic review; numeric geometry stays source-derived'))
     write_csv(out/'comparison.csv',rows)
     return out

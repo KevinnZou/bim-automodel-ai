@@ -97,7 +97,7 @@ def test_one_feedback_pass_and_conservative_plan_selection(monkeypatch,tmp_path,
         for row in revised['candidates']:
             if row['category']=='wall':row['decision']='ignore'
     stages=[]
-    def request(prompt,context,image,settings,accept,stage):
+    def request(prompt,context,image,settings,accept,stage,**kwargs):
         stages.append(stage);plan=initial if len(stages)==1 else revised
         accept(plan)
         return [{'stage':stage,'status':'success','response':plan}]

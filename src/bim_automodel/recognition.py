@@ -70,10 +70,10 @@ def recognize(drawing, case_id, mode='rules', settings=None):
                 host_label=host, entity=r))
     for row in extract_tables(entities):
         schedules.setdefault(row['label'], []).append(row)
-    from .candidates import line_loops
+    from .candidates import derived_candidates
     plan=drawing.get('understanding_plan',{})
     interpretations={r['candidate_uid']:r for r in plan.get('candidates',[])} if mode=='fusion' else {}
-    derived = line_loops(drawing,include_unknown=mode=='expanded_rules' or bool(interpretations))
+    derived = derived_candidates(drawing,include_unknown=mode=='expanded_rules' or bool(interpretations))
     # Derived candidates retain their contributing LINE IDs in a separate archive.
     drawing['derived_candidates'] = derived
     components = []
@@ -145,6 +145,8 @@ def recognize(drawing, case_id, mode='rules', settings=None):
             warnings.append('UNSUPPORTED_NON_RECTANGULAR_OR_CURVED_FOOTPRINT')
             geometry = dict(footprint_mm=[p[:2] for p in points], x_mm=None, y_mm=None,
                             length_mm=None, width_mm=None, rotation_deg=None)
+        if r['uid'].startswith('parallel-') and (category!='wall' or not schedule or schedule['category']!='wall'):
+            warnings.append('PARALLEL_PAIR_WALL_SOURCE_REQUIRED')
         comp = dict(component_id=f'{case_id}:{r["uid"]}', case_id=case_id, storey_id='UNASSIGNED',
                     label=label, category=category, source_file=source,
                     source_entity_ids=r.get('evidence_entity_ids') or [*r['block_path'], r['entity_id']], candidate_uid=r['uid'],
@@ -162,11 +164,15 @@ def recognize(drawing, case_id, mode='rules', settings=None):
             if comp[field] is not None:
                 comp['dimension_evidence'].append(dict(field=field, value=comp[field], source_type='DERIVED' if r.get('status')=='derived' else r.get('geometry_source_type','CAD_GEOMETRY'),
                     source_file=source, entity_ids=comp['source_entity_ids'],
-                    calculation=f'WCS rectangle {field}; source unit scale={drawing["unit_scale_to_mm"]}; block transforms and per-sheet calibration in entities.json'))
+                    calculation=f'WCS rectangle {field}; {r.get("derivation","source closed outline")}; source unit scale={drawing["unit_scale_to_mm"]}; block transforms and per-sheet calibration in entities.json'))
         if label_rec:
             comp['label_entity_id'] = label_rec['entity_id']
         if interpretation:
             comp['drawing_interpretation']=interpretation
+        if r.get('derivation'):
+            comp['geometry_derivation']=r['derivation']
+            for evidence in comp['dimension_evidence']:
+                evidence['calculation']+='; '+r['derivation']
         if schedule:
             comp['schedule_entity_id'] = schedule['entity']['entity_id']
             comp['source_schedule_category']=schedule['category']
@@ -194,7 +200,7 @@ def update_status(c):
     required = ('x_mm', 'y_mm', 'length_mm', 'width_mm', 'height_mm', 'z_mm', 'rotation_deg')
     complete = c['category'] in CATEGORIES and all(c.get(k) is not None and math.isfinite(c[k]) for k in required)
     positive = all(c.get(k) is not None and c[k] > 0 for k in ('length_mm', 'width_mm', 'height_mm'))
-    blocking = {'CATEGORY_CONFLICT', 'SCHEDULE_GEOMETRY_MISMATCH', 'UNSUPPORTED_NON_RECTANGULAR_OR_CURVED_FOOTPRINT'}
+    blocking = {'CATEGORY_CONFLICT', 'SCHEDULE_GEOMETRY_MISMATCH', 'UNSUPPORTED_NON_RECTANGULAR_OR_CURVED_FOOTPRINT','PARALLEL_PAIR_WALL_SOURCE_REQUIRED'}
     c['geometry_status'] = 'resolved' if complete and positive and not blocking.intersection(c['warnings']) else 'unresolved'
 
 
