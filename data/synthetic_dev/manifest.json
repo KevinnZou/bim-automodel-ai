@@ -1,0 +1,73 @@
+{
+  "dataset_kind": "synthetic_dev",
+  "real_engineering_cases": 0,
+  "purpose": "pipeline development and controlled demo; not formal accuracy evidence",
+  "cases": [
+    {
+      "case_id": "demo_01_basic",
+      "dataset_kind": "synthetic_dev",
+      "input": "demo_01_basic/plan.dxf",
+      "component_count": 13,
+      "categories": [
+        "beam",
+        "column",
+        "door",
+        "slab",
+        "wall",
+        "window"
+      ],
+      "expected_unresolved_ids": [],
+      "rotation_deg": 0,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "neutral_layers": false
+    },
+    {
+      "case_id": "demo_02_rotated",
+      "dataset_kind": "synthetic_dev",
+      "input": "demo_02_rotated/plan.dxf",
+      "component_count": 13,
+      "categories": [
+        "beam",
+        "column",
+        "door",
+        "slab",
+        "wall",
+        "window"
+      ],
+      "expected_unresolved_ids": [],
+      "rotation_deg": 30,
+      "offset_mm": [
+        12000,
+        -3000
+      ],
+      "neutral_layers": false
+    },
+    {
+      "case_id": "demo_03_incomplete",
+      "dataset_kind": "synthetic_dev",
+      "input": "demo_03_incomplete/plan.dxf",
+      "component_count": 13,
+      "categories": [
+        "beam",
+        "column",
+        "door",
+        "slab",
+        "wall",
+        "window"
+      ],
+      "expected_unresolved_ids": [
+        "S1",
+        "W4"
+      ],
+      "rotation_deg": 0,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "neutral_layers": true
+    }
+  ]
+}

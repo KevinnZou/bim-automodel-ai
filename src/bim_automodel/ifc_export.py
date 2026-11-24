@@ -1,0 +1,75 @@
+"""IFC4 rectangle extrusions. Coordinates entering IFC API are SI metres."""
+from __future__ import annotations
+import math
+from pathlib import Path
+import numpy as np
+import ifcopenshell
+import ifcopenshell.api as api
+from .common import IFC_CLASSES
+
+
+def export_ifc(components, path, case_id):
+    model = api.run('project.create_file', version='IFC4')
+    project = api.run('root.create_entity', model, ifc_class='IfcProject', name=case_id)
+    # Explicit SI metres: 1000 internal mm -> 1 IFC metre.
+    length = api.run('unit.add_si_unit', model, unit_type='LENGTHUNIT')
+    area = api.run('unit.add_si_unit', model, unit_type='AREAUNIT')
+    volume = api.run('unit.add_si_unit', model, unit_type='VOLUMEUNIT')
+    api.run('unit.assign_unit', model, units=[length, area, volume])
+    context = api.run('context.add_context', model, context_type='Model')
+    body = api.run('context.add_context', model, context_type='Model', context_identifier='Body', target_view='MODEL_VIEW', parent=context)
+    site = api.run('root.create_entity', model, ifc_class='IfcSite', name='Site')
+    building = api.run('root.create_entity', model, ifc_class='IfcBuilding', name=case_id)
+    api.run('aggregate.assign_object', model, products=[site], relating_object=project)
+    api.run('aggregate.assign_object', model, products=[building], relating_object=site)
+    storeys = {}
+    for sid in sorted({c['storey_id'] for c in components} or {'UNASSIGNED'}):
+        storey = api.run('root.create_entity', model, ifc_class='IfcBuildingStorey', name=sid)
+        api.run('aggregate.assign_object', model, products=[storey], relating_object=building)
+        storeys[sid] = storey
+    objects = {}
+
+    def add_shape(product, c):
+        representation = api.run('geometry.add_wall_representation', model, context=body,
+            length=c['length_mm'] / 1000, thickness=c['width_mm'] / 1000, height=c['height_mm'] / 1000)
+        api.run('geometry.assign_representation', model, product=product, representation=representation)
+        angle = math.radians(c['rotation_deg'])
+        matrix = np.array([[math.cos(angle), -math.sin(angle), 0, c['x_mm'] / 1000],
+                           [math.sin(angle), math.cos(angle), 0, c['y_mm'] / 1000],
+                           [0, 0, 1, c['z_mm'] / 1000], [0, 0, 0, 1]], dtype=float)
+        api.run('geometry.edit_object_placement', model, product=product, matrix=matrix, is_si=True)
+
+    for c in components:
+        if c['geometry_status'] != 'resolved':
+            continue
+        product = api.run('root.create_entity', model, ifc_class=IFC_CLASSES[c['category']], name=c['label'])
+        product.Tag = c['component_id']
+        if c['category'] == 'slab':
+            product.PredefinedType = 'FLOOR'
+        if c['category'] in ('door', 'window'):
+            product.OverallWidth = c['length_mm'] / 1000
+            product.OverallHeight = c['height_mm'] / 1000
+        add_shape(product, c)
+        api.run('spatial.assign_container', model, products=[product], relating_structure=storeys[c['storey_id']])
+        pset = api.run('pset.add_pset', model, product=product, name='Pset_AutoModelEvidence')
+        api.run('pset.edit_pset', model, pset=pset, properties={
+            'ComponentId': c['component_id'], 'Category': c['category'], 'SourceFile': c['source_file'],
+            'SourceEntities': ','.join(c['source_entity_ids']), 'GeometryStatus': c['geometry_status'],
+            'StoreyId': c['storey_id'], 'EvidenceJSON': __import__('json').dumps(c['dimension_evidence'], ensure_ascii=False),
+            'LengthMM': float(c['length_mm']), 'WidthMM': float(c['width_mm']), 'HeightMM': float(c['height_mm'])})
+        objects[c['component_id']] = product
+        c['ifc_guid'] = product.GlobalId
+    for c in components:
+        if c['category'] not in ('door', 'window') or c['component_id'] not in objects:
+            continue
+        host = objects.get(c.get('host_id'))
+        if host is None:
+            raise ValueError(f'IFC export requires a host wall for {c["component_id"]}')
+        opening = api.run('root.create_entity', model, ifc_class='IfcOpeningElement', name=f'Opening-{c["label"]}')
+        opening.PredefinedType = 'OPENING'
+        add_shape(opening, c)
+        api.run('feature.add_feature', model, feature=opening, element=host)
+        api.run('feature.add_filling', model, opening=opening, element=objects[c['component_id']])
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    model.write(str(path))
+    return len(objects)

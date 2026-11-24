@@ -1,0 +1,14 @@
+﻿case_id,dataset_kind,storey_id,component_id,category,x_mm,y_mm,z_mm,length_mm,width_mm,height_mm,rotation_deg,host_id,expected_geometry_status,source_entity_id,id_label_entity_id,schedule_entity_id
+demo_03_incomplete,synthetic_dev,L1,S1,slab,0.0,0.0,-150,7000,4800,,0,,unresolved,36,37,38
+demo_03_incomplete,synthetic_dev,L1,W1,wall,0.0,0.0,0,7000,200,3000,0,,resolved,39,3A,3B
+demo_03_incomplete,synthetic_dev,L1,W2,wall,0.0,4600.0,0,7000,200,3000,0,,resolved,3C,3D,3E
+demo_03_incomplete,synthetic_dev,L1,W3,wall,0.0,200.0,0,200,4400,3000,0,,resolved,3F,40,41
+demo_03_incomplete,synthetic_dev,L1,W4,wall,6800.0,200.0,0,200,4400,,0,,unresolved,42,43,44
+demo_03_incomplete,synthetic_dev,L1,C1,column,200.0,200.0,0,400,400,3000,0,,resolved,45,46,47
+demo_03_incomplete,synthetic_dev,L1,C2,column,6400.0,200.0,0,400,400,3000,0,,resolved,48,49,4A
+demo_03_incomplete,synthetic_dev,L1,C3,column,200.0,4200.0,0,400,400,3000,0,,resolved,4B,4C,4D
+demo_03_incomplete,synthetic_dev,L1,C4,column,6400.0,4200.0,0,400,400,3000,0,,resolved,4E,4F,50
+demo_03_incomplete,synthetic_dev,L1,B1,beam,200.0,250.0,2500,6600,300,500,0,,resolved,51,52,53
+demo_03_incomplete,synthetic_dev,L1,B2,beam,200.0,4250.0,2500,6600,300,500,0,,resolved,54,55,56
+demo_03_incomplete,synthetic_dev,L1,D1,door,1200.0,0.0,0,900,200,2100,0,W1,resolved,5D,5F,60
+demo_03_incomplete,synthetic_dev,L1,N1,window,2750.0,4600.0,900,1500,200,1500,0,W2,resolved,66,68,69

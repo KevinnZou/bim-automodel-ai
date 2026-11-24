@@ -1,0 +1,3 @@
+PASS demo_01_basic: DXF audit, mm units, 13 components, 6 categories, geometry and source references
+PASS demo_02_rotated: DXF audit, mm units, 13 components, 6 categories, geometry and source references
+PASS demo_03_incomplete: DXF audit, mm units, 13 components, 6 categories, geometry and source references

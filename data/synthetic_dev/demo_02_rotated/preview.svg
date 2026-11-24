@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+<rect width="1000" height="1000" fill="#f8fafb"/>
+<g font-family="Arial, sans-serif" fill="#24394a">
+<text x="40" y="35" font-size="23">demo_02_rotated — SYNTHETIC DEV</text>
+<text x="40" y="62" font-size="14">Schematic fixture / mm / not a construction document / preview from generator</text>
+<polygon points="202.05,540.00 568.00,328.72 435.95,100.00 70.00,311.28" fill="#dce7ec" fill-opacity="0.45" stroke="#dce7ec" stroke-width="2"/>
+<polygon points="202.05,540.00 568.00,328.72 562.72,319.57 196.77,530.85" fill="#536477" fill-opacity="0.45" stroke="#536477" stroke-width="2"/>
+<text x="382.38" y="451.78" text-anchor="middle" font-size="12">W1</text>
+<polygon points="75.28,320.43 441.23,109.15 435.95,100.00 70.00,311.28" fill="#536477" fill-opacity="0.45" stroke="#536477" stroke-width="2"/>
+<text x="255.62" y="192.22" text-anchor="middle" font-size="12">W2</text>
+<polygon points="196.77,530.85 205.92,525.57 84.43,315.15 75.28,320.43" fill="#536477" fill-opacity="0.45" stroke="#536477" stroke-width="2"/>
+<text x="117.60" y="423.00" text-anchor="middle" font-size="12">W3</text>
+<polygon points="553.57,324.85 562.72,319.57 441.23,109.15 432.08,114.43" fill="#536477" fill-opacity="0.45" stroke="#536477" stroke-width="2"/>
+<text x="520.40" y="217.00" text-anchor="middle" font-size="12">W4</text>
+<polygon points="205.92,525.57 224.22,515.01 213.65,496.71 195.35,507.27" fill="#c77736" fill-opacity="0.45" stroke="#c77736" stroke-width="2"/>
+<text x="209.78" y="511.14" text-anchor="middle" font-size="12">C1</text>
+<polygon points="535.27,335.42 553.57,324.85 543.01,306.55 524.71,317.12" fill="#c77736" fill-opacity="0.45" stroke="#c77736" stroke-width="2"/>
+<text x="539.14" y="320.99" text-anchor="middle" font-size="12">C2</text>
+<polygon points="94.99,333.45 113.29,322.88 102.73,304.58 84.43,315.15" fill="#c77736" fill-opacity="0.45" stroke="#c77736" stroke-width="2"/>
+<text x="98.86" y="319.01" text-anchor="middle" font-size="12">C3</text>
+<polygon points="424.35,143.29 442.65,132.73 432.08,114.43 413.79,124.99" fill="#c77736" fill-opacity="0.45" stroke="#c77736" stroke-width="2"/>
+<text x="428.22" y="128.86" text-anchor="middle" font-size="12">C4</text>
+<polygon points="204.60,523.28 552.25,322.56 544.33,308.84 196.67,509.56" fill="#9061aa" fill-opacity="0.45" stroke="#9061aa" stroke-width="2"/>
+<text x="374.46" y="416.06" text-anchor="middle" font-size="12">B1</text>
+<polygon points="93.67,331.16 441.33,130.44 433.40,116.72 85.75,317.44" fill="#9061aa" fill-opacity="0.45" stroke="#9061aa" stroke-width="2"/>
+<text x="263.54" y="223.94" text-anchor="middle" font-size="12">B2</text>
+<polygon points="256.94,508.31 298.11,484.54 292.83,475.39 251.66,499.16" fill="#20966e" fill-opacity="0.45" stroke="#20966e" stroke-width="2"/>
+<text x="274.89" y="491.85" text-anchor="middle" font-size="12">D1</text>
+<polygon points="223.95,234.60 292.56,194.98 287.28,185.83 218.67,225.45" fill="#2985bb" fill-opacity="0.45" stroke="#2985bb" stroke-width="2"/>
+<text x="255.62" y="210.22" text-anchor="middle" font-size="12">N1</text>
+<text x="40" y="590" font-size="16">Generator reference schedule: ID / category / L x W x H / base Z / host</text>
+<text x="40" y="620" font-size="14">S1 / slab / 8000 x 5000 x 150 / Z=-150 / -</text>
+<text x="40" y="643" font-size="14">W1 / wall / 8000 x 200 x 3000 / Z=0 / -</text>
+<text x="40" y="666" font-size="14">W2 / wall / 8000 x 200 x 3000 / Z=0 / -</text>
+<text x="40" y="689" font-size="14">W3 / wall / 200 x 4600 x 3000 / Z=0 / -</text>
+<text x="40" y="712" font-size="14">W4 / wall / 200 x 4600 x 3000 / Z=0 / -</text>
+<text x="40" y="735" font-size="14">C1 / column / 400 x 400 x 3000 / Z=0 / -</text>
+<text x="40" y="758" font-size="14">C2 / column / 400 x 400 x 3000 / Z=0 / -</text>
+<text x="40" y="781" font-size="14">C3 / column / 400 x 400 x 3000 / Z=0 / -</text>
+<text x="40" y="804" font-size="14">C4 / column / 400 x 400 x 3000 / Z=0 / -</text>
+<text x="40" y="827" font-size="14">B1 / beam / 7600 x 300 x 500 / Z=2500 / -</text>
+<text x="40" y="850" font-size="14">B2 / beam / 7600 x 300 x 500 / Z=2500 / -</text>
+<text x="40" y="873" font-size="14">D1 / door / 900 x 200 x 2100 / Z=0 / W1</text>
+<text x="40" y="896" font-size="14">N1 / window / 1500 x 200 x 1500 / Z=900 / W2</text>
+<text x="40" y="958" font-size="13">Gross wall footprints include opening zones; door/window hosts are listed above.</text>
+</g></svg>

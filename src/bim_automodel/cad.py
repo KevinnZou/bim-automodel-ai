@@ -1,0 +1,121 @@
+"""Read DXF only. Preserve original handles, block paths and transformations."""
+from __future__ import annotations
+import math
+from pathlib import Path
+import ezdxf
+from ezdxf import units
+from ezdxf.math import Matrix44
+
+
+class DrawingError(ValueError):
+    pass
+
+
+def parse_dxf(path, unit_override=None):
+    path = Path(path)
+    if path.suffix.lower() != '.dxf':
+        reason = ('DWG needs explicit conversion to DXF (e.g. ODA File Converter); renaming is invalid.'
+                  if path.suffix.lower() == '.dwg' else 'Only DXF is supported for modeling in v0.1; convert DWG/PDF explicitly.')
+        raise DrawingError(reason)
+    if not path.is_file() or path.stat().st_size == 0:
+        raise DrawingError('Input is missing or empty.')
+    try:
+        doc = ezdxf.readfile(path)
+    except Exception as exc:
+        raise DrawingError(f'Invalid DXF: {type(exc).__name__}') from exc
+    source_units = int(doc.units)
+    unit_code = {'mm': units.MM, 'm': units.M, 'cm': units.CM}.get(unit_override, source_units)
+    if unit_code == 0:
+        raise DrawingError('DXF has no declared units. Specify --units mm/m/cm based on verified source information.')
+    try:
+        scale = float(units.conversion_factor(unit_code, units.MM))
+    except Exception as exc:
+        raise DrawingError(f'Unsupported unit code {unit_code}') from exc
+    records, warnings = [], []
+
+    def walk(entity, matrix, block_path=(), inherited_layer='0', stack=()):
+        kind = entity.dxftype()
+        handle = entity.dxf.get('handle', '?')
+        layer = entity.dxf.get('layer', '0')
+        if layer == '0' and block_path:
+            layer = inherited_layer
+        uid = '/'.join((*block_path, handle))
+        if kind == 'INSERT':
+            name = entity.dxf.name
+            records.append(dict(uid=uid, type=kind, entity_id=handle, layer=layer,
+                                block_path=list(block_path), block_name=name,
+                                raw_insert=list(entity.dxf.insert), matrix=list(matrix),
+                                insert_matrix=list(entity.matrix44())))
+            if name in stack or len(stack) > 24:
+                warnings.append(f'{uid}: cyclic/deep block skipped')
+                return
+            if entity.mcount > 1:
+                warnings.append(f'{uid}: MINSERT array unsupported; geometry skipped')
+                return
+            block = doc.blocks.get(name)
+            if block is None:
+                warnings.append(f'{uid}: missing block definition')
+                return
+            # Row-vector matrices: local block -> INSERT -> parent/global.
+            combined = entity.matrix44() @ matrix
+            for child in block:
+                walk(child, combined, (*block_path, handle), layer, (*stack, name))
+            for attribute in entity.attribs:
+                walk(attribute, matrix, (*block_path, handle), layer, stack)
+            return
+        rec = dict(uid=uid, type=kind, entity_id=handle, layer=layer,
+                   block_path=list(block_path), matrix=list(matrix),
+                   source_file=path.name, source_unit_code=source_units,
+                   unit_scale_to_mm=scale, unit_override=unit_override)
+        try:
+            raw_points, points = [], []
+            transformed = entity.copy()
+            if not matrix.is_cartesian or matrix != Matrix44():
+                transformed.transform(matrix)
+            if kind in ('LWPOLYLINE', 'POLYLINE'):
+                if kind == 'LWPOLYLINE':
+                    raw_points = [list(p) for p in entity.vertices_in_wcs()]
+                    points = [list(p) for p in transformed.vertices_in_wcs()]
+                    rec['closed'] = bool(entity.closed)
+                    rec['curved'] = bool(entity.has_arc)
+                else:
+                    raw_points = [list(p) for p in entity.points_in_wcs()]
+                    points = [list(p) for p in transformed.points_in_wcs()]
+                    rec['closed'] = bool(entity.is_closed)
+                    rec['curved'] = any(abs(v.dxf.bulge) > 1e-12 for v in entity.vertices)
+            elif kind == 'LINE':
+                raw_points = [list(entity.dxf.start), list(entity.dxf.end)]
+                points = [list(transformed.dxf.start), list(transformed.dxf.end)]
+            elif kind in ('TEXT', 'MTEXT', 'ATTRIB'):
+                rec['text'] = entity.plain_text() if kind == 'MTEXT' else entity.dxf.text
+                raw_points = [list(entity.dxf.insert)]
+                points = [list(transformed.dxf.insert)]
+            elif kind in ('ARC', 'CIRCLE'):
+                raw_points = [list(entity.dxf.center)]
+                points = [list(transformed.dxf.center)]
+                rec['radius_mm'] = float(transformed.dxf.radius) * scale
+                if kind == 'ARC':
+                    rec.update(start_angle=transformed.dxf.start_angle, end_angle=transformed.dxf.end_angle)
+            elif kind == 'DIMENSION':
+                rec['measurement'] = entity.get_measurement()
+                if hasattr(rec['measurement'], '__iter__'):
+                    rec['measurement'] = list(rec['measurement'])
+                rec['override_text'] = entity.dxf.get('text', '')
+            else:
+                rec['status'] = 'retained_unsupported'
+            rec['raw_points'] = raw_points
+            rec['points_mm'] = [[float(v) * scale for v in p] for p in points]
+            if any(not math.isfinite(v) for p in rec['points_mm'] for v in p):
+                raise ValueError('nonfinite coordinates')
+        except Exception as exc:
+            rec['status'] = 'parse_error'
+            rec['error'] = type(exc).__name__
+            warnings.append(f'{uid}: {kind} parse failed ({type(exc).__name__})')
+        records.append(rec)
+
+    for entity in doc.modelspace():
+        walk(entity, Matrix44())
+    synthetic = any('SYNTHETIC' in r.get('text', '').upper() for r in records)
+    return dict(source_file=path.name, dataset_kind='synthetic_dev' if synthetic else 'user_supplied_unverified',
+                source_unit_code=source_units, unit_override=unit_override, unit_scale_to_mm=scale,
+                entities=records, warnings=warnings)

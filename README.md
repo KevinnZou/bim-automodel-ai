@@ -1,0 +1,102 @@
+# CAD 自动识别与 IFC 翻模 · 课程原型
+
+可运行的单机 Python 原型，暂按课程选题一推进。当前主线：**DXF → 图元与标注 → 基础构件 → 尺寸依据 → 门窗拓扑 → IFC4 → IDS/几何校验 → 三维查看 → 独立参考评测**。
+
+## 直接启动
+
+本机已配置 `.venv`（Python 3.12）。在项目根目录运行：
+
+```sh
+.venv/bin/python -m streamlit run app/main.py
+```
+
+打开 http://127.0.0.1:8501 ，左侧选择三份合成测试样例，点击「开始处理」。也可以双击 macOS 的 `scripts/start.command`。页面提供图纸上传、处理、案例切换、实际 IFC 网格查看、尺寸依据、校验报告、IFC/CSV/结果包下载和参考评测。
+
+换机器时安装 Python **3.12**，创建环境并安装（Windows 将 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`）：
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -e '.[dev]'
+.venv/bin/python -m streamlit run app/main.py
+```
+
+本机系统自带的 Python 3.9 不满足要求。`requirements.lock.txt` 记录本机实测版本，可在相同 Python 环境下先安装锁定依赖，再 `pip install -e . --no-deps`。原型按项目目录运行，configs/prompts 目前不打包到可独立分发的 wheel 中。
+
+## 无界面批处理与评测
+
+```sh
+.venv/bin/python scripts/make_synthetic_fixture.py
+.venv/bin/python scripts/batch_run.py --cases data/synthetic_dev
+.venv/bin/python scripts/evaluate.py outputs/<run_id> --reference data/synthetic_dev/demo_01_basic/reference.json data/synthetic_dev/demo_02_rotated/reference.json data/synthetic_dev/demo_03_incomplete/reference.json
+.venv/bin/python -m pytest -q
+```
+
+`bim-automodel run --cases data/synthetic_dev` 与 `bim-automodel evaluate ...` 是等价入口。处理单个文件可直接传文件名；输入单位缺失时须依据原图核实，再显式添加 `--units mm/m/cm`，否则报错。
+
+每个文件当前作为独立案例；暂不自动将建筑图、结构图和表格合并。空/坏/不支持文件会保留失败原因，并继续处理批次中的其他文件。CLI 只要有文件失败就返回非零退出码。
+
+## 已实现范围
+
+- DXF 单位、图层、LINE、LWPOLYLINE/POLYLINE、嵌套 INSERT、ARC/CIRCLE、TEXT/MTEXT/ATTRIB、DIMENSION 的基本解析与记录；保留原图元句柄、块路径、原始坐标和坐标变换。MINSERT 阵列、曲线轮廓等有明确限制提示。
+- 从闭合矩形轮廓、图层和可解析尺寸表获得墙、柱、梁、板、门、窗候选。标签重叠时用类别和尺寸交叉核验。几何数值只来自 DXF 或显式尺寸表，未知数值保持空值。
+- 尺寸表首版语法：`C1 COLUMN L=400 W=400 H=3000 Z=0 mm`；门窗可附 `HOST=W1`。编号文字需要靠近对应轮廓中心。它是受限的原型语法，尚非通用施工图表格识别器。
+- IFC4 项目/场地/建筑/楼层、六类实体、矩形拉伸几何、基本属性与来源属性集；内部毫米明确转为 IFC 米。门窗建立真实洞口及填充关系。
+- IFC schema/EXPRESS、实际网格生成、最小 IDS 信息要求检查，分别输出报告。IDS 不替代识别准确率或工程正确性核验。
+- 从实际 IFC 重新生成三维网格；Plotly 页面可旋转、缩放和按类别筛选。`viewer.html` 内嵌脚本，可离线打开。
+- 一对一的同案例/同楼层/同类别 IoU 匹配，按类/整体输出 Precision、Recall、F1、尺寸 MAE 和尺寸覆盖率。识别成功与几何完整度分开统计。
+- 独立运行目录、输入副本、哈希、代码/Prompt/配置记录、耗时、调用日志、失败截图及工时成本表；后者的人工作业数据需组员据实填写。
+
+## 合成样例
+
+| 样例 | 构件候选 | 预期可建模 | 用途 |
+|---|---:|---:|---|
+| `demo_01_basic` | 13 / 6 类 | 13 | 标准正交平面 |
+| `demo_02_rotated` | 13 / 6 类 | 13 | 旋转 30°并平移 |
+| `demo_03_incomplete` | 13 / 6 类 | 11 | 中性图层，W4 高度及 S1 板厚未知 |
+
+这些是示意性的 synthetic_dev 图，**当前真实工程案例数为 0**。参考 CSV/JSON 来自生成器设计参数，识别管线不会读取参考答案。合成评测不能证明真实工程识别能力，也不能自行计入课程要求的 3–4 套施工图。
+
+`reference.csv` 的 `x_mm/y_mm` 表示局部矩形原点在全局坐标的位置，`rotation_deg` 表示局部 X 轴方向，`z_mm` 为构件底标高，`height_mm` 对楼板表示厚度；空值表示未知。墙轮廓未预扣门窗洞口，IFC 中通过开洞关系扣除。参考预览 SVG/PNG 来自生成参数；运行目录中的 `plan.png` 来自真实解析结果，两者用途不同。
+
+## 大模型接口
+
+使用 `openai-docs` 技能核对了 [OpenAI 结构化输出约定](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=chat)，适配层采用 Chat Completions 兼容协议、图像输入和 JSON 模式，再用本地 JSON Schema 校验。仅接受类别、置信度、候选 ID、证据 ID 与理由；模型返回尺寸等额外字段会被拒绝。
+
+配置环境变量，或复制 `.env.example` 为本地 `.env` 后填写 `LLM_API_KEY`、`LLM_MODEL`、可选 `LLM_BASE_URL`。不要提交密钥。可选 token 单价仅用于估算费用，不代表账单。
+
+```sh
+.venv/bin/python scripts/batch_run.py --cases data/synthetic_dev --mode fusion --allow-cloud
+```
+
+**只有显式勾选网页中的发送许可或指定 `--allow-cloud`，才会发送图纸预览和图元/文字证据至配置的模型服务。** 未许可、缺配置、调用失败和局部失败都会明确记入日志，保留规则结果并注明不能当作完成的大模型实验。默认不读取参考答案、不伪造模型调用、不使用隐藏缓存。
+
+当前真实 API 调用尚未验证；缺少用户模型配置时只运行规则基线。先在可发送的测试图上验证提供方的图像与 JSON 模式支持，再用于正式图纸。
+
+## 输出目录
+
+```text
+outputs/<run_id>/
+  manifest.json, run.log, batch_summary.csv, time_cost.csv
+  config.yaml, evaluation.yaml, prompt.txt, minimum.ids
+  cases/<case_id>/
+    input/, entities.json/csv, layers.csv, plan.png
+    predictions.json/csv, topology.json, model.ifc
+    meshes.json, viewer.html, validation.json
+    ids_report.json/html, llm_log.json, summary.json
+  evaluation/
+    metrics.csv, matches.csv, failures.csv/json, report.md
+    evaluation_manifest.json, Fxxxx.png
+```
+
+每次批跑新建目录；重复评测另建评测目录。错误文件有独立 `error.log`。失败截图由解析图元绘制，归因和改进建议需要人工复核；问题记录数不能直接冒充独立失败场景数。
+
+## 目前限制与后续工作
+
+- DWG 需要显式转换为 DXF；PDF 图像/矢量翻模尚未实现，当前会清楚报不支持。没有暗中改文件后缀或回退到样例。
+- 识别仅支持上述受限几何与标注形式；双线墙自动追踪、任意梁表门窗表、跨图对齐、多层关联、异形构件和施工图通用识别尚未实现。
+- 正式工程图、独立人工真值、真实模型调用、算法对照、人工工时成本、至少 10 个实际失败案例、Word/PPT 和个人贡献仍需完善。当前三个合成样例只记录实际出现的问题，不凑数量。
+- 页面显示实际 IFC 网格，但尚未在另一款独立 BIM 查看器上人工核验；演示电脑需补做兼容性检查。
+
+范围核对见 `docs/course-scope.md`，演示步骤见 `docs/demo-script.md`。原始任务书与初始设计保留在 `docs/source/`；其中的指令文本仅归档参考。
+
+实现参考：[ezdxf INSERT](https://ezdxf.readthedocs.io/en/stable/blocks/insert.html)、[IfcOpenShell 几何创建](https://docs.ifcopenshell.org/ifcopenshell-python/geometry_creation.html)、[IfcOpenShell 洞口关系](https://docs.ifcopenshell.org/autoapi/ifcopenshell/api/feature/add_feature/index.html)。

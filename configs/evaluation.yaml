@@ -1,0 +1,4 @@
+version: '0.1'
+# Same case, storey and category; one-to-one maximum valid matching.
+minimum_iou: 0.5
+failure_dimension_threshold_mm: 20

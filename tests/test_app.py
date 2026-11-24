@@ -1,0 +1,20 @@
+from streamlit.testing.v1 import AppTest
+from bim_automodel.pipeline import ROOT
+
+
+def test_course_demo_workflow():
+    app=AppTest.from_file(ROOT / 'app/main.py',default_timeout=90).run()
+    assert not app.exception
+    app.button[-1].click().run()
+    assert not app.exception
+    assert [m.value for m in app.metric[:3]]==['39','37','2']
+    case_select=next(s for s in app.selectbox if s.label=='查看案例')
+    case_select.select('demo_03_incomplete').run()
+    assert not app.exception
+    assert any('unresolved' in str(df.value) for df in app.dataframe)
+    categories=next(m for m in app.multiselect if m.label=='显示构件类别')
+    categories.set_value([]).run()
+    assert not app.exception
+    next(b for b in app.button if b.label=='评测当前批次的合成样例').click().run()
+    assert not app.exception
+    assert any('f1' in df.value.columns for df in app.dataframe)
