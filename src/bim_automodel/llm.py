@@ -9,6 +9,7 @@ import json
 import os
 import time
 from pathlib import Path
+from urllib.parse import urlsplit
 import requests
 from dotenv import load_dotenv
 from jsonschema import validate
@@ -77,6 +78,10 @@ def enrich(components, drawing, image_path, log_path, allow_cloud=False, setting
                 {'role': 'system', 'content': prompt},
                 {'role': 'user', 'content': [{'type': 'text', 'text': json.dumps(context, ensure_ascii=False)},
                     {'type': 'image_url', 'image_url': {'url': f'data:image/png;base64,{encoded}'}}]}])
+            # Official DeepSeek defaults to thinking; short classification requests
+            # use non-thinking mode and an explicit output budget for predictable demos.
+            if urlsplit(endpoint).hostname == 'api.deepseek.com':
+                body.update(thinking={'type':'disabled'},max_tokens=6144)
             success = False
             for attempt in range(1, min(int(settings.get('max_attempts', 2)), 3) + 1):
                 t0 = time.perf_counter()
@@ -94,15 +99,24 @@ def enrich(components, drawing, image_path, log_path, allow_cloud=False, setting
                     call['cost_basis'] = 'configured_rates_estimate_not_invoice' if all(rates) else 'rates_not_configured'
                     call['request_id'] = response.headers.get('x-request-id') or raw.get('id')
                     payload = json.loads(raw['choices'][0]['message']['content'])
+                    call['finish_reason'] = raw['choices'][0].get('finish_reason')
                     apply_semantics(batch, payload, known)
                     call.update(status='success', response=payload)
                     success = True
                 except Exception as exc:
                     # Do not log endpoint credentials, response headers/body, or keys.
                     call.update(status='failed', error_type=type(exc).__name__)
+                    code=call.get('http_status')
+                    if code in (400,401,402,403,404):
+                        call['failure_hint']={400:'Model or request format unsupported; verify image and JSON support.',
+                            401:'Authentication rejected; check the locally configured API key.',
+                            402:'Account balance or payment required.',403:'Account permission denied.',
+                            404:'Endpoint or model not found.'}[code]
                 call['elapsed_seconds'] = round(time.perf_counter() - t0, 3)
                 log['calls'].append(call)
                 if success:
+                    break
+                if call.get('http_status') in (400,401,402,403,404):
                     break
             all_ok &= success
         log['status'] = 'success' if all_ok else 'failed_or_partial'

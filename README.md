@@ -82,6 +82,8 @@ python3 -m venv .venv
 
 ## 大模型接口
 
+DeepSeek 官方平台的本地配置与小样本实测步骤见 [DeepSeek 接入](docs/deepseek-setup.md)。连接检查仅查询模型列表，图纸实测需要另加显式许可参数。
+
 使用 `openai-docs` 技能核对了 [OpenAI 结构化输出约定](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=chat)，适配层采用 Chat Completions 兼容协议、图像输入和 JSON 模式，再用本地 JSON Schema 校验。仅接受类别、置信度、候选 ID、证据 ID 与理由；模型返回尺寸等额外字段会被拒绝。
 
 配置环境变量，或复制 `.env.example` 为本地 `.env` 后填写 `LLM_API_KEY`、`LLM_MODEL`、可选 `LLM_BASE_URL`。不要提交密钥。可选 token 单价仅用于估算费用，不代表账单。

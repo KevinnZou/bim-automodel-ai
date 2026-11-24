@@ -34,6 +34,7 @@ with st.sidebar:
     allow_cloud=False
     if model_mode=='大模型辅助':
         st.caption('需设置 LLM_API_KEY、LLM_MODEL，可选 LLM_BASE_URL。密钥从环境变量读取。')
+        st.caption('DeepSeek 官方接口使用 deepseek-flash。首次使用先检查连接，再用一张测试图运行。')
         allow_cloud=st.checkbox('允许发送本次图纸预览、候选图元及文字给配置的模型服务',value=False)
     units=st.selectbox('输入单位',['使用 DXF 声明','mm','cm','m'])
     if units!='使用 DXF 声明':st.caption('仅在已核实原图单位后覆盖；覆盖操作会记录到运行清单。')
