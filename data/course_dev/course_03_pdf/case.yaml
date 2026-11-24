@@ -1,0 +1,18 @@
+case_id: course_03_pdf
+storey_id: L1
+dataset_kind: synthetic_dev
+sheets:
+- file: plan.pdf
+  role: plan
+  pdf_calibration:
+    page: 1
+    point1_pt:
+    - 40
+    - 480
+    point2_pt:
+    - 280
+    - 480
+    distance_mm: 6000
+    evidence_text: DIMENSION 6000 mm
+- file: schedule.dxf
+  role: schedule

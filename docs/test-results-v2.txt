@@ -1,0 +1,43 @@
+.......................................                                  [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/ezdxf/queryparser.py:50
+  /Users/kevinnzou/Documents/技术项目/bim-automodel-ai/.venv/lib/python3.12/site-packages/ezdxf/queryparser.py:50: PyparsingDeprecationWarning: 'addParseAction' deprecated - use 'add_parse_action'
+    number.addParseAction(lambda t: float(t[0]))  # convert to float
+
+.venv/lib/python3.12/site-packages/ezdxf/queryparser.py:51
+  /Users/kevinnzou/Documents/技术项目/bim-automodel-ai/.venv/lib/python3.12/site-packages/ezdxf/queryparser.py:51: PyparsingDeprecationWarning: 'addParseAction' deprecated - use 'add_parse_action'
+    string_ = quotedString.addParseAction(lambda t: t[0][1:-1])  # remove quotes
+
+.venv/lib/python3.12/site-packages/ezdxf/queryparser.py:57
+  /Users/kevinnzou/Documents/技术项目/bim-automodel-ai/.venv/lib/python3.12/site-packages/ezdxf/queryparser.py:57: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    Relation = oneOf(["==", "!=", "<", "<=", ">", ">=", "?", "!?"])
+
+.venv/lib/python3.12/site-packages/ezdxf/queryparser.py:63
+  /Users/kevinnzou/Documents/技术项目/bim-automodel-ai/.venv/lib/python3.12/site-packages/ezdxf/queryparser.py:63: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    ).setResultsName("EntityQuery")
+
+.venv/lib/python3.12/site-packages/ezdxf/queryparser.py:65
+  /Users/kevinnzou/Documents/技术项目/bim-automodel-ai/.venv/lib/python3.12/site-packages/ezdxf/queryparser.py:65: PyparsingDeprecationWarning: 'infixNotation' deprecated - use 'infix_notation'
+    InfixBoolQuery = infixNotation(
+
+.venv/lib/python3.12/site-packages/ezdxf/queryparser.py:72
+  /Users/kevinnzou/Documents/技术项目/bim-automodel-ai/.venv/lib/python3.12/site-packages/ezdxf/queryparser.py:72: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    ).setResultsName("AttribQuery")
+
+.venv/lib/python3.12/site-packages/ezdxf/queryparser.py:74
+  /Users/kevinnzou/Documents/技术项目/bim-automodel-ai/.venv/lib/python3.12/site-packages/ezdxf/queryparser.py:74: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    AttribQueryOptions = Literal("i").setResultsName("AttribQueryOptions")
+
+tests/test_app.py::test_multisheet_and_vector_pdf_workflow
+tests/test_app.py::test_multisheet_and_vector_pdf_workflow
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_app.py::test_multisheet_and_vector_pdf_workflow
+tests/test_app.py::test_multisheet_and_vector_pdf_workflow
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/test_app.py::test_multisheet_and_vector_pdf_workflow
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+39 passed, 12 warnings in 14.98s

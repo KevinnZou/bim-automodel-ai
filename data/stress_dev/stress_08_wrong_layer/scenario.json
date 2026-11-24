@@ -1,0 +1,8 @@
+{
+  "case_id": "stress_08_wrong_layer",
+  "dataset_kind": "synthetic_stress",
+  "controlled_input_change": "梁 B1 的图层误标为 COLUMN",
+  "expected_family": "类别冲突",
+  "improvement": "融合图层与表格并保留不确定状态",
+  "real_engineering_case": false
+}

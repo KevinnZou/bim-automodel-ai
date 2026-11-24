@@ -1,0 +1,8 @@
+{
+  "case_id": "stress_04_bad_units",
+  "dataset_kind": "synthetic_stress",
+  "controlled_input_change": "源文件单位头被改为厘米，原始几何及标注仍按毫米设计",
+  "expected_family": "输入单位冲突",
+  "improvement": "比较源标注与几何比例，拒绝冲突尺寸",
+  "real_engineering_case": false
+}

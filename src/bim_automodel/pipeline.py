@@ -13,7 +13,7 @@ import uuid
 from zoneinfo import ZoneInfo
 import yaml
 from dotenv import load_dotenv
-from .cad import parse_dxf
+from .ingestion import import_case, identify_case_id
 from .common import dump_json, write_csv, sha256
 from .recognition import recognize, bind_topology
 from .ifc_export import export_ifc
@@ -31,8 +31,8 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
     if not paths:
         raise ValueError('Select at least one input drawing.')
     load_dotenv(ROOT / '.env', override=False)
-    if mode not in ('rules', 'fusion'):
-        raise ValueError('mode must be rules or fusion')
+    if mode not in ('rules', 'fusion', 'layer_baseline'):
+        raise ValueError('mode must be rules, layer_baseline or fusion')
     config_path = Path(config_path or DEFAULT_CONFIG)
     config = yaml.safe_load(config_path.read_text())
     stamp = datetime.now(ZoneInfo('Asia/Shanghai')).strftime('%Y%m%d_%H%M%S')
@@ -58,7 +58,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
         prompt_sha256=sha256(run / 'prompt.txt'), cases=[])
     for index, source in enumerate(paths):
         source = Path(source).resolve()
-        case_id = source.parent.name if source.stem.lower() in ('plan','drawing') else source.stem
+        case_id = identify_case_id(source)
         case_id = ''.join(c if c.isalnum() or c in '_-' else '_' for c in case_id) or 'case'
         if any(c['case_id'] == case_id for c in manifest['cases']):
             case_id += f'_{index + 1}'
@@ -71,18 +71,18 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
             summary['input_sha256'] = sha256(source)
             input_dir = out / 'input'
             input_dir.mkdir()
-            shutil.copy2(source, input_dir / source.name)
-            drawing = parse_dxf(input_dir / source.name, unit_override or config.get('unit_override'))
+            drawing = import_case(source, input_dir, unit_override or config.get('unit_override'))
             dump_json(out / 'entities.json', drawing)
             write_csv(out / 'entities.csv', drawing['entities'])
             write_csv(out / 'layers.csv', [dict(layer=k, entity_count=v) for k, v in Counter(r['layer'] for r in drawing['entities']).items()])
-            components = recognize(drawing, case_id, settings=config.get('recognition'))
+            components = recognize(drawing, case_id, mode=mode, settings=config.get('recognition'))
+            dump_json(out / 'entities.json', drawing)
             render_plan(drawing, components, out / 'plan.png')
             llm = enrich(components, drawing, out / 'plan.png', out / 'llm_log.json',
                          allow_cloud=allow_cloud and mode == 'fusion', settings=config.get('llm'))
             topology = bind_topology(components)
             dump_json(out / 'topology.json', topology)
-            count = export_ifc(components, out / 'model.ifc', case_id)
+            count = export_ifc(components, out / 'model.ifc', case_id, topology=topology)
             validation = validate_ifc(out / 'model.ifc', out, run / 'minimum.ids')
             dump_json(out / 'predictions.json', components)
             write_csv(out / 'predictions.csv', components, fields=[
@@ -97,12 +97,12 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
                 dataset_kind=drawing['dataset_kind'], entity_count=len(drawing['entities']),
                 predicted_count=len(components), ifc_count=count,
                 unresolved_count=sum(c['geometry_status'] != 'resolved' for c in components),
-                categories=dict(Counter(c['category'] for c in components)),
+                categories=dict(Counter(c['category'] for c in components)), topology_edges=len(topology),
                 llm_status=llm['status'], validation_passed=validation['passed'],
                 ids_pass_rate=validation['ids_component_pass_rate'],
                 geometry_numeric_evidence_ratio=evidenced / len(numeric) if numeric else None,
                 warnings=drawing['warnings'],
-                limitation='Single drawing per case; cross-sheet alignment and general construction schedules are not implemented.')
+                limitation='Single-storey prototype; multiple plans require verified alignment; scanned PDFs and curved geometry are unsupported.')
         except Exception as exc:
             summary['error'] = f'{type(exc).__name__}: {exc}'
             (out / 'error.log').write_text(traceback.format_exc(), encoding='utf-8')

@@ -18,3 +18,16 @@ def test_course_demo_workflow():
     next(b for b in app.button if b.label=='评测当前批次的合成样例').click().run()
     assert not app.exception
     assert any('f1' in df.value.columns for df in app.dataframe)
+
+
+def test_multisheet_and_vector_pdf_workflow():
+    app=AppTest.from_file(ROOT / 'app/main.py',default_timeout=90).run()
+    next(r for r in app.radio if r.label=='图纸来源').set_value('施工图风格样例').run()
+    next(b for b in app.button if b.label=='开始处理').click().run()
+    assert not app.exception
+    assert [m.value for m in app.metric[:3]]==['39','39','0']
+    next(s for s in app.selectbox if s.label=='查看案例').select('course_03_pdf').run()
+    assert not app.exception
+    next(b for b in app.button if b.label=='评测当前批次的合成样例').click().run()
+    assert not app.exception
+    assert any('f1' in df.value.columns for df in app.dataframe)

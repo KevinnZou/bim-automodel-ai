@@ -1,0 +1,101 @@
+{
+  "dataset_kind": "synthetic_stress",
+  "scenarios": [
+    {
+      "case_id": "stress_01_missing_height",
+      "dataset_kind": "synthetic_stress",
+      "controlled_input_change": "W1 高度标注缺失",
+      "expected_family": "尺寸信息不足",
+      "improvement": "补充可追溯高度标注",
+      "real_engineering_case": false
+    },
+    {
+      "case_id": "stress_02_missing_schedule",
+      "dataset_kind": "synthetic_stress",
+      "controlled_input_change": "B1 尺寸表行缺失",
+      "expected_family": "尺寸提取缺失",
+      "improvement": "增加梁截面与标高表的解析覆盖",
+      "real_engineering_case": false
+    },
+    {
+      "case_id": "stress_03_invalid_host",
+      "dataset_kind": "synthetic_stress",
+      "controlled_input_change": "D1 表中所属墙编号不存在",
+      "expected_family": "连接关系异常",
+      "improvement": "跨检查编号和空间归属并提示冲突",
+      "real_engineering_case": false
+    },
+    {
+      "case_id": "stress_04_bad_units",
+      "dataset_kind": "synthetic_stress",
+      "controlled_input_change": "源文件单位头被改为厘米，原始几何及标注仍按毫米设计",
+      "expected_family": "输入单位冲突",
+      "improvement": "比较源标注与几何比例，拒绝冲突尺寸",
+      "real_engineering_case": false
+    },
+    {
+      "case_id": "stress_05_furniture",
+      "dataset_kind": "synthetic_stress",
+      "controlled_input_change": "家具矩形放在柱图层",
+      "expected_family": "类别混淆与误报",
+      "improvement": "加入家具块和语义排除规则",
+      "real_engineering_case": false
+    },
+    {
+      "case_id": "stress_06_duplicate",
+      "dataset_kind": "synthetic_stress",
+      "controlled_input_change": "C1 几何重复",
+      "expected_family": "重复误报",
+      "improvement": "检测重复实体并保留去重证据",
+      "real_engineering_case": false
+    },
+    {
+      "case_id": "stress_07_missing_wall",
+      "dataset_kind": "synthetic_stress",
+      "controlled_input_change": "W3 轮廓缺失但文字仍在",
+      "expected_family": "漏识别",
+      "improvement": "联查孤立编号和表格行",
+      "real_engineering_case": false
+    },
+    {
+      "case_id": "stress_08_wrong_layer",
+      "dataset_kind": "synthetic_stress",
+      "controlled_input_change": "梁 B1 的图层误标为 COLUMN",
+      "expected_family": "类别冲突",
+      "improvement": "融合图层与表格并保留不确定状态",
+      "real_engineering_case": false
+    },
+    {
+      "case_id": "stress_09_open_loop",
+      "dataset_kind": "synthetic_stress",
+      "controlled_input_change": "C2 四条边缺少一条，轮廓不闭合",
+      "expected_family": "漏识别",
+      "improvement": "报告开放边界并研究有标注约束的重建",
+      "real_engineering_case": false
+    },
+    {
+      "case_id": "stress_10_moved_label",
+      "dataset_kind": "synthetic_stress",
+      "controlled_input_change": "C3 编号距轮廓中心偏移 300mm",
+      "expected_family": "标注归属失败",
+      "improvement": "改进编号与轮廓匹配，避免无限扩大搜索半径",
+      "real_engineering_case": false
+    },
+    {
+      "case_id": "stress_11_curved_wall",
+      "dataset_kind": "synthetic_stress",
+      "controlled_input_change": "W4 包含曲线边，超出矩形模型支持",
+      "expected_family": "几何能力限制",
+      "improvement": "支持曲线轮廓或保留明确限制",
+      "real_engineering_case": false
+    },
+    {
+      "case_id": "stress_12_shifted_wall",
+      "dataset_kind": "synthetic_stress",
+      "controlled_input_change": "W1 轮廓及编号偏移，D1 未同步移动",
+      "expected_family": "位置与连接异常",
+      "improvement": "交叉检查墙体、门洞和轴网一致性",
+      "real_engineering_case": false
+    }
+  ]
+}

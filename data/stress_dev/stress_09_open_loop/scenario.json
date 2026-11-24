@@ -1,0 +1,8 @@
+{
+  "case_id": "stress_09_open_loop",
+  "dataset_kind": "synthetic_stress",
+  "controlled_input_change": "C2 四条边缺少一条，轮廓不闭合",
+  "expected_family": "漏识别",
+  "improvement": "报告开放边界并研究有标注约束的重建",
+  "real_engineering_case": false
+}

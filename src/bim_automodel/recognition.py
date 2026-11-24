@@ -8,6 +8,7 @@ import re
 import numpy as np
 from shapely.geometry import Point, Polygon
 from .common import CATEGORIES
+from .schedules import extract_tables
 
 ALIASES = {'wall': ['WALL', '墙'], 'column': ['COLUMN', 'COL', '柱'],
            'beam': ['BEAM', '梁'], 'slab': ['SLAB', '楼板', '板'],
@@ -67,8 +68,14 @@ def recognize(drawing, case_id, mode='rules', settings=None):
                 height_mm=None if h.upper() == 'UNKNOWN' else float(h) * factor,
                 z_mm=None if z.upper() == 'UNKNOWN' else float(z) * factor,
                 host_label=host, entity=r))
+    for row in extract_tables(entities):
+        schedules.setdefault(row['label'], []).append(row)
+    from .candidates import line_loops
+    derived = line_loops(drawing)
+    # Derived candidates retain their contributing LINE IDs in a separate archive.
+    drawing['derived_candidates'] = derived
     components = []
-    for r in entities:
+    for r in [*entities, *derived]:
         if r['type'] not in ('LWPOLYLINE', 'POLYLINE') or not r.get('closed') or r.get('status') == 'parse_error':
             continue
         geometry = None if r.get('curved') else rectangle(r.get('points_mm', []))
@@ -79,7 +86,9 @@ def recognize(drawing, case_id, mode='rules', settings=None):
         if poly.is_empty:
             continue
         center = poly.centroid
-        nearest = sorted([(center.distance(Point(x['points_mm'][0][:2])), x) for x in labels], key=lambda x: x[0])
+        source = r.get('source_file', drawing['source_file'])
+        nearest = sorted([(center.distance(Point(x['points_mm'][0][:2])), x) for x in labels
+                          if x.get('source_file', drawing['source_file']) == source], key=lambda x: x[0])
         label_rec = nearest[0][1] if nearest and nearest[0][0] <= label_distance else None
         # Coincident wall/window labels: require layer or schedule geometry evidence.
         if label_rec:
@@ -94,18 +103,24 @@ def recognize(drawing, case_id, mode='rules', settings=None):
                     row = rows[0]
                     if layer_category != 'unknown' and row['category'] != layer_category:
                         continue
-                    if geometry and any(row[f] is not None and abs(row[f] - geometry[f]) > tolerance for f in ('length_mm', 'width_mm')):
+                    if geometry and all(row.get(f) is not None for f in ('length_mm','width_mm')) and not (
+                        abs(row['length_mm']-geometry['length_mm'])<=tolerance and abs(row['width_mm']-geometry['width_mm'])<=tolerance or
+                        abs(row['length_mm']-geometry['width_mm'])<=tolerance and abs(row['width_mm']-geometry['length_mm'])<=tolerance):
                         continue
                     compatible.append(candidate)
                 label_rec = compatible[0] if len(compatible) == 1 else None
         label = label_rec['text'].strip() if label_rec else r['uid']
         candidates = schedules.get(label, []) if label_rec else []
         schedule = candidates[0] if len(candidates) == 1 else None
+        if schedule and geometry and all(schedule.get(f) is not None for f in ('length_mm','width_mm')):
+            if abs(schedule['length_mm']-geometry['length_mm'])>tolerance and abs(schedule['length_mm']-geometry['width_mm'])<=tolerance and abs(schedule['width_mm']-geometry['length_mm'])<=tolerance:
+                shifted=points[1:]+points[:1]
+                geometry=rectangle(shifted)
         category = category_from_layer(r['layer'])
         warnings = []
         if len(candidates) > 1:
             warnings.append('AMBIGUOUS_SCHEDULE')
-        if schedule:
+        if schedule and mode != 'layer_baseline':
             if category != 'unknown' and category != schedule['category']:
                 warnings.append('CATEGORY_CONFLICT')
                 category = 'unknown'
@@ -116,8 +131,8 @@ def recognize(drawing, case_id, mode='rules', settings=None):
             geometry = dict(footprint_mm=[p[:2] for p in points], x_mm=None, y_mm=None,
                             length_mm=None, width_mm=None, rotation_deg=None)
         comp = dict(component_id=f'{case_id}:{r["uid"]}', case_id=case_id, storey_id='UNASSIGNED',
-                    label=label, category=category, source_file=drawing['source_file'],
-                    source_entity_ids=[*r['block_path'], r['entity_id']], candidate_uid=r['uid'],
+                    label=label, category=category, source_file=source,
+                    source_entity_ids=r.get('evidence_entity_ids') or [*r['block_path'], r['entity_id']], candidate_uid=r['uid'],
                     layer=r['layer'], geometry_status='unresolved', semantic_confidence=None,
                     confidence_basis='deterministic_rule_score_not_calibrated',
                     height_mm=None, z_mm=None, host_id=None, warnings=warnings, dimension_evidence=[], **geometry)
@@ -125,12 +140,14 @@ def recognize(drawing, case_id, mode='rules', settings=None):
         names = {m.group(1) for m in storeys if m}
         if len(names) == 1:
             comp['storey_id'] = next(iter(names))
+        if r.get('storey_id'):
+            comp['storey_id'] = r['storey_id']
         comp['semantic_confidence'] = 0.95 if schedule else (0.75 if category != 'unknown' else None)
         for field in ('x_mm', 'y_mm', 'length_mm', 'width_mm', 'rotation_deg'):
             if comp[field] is not None:
-                comp['dimension_evidence'].append(dict(field=field, value=comp[field], source_type='CAD_GEOMETRY',
-                    source_file=drawing['source_file'], entity_ids=comp['source_entity_ids'],
-                    calculation=f'WCS rectangle {field}; DXF unit scale={drawing["unit_scale_to_mm"]}; block transform in entities.json'))
+                comp['dimension_evidence'].append(dict(field=field, value=comp[field], source_type='DERIVED' if r.get('status')=='derived' else r.get('geometry_source_type','CAD_GEOMETRY'),
+                    source_file=source, entity_ids=comp['source_entity_ids'],
+                    calculation=f'WCS rectangle {field}; source unit scale={drawing["unit_scale_to_mm"]}; block transforms and per-sheet calibration in entities.json'))
         if label_rec:
             comp['label_entity_id'] = label_rec['entity_id']
         if schedule:
@@ -140,15 +157,15 @@ def recognize(drawing, case_id, mode='rules', settings=None):
                 comp[field] = schedule[field]
                 if comp[field] is not None:
                     comp['dimension_evidence'].append(dict(field=field, value=comp[field], source_type='SCHEDULE',
-                        source_file=drawing['source_file'], entity_ids=[schedule['entity']['entity_id'], label_rec['entity_id']],
-                        calculation=f'explicit {field} in schedule row {label}: {schedule["entity"]["text"]}'))
+                        source_file=schedule['entity'].get('source_file', source), entity_ids=[*schedule.get('field_entities',{}).get(field,[schedule['entity']['entity_id']]), label_rec['entity_id']],
+                        calculation=f'explicit {field} in schedule row {label}: {schedule.get("display_text",schedule["entity"]["text"])}'))
             for field in ('length_mm', 'width_mm'):
                 if comp[field] is not None and schedule[field] is not None and abs(comp[field] - schedule[field]) > tolerance:
                     comp['warnings'].append('SCHEDULE_GEOMETRY_MISMATCH')
-            comp['semantic_evidence'] = [schedule['entity']['entity_id'], label_rec['entity_id']]
+            comp['semantic_evidence'] = [*schedule.get('semantic_evidence',[schedule['entity']['entity_id']]), label_rec['entity_id']]
         else:
             comp['warnings'].append('NO_SUPPORTED_DIMENSION_SCHEDULE')
-            comp['semantic_evidence'] = [r['entity_id']] if category != 'unknown' else []
+            comp['semantic_evidence'] = comp['source_entity_ids'] if category != 'unknown' else []
         update_status(comp)
         components.append(comp)
     return components
@@ -190,4 +207,16 @@ def bind_topology(components):
         for other in walls[i + 1:]:
             if Polygon(w['footprint_mm']).distance(Polygon(other['footprint_mm'])) < 1:
                 edges.append(dict(type='wall_adjacent', component_id=w['component_id'], host_id=other['component_id']))
+    resolved=[c for c in components if c['geometry_status']=='resolved']
+    for beam in [c for c in resolved if c['category']=='beam']:
+        for column in [c for c in resolved if c['category']=='column']:
+            same_scope=(beam['case_id'],beam['storey_id'])==(column['case_id'],column['storey_id'])
+            vertical=min(beam['z_mm']+beam['height_mm'],column['z_mm']+column['height_mm'])-max(beam['z_mm'],column['z_mm'])
+            if same_scope and vertical>0 and Polygon(beam['footprint_mm']).intersection(Polygon(column['footprint_mm'])).area>1:
+                edges.append(dict(type='beam_column_intersection',component_id=beam['component_id'],host_id=column['component_id'],basis='source footprints and vertical intervals; not a structural analysis'))
+    for slab in [c for c in resolved if c['category']=='slab']:
+        for element in [c for c in resolved if c['category'] in ('wall','column')]:
+            if (slab['case_id'],slab['storey_id'])!=(element['case_id'],element['storey_id']):continue
+            if abs(element['z_mm']-slab['z_mm']-slab['height_mm'])<1 and Polygon(slab['footprint_mm']).covers(Polygon(element['footprint_mm'])):
+                edges.append(dict(type='base_at_slab_top',component_id=element['component_id'],host_id=slab['component_id'],basis='source footprints and elevations'))
     return edges

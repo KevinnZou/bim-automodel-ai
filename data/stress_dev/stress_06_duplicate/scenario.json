@@ -1,0 +1,8 @@
+{
+  "case_id": "stress_06_duplicate",
+  "dataset_kind": "synthetic_stress",
+  "controlled_input_change": "C1 几何重复",
+  "expected_family": "重复误报",
+  "improvement": "检测重复实体并保留去重证据",
+  "real_engineering_case": false
+}

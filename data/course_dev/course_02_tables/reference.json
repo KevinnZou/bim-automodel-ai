@@ -1,0 +1,483 @@
+[
+  {
+    "case_id": "course_02_tables",
+    "dataset_kind": "synthetic_dev",
+    "storey_id": "L1",
+    "component_id": "S1",
+    "category": "slab",
+    "x_mm": 0.0,
+    "y_mm": 0.0,
+    "z_mm": -150,
+    "length_mm": 8000,
+    "width_mm": 5000,
+    "height_mm": 150,
+    "rotation_deg": 30,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "36",
+    "id_label_entity_id": "37",
+    "schedule_entity_id": "38",
+    "footprint_mm": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        6928.20323,
+        4000.0
+      ],
+      [
+        4428.20323,
+        8330.127019
+      ],
+      [
+        -2500.0,
+        4330.127019
+      ]
+    ]
+  },
+  {
+    "case_id": "course_02_tables",
+    "dataset_kind": "synthetic_dev",
+    "storey_id": "L1",
+    "component_id": "W1",
+    "category": "wall",
+    "x_mm": 0.0,
+    "y_mm": 0.0,
+    "z_mm": 0,
+    "length_mm": 8000,
+    "width_mm": 200,
+    "height_mm": 3000,
+    "rotation_deg": 30,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "39",
+    "id_label_entity_id": "3A",
+    "schedule_entity_id": "3B",
+    "footprint_mm": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        6928.20323,
+        4000.0
+      ],
+      [
+        6828.20323,
+        4173.205081
+      ],
+      [
+        -100.0,
+        173.205081
+      ]
+    ]
+  },
+  {
+    "case_id": "course_02_tables",
+    "dataset_kind": "synthetic_dev",
+    "storey_id": "L1",
+    "component_id": "W2",
+    "category": "wall",
+    "x_mm": -2400.0,
+    "y_mm": 4156.921938,
+    "z_mm": 0,
+    "length_mm": 8000,
+    "width_mm": 200,
+    "height_mm": 3000,
+    "rotation_deg": 30,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "3C",
+    "id_label_entity_id": "3D",
+    "schedule_entity_id": "3E",
+    "footprint_mm": [
+      [
+        -2400.0,
+        4156.921938
+      ],
+      [
+        4528.20323,
+        8156.921938
+      ],
+      [
+        4428.20323,
+        8330.127019
+      ],
+      [
+        -2500.0,
+        4330.127019
+      ]
+    ]
+  },
+  {
+    "case_id": "course_02_tables",
+    "dataset_kind": "synthetic_dev",
+    "storey_id": "L1",
+    "component_id": "W3",
+    "category": "wall",
+    "x_mm": -100.0,
+    "y_mm": 173.205081,
+    "z_mm": 0,
+    "length_mm": 200,
+    "width_mm": 4600,
+    "height_mm": 3000,
+    "rotation_deg": 30,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "3F",
+    "id_label_entity_id": "40",
+    "schedule_entity_id": "41",
+    "footprint_mm": [
+      [
+        -100.0,
+        173.205081
+      ],
+      [
+        73.205081,
+        273.205081
+      ],
+      [
+        -2226.794919,
+        4256.921938
+      ],
+      [
+        -2400.0,
+        4156.921938
+      ]
+    ]
+  },
+  {
+    "case_id": "course_02_tables",
+    "dataset_kind": "synthetic_dev",
+    "storey_id": "L1",
+    "component_id": "W4",
+    "category": "wall",
+    "x_mm": 6654.99815,
+    "y_mm": 4073.205081,
+    "z_mm": 0,
+    "length_mm": 200,
+    "width_mm": 4600,
+    "height_mm": 3000,
+    "rotation_deg": 30,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "42",
+    "id_label_entity_id": "43",
+    "schedule_entity_id": "44",
+    "footprint_mm": [
+      [
+        6654.99815,
+        4073.205081
+      ],
+      [
+        6828.20323,
+        4173.205081
+      ],
+      [
+        4528.20323,
+        8156.921938
+      ],
+      [
+        4354.99815,
+        8056.921938
+      ]
+    ]
+  },
+  {
+    "case_id": "course_02_tables",
+    "dataset_kind": "synthetic_dev",
+    "storey_id": "L1",
+    "component_id": "C1",
+    "category": "column",
+    "x_mm": 73.205081,
+    "y_mm": 273.205081,
+    "z_mm": 0,
+    "length_mm": 400,
+    "width_mm": 400,
+    "height_mm": 3000,
+    "rotation_deg": 30,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "45",
+    "id_label_entity_id": "46",
+    "schedule_entity_id": "47",
+    "footprint_mm": [
+      [
+        73.205081,
+        273.205081
+      ],
+      [
+        419.615242,
+        473.205081
+      ],
+      [
+        219.615242,
+        819.615242
+      ],
+      [
+        -126.794919,
+        619.615242
+      ]
+    ]
+  },
+  {
+    "case_id": "course_02_tables",
+    "dataset_kind": "synthetic_dev",
+    "storey_id": "L1",
+    "component_id": "C2",
+    "category": "column",
+    "x_mm": 6308.587988,
+    "y_mm": 3873.205081,
+    "z_mm": 0,
+    "length_mm": 400,
+    "width_mm": 400,
+    "height_mm": 3000,
+    "rotation_deg": 30,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "48",
+    "id_label_entity_id": "49",
+    "schedule_entity_id": "4A",
+    "footprint_mm": [
+      [
+        6308.587988,
+        3873.205081
+      ],
+      [
+        6654.99815,
+        4073.205081
+      ],
+      [
+        6454.99815,
+        4419.615242
+      ],
+      [
+        6108.587988,
+        4219.615242
+      ]
+    ]
+  },
+  {
+    "case_id": "course_02_tables",
+    "dataset_kind": "synthetic_dev",
+    "storey_id": "L1",
+    "component_id": "C3",
+    "category": "column",
+    "x_mm": -2026.794919,
+    "y_mm": 3910.511777,
+    "z_mm": 0,
+    "length_mm": 400,
+    "width_mm": 400,
+    "height_mm": 3000,
+    "rotation_deg": 30,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "4B",
+    "id_label_entity_id": "4C",
+    "schedule_entity_id": "4D",
+    "footprint_mm": [
+      [
+        -2026.794919,
+        3910.511777
+      ],
+      [
+        -1680.384758,
+        4110.511777
+      ],
+      [
+        -1880.384758,
+        4456.921938
+      ],
+      [
+        -2226.794919,
+        4256.921938
+      ]
+    ]
+  },
+  {
+    "case_id": "course_02_tables",
+    "dataset_kind": "synthetic_dev",
+    "storey_id": "L1",
+    "component_id": "C4",
+    "category": "column",
+    "x_mm": 4208.587988,
+    "y_mm": 7510.511777,
+    "z_mm": 0,
+    "length_mm": 400,
+    "width_mm": 400,
+    "height_mm": 3000,
+    "rotation_deg": 30,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "4E",
+    "id_label_entity_id": "4F",
+    "schedule_entity_id": "50",
+    "footprint_mm": [
+      [
+        4208.587988,
+        7510.511777
+      ],
+      [
+        4554.99815,
+        7710.511777
+      ],
+      [
+        4354.99815,
+        8056.921938
+      ],
+      [
+        4008.587988,
+        7856.921938
+      ]
+    ]
+  },
+  {
+    "case_id": "course_02_tables",
+    "dataset_kind": "synthetic_dev",
+    "storey_id": "L1",
+    "component_id": "B1",
+    "category": "beam",
+    "x_mm": 48.205081,
+    "y_mm": 316.506351,
+    "z_mm": 2500,
+    "length_mm": 7600,
+    "width_mm": 300,
+    "height_mm": 500,
+    "rotation_deg": 30,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "51",
+    "id_label_entity_id": "52",
+    "schedule_entity_id": "53",
+    "footprint_mm": [
+      [
+        48.205081,
+        316.506351
+      ],
+      [
+        6629.99815,
+        4116.506351
+      ],
+      [
+        6479.99815,
+        4376.313972
+      ],
+      [
+        -101.794919,
+        576.313972
+      ]
+    ]
+  },
+  {
+    "case_id": "course_02_tables",
+    "dataset_kind": "synthetic_dev",
+    "storey_id": "L1",
+    "component_id": "B2",
+    "category": "beam",
+    "x_mm": -2051.794919,
+    "y_mm": 3953.813047,
+    "z_mm": 2500,
+    "length_mm": 7600,
+    "width_mm": 300,
+    "height_mm": 500,
+    "rotation_deg": 30,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "54",
+    "id_label_entity_id": "55",
+    "schedule_entity_id": "56",
+    "footprint_mm": [
+      [
+        -2051.794919,
+        3953.813047
+      ],
+      [
+        4529.99815,
+        7753.813047
+      ],
+      [
+        4379.99815,
+        8013.620668
+      ],
+      [
+        -2201.794919,
+        4213.620668
+      ]
+    ]
+  },
+  {
+    "case_id": "course_02_tables",
+    "dataset_kind": "synthetic_dev",
+    "storey_id": "L1",
+    "component_id": "D1",
+    "category": "door",
+    "x_mm": 1039.230485,
+    "y_mm": 600.0,
+    "z_mm": 0,
+    "length_mm": 900,
+    "width_mm": 200,
+    "height_mm": 2100,
+    "rotation_deg": 30,
+    "host_id": "W1",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "5D",
+    "id_label_entity_id": "5F",
+    "schedule_entity_id": "60",
+    "footprint_mm": [
+      [
+        1039.230485,
+        600.0
+      ],
+      [
+        1818.653348,
+        1050.0
+      ],
+      [
+        1718.653348,
+        1223.205081
+      ],
+      [
+        939.230485,
+        773.205081
+      ]
+    ]
+  },
+  {
+    "case_id": "course_02_tables",
+    "dataset_kind": "synthetic_dev",
+    "storey_id": "L1",
+    "component_id": "N1",
+    "category": "window",
+    "x_mm": 414.582562,
+    "y_mm": 5781.921938,
+    "z_mm": 900,
+    "length_mm": 1500,
+    "width_mm": 200,
+    "height_mm": 1500,
+    "rotation_deg": 30,
+    "host_id": "W2",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "66",
+    "id_label_entity_id": "68",
+    "schedule_entity_id": "69",
+    "footprint_mm": [
+      [
+        414.582562,
+        5781.921938
+      ],
+      [
+        1713.620668,
+        6531.921938
+      ],
+      [
+        1613.620668,
+        6705.127019
+      ],
+      [
+        314.582562,
+        5955.127019
+      ]
+    ]
+  }
+]

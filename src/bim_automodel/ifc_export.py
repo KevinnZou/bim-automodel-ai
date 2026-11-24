@@ -8,7 +8,7 @@ import ifcopenshell.api as api
 from .common import IFC_CLASSES
 
 
-def export_ifc(components, path, case_id):
+def export_ifc(components, path, case_id, topology=None):
     model = api.run('project.create_file', version='IFC4')
     project = api.run('root.create_entity', model, ifc_class='IfcProject', name=case_id)
     # Explicit SI metres: 1000 internal mm -> 1 IFC metre.
@@ -70,6 +70,12 @@ def export_ifc(components, path, case_id):
         add_shape(opening, c)
         api.run('feature.add_feature', model, feature=opening, element=host)
         api.run('feature.add_filling', model, opening=opening, element=objects[c['component_id']])
+    for edge in topology or []:
+        if edge['type']=='opening_in_wall':continue
+        a,b=objects.get(edge['component_id']),objects.get(edge['host_id'])
+        if a is not None and b is not None:
+            model.create_entity('IfcRelConnectsElements',GlobalId=ifcopenshell.guid.new(),
+                Name=edge['type'],RelatingElement=a,RelatedElement=b)
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     model.write(str(path))
     return len(objects)

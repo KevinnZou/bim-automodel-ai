@@ -1,0 +1,8 @@
+{
+  "case_id": "stress_01_missing_height",
+  "dataset_kind": "synthetic_stress",
+  "controlled_input_change": "W1 高度标注缺失",
+  "expected_family": "尺寸信息不足",
+  "improvement": "补充可追溯高度标注",
+  "real_engineering_case": false
+}

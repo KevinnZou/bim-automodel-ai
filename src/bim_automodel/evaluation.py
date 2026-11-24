@@ -54,11 +54,11 @@ def match(predictions, truth, minimum_iou=.5):
                 overlap = ppoly.intersection(tpoly).area / ppoly.union(tpoly).area
                 if overlap >= minimum_iou:
                     valid[a,b] = True
-                    scores[a,b] = 1000 + overlap  # cardinality before overlap
+                    scores[a,b] = min(len(pi),len(ti)) + 1 + overlap  # cardinality before overlap
         for a,b in zip(*linear_sum_assignment(-scores)):
             if valid[a,b]:
                 i,j=pi[a],ti[b]
-                matches.append((i,j,float(scores[a,b]-1000)))
+                matches.append((i,j,float(scores[a,b]-(min(len(pi),len(ti))+1))))
                 unmatched_p.remove(i); unmatched_t.remove(j)
     return matches, sorted(unmatched_p), sorted(unmatched_t)
 
@@ -82,6 +82,12 @@ def metrics(predictions, truth, minimum_iou=.5):
             denominator=sum(finite_number(t.get(field)) and (category=='overall' or t['category']==category) for t in truth)
             row[field+'_mae']=sum(errors)/len(errors) if errors else None
             row[field+'_coverage']=len(errors)/denominator if denominator else None
+        eligible=sum(finite_number(t.get(field)) and (category=='overall' or t['category']==category) for t in truth for field in FIELDS)
+        correct=sum(finite_number(predictions[i].get(field)) and finite_number(truth[j].get(field)) and abs(predictions[i][field]-truth[j][field])<=2
+                    for i,j,_ in good for field in FIELDS)
+        row['information_fields_evaluable']=eligible
+        row['information_fields_correct_within_2mm']=correct
+        row['information_extraction_accuracy']=correct/eligible if eligible else None
         rows.append(row)
     return rows,matched,fp,fn
 
@@ -116,8 +122,10 @@ def evaluate_run(run, references):
     out.mkdir()
     all_pred, all_truth, failures, match_rows, ref_manifest = [],[],[],[],[]
     for path in references:
-        all_truth.extend(load_reference(path))
+        loaded=load_reference(path)
+        all_truth.extend(loaded)
         ref_manifest.append(dict(path=str(Path(path).resolve()),sha256=sha256(path)))
+    dump_json(out/'reference_snapshot.json',all_truth)
     supplied={t['case_id'] for t in all_truth}
     for case in manifest['cases']:
         p=run/'cases'/case['case_id']/'predictions.json'
@@ -138,9 +146,10 @@ def evaluate_run(run, references):
         if (case_dir/'entities.json').exists():
             drawing=json.loads((case_dir/'entities.json').read_text())
             image=out/f'{item["failure_id"]}.png'
-            render_plan(drawing,all_pred,image,focus=c)
+            render_plan(drawing,[p for p in all_pred if p['case_id']==case_id],image,focus=c)
             item['screenshot_path']=str(image.relative_to(run))
         failures.append(item)
+    truth_to_pred={(all_truth[j]['case_id'],all_truth[j]['storey_id'],all_truth[j]['component_id']):all_pred[i]['component_id'] for i,j,_ in matched}
     for i,j,score in matched:
         p,t=all_pred[i],all_truth[j]
         match_rows.append(dict(prediction_id=p['component_id'],reference_id=t['component_id'],case_id=t['case_id'],category=t['category'],iou=score))
@@ -149,12 +158,29 @@ def evaluate_run(run, references):
                 failure('dimension_error',p,t,f'{field} 超过冻结阈值')
         if p['geometry_status']!='resolved':
             failure('unresolved_geometry',p,t,','.join(p.get('warnings',[])) or '输入尺寸不完整')
-        if p.get('requested_host_label') and t.get('host_id'):
-            lookup={x['component_id']:x.get('label') for x in all_pred}
-            if lookup.get(p.get('host_id'))!=t['host_id']:
+        if p['category'] in ('door','window') and t.get('host_id'):
+            expected_host=truth_to_pred.get((t['case_id'],t['storey_id'],t['host_id']))
+            if p.get('host_id')!=expected_host or expected_host is None:
                 failure('host_relation_error',p,t,'所属墙与参考不符')
-    for i in fp:failure('false_positive',pred=all_pred[i],detail='类别或空间匹配未通过')
-    for j in fn:failure('false_negative',truth=all_truth[j],detail='未找到同类同层的空间匹配预测')
+    confusion_p,confusion_t=set(),set()
+    for i in fp:
+        p=all_pred[i];pp=polygon(p)
+        if pp is None:continue
+        candidates=[]
+        for j in fn:
+            t=all_truth[j];tp=polygon(t)
+            if j in confusion_t or p['category']==t['category'] or (p['case_id'],p['storey_id'])!=(t['case_id'],t['storey_id']) or tp is None:continue
+            iou=pp.intersection(tp).area/pp.union(tp).area
+            if iou>=cfg['minimum_iou']:candidates.append((iou,j))
+        if candidates:
+            _,j=max(candidates);confusion_p.add(i);confusion_t.add(j)
+            failure('category_confusion',p,all_truth[j],'空间重叠但类别不一致；指标仍按 FP 和 FN 统计')
+    for i in fp:
+        if i in confusion_p:continue
+        failure('false_positive',pred=all_pred[i],detail='类别或空间匹配未通过')
+    for j in fn:
+        if j in confusion_t:continue
+        failure('false_negative',truth=all_truth[j],detail='未找到同类同层的空间匹配预测')
     for case in manifest['cases']:
         if case['case_id'] not in supplied:continue
         validation=run/'cases'/case['case_id']/'validation.json'
@@ -166,7 +192,7 @@ def evaluate_run(run, references):
     write_csv(out/'matches.csv',match_rows,fields=['prediction_id','reference_id','case_id','category','iou'])
     write_csv(out/'failures.csv',failures,fields=['failure_id','case_id','run_id','sheet_id','component_id','category','failure_type','screenshot_path','raw_prediction','ground_truth','root_cause','improvement'])
     dump_json(out/'failures.json',failures)
-    synthetic=any(t.get('dataset_kind')=='synthetic_dev' for t in all_truth) or any(c['dataset_kind']=='synthetic_dev' for c in manifest['cases'] if c['case_id'] in supplied)
+    synthetic=any(str(t.get('dataset_kind','')).startswith('synthetic') for t in all_truth) or any(str(c['dataset_kind']).startswith('synthetic') for c in manifest['cases'] if c['case_id'] in supplied)
     dump_json(out/'evaluation_manifest.json',dict(run_id=manifest['run_id'],reference_sources=ref_manifest,
         matched_case_ids=sorted(supplied),unevaluated_case_ids=sorted(run_cases-supplied),
         synthetic_reference=synthetic,formal_evaluation=False,thresholds=cfg,

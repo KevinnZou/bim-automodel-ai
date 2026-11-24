@@ -13,7 +13,7 @@ def main():
     run.add_argument('files',nargs='*',type=Path)
     run.add_argument('--cases',type=Path)
     run.add_argument('--output-root',type=Path)
-    run.add_argument('--mode',choices=['rules','fusion'],default='rules')
+    run.add_argument('--mode',choices=['rules','fusion','layer_baseline'],default='rules')
     run.add_argument('--allow-cloud',action='store_true',help='Explicitly permit sending rendered CAD and entity/text evidence to configured model service')
     run.add_argument('--units',choices=['mm','cm','m'])
     run.add_argument('--config',type=Path)
@@ -25,7 +25,8 @@ def main():
         print(evaluate_run(args.run,args.reference));return
     files=list(args.files)
     if args.cases:
-        files.extend(sorted(p for p in args.cases.rglob('*') if p.suffix.lower() in ('.dxf','.dwg','.pdf')))
+        from .ingestion import discover_inputs
+        files.extend(discover_inputs(args.cases))
     if not files:parser.error('Supply files or --cases directory')
     result=run_batch(files,args.output_root,args.mode,args.allow_cloud,args.units,args.config)
     print(result)

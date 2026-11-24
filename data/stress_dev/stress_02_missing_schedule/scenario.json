@@ -1,0 +1,8 @@
+{
+  "case_id": "stress_02_missing_schedule",
+  "dataset_kind": "synthetic_stress",
+  "controlled_input_change": "B1 尺寸表行缺失",
+  "expected_family": "尺寸提取缺失",
+  "improvement": "增加梁截面与标高表的解析覆盖",
+  "real_engineering_case": false
+}

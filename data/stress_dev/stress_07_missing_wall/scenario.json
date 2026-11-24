@@ -1,0 +1,8 @@
+{
+  "case_id": "stress_07_missing_wall",
+  "dataset_kind": "synthetic_stress",
+  "controlled_input_change": "W3 轮廓缺失但文字仍在",
+  "expected_family": "漏识别",
+  "improvement": "联查孤立编号和表格行",
+  "real_engineering_case": false
+}

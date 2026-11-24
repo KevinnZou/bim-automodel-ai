@@ -1,0 +1,8 @@
+{
+  "case_id": "stress_12_shifted_wall",
+  "dataset_kind": "synthetic_stress",
+  "controlled_input_change": "W1 轮廓及编号偏移，D1 未同步移动",
+  "expected_family": "位置与连接异常",
+  "improvement": "交叉检查墙体、门洞和轴网一致性",
+  "real_engineering_case": false
+}

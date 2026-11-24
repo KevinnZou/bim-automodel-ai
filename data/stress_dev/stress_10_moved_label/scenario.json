@@ -1,0 +1,8 @@
+{
+  "case_id": "stress_10_moved_label",
+  "dataset_kind": "synthetic_stress",
+  "controlled_input_change": "C3 编号距轮廓中心偏移 300mm",
+  "expected_family": "标注归属失败",
+  "improvement": "改进编号与轮廓匹配，避免无限扩大搜索半径",
+  "real_engineering_case": false
+}

@@ -1,0 +1,483 @@
+[
+  {
+    "case_id": "stress_12_shifted_wall",
+    "dataset_kind": "synthetic_stress",
+    "storey_id": "L1",
+    "component_id": "S1",
+    "category": "slab",
+    "x_mm": 0.0,
+    "y_mm": 0.0,
+    "z_mm": -150,
+    "length_mm": 6000,
+    "width_mm": 4500,
+    "height_mm": 150,
+    "rotation_deg": 0,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "36",
+    "id_label_entity_id": "37",
+    "schedule_entity_id": "38",
+    "footprint_mm": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        6000.0,
+        0.0
+      ],
+      [
+        6000.0,
+        4500.0
+      ],
+      [
+        0.0,
+        4500.0
+      ]
+    ]
+  },
+  {
+    "case_id": "stress_12_shifted_wall",
+    "dataset_kind": "synthetic_stress",
+    "storey_id": "L1",
+    "component_id": "W1",
+    "category": "wall",
+    "x_mm": 0.0,
+    "y_mm": 0.0,
+    "z_mm": 0,
+    "length_mm": 6000,
+    "width_mm": 200,
+    "height_mm": 3000,
+    "rotation_deg": 0,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "39",
+    "id_label_entity_id": "3A",
+    "schedule_entity_id": "3B",
+    "footprint_mm": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        6000.0,
+        0.0
+      ],
+      [
+        6000.0,
+        200.0
+      ],
+      [
+        0.0,
+        200.0
+      ]
+    ]
+  },
+  {
+    "case_id": "stress_12_shifted_wall",
+    "dataset_kind": "synthetic_stress",
+    "storey_id": "L1",
+    "component_id": "W2",
+    "category": "wall",
+    "x_mm": 0.0,
+    "y_mm": 4300.0,
+    "z_mm": 0,
+    "length_mm": 6000,
+    "width_mm": 200,
+    "height_mm": 3000,
+    "rotation_deg": 0,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "3C",
+    "id_label_entity_id": "3D",
+    "schedule_entity_id": "3E",
+    "footprint_mm": [
+      [
+        0.0,
+        4300.0
+      ],
+      [
+        6000.0,
+        4300.0
+      ],
+      [
+        6000.0,
+        4500.0
+      ],
+      [
+        0.0,
+        4500.0
+      ]
+    ]
+  },
+  {
+    "case_id": "stress_12_shifted_wall",
+    "dataset_kind": "synthetic_stress",
+    "storey_id": "L1",
+    "component_id": "W3",
+    "category": "wall",
+    "x_mm": 0.0,
+    "y_mm": 200.0,
+    "z_mm": 0,
+    "length_mm": 200,
+    "width_mm": 4100,
+    "height_mm": 3000,
+    "rotation_deg": 0,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "3F",
+    "id_label_entity_id": "40",
+    "schedule_entity_id": "41",
+    "footprint_mm": [
+      [
+        0.0,
+        200.0
+      ],
+      [
+        200.0,
+        200.0
+      ],
+      [
+        200.0,
+        4300.0
+      ],
+      [
+        0.0,
+        4300.0
+      ]
+    ]
+  },
+  {
+    "case_id": "stress_12_shifted_wall",
+    "dataset_kind": "synthetic_stress",
+    "storey_id": "L1",
+    "component_id": "W4",
+    "category": "wall",
+    "x_mm": 5800.0,
+    "y_mm": 200.0,
+    "z_mm": 0,
+    "length_mm": 200,
+    "width_mm": 4100,
+    "height_mm": 3000,
+    "rotation_deg": 0,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "42",
+    "id_label_entity_id": "43",
+    "schedule_entity_id": "44",
+    "footprint_mm": [
+      [
+        5800.0,
+        200.0
+      ],
+      [
+        6000.0,
+        200.0
+      ],
+      [
+        6000.0,
+        4300.0
+      ],
+      [
+        5800.0,
+        4300.0
+      ]
+    ]
+  },
+  {
+    "case_id": "stress_12_shifted_wall",
+    "dataset_kind": "synthetic_stress",
+    "storey_id": "L1",
+    "component_id": "C1",
+    "category": "column",
+    "x_mm": 200.0,
+    "y_mm": 200.0,
+    "z_mm": 0,
+    "length_mm": 400,
+    "width_mm": 400,
+    "height_mm": 3000,
+    "rotation_deg": 0,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "45",
+    "id_label_entity_id": "46",
+    "schedule_entity_id": "47",
+    "footprint_mm": [
+      [
+        200.0,
+        200.0
+      ],
+      [
+        600.0,
+        200.0
+      ],
+      [
+        600.0,
+        600.0
+      ],
+      [
+        200.0,
+        600.0
+      ]
+    ]
+  },
+  {
+    "case_id": "stress_12_shifted_wall",
+    "dataset_kind": "synthetic_stress",
+    "storey_id": "L1",
+    "component_id": "C2",
+    "category": "column",
+    "x_mm": 5400.0,
+    "y_mm": 200.0,
+    "z_mm": 0,
+    "length_mm": 400,
+    "width_mm": 400,
+    "height_mm": 3000,
+    "rotation_deg": 0,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "48",
+    "id_label_entity_id": "49",
+    "schedule_entity_id": "4A",
+    "footprint_mm": [
+      [
+        5400.0,
+        200.0
+      ],
+      [
+        5800.0,
+        200.0
+      ],
+      [
+        5800.0,
+        600.0
+      ],
+      [
+        5400.0,
+        600.0
+      ]
+    ]
+  },
+  {
+    "case_id": "stress_12_shifted_wall",
+    "dataset_kind": "synthetic_stress",
+    "storey_id": "L1",
+    "component_id": "C3",
+    "category": "column",
+    "x_mm": 200.0,
+    "y_mm": 3900.0,
+    "z_mm": 0,
+    "length_mm": 400,
+    "width_mm": 400,
+    "height_mm": 3000,
+    "rotation_deg": 0,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "4B",
+    "id_label_entity_id": "4C",
+    "schedule_entity_id": "4D",
+    "footprint_mm": [
+      [
+        200.0,
+        3900.0
+      ],
+      [
+        600.0,
+        3900.0
+      ],
+      [
+        600.0,
+        4300.0
+      ],
+      [
+        200.0,
+        4300.0
+      ]
+    ]
+  },
+  {
+    "case_id": "stress_12_shifted_wall",
+    "dataset_kind": "synthetic_stress",
+    "storey_id": "L1",
+    "component_id": "C4",
+    "category": "column",
+    "x_mm": 5400.0,
+    "y_mm": 3900.0,
+    "z_mm": 0,
+    "length_mm": 400,
+    "width_mm": 400,
+    "height_mm": 3000,
+    "rotation_deg": 0,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "4E",
+    "id_label_entity_id": "4F",
+    "schedule_entity_id": "50",
+    "footprint_mm": [
+      [
+        5400.0,
+        3900.0
+      ],
+      [
+        5800.0,
+        3900.0
+      ],
+      [
+        5800.0,
+        4300.0
+      ],
+      [
+        5400.0,
+        4300.0
+      ]
+    ]
+  },
+  {
+    "case_id": "stress_12_shifted_wall",
+    "dataset_kind": "synthetic_stress",
+    "storey_id": "L1",
+    "component_id": "B1",
+    "category": "beam",
+    "x_mm": 200.0,
+    "y_mm": 250.0,
+    "z_mm": 2500,
+    "length_mm": 5600,
+    "width_mm": 300,
+    "height_mm": 500,
+    "rotation_deg": 0,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "51",
+    "id_label_entity_id": "52",
+    "schedule_entity_id": "53",
+    "footprint_mm": [
+      [
+        200.0,
+        250.0
+      ],
+      [
+        5800.0,
+        250.0
+      ],
+      [
+        5800.0,
+        550.0
+      ],
+      [
+        200.0,
+        550.0
+      ]
+    ]
+  },
+  {
+    "case_id": "stress_12_shifted_wall",
+    "dataset_kind": "synthetic_stress",
+    "storey_id": "L1",
+    "component_id": "B2",
+    "category": "beam",
+    "x_mm": 200.0,
+    "y_mm": 3950.0,
+    "z_mm": 2500,
+    "length_mm": 5600,
+    "width_mm": 300,
+    "height_mm": 500,
+    "rotation_deg": 0,
+    "host_id": "",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "54",
+    "id_label_entity_id": "55",
+    "schedule_entity_id": "56",
+    "footprint_mm": [
+      [
+        200.0,
+        3950.0
+      ],
+      [
+        5800.0,
+        3950.0
+      ],
+      [
+        5800.0,
+        4250.0
+      ],
+      [
+        200.0,
+        4250.0
+      ]
+    ]
+  },
+  {
+    "case_id": "stress_12_shifted_wall",
+    "dataset_kind": "synthetic_stress",
+    "storey_id": "L1",
+    "component_id": "D1",
+    "category": "door",
+    "x_mm": 1200.0,
+    "y_mm": 0.0,
+    "z_mm": 0,
+    "length_mm": 900,
+    "width_mm": 200,
+    "height_mm": 2100,
+    "rotation_deg": 0,
+    "host_id": "W1",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "5D",
+    "id_label_entity_id": "5F",
+    "schedule_entity_id": "60",
+    "footprint_mm": [
+      [
+        1200.0,
+        0.0
+      ],
+      [
+        2100.0,
+        0.0
+      ],
+      [
+        2100.0,
+        200.0
+      ],
+      [
+        1200.0,
+        200.0
+      ]
+    ]
+  },
+  {
+    "case_id": "stress_12_shifted_wall",
+    "dataset_kind": "synthetic_stress",
+    "storey_id": "L1",
+    "component_id": "N1",
+    "category": "window",
+    "x_mm": 2250.0,
+    "y_mm": 4300.0,
+    "z_mm": 900,
+    "length_mm": 1500,
+    "width_mm": 200,
+    "height_mm": 1500,
+    "rotation_deg": 0,
+    "host_id": "W2",
+    "expected_geometry_status": "resolved",
+    "source_entity_id": "66",
+    "id_label_entity_id": "68",
+    "schedule_entity_id": "69",
+    "footprint_mm": [
+      [
+        2250.0,
+        4300.0
+      ],
+      [
+        3750.0,
+        4300.0
+      ],
+      [
+        3750.0,
+        4500.0
+      ],
+      [
+        2250.0,
+        4500.0
+      ]
+    ]
+  }
+]

@@ -10,6 +10,7 @@ import streamlit as st
 from bim_automodel.pipeline import ROOT, run_batch
 from bim_automodel.evaluation import evaluate_run
 from bim_automodel.validation import mesh_figure
+from bim_automodel.ingestion import discover_inputs
 
 st.set_page_config(page_title='CAD 自动翻模 · 课程原型', page_icon='🏗', layout='wide')
 st.title('CAD 施工图自动翻模')
@@ -17,18 +18,19 @@ st.caption('课程原型 · DXF → 构件与尺寸依据 → IFC → 校验与�
 
 with st.sidebar:
     st.header('输入与运行')
-    source_mode=st.radio('图纸来源',['合成测试样例','上传图纸'])
+    source_mode=st.radio('图纸来源',['合成测试样例','施工图风格样例','压力测试场景','上传图纸'])
     paths=[]
-    if source_mode=='合成测试样例':
+    if source_mode!='上传图纸':
         st.info('合成图用于开发与演示，不计作真实工程案例。')
-        samples=sorted((ROOT/'data/synthetic_dev').glob('*/plan.dxf'))
+        dataset={'合成测试样例':'synthetic_dev','施工图风格样例':'course_dev','压力测试场景':'stress_dev'}[source_mode]
+        samples=discover_inputs(ROOT/'data'/dataset)
         names=[p.parent.name for p in samples]
         selected=st.multiselect('选择样例',names,default=names)
         paths=[p for p in samples if p.parent.name in selected]
     else:
-        uploads=st.file_uploader('上传一张或多张图纸',type=['dxf','dwg','pdf'],accept_multiple_files=True)
-        st.caption('当前建模支持 DXF；DWG/PDF 会报告转换需求。每个文件单独处理，暂不自动对齐多张图。')
-    model_mode=st.radio('识别方案',['规则基线','大模型辅助'])
+        uploads=st.file_uploader('上传一张或多张图纸',type=['dxf','dwg','pdf','zip'],accept_multiple_files=True)
+        st.caption('多图案例请上传含 case.yaml 的 ZIP；矢量 PDF 需在清单中提供两点比例标定。DWG 需本机安装 ODA 转换器。')
+    model_mode=st.radio('识别方案',['规则基线','仅图层基线','大模型辅助'])
     allow_cloud=False
     if model_mode=='大模型辅助':
         st.caption('需设置 LLM_API_KEY、LLM_MODEL，可选 LLM_BASE_URL。密钥从环境变量读取。')
@@ -51,7 +53,7 @@ with st.sidebar:
         else:
             with st.spinner('正在解析图纸、生成 IFC 并校验…'):
                 try:
-                    run=run_batch(paths,mode='fusion' if model_mode=='大模型辅助' else 'rules',
+                    run=run_batch(paths,mode={'大模型辅助':'fusion','仅图层基线':'layer_baseline','规则基线':'rules'}[model_mode],
                                   allow_cloud=allow_cloud,unit_override=None if units=='使用 DXF 声明' else units)
                     st.session_state['active_run']=str(run)
                     st.session_state.pop('evaluation_path',None)
@@ -122,7 +124,7 @@ st.caption('预测与参考答案分开存放。评测使用同案例、同楼�
 reference_uploads=st.file_uploader('上传独立参考 CSV 或 JSON',type=['csv','json'],accept_multiple_files=True,key='references')
 a,b=st.columns(2)
 if a.button('评测当前批次的合成样例'):
-    refs=[ROOT/'data/synthetic_dev'/c['case_id']/'reference.json' for c in cases if c['dataset_kind']=='synthetic_dev']
+    refs=[ROOT/'data'/kind/c['case_id']/'reference.json' for c in cases for kind in ('synthetic_dev','course_dev','stress_dev') if c['dataset_kind'].startswith('synthetic')]
     refs=[r for r in refs if r.exists()]
     if not refs:st.warning('当前批次没有对应的合成样例参考。')
     else:
@@ -149,3 +151,22 @@ if eval_path:
     st.markdown((ev/'report.md').read_text())
     st.download_button('下载评测 CSV',(ev/'metrics.csv').read_bytes(),file_name='evaluation_metrics.csv')
     st.download_button('下载失败记录 CSV',(ev/'failures.csv').read_bytes(),file_name='failures.csv')
+
+if eval_path:
+    failure_path=Path(eval_path)/'failures.json'
+    failures=json.loads(failure_path.read_text()) if failure_path.exists() else []
+    st.subheader('实际问题记录与截图')
+    if failures:
+        labels={f['failure_id']:f"{f['failure_id']} · {f['case_id']} · {f['failure_type']}" for f in failures}
+        selected_failure=st.selectbox('选择问题记录',list(labels),format_func=labels.get,
+                                    key=f'failures_{Path(eval_path).name}_{run.name}')
+        failure=next(f for f in failures if f['failure_id']==selected_failure)
+        if failure['screenshot_path']:st.image(str(run/failure['screenshot_path']),width='stretch')
+        a,b=st.columns(2)
+        with a:
+            st.caption('原始预测');st.json(failure['raw_prediction'])
+        with b:
+            st.caption('独立参考');st.json(failure['ground_truth'])
+        st.write(failure['root_cause'])
+        st.write(failure['improvement'])
+    else:st.info('本次没有检测到构件问题。校验失败仍需另看校验报告。')

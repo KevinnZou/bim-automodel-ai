@@ -1,0 +1,8 @@
+{
+  "case_id": "stress_11_curved_wall",
+  "dataset_kind": "synthetic_stress",
+  "controlled_input_change": "W4 包含曲线边，超出矩形模型支持",
+  "expected_family": "几何能力限制",
+  "improvement": "支持曲线轮廓或保留明确限制",
+  "real_engineering_case": false
+}

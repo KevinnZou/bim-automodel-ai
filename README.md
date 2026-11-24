@@ -1,6 +1,6 @@
 # CAD 自动识别与 IFC 翻模 · 课程原型
 
-可运行的单机 Python 原型，暂按课程选题一推进。当前主线：**DXF → 图元与标注 → 基础构件 → 尺寸依据 → 门窗拓扑 → IFC4 → IDS/几何校验 → 三维查看 → 独立参考评测**。
+v0.2 可运行的单机 Python 原型，按课程选题一推进。当前主线：**多图案例（DXF / 标定矢量 PDF）→ 图元与中文尺寸表 → 基础构件 → 尺寸依据 → 拓扑 → IFC4 → IDS/几何校验 → 三维查看 → 独立参考评测**。
 
 ## 直接启动
 
@@ -33,18 +33,40 @@ python3 -m venv .venv
 
 `bim-automodel run --cases data/synthetic_dev` 与 `bim-automodel evaluate ...` 是等价入口。处理单个文件可直接传文件名；输入单位缺失时须依据原图核实，再显式添加 `--units mm/m/cm`，否则报错。
 
-每个文件当前作为独立案例；暂不自动将建筑图、结构图和表格合并。空/坏/不支持文件会保留失败原因，并继续处理批次中的其他文件。CLI 只要有文件失败就返回非零退出码。
+单张图纸可独立处理，多图案例使用 `case.yaml` 清单关联平面和尺寸表，网页上传时将整个案例目录压缩成 ZIP。多张几何图必须提供核验过的对齐信息；程序不会猜测对齐。空/坏/不支持文件会保留失败原因，并继续处理其他案例。CLI 只要有案例失败就返回非零退出码。
 
 ## 已实现范围
 
 - DXF 单位、图层、LINE、LWPOLYLINE/POLYLINE、嵌套 INSERT、ARC/CIRCLE、TEXT/MTEXT/ATTRIB、DIMENSION 的基本解析与记录；保留原图元句柄、块路径、原始坐标和坐标变换。MINSERT 阵列、曲线轮廓等有明确限制提示。
-- 从闭合矩形轮廓、图层和可解析尺寸表获得墙、柱、梁、板、门、窗候选。标签重叠时用类别和尺寸交叉核验。几何数值只来自 DXF 或显式尺寸表，未知数值保持空值。
-- 尺寸表首版语法：`C1 COLUMN L=400 W=400 H=3000 Z=0 mm`；门窗可附 `HOST=W1`。编号文字需要靠近对应轮廓中心。它是受限的原型语法，尚非通用施工图表格识别器。
+- 从闭合矩形多段线、LINE 围合轮廓、图层和可解析尺寸表获得六类候选。标签重叠时用类别和尺寸交叉核验。数值只来自源几何或显式尺寸表，未知数值保持空值。
+- 支持按文字坐标排列的中文表头：编号、类别、长度(mm)、宽度(mm)、高度(mm)、底标高(mm)、所属墙，也兼容 `C1 COLUMN L=400 W=400 H=3000 Z=0 mm`。编号文字需要靠近轮廓中心；目前仍是受限表格解析器。
 - IFC4 项目/场地/建筑/楼层、六类实体、矩形拉伸几何、基本属性与来源属性集；内部毫米明确转为 IFC 米。门窗建立真实洞口及填充关系。
 - IFC schema/EXPRESS、实际网格生成、最小 IDS 信息要求检查，分别输出报告。IDS 不替代识别准确率或工程正确性核验。
 - 从实际 IFC 重新生成三维网格；Plotly 页面可旋转、缩放和按类别筛选。`viewer.html` 内嵌脚本，可离线打开。
 - 一对一的同案例/同楼层/同类别 IoU 匹配，按类/整体输出 Precision、Recall、F1、尺寸 MAE 和尺寸覆盖率。识别成功与几何完整度分开统计。
-- 独立运行目录、输入副本、哈希、代码/Prompt/配置记录、耗时、调用日志、失败截图及工时成本表；后者的人工作业数据需组员据实填写。
+- 按源几何输出墙体相邻、梁柱交叠、构件底部与板顶接触关系；这些不是结构安全判断。
+- 独立运行目录、输入副本、哈希、代码/Prompt/配置记录、耗时、调用日志、失败截图、算法对照和审阅包；人工数据需据实填写。
+
+## 新增开发验证
+
+页面选择「施工图风格样例」可处理 LINE、独立中文尺寸表和矢量 PDF 三组案例，共 39 个构件、六类。选择「压力测试场景」可检查 12 种受控输入缺陷。两组都是合成开发数据。
+
+```sh
+.venv/bin/python scripts/doctor.py
+.venv/bin/python scripts/make_course_fixtures.py
+.venv/bin/python scripts/make_stress_fixtures.py
+.venv/bin/python scripts/batch_run.py --cases data/course_dev
+.venv/bin/python scripts/evaluate.py outputs/<course_run_id> --reference data/course_dev/*/reference.json
+.venv/bin/python scripts/compare.py --cases data/course_dev --references data/course_dev
+.venv/bin/python scripts/batch_run.py --cases data/stress_dev
+.venv/bin/python scripts/evaluate.py outputs/<stress_run_id> --reference data/stress_dev/*/reference.json
+.venv/bin/python scripts/build_failure_catalog.py outputs/<stress_run_id> --evaluation outputs/<stress_run_id>/evaluation
+.venv/bin/python scripts/build_submission.py --run outputs/<course_run_id> --comparison outputs/<comparison_id> --failure-catalog outputs/<stress_run_id>/failure_catalog
+```
+
+参数以各脚本 `--help` 为准。压力测试包含预期无法建模的输入，批次可能返回非零码。问题集仅收录实际评测观测到的问题，不将其计入正式工程失败数量。算法对照包含仅图层与规则组；缺少模型配置或发送许可时，大模型组标记为未运行。
+
+案例清单及 PDF 标定说明见 [输入说明](docs/input-format.md)。人工工作可用 `scripts/human_timer.py start --case-id <案例> --operator <姓名>` 开始计时，再用 `stop --session <编号>` 停止、`export` 导出；它不生成虚构人工结果。
 
 ## 合成样例
 
@@ -92,8 +114,8 @@ outputs/<run_id>/
 
 ## 目前限制与后续工作
 
-- DWG 需要显式转换为 DXF；PDF 图像/矢量翻模尚未实现，当前会清楚报不支持。没有暗中改文件后缀或回退到样例。
-- 识别仅支持上述受限几何与标注形式；双线墙自动追踪、任意梁表门窗表、跨图对齐、多层关联、异形构件和施工图通用识别尚未实现。
+- DWG 需要本机 ODA File Converter，可设置 `ODA_CONVERTER`；此路径在当前电脑未实测。矢量 PDF 仅导入清单中标定的一页，需要原图尺寸文字和两点距离；扫描 PDF/OCR 不支持。
+- 识别仅支持受限矩形几何与标注；双线墙自动追踪、任意梁表门窗表、自动跨图配准、多层关联、异形构件和施工图通用识别尚未实现。
 - 正式工程图、独立人工真值、真实模型调用、算法对照、人工工时成本、至少 10 个实际失败案例、Word/PPT 和个人贡献仍需完善。当前三个合成样例只记录实际出现的问题，不凑数量。
 - 页面显示实际 IFC 网格，但尚未在另一款独立 BIM 查看器上人工核验；演示电脑需补做兼容性检查。
 

@@ -1,0 +1,8 @@
+{
+  "case_id": "stress_05_furniture",
+  "dataset_kind": "synthetic_stress",
+  "controlled_input_change": "家具矩形放在柱图层",
+  "expected_family": "类别混淆与误报",
+  "improvement": "加入家具块和语义排除规则",
+  "real_engineering_case": false
+}
