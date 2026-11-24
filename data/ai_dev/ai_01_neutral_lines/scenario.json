@@ -1,0 +1,6 @@
+{
+  "dataset_kind": "synthetic_dev",
+  "real_engineering_case": false,
+  "controlled_change": "neutral_lines",
+  "reference_basis": "Original design parameters copied independently; recognition never reads reference.json."
+}

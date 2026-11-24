@@ -7,10 +7,10 @@ from shapely.ops import polygonize,unary_union
 from .recognition import category_from_layer
 
 
-def line_loops(drawing):
+def line_loops(drawing,include_unknown=False):
     groups=defaultdict(list)
     for e in drawing['entities']:
-        if e['type']=='LINE' and len(e.get('points_mm',[]))==2 and category_from_layer(e['layer'])!='unknown':
+        if e['type']=='LINE' and len(e.get('points_mm',[]))==2 and (include_unknown or category_from_layer(e['layer'])!='unknown'):
             groups[(e.get('source_file',drawing['source_file']),e['layer'])].append(e)
     derived=[]
     for (source,layer),records in groups.items():

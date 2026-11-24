@@ -13,7 +13,7 @@ def main():
     run.add_argument('files',nargs='*',type=Path)
     run.add_argument('--cases',type=Path)
     run.add_argument('--output-root',type=Path)
-    run.add_argument('--mode',choices=['rules','fusion','layer_baseline'],default='rules')
+    run.add_argument('--mode',choices=['rules','expanded_rules','fusion','layer_baseline'],default='rules')
     run.add_argument('--allow-cloud',action='store_true',help='Explicitly permit sending rendered CAD and entity/text evidence to configured model service')
     run.add_argument('--units',choices=['mm','cm','m'])
     run.add_argument('--config',type=Path)

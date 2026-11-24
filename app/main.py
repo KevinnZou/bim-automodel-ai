@@ -18,11 +18,11 @@ st.caption('课程原型 · DXF → 构件与尺寸依据 → IFC → 校验与�
 
 with st.sidebar:
     st.header('输入与运行')
-    source_mode=st.radio('图纸来源',['合成测试样例','施工图风格样例','压力测试场景','上传图纸'])
+    source_mode=st.radio('图纸来源',['合成测试样例','施工图风格样例','AI推理测试样例','压力测试场景','上传图纸'])
     paths=[]
     if source_mode!='上传图纸':
         st.info('合成图用于开发与演示，不计作真实工程案例。')
-        dataset={'合成测试样例':'synthetic_dev','施工图风格样例':'course_dev','压力测试场景':'stress_dev'}[source_mode]
+        dataset={'合成测试样例':'synthetic_dev','施工图风格样例':'course_dev','AI推理测试样例':'ai_dev','压力测试场景':'stress_dev'}[source_mode]
         samples=discover_inputs(ROOT/'data'/dataset)
         names=[p.parent.name for p in samples]
         selected=st.multiselect('选择样例',names,default=names)
@@ -30,10 +30,10 @@ with st.sidebar:
     else:
         uploads=st.file_uploader('上传一张或多张图纸',type=['dxf','dwg','pdf','zip'],accept_multiple_files=True)
         st.caption('多图案例请上传含 case.yaml 的 ZIP；矢量 PDF 需在清单中提供两点比例标定。DWG 需本机安装 ODA 转换器。')
-    model_mode=st.radio('识别方案',['规则基线','仅图层基线','大模型辅助'])
+    model_mode=st.radio('识别方案',['规则基线','扩展规则基线','仅图层基线','大模型辅助'])
     allow_cloud=False
     if model_mode=='大模型辅助':
-        st.caption('需设置 LLM_API_KEY、LLM_MODEL，可选 LLM_BASE_URL。密钥从环境变量读取。')
+        st.caption('模型先理解图元与文字关联，再复核类别；本地程序计算尺寸并生成 IFC。密钥从本机配置读取。')
         st.caption('DeepSeek 官方接口使用 deepseek-flash。首次使用先检查连接，再用一张测试图运行。')
         allow_cloud=st.checkbox('允许发送本次图纸预览、候选图元及文字给配置的模型服务',value=False)
     units=st.selectbox('输入单位',['使用 DXF 声明','mm','cm','m'])
@@ -54,7 +54,7 @@ with st.sidebar:
         else:
             with st.spinner('正在解析图纸、生成 IFC 并校验…'):
                 try:
-                    run=run_batch(paths,mode={'大模型辅助':'fusion','仅图层基线':'layer_baseline','规则基线':'rules'}[model_mode],
+                    run=run_batch(paths,mode={'大模型辅助':'fusion','扩展规则基线':'expanded_rules','仅图层基线':'layer_baseline','规则基线':'rules'}[model_mode],
                                   allow_cloud=allow_cloud,unit_override=None if units=='使用 DXF 声明' else units)
                     st.session_state['active_run']=str(run)
                     st.session_state.pop('evaluation_path',None)
@@ -97,6 +97,12 @@ else:
         st.image(str(folder/'plan.png'),caption='根据解析图元生成的预览；不是参考答案示意图。',width='stretch')
         st.dataframe(pd.DataFrame([{k:p.get(k) for k in ('label','category','geometry_status','length_mm','width_mm','height_mm','z_mm','warnings')} for p in predictions]),hide_index=True,width='stretch')
     with evidence:
+        if (folder/'understanding_log.json').exists():
+            interpretation=json.loads((folder/'understanding_log.json').read_text())
+            st.caption(f'前置图纸理解：{interpretation["status"]}')
+            if (folder/'understanding_plan.json').exists():
+                with st.expander('查看模型的图元与编号关联依据'):
+                    st.json(json.loads((folder/'understanding_plan.json').read_text()))
         if predictions:
             component_labels={p['component_id']:f'{p["label"]} · {p["category"]}' for p in predictions}
             chosen=st.selectbox('选择构件',list(component_labels),format_func=component_labels.get,key=f'component_{run.name}_{case_id}')
@@ -125,7 +131,7 @@ st.caption('预测与参考答案分开存放。评测使用同案例、同楼�
 reference_uploads=st.file_uploader('上传独立参考 CSV 或 JSON',type=['csv','json'],accept_multiple_files=True,key='references')
 a,b=st.columns(2)
 if a.button('评测当前批次的合成样例'):
-    refs=[ROOT/'data'/kind/c['case_id']/'reference.json' for c in cases for kind in ('synthetic_dev','course_dev','stress_dev') if c['dataset_kind'].startswith('synthetic')]
+    refs=[ROOT/'data'/kind/c['case_id']/'reference.json' for c in cases for kind in ('synthetic_dev','course_dev','ai_dev','stress_dev') if c['dataset_kind'].startswith('synthetic')]
     refs=[r for r in refs if r.exists()]
     if not refs:st.warning('当前批次没有对应的合成样例参考。')
     else:

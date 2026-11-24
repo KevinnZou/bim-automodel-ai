@@ -20,6 +20,7 @@ from .ifc_export import export_ifc
 from .validation import create_ids, validate_ifc, mesh_figure
 from .preview import render_plan
 from .llm import enrich
+from .understanding import understand
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / 'configs/default.yaml'
@@ -31,8 +32,8 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
     if not paths:
         raise ValueError('Select at least one input drawing.')
     load_dotenv(ROOT / '.env', override=False)
-    if mode not in ('rules', 'fusion', 'layer_baseline'):
-        raise ValueError('mode must be rules, layer_baseline or fusion')
+    if mode not in ('rules', 'expanded_rules', 'fusion', 'layer_baseline'):
+        raise ValueError('mode must be rules, expanded_rules, layer_baseline or fusion')
     config_path = Path(config_path or DEFAULT_CONFIG)
     config = yaml.safe_load(config_path.read_text())
     stamp = datetime.now(ZoneInfo('Asia/Shanghai')).strftime('%Y%m%d_%H%M%S')
@@ -42,6 +43,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
     shutil.copy2(config_path, run / 'config.yaml')
     shutil.copy2(DEFAULT_EVALUATION, run / 'evaluation.yaml')
     shutil.copy2(ROOT / 'prompts/semantic-v1.txt', run / 'prompt.txt')
+    shutil.copy2(ROOT / 'prompts/drawing-understanding-v1.txt',run/'drawing-understanding-prompt.txt')
     create_ids(run / 'minimum.ids')
     try:
         commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, stderr=subprocess.DEVNULL, text=True).strip()
@@ -55,7 +57,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
         git_commit=commit, git_dirty=dirty, code_hashes=code_hashes,
         dependencies={n: importlib.metadata.version(n) for n in ('ezdxf','ifcopenshell','ifctester','shapely')},
         config_sha256=sha256(run / 'config.yaml'), evaluation_sha256=sha256(run / 'evaluation.yaml'),
-        prompt_sha256=sha256(run / 'prompt.txt'), cases=[])
+        prompt_sha256=sha256(run / 'prompt.txt'),understanding_prompt_sha256=sha256(run/'drawing-understanding-prompt.txt'),cases=[])
     for index, source in enumerate(paths):
         source = Path(source).resolve()
         case_id = identify_case_id(source)
@@ -75,11 +77,18 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
             dump_json(out / 'entities.json', drawing)
             write_csv(out / 'entities.csv', drawing['entities'])
             write_csv(out / 'layers.csv', [dict(layer=k, entity_count=v) for k, v in Counter(r['layer'] for r in drawing['entities']).items()])
+            interpretation=understand(drawing,out,allow_cloud=allow_cloud and mode=='fusion',settings=config.get('llm'))
             components = recognize(drawing, case_id, mode=mode, settings=config.get('recognition'))
             dump_json(out / 'entities.json', drawing)
             render_plan(drawing, components, out / 'plan.png')
             llm = enrich(components, drawing, out / 'plan.png', out / 'llm_log.json',
                          allow_cloud=allow_cloud and mode == 'fusion', settings=config.get('llm'))
+            llm['stages']={'drawing_understanding':interpretation['status'],'semantic_classification':llm['status']}
+            llm['calls']=[*interpretation['calls'],*llm['calls']]
+            if allow_cloud and mode=='fusion' and interpretation['status']!='success':
+                llm['status']='failed_or_partial'
+                llm['reason']='Drawing interpretation did not complete; see stage logs. Available rule/semantic results are retained.'
+            dump_json(out/'llm_log.json',llm)
             topology = bind_topology(components)
             dump_json(out / 'topology.json', topology)
             count = export_ifc(components, out / 'model.ifc', case_id, topology=topology)
@@ -99,6 +108,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
                 unresolved_count=sum(c['geometry_status'] != 'resolved' for c in components),
                 categories=dict(Counter(c['category'] for c in components)), topology_edges=len(topology),
                 llm_status=llm['status'], validation_passed=validation['passed'],
+                understanding_status=interpretation['status'],excluded_candidate_count=len(drawing.get('excluded_candidates',[])),
                 ids_pass_rate=validation['ids_component_pass_rate'],
                 geometry_numeric_evidence_ratio=evidenced / len(numeric) if numeric else None,
                 warnings=drawing['warnings'],

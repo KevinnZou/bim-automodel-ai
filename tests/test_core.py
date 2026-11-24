@@ -185,7 +185,7 @@ def test_llm_fabricated_evidence_rejected_without_partial_mutation():
 
 
 def test_missing_key_does_not_call_network(monkeypatch,tmp_path):
-    monkeypatch.delenv('LLM_API_KEY',raising=False)
+    monkeypatch.setenv('LLM_API_KEY','')
     monkeypatch.setattr('bim_automodel.llm.requests.post',lambda *a,**kw:pytest.fail('Network must not be called'))
     result=enrich([{}],{},tmp_path/'missing.png',tmp_path/'log.json',allow_cloud=True)
     assert result['status']=='not_run'

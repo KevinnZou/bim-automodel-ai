@@ -71,10 +71,13 @@ def recognize(drawing, case_id, mode='rules', settings=None):
     for row in extract_tables(entities):
         schedules.setdefault(row['label'], []).append(row)
     from .candidates import line_loops
-    derived = line_loops(drawing)
+    plan=drawing.get('understanding_plan',{})
+    interpretations={r['candidate_uid']:r for r in plan.get('candidates',[])} if mode=='fusion' else {}
+    derived = line_loops(drawing,include_unknown=mode=='expanded_rules' or bool(interpretations))
     # Derived candidates retain their contributing LINE IDs in a separate archive.
     drawing['derived_candidates'] = derived
     components = []
+    drawing['excluded_candidates']=[]
     for r in [*entities, *derived]:
         if r['type'] not in ('LWPOLYLINE', 'POLYLINE') or not r.get('closed') or r.get('status') == 'parse_error':
             continue
@@ -87,11 +90,20 @@ def recognize(drawing, case_id, mode='rules', settings=None):
             continue
         center = poly.centroid
         source = r.get('source_file', drawing['source_file'])
+        interpretation=interpretations.get(r['uid'])
+        confident=bool(interpretation and interpretation['confidence']>=.7)
+        if confident and interpretation['decision']=='ignore':
+            drawing['excluded_candidates'].append(interpretation)
+            continue
         nearest = sorted([(center.distance(Point(x['points_mm'][0][:2])), x) for x in labels
                           if x.get('source_file', drawing['source_file']) == source], key=lambda x: x[0])
         label_rec = nearest[0][1] if nearest and nearest[0][0] <= label_distance else None
+        ai_label=False
+        if confident and interpretation['decision']=='include' and interpretation['label_entity_id']:
+            label_rec=next(e for e in labels if e['entity_id']==interpretation['label_entity_id'])
+            ai_label=True
         # Coincident wall/window labels: require layer or schedule geometry evidence.
-        if label_rec:
+        if label_rec and not ai_label:
             tied = [x for distance, x in nearest if abs(distance - nearest[0][0]) < 1e-5]
             if len(tied) > 1:
                 layer_category = category_from_layer(r['layer'])
@@ -118,6 +130,9 @@ def recognize(drawing, case_id, mode='rules', settings=None):
                 geometry=rectangle(shifted)
         category = category_from_layer(r['layer'])
         warnings = []
+        if confident and interpretation['decision']=='include':
+            if category!='unknown' and category!=interpretation['category']:warnings.append('LAYER_CATEGORY_OVERRIDDEN_BY_SOURCE_ASSOCIATION')
+            category=interpretation['category']
         if len(candidates) > 1:
             warnings.append('AMBIGUOUS_SCHEDULE')
         if schedule and mode != 'layer_baseline':
@@ -150,6 +165,8 @@ def recognize(drawing, case_id, mode='rules', settings=None):
                     calculation=f'WCS rectangle {field}; source unit scale={drawing["unit_scale_to_mm"]}; block transforms and per-sheet calibration in entities.json'))
         if label_rec:
             comp['label_entity_id'] = label_rec['entity_id']
+        if interpretation:
+            comp['drawing_interpretation']=interpretation
         if schedule:
             comp['schedule_entity_id'] = schedule['entity']['entity_id']
             comp['requested_host_label'] = schedule['host_label']

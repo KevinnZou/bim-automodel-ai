@@ -19,7 +19,7 @@ def compare(paths,references,output_root=None,allow_cloud=False):
     out=output_root/f'comparison_{datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y%m%d_%H%M%S")}_{uuid4().hex[:6]}'
     out.mkdir(parents=True)
     experiments=[];rows=[]
-    for mode in ('layer_baseline','rules','fusion'):
+    for mode in ('layer_baseline','rules','expanded_rules','fusion'):
         if mode=='fusion' and (not allow_cloud or not os.getenv('LLM_API_KEY') or not os.getenv('LLM_MODEL')):
             experiments.append(dict(mode=mode,status='not_run',reason='Needs explicit cloud opt-in, LLM_API_KEY and LLM_MODEL.',run_id=None))
             rows.append(dict(mode=mode,status='not_run',f1=None,geometry_resolved=None,elapsed_seconds=None))
@@ -42,6 +42,7 @@ def compare(paths,references,output_root=None,allow_cloud=False):
     dump_json(out/'comparison.json',dict(experiments=experiments,formal_engineering_evaluation=False,
         baseline='layer_baseline classifies by CAD layer only; dimensions still come from source schedules',
         rules='rules adds source schedule semantics and consistency checks',
-        fusion='configured multimodal model classifies semantics; geometry remains deterministic'))
+        expanded_rules='same unknown-layer LINE candidate pool as fusion; fixed nearest-label association; no model calls',
+        fusion='model associates source labels, filters candidates and interprets categories, followed by semantic review; numeric geometry stays source-derived'))
     write_csv(out/'comparison.csv',rows)
     return out
