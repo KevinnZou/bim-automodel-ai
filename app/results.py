@@ -1,0 +1,117 @@
+from collections import Counter
+from pathlib import Path
+import pandas as pd
+import streamlit as st
+from bim_automodel.validation import mesh_figure
+from app.ui import LABELS,navigate,steps,case_title,read_json,zipped_folder
+
+WARNINGS={'NO_SUPPORTED_DIMENSION_SCHEDULE':'未找到可关联的尺寸表','SCHEDULE_GEOMETRY_MISMATCH':'图形尺寸与尺寸表不一致','CATEGORY_CONFLICT':'图层与尺寸表类别冲突','HOST_WALL_MISSING_OR_AMBIGUOUS':'门窗所属墙未确定','PARALLEL_PAIR_WALL_SOURCE_REQUIRED':'双线候选缺少墙体来源依据','UNSUPPORTED_NON_RECTANGULAR_OR_CURVED_FOOTPRINT':'暂不支持该异形或曲线轮廓'}
+
+
+def warning_text(values):
+    return '；'.join(WARNINGS.get(v,v) for v in values) or '请核对原图中的类别与完整尺寸'
+
+
+def result_details(folder,predictions,case,manifest):
+    with st.expander('待补充信息',expanded=bool(case['unresolved_count'])):
+        unresolved=[p for p in predictions if p['geometry_status']!='resolved']
+        if unresolved:
+            st.write('以下构件尚未生成完整模型，需要核对或补充原图信息。')
+            st.dataframe(pd.DataFrame([{'构件':p['label'],'类别':LABELS.get(p['category'],p['category']),'原因':warning_text(p['warnings'])} for p in unresolved]),hide_index=True,width='stretch')
+        else:st.write('当前图纸没有未解决项。仍建议与原图核对构件及尺寸。')
+    with st.expander('尺寸与来源'):
+        if predictions:
+            lookup={p['component_id']:p for p in predictions}
+            selected=st.selectbox('选择构件',list(lookup),format_func=lambda key:f'{lookup[key]["label"]} · {LABELS.get(lookup[key]["category"],"待确认")}',key=f'evidence_{folder}')
+            p=lookup[selected]
+            st.caption(f'来源：{p["source_file"]} · 原图元：{", ".join(p["source_entity_ids"])}')
+            fields={'length_mm':'长度 (mm)','width_mm':'宽度 (mm)','height_mm':'高度 (mm)','z_mm':'底标高 (mm)'}
+            st.dataframe(pd.DataFrame([{'尺寸':label,'数值':p.get(field)} for field,label in fields.items()]),hide_index=True,width='stretch')
+            st.dataframe(pd.DataFrame(p['dimension_evidence']),hide_index=True,width='stretch')
+        else:st.write('本图没有可识别的构件候选。')
+    with st.expander('模型检查'):
+        v=read_json(folder/'validation.json')
+        if v['passed']:st.success('IFC 文件、基本属性和几何生成检查通过。')
+        else:st.warning('部分模型检查未通过，请查看详细报告。')
+        st.caption('文件检查与识别准确率分别核验；检查通过不代表工程正确性已确认。')
+        with st.expander('查看详细检查数据'):st.json(v)
+        st.download_button('下载检查报告',(folder/'ids_report.html').read_bytes(),file_name=f'{case["case_id"]}_检查报告.html',mime='text/html')
+    with st.expander('智能处理记录'):
+        log=read_json(folder/'llm_log.json')
+        if not manifest.get('allow_cloud') or manifest['mode']!='fusion':
+            st.write('本次使用本地建模，没有发送图纸或调用大模型。')
+        else:
+            st.write(f'模型：{log.get("model","未记录")} · 实际 API 请求：{len(log.get("calls",[]))} 次')
+            if log['status']!='success':st.warning('部分智能处理未完成，已保留可用的规则结果。')
+            if (folder/'understanding_log.json').exists():
+                understanding=read_json(folder/'understanding_log.json')
+                st.write(f'主动工具调用：{understanding.get("tool_call_count",0)} 次')
+                repair=understanding.get('repair')
+                if repair:
+                    st.write('诊断修正：'+('已采用' if repair.get('accepted') else '保留初始方案'))
+                    if 'resolved_before' in repair:st.caption(f'本地可建模构件：{repair["resolved_before"]} → {repair["resolved_after"]}')
+                events=[(c,e) for c in understanding.get('calls',[]) for e in c.get('tool_events',[])]
+                if events:
+                    names={'inspect_layers':'查看图层','search_text':'搜索原图文字','inspect_candidate':'查询构件附近证据','view_region':'查看局部图纸','check_plan':'检查关联方案'}
+                    idx=st.selectbox('查看一次工具操作',range(len(events)),format_func=lambda i:f'{i+1}. {names.get(events[i][1]["name"],events[i][1]["name"])} · {"成功" if events[i][1]["status"]=="success" else "未通过"}',key=f'tool_{folder}')
+                    _,event=events[idx];view=event.get('result',{}).get('image_file')
+                    if view and (folder/view).is_file():st.image(str(folder/view),caption='模型主动查看的原图局部')
+                    st.json(event,expanded=False)
+            st.caption('模型负责关联和判断，尺寸由本地程序依据源图计算；模型调用成功不等于识别完全正确。')
+        with st.expander('原始调用日志'):st.json(log,expanded=False)
+
+
+def results():
+    run=Path(st.session_state.get('active_run',''))
+    if not (run/'manifest.json').is_file():
+        st.info('先上传图纸或体验示例，完成后将在这里显示模型。')
+        st.button('新建模型',type='primary',on_click=navigate,args=('new',));return
+    manifest=read_json(run/'manifest.json');cases=manifest['cases']
+    if not cases:st.info('这个批次还没有处理完成，请稍后到历史记录查看。');return
+    if len(cases)>1:
+        selected=st.selectbox('当前图纸',[c['case_id'] for c in cases],format_func=lambda value:case_title(next(c for c in cases if c['case_id']==value)),key=f'case_{run.name}')
+    else:selected=cases[0]['case_id']
+    case=next(c for c in cases if c['case_id']==selected);folder=run/'cases'/selected
+    a,b=st.columns([4,1],vertical_alignment='center')
+    a.title('模型已生成' if case['ifc_count'] and not case['unresolved_count'] else ('部分构件需要补充' if case['ifc_count'] else '图纸需要进一步处理'))
+    b.button('新建模型',width='stretch',on_click=navigate,args=('new',),key='result_new')
+    st.caption(f'{case_title(case)} · '+('合成示例' if case['dataset_kind'].startswith('synthetic') else '上传图纸')+' · '+('智能辅助' if manifest['mode']=='fusion' else '本地建模'))
+    steps(3)
+    if len(cases)>1:st.caption(f'本批次共 {len(cases)} 份图纸，已生成 {sum(c["ifc_count"] for c in cases)} 个构件。下方显示当前图纸。')
+    if case['status']=='failed':
+        st.error('这份图纸没有完成处理。'+(case.get('error') or '请核对文件格式和单位。'))
+        st.button('查看格式帮助',on_click=navigate,args=('help',));return
+    predictions=read_json(folder/'predictions.json');meshes=read_json(folder/'meshes.json')
+    left,right=st.columns([2,1],gap='large')
+    with right:
+        with st.container(key='result-summary'):
+            st.subheader('建模结果')
+            a,b=st.columns(2);a.metric('已生成构件',case['ifc_count']);b.metric('待补充',case['unresolved_count'])
+            st.caption('已按源图构件与尺寸生成 IFC。可以旋转查看、按类别显示，并下载到 BIM 软件中核对。')
+            st.download_button('下载 IFC 模型',(folder/'model.ifc').read_bytes(),file_name=f'{selected}.ifc',mime='application/x-step',type='primary',width='stretch')
+            st.download_button('下载完整结果',zipped_folder(str(folder),(folder/'predictions.json').stat().st_mtime_ns),file_name=f'{selected}_结果.zip',mime='application/zip',width='stretch')
+            st.divider();st.subheader('显示构件')
+            counts=Counter(m['category'] for m in meshes)
+            visible=[category for category in LABELS if counts[category] and st.checkbox(f'{LABELS[category]}  ·  {counts[category]}',value=True,key=f'visibility_{run.name}_{selected}_{category}')]
+            st.caption('拖动旋转 · 工具栏缩放与复位')
+    with left:
+        view,plan,table=st.tabs(['三维模型','原始图纸','构件清单'])
+        with view:
+            if meshes:
+                fig=mesh_figure(meshes,visible)
+                for trace in fig.data:
+                    category=trace.name
+                    trace.name=LABELS.get(category,category)
+                    trace.color={'wall':'#6fa9a3','column':'#4385b7','beam':'#d99b55','slab':'#dbe3e9','door':'#219b83','window':'#77bdd6'}.get(category,trace.color)
+                    if category=='wall':trace.opacity=.65
+                fig.update_layout(height=460,showlegend=False,margin=dict(l=0,r=0,t=0,b=0),scene_camera=dict(eye=dict(x=1.7,y=-1.9,z=1.5)))
+                st.plotly_chart(fig,width='stretch',key=f'viewer_{run.name}_{selected}',config={'displaylogo':False,'scrollZoom':False})
+                if not visible:st.caption('所有类别已隐藏。勾选右侧类别重新显示模型。')
+            else:st.info('当前没有可显示的完整几何，请展开“待补充信息”查看原因。')
+        with plan:
+            st.image(str(folder/'plan.png'),caption='由实际解析图元生成的预览',width='stretch')
+        with table:
+            st.dataframe(pd.DataFrame([{'编号':p['label'],'类别':LABELS.get(p['category'],'待确认'),'状态':'已生成' if p.get('ifc_guid') else '待补充','长度 (mm)':p.get('length_mm'),'宽度 (mm)':p.get('width_mm'),'高度 (mm)':p.get('height_mm')} for p in predictions]),hide_index=True,width='stretch')
+            st.download_button('下载构件清单 CSV',(folder/'predictions.csv').read_bytes(),file_name=f'{selected}_构件.csv',mime='text/csv')
+    result_details(folder,predictions,case,manifest)
+    if case['dataset_kind'].startswith('synthetic'):st.caption('合成示例仅用于演示；真实图纸请核对建模结果。')

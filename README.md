@@ -10,7 +10,7 @@ v0.4 可运行的单机 Python 原型，按课程选题一推进。当前主线�
 .venv/bin/python -m streamlit run app/main.py
 ```
 
-打开 http://127.0.0.1:8501 ，左侧选择三份合成测试样例，点击「开始处理」。也可以双击 macOS 的 `scripts/start.command`。页面提供图纸上传、处理、案例切换、实际 IFC 网格查看、尺寸依据、校验报告、IFC/CSV/结果包下载和参考评测。
+打开 http://127.0.0.1:8501 ，首页上传自己的图纸并点击「开始建模」；还没有图纸时，点击「体验示例」即可真实运行一份合成案例并进入结果页。也可以双击 macOS 的 `scripts/start.command`。界面按「上传图纸 → 识别与建模 → 查看与导出」组织，结果页提供实际 IFC 网格、类别显隐、待补充项和下载。历史记录、使用帮助分别独立，算法基线及独立参考评测移至「开发与评测」。
 
 换机器时安装 Python **3.12**，创建环境并安装（Windows 将 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`）：
 
@@ -149,3 +149,6 @@ outputs/<run_id>/
 ```
 
 在「大模型处理过程」可展开实际工具名、参数、结果与模型主动请求的局部图。`source_tool_log.json` 保存成功的只读操作，`understanding_log.json` 同时保存工具失败和每轮 API 用量。此功能使用 [DeepSeek 官方 Tool Calls](https://api-docs.deepseek.com/guides/tool_calls/)；模型选择注册工具，Python 执行后返回原图证据，不能运行任意模型代码。详见 `docs/v0.4-status.md`。
+
+
+界面改版与浏览器验收记录见 [工作台验收](docs/design/workspace-qa.md)。界面使用原 Streamlit 与 IFC 管线，示例真实运行，不默认展示历史批次，也不使用设计图冒充模型。

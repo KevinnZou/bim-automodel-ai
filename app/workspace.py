@@ -1,0 +1,110 @@
+from pathlib import Path
+import os,tempfile
+import pandas as pd
+import streamlit as st
+from dotenv import load_dotenv
+from bim_automodel.pipeline import ROOT,run_batch
+from app.ui import navigate,steps,stored_runs,case_title,sample_zip,read_json
+
+
+def uploaded_paths(uploads,prefix='cad_upload_'):
+    root=Path(tempfile.mkdtemp(prefix=prefix));paths=[]
+    for i,u in enumerate(uploads):
+        folder=root/f'upload_{i+1:02d}';folder.mkdir()
+        p=folder/Path(u.name).name;p.write_bytes(u.getvalue());paths.append(p)
+    return paths
+
+
+def process(paths,mode='expanded_rules',allow_cloud=False,unit_override=None):
+    with st.status('正在识别与建模，请稍候…',expanded=True) as status:
+        st.write('读取原图和尺寸依据，生成 IFC，并检查模型。')
+        if allow_cloud:st.caption('本次会调用 DeepSeek；复杂图纸可能需要更长时间。')
+        try:
+            run=run_batch(paths,mode=mode,allow_cloud=allow_cloud,unit_override=unit_override)
+            status.update(label='处理完成',state='complete',expanded=False)
+        except Exception as exc:
+            status.update(label='处理未完成',state='error')
+            st.error(f'图纸处理失败：{type(exc).__name__}: {exc}')
+            return
+    navigate('result',run);st.rerun()
+
+
+def new_model():
+    st.title('从一张图纸，开始建模')
+    st.markdown('<p class="lead">上传图纸，自动识别构件并生成可查看、可下载的 IFC 模型。</p>',unsafe_allow_html=True)
+    steps(1)
+    left,right=st.columns([1.75,1.05],gap='large')
+    with left:
+        st.subheader('上传图纸')
+        uploads=st.file_uploader('选择图纸文件',type=['dxf','dwg','pdf','zip'],accept_multiple_files=True,label_visibility='collapsed',key='new_uploads')
+        st.caption('单份文件最大 200MB。PDF 和多图案例需按右侧说明准备。')
+        with st.container(key='sample-action'):
+            a,b=st.columns([1,2.4],vertical_alignment='center')
+            if a.button('体验示例',width='stretch'):
+                process([ROOT/'data/course_dev/course_01_lines/case.yaml'])
+            b.caption('还没有图纸？用合成示例体验完整流程，无需调用大模型。')
+    with right:
+        with st.container(key='upload-guide'):
+            st.subheader('开始前，了解这三件事')
+            formats=[('DXF 可以直接上传','推荐格式。保留原图单位、构件编号与尺寸信息。'),
+                ('DWG 需要本机转换器','需安装 ODA 转换器；也可先在 CAD 中另存为 DXF。'),
+                ('PDF 与多图 ZIP 查看格式说明','仅支持矢量 PDF；需用 case.yaml 提供比例标定，并与图纸一起压成 ZIP。扫描图暂不支持。')]
+            st.html(''.join(f'<div class="format-row"><span class="num">{i}</span><div><strong>{title}</strong><p>{copy}</p></div></div>' for i,(title,copy) in enumerate(formats,1)))
+            st.divider();st.subheader('建模方式')
+            engine=st.radio('建模方式',['智能辅助','本地快速建模'],label_visibility='collapsed',key='new_engine')
+            cloud=False
+            if engine=='智能辅助':
+                st.caption('DeepSeek 辅助理解图纸，本地程序计算尺寸。')
+                load_dotenv(ROOT/'.env',override=False)
+                configured=bool(os.getenv('LLM_API_KEY') and os.getenv('LLM_MODEL'))
+                st.caption('已读取本机 DeepSeek 配置。' if configured else '尚未配置模型，可先使用本地快速建模。')
+                cloud=st.checkbox('允许将本次图纸发送给 DeepSeek',value=False,key='new_cloud')
+            else:
+                configured=True
+                st.caption('直接使用本地识别算法，不发送图纸。适合规范图纸和示例。')
+            with st.expander('更多设置'):
+                unit=st.selectbox('图纸单位',['读取图纸声明','mm','cm','m'],key='new_units')
+                st.caption('仅在核实原图单位后覆盖。缺失尺寸会列为待补充，不会自动编造。')
+    enabled=bool(uploads) and (engine!='智能辅助' or (cloud and configured))
+    with st.container(key='start-action'):
+        a,b=st.columns([1,2.6],vertical_alignment='center')
+        start=a.button('开始建模',type='primary',width='stretch',disabled=not enabled)
+        b.caption('请先上传一份图纸，或选择示例体验。' if not uploads else
+            ('智能辅助需要勾选本次图纸发送许可。' if engine=='智能辅助' and not cloud else f'已选择 {len(uploads)} 份文件，准备开始。'))
+        if start:process(uploaded_paths(uploads),mode='fusion' if engine=='智能辅助' else 'expanded_rules',allow_cloud=cloud,unit_override=None if unit=='读取图纸声明' else unit)
+
+
+def history():
+    st.title('你的建模记录');st.caption('打开已处理的图纸，继续查看模型、核对信息或下载结果。')
+    runs=stored_runs()
+    if not runs:
+        st.info('还没有建模记录。先上传图纸，或体验一份示例。')
+        st.button('新建模型',type='primary',on_click=navigate,args=('new',));return
+    query=st.text_input('搜索图纸或记录',placeholder='输入文件名或日期')
+    filtered=[(p,m) for p,m in runs if query.casefold() in (p.name+' '+ ' '.join(case_title(c) for c in m['cases'])).casefold()]
+    if not filtered:st.info('没有匹配的记录。');return
+    labels={str(p):f'{m.get("created_at",p.name)[:19].replace("T"," ")} · {case_title(m["cases"][0])} · {sum(c["ifc_count"] for c in m["cases"])} 个构件' for p,m in filtered}
+    chosen=st.selectbox('选择建模记录',list(labels),format_func=labels.get)
+    if st.button('打开结果',type='primary'):navigate('result',chosen);st.rerun()
+    st.subheader('最近记录')
+    st.dataframe(pd.DataFrame([{'时间':m.get('created_at','')[:19].replace('T',' '),'图纸':case_title(m['cases'][0]),'文件数':len(m['cases']),
+        '状态':'未完成' if any(c['status']=='failed' for c in m['cases']) else ('待补充' if any(c['unresolved_count'] for c in m['cases']) else '已生成'),'已生成构件':sum(c['ifc_count'] for c in m['cases']),'待补充':sum(c['unresolved_count'] for c in m['cases']),
+        '建模方式':'智能辅助' if m['mode']=='fusion' else '本地建模'} for _,m in filtered[:20]]),hide_index=True,width='stretch')
+
+
+def help_page():
+    st.title('用三步完成建模');st.caption('建议先体验示例，熟悉结果页后再上传自己的图纸。')
+    steps(3)
+    st.subheader('1. 上传图纸')
+    st.write('推荐上传单位明确的 DXF。平面图和尺寸表分开时，把它们和 case.yaml 清单放进同一个 ZIP。DWG 需要本机 ODA 转换器；也可以先另存为 DXF。')
+    st.subheader('2. 选择建模方式')
+    st.write('智能辅助会让 DeepSeek 查看图纸预览、文字和候选图元，并调用局部检查工具；首次运行需要勾选发送许可。本地快速建模不调用模型。示例体验采用本地方式。')
+    st.subheader('3. 查看并下载')
+    st.write('拖动三维模型旋转，勾选右侧类别控制显示。下载 IFC 后可在 BIM 软件中打开。遇到待补充项，展开列表查看原因和原始尺寸依据。')
+    st.download_button('下载可运行的示例 ZIP',sample_zip(),file_name='基础建筑示例.zip',mime='application/zip')
+    with st.expander('多图与 PDF 格式说明'):
+        st.markdown((ROOT/'docs/input-format.md').read_text())
+    with st.expander('当前支持范围'):
+        st.write('当前为单层矩形构件原型，包含墙、柱、梁、楼板、门、窗。支持闭合轮廓及基础端点对齐双线墙；源尺寸表需要满足格式要求。复杂墙网、异形构件、扫描 PDF、任意多层自动翻模暂不支持。')
+        st.write('IFC 检查通过代表文件和基本属性可用，仍需核对识别结果及原图尺寸。')
+    st.button('去新建模型',type='primary',on_click=navigate,args=('new',))

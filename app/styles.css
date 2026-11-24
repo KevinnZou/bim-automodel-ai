@@ -1,0 +1,60 @@
+:root{--ink:#182536;--muted:#697586;--teal:#00877e;--line:#dfe5ea;--surface:#f6f8fa}
+html,body,[data-testid="stApp"]{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+[data-testid="stAppHeader"],#MainMenu,footer{display:none}
+.brandbar{position:fixed;inset:0 0 auto;height:76px;z-index:999;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 32px}
+.brand{display:flex;align-items:center;gap:12px;white-space:nowrap}.brand svg{width:38px;height:38px;color:var(--teal)}.brand strong{font-size:28px;letter-spacing:1px}.brand span{font-size:21px;font-weight:500;color:var(--muted);border-left:1px solid #ccd5dc;padding-left:22px;margin-left:8px}
+.st-key-header-help{position:fixed;z-index:1001;top:16px;right:28px;width:104px!important}.st-key-header-help button{border:0!important;background:white!important;color:var(--teal)!important;font-weight:600}
+[data-testid="stSidebar"]{top:76px!important;width:240px!important;min-width:240px!important;height:calc(100% - 76px);background:var(--surface);border-right:1px solid var(--line)}
+[data-testid="stSidebarContent"]{padding:32px 12px!important}[data-testid="stSidebar"] button{justify-content:flex-start;min-height:52px;border:none;border-radius:6px;background:transparent;color:var(--ink);font-weight:600;padding-left:17px;font-size:16px}
+[data-testid="stSidebar"] button[kind="primary"]{background:#e2f2f0;color:#00776f;border-left:3px solid var(--teal)}
+.st-key-dev-nav{position:fixed;bottom:22px;left:12px;width:214px!important;border-top:1px solid var(--line);padding-top:18px}
+[data-testid="stMainBlockContainer"]{max-width:1300px;padding:110px 36px 40px}
+h1{font-size:36px!important;line-height:1.35!important;font-weight:700!important;letter-spacing:-.7px;padding:0 0 8px!important;color:var(--ink)}h2{font-size:25px!important;line-height:1.4!important}h3{font-size:21px!important;line-height:1.4!important;padding:0 0 12px!important}
+p,li{font-size:15px;line-height:1.6}button p{font-size:15px!important;font-weight:500}button{min-height:42px;border-radius:7px!important}button:focus-visible{outline:3px solid #80c9c3!important;outline-offset:2px}
+[data-testid="stCaptionContainer"] p{font-size:13px!important;color:var(--muted);line-height:1.6}.lead{font-size:17px;color:var(--muted);margin:0 0 8px}
+.workflow{display:flex;justify-content:space-between;position:relative;padding:20px 9% 27px;margin-bottom:22px;border-bottom:1px solid var(--line)}.workflow:before{content:"";position:absolute;top:38px;left:18%;right:18%;height:1px;background:#d2dce3}.step{display:flex;flex-direction:column;align-items:center;gap:9px;position:relative;min-width:98px;color:var(--muted)}.step span{display:grid;place-items:center;width:36px;height:36px;border:1px solid #ccd7de;border-radius:50%;background:white;font-size:18px}.step b{font-size:15px;font-weight:500}.step.done{color:var(--teal)}.step.done span{background:var(--teal);border-color:var(--teal);color:white}
+.st-key-upload-guide,.st-key-result-summary{border-left:1px solid var(--line);padding-left:26px}.format-row{display:flex;gap:13px;margin:0 0 22px}.format-row .num{flex-shrink:0;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#e9eef2;font-size:14px;font-weight:600}.format-row strong{display:block;font-size:16px;line-height:1.4;margin-bottom:4px}.format-row p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+[data-testid="stFileUploaderDropzone"]{min-height:280px;flex-direction:column;justify-content:center;gap:16px;border:1.5px dashed #cad6de;border-radius:8px;background:white;padding:28px;text-align:center}
+[data-testid="stFileUploaderDropzone"] svg{width:38px;height:38px;color:#596775}
+[data-testid="stFileUploaderDropzoneInstructions"]{display:flex;flex-direction:column;align-items:center;margin:0}
+[data-testid="stFileUploaderDropzoneInstructions"] span{font-size:0!important}[data-testid="stFileUploaderDropzoneInstructions"] span:after{content:"将图纸拖到这里";font-size:21px;font-weight:600;color:var(--ink)}
+[data-testid="stFileUploaderDropzoneInstructions"] small{font-size:0!important}[data-testid="stFileUploaderDropzoneInstructions"] small:after{content:"DXF、DWG、PDF 或多图 ZIP";font-size:14px;color:var(--muted)}
+[data-testid="stFileUploaderDropzone"] button{background:var(--teal);color:white;border:1px solid var(--teal);padding:8px 24px}
+[data-testid="stFileUploaderDropzone"] button p{font-size:0!important}[data-testid="stFileUploaderDropzone"] button p:after{content:"选择文件";font-size:15px}
+.st-key-sample-action{margin-top:10px}.st-key-sample-action [data-testid="stHorizontalBlock"]{align-items:center}.st-key-start-action{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
+[data-testid="stRadio"] label p,[data-testid="stCheckbox"] label p{font-size:14px!important}
+[data-testid="stMetricValue"]{font-size:30px;font-weight:650;color:var(--ink)}[data-testid="stMetricLabel"] p{color:var(--muted);font-size:13px!important}
+[data-testid="stExpander"]{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:white}
+[data-testid="stExpander"] summary{padding:13px 3px!important}[data-testid="stExpander"] summary p{font-size:15px!important;font-weight:500}
+[data-testid="stTabs"] [data-baseweb="tab-list"]{gap:26px;border-bottom:1px solid var(--line)}[data-testid="stTabs"] [data-baseweb="tab"]{font-size:16px;padding:9px 0;height:auto}[data-testid="stTabs"] [data-baseweb="tab"] p{font-weight:600}
+[data-testid="stPlotlyChart"]{border:1px solid #e3e9ee;border-radius:8px;overflow:hidden}
+.st-key-mobile-nav{display:none}.st-key-result-actions{margin:8px 0 20px}.st-key-page-back{margin-top:4px}
+@media(max-width:1100px){[data-testid="stMainBlockContainer"]{padding:104px 24px 30px}h1{font-size:30px!important}.st-key-upload-guide,.st-key-result-summary{padding-left:16px}}
+@media(max-width:900px){[data-testid="stSidebar"],[data-testid="stSidebarCollapsedControl"]{display:none!important}.st-key-mobile-nav{display:block;margin-bottom:18px}.brandbar{height:66px;padding:0 18px}.brand svg{width:28px;height:28px}.brand strong{font-size:23px}.brand span{font-size:15px;padding-left:12px;margin-left:0}.st-key-header-help{right:10px;top:12px;width:85px!important}[data-testid="stMainBlockContainer"]{padding:85px 22px 28px;max-width:100%}.workflow{padding:14px 2% 21px;margin-bottom:16px}.workflow:before{top:32px}.step{min-width:86px}.step b{font-size:13px}.st-key-upload-guide,.st-key-result-summary{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px;margin-top:16px}[data-testid="stHorizontalBlock"]:has(>[data-testid="stColumn"] .st-key-upload-guide),[data-testid="stHorizontalBlock"]:has(>[data-testid="stColumn"] .st-key-result-summary){flex-wrap:wrap}[data-testid="stHorizontalBlock"]:has(>[data-testid="stColumn"] .st-key-upload-guide)>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has(>[data-testid="stColumn"] .st-key-result-summary)>[data-testid="stColumn"]{width:100%;flex:1 1 100%;min-width:0}}
+@media(max-width:550px){h1{font-size:27px!important}.lead{font-size:15px}.brand span{display:none}[data-testid="stMainBlockContainer"]{padding:82px 16px 24px}[data-testid="stFileUploaderDropzone"]{min-height:230px;padding:18px}.workflow{margin-top:4px}.st-key-mobile-nav button p{font-size:13px!important}.format-row{margin-bottom:16px}[data-testid="stTabs"] [data-baseweb="tab-list"]{gap:22px}}
+/* Preserve native upload semantics while presenting the task-first drop area. */
+[data-testid="stHeader"]{display:none!important}
+[data-testid="stFileUploaderDropzone"]{align-items:center!important}
+[data-testid="stFileUploaderDropzone"]>span{order:3;width:auto;align-self:center}
+[data-testid="stFileUploaderDropzoneInstructions"]{order:2;width:100%;gap:6px}
+[data-testid="stFileUploaderDropzoneInstructions"]:before{content:"";width:40px;height:40px;margin-bottom:8px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23596775' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 31V6m-9 9 9-9 9 9M8 29v11h32V29'/%3E%3C/svg%3E")}
+[data-testid="stFileUploaderDropzoneInstructions"]:after{content:"DXF、DWG、PDF 或多图 ZIP";font-size:14px;color:var(--muted)}
+[data-testid="stFileUploaderDropzone"] button [data-testid="stIconMaterial"]{display:none}
+[data-testid="stElementContainer"]:has(style){display:none}
+[data-testid="stElementContainer"]:has(.brandbar){display:contents}
+/* Fixed chrome must not leave empty rows in Streamlit's content flow. */
+[data-testid="stElementContainer"]:has(.brandbar)>*,[data-testid="stMarkdownContainer"]:has(>.brandbar){display:contents}
+[data-testid="stLayoutWrapper"]:has(>.st-key-header-help){display:contents}
+[data-testid="stSidebarHeader"]{display:none!important}
+[data-testid="stSidebarUserContent"]{padding:0!important}
+[data-testid="stSidebarContent"]{padding:44px 12px!important;height:100%!important}
+.st-key-upload-guide [data-testid="stVerticalBlock"]{gap:10px}
+.st-key-upload-guide hr{margin:12px 0!important}
+.st-key-upload-guide .format-row{margin-bottom:16px}
+@media(min-width:901px){[data-testid="stLayoutWrapper"]:has(>.st-key-mobile-nav){display:none}}
+.st-key-result-summary [data-testid="stVerticalBlock"]{gap:10px}
+.st-key-result-summary hr{margin:12px 0!important}
+@media(max-width:900px){.st-key-mobile-nav [data-testid="stHorizontalBlock"]{flex-wrap:nowrap!important;gap:8px!important}.st-key-mobile-nav [data-testid="stColumn"]{min-width:0!important;flex:1 1 0!important;width:auto!important}.st-key-mobile-nav button{padding:6px!important}}
+.brandbar{z-index:1000001}.st-key-header-help{z-index:1000002}
+[data-testid="stSidebar"]{z-index:100!important}
+[data-testid="stMain"]{scroll-padding-top:90px}
