@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import requests
 from dotenv import load_dotenv
-from jsonschema import validate
+from jsonschema import validate,ValidationError
 from .common import CATEGORIES, dump_json
 from .recognition import update_status
 
@@ -46,7 +46,7 @@ def request_json(prompt,context,image_path,settings,accept,stage):
         body.update(thinking={'type':'disabled'},max_tokens=8192 if stage=='drawing_understanding' else 6144)
     calls=[]
     for attempt in range(1,min(max(int(settings.get('max_attempts',2)),1),3)+1):
-        t0=time.perf_counter();call=dict(stage=stage,attempt=attempt)
+        t0=time.perf_counter();call=dict(stage=stage,attempt=attempt);payload=None
         try:
             response=requests.post(endpoint,headers={'Authorization':f'Bearer {key}'},json=body,
                 timeout=(10,int(settings.get('timeout_seconds',45))))
@@ -64,6 +64,12 @@ def request_json(prompt,context,image_path,settings,accept,stage):
             call.update(status='success',response=payload)
         except Exception as exc:
             call.update(status='failed',error_type=type(exc).__name__)
+            if isinstance(exc,(ValueError,ValidationError)) and not isinstance(exc,requests.RequestException):
+                feedback=str(exc).replace(key or '\0','[redacted]')[:500]
+                call['validation_error']=feedback
+                if payload is not None:
+                    call['rejected_response']=json.loads(json.dumps(payload,ensure_ascii=False).replace(key or '\0','[redacted]'))
+                body['messages'].append({'role':'user','content':'The previous JSON failed local validation: '+feedback+'. Correct the source associations/IDs or JSON shape. Return the complete required JSON object. Do not invent missing entities or numeric geometry.'})
             if isinstance(exc,SourceCategoryConflict):
                 call['failure_hint']='Proposed class contradicts the explicitly associated source schedule; existing predictions retained.'
                 body['messages'].append({'role':'user','content':'Previous output contradicted an explicitly associated source schedule category. Use source_schedule_category and its source evidence in each candidate. Re-evaluate all candidates and return complete JSON, without changing geometry.'})

@@ -52,3 +52,23 @@ def test_auth_failure_has_hint_and_does_not_retry(monkeypatch,tmp_path):
     assert log['status']=='failed_or_partial'
     assert 'Authentication' in log['calls'][0]['failure_hint']
     assert 'test-only-key' not in (tmp_path/'log.json').read_text()
+
+
+def test_invalid_source_association_gets_specific_feedback(monkeypatch,tmp_path):
+    from bim_automodel.llm import request_json
+    monkeypatch.setenv('LLM_API_KEY','test-only-key');monkeypatch.setenv('LLM_MODEL','test-model')
+    calls=[]
+    class Response:
+        status_code=200;headers={}
+        def raise_for_status(self):pass
+        def json(self):return {'choices':[{'message':{'content':'{"candidate":"bad-id"}'}}]}
+    def post(endpoint,**kw):
+        if calls:assert any('Unknown candidate identifier' in m['content'] for m in kw['json']['messages'] if isinstance(m['content'],str))
+        calls.append(1);return Response()
+    monkeypatch.setattr('bim_automodel.llm.requests.post',post)
+    def accept(payload):raise ValueError('Unknown candidate identifier test-only-key')
+    image=tmp_path/'image.png';image.write_bytes(b'preview')
+    log=request_json('Return JSON',{},image,{'max_attempts':2},accept,'drawing_understanding')
+    assert len(calls)==2 and len(log)==2
+    assert log[0]['rejected_response']=={'candidate':'bad-id'}
+    assert 'test-only-key' not in json.dumps(log)
