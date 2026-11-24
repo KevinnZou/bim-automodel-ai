@@ -53,7 +53,9 @@ def validate_plan(payload,pool,drawing):
         if label_id is not None:
             if label_id not in entities or label_id not in row['evidence_entity_ids']:raise ValueError('Label must cite an existing text entity')
             e=entities[label_id];candidate=lookup[uid]
-            if not re.fullmatch(r'[A-Za-z][\w-]{0,30}',e.get('text','').strip()):raise ValueError('Not a source component label')
+            if not e.get('text'):raise ValueError('Association must reference source text')
+            if row['decision']=='include' and not re.fullmatch(r'[A-Za-z][\w-]{0,30}',e.get('text','').strip()):
+                raise ValueError('Not a source component label for candidate '+uid)
             if e.get('source_file',drawing['source_file'])!=candidate['source_file']:raise ValueError('Label cannot bind across sheets')
             if not e.get('points_mm'):raise ValueError('Label has no source position')
             reach=max(2000,1.5*max(candidate['length_mm'],candidate['width_mm']))

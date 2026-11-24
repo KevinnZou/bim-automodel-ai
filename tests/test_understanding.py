@@ -119,3 +119,16 @@ def test_semantic_review_cannot_undo_explicit_source_category(tmp_path):
     next(p for p in payload['candidates'] if p['candidate_uid']==next(c['candidate_uid'] for c in predicted if c['label']=='B1'))['category']='column'
     with pytest.raises(SourceCategoryConflict):apply_semantics(predicted,payload,{e['entity_id'] for e in drawing['entities']})
     assert predicted==original
+
+
+def test_ignored_furniture_can_cite_descriptive_text_without_becoming_component_label(tmp_path):
+    drawing=import_case(ROOT/'data/ai_dev/ai_02_label_furniture/case.yaml',tmp_path/'input')
+    pool=candidate_pool(drawing);plan=known_test_plan(drawing,pool)
+    note=next(e for e in drawing['entities'] if e.get('text')=='FURNITURE / DESK')
+    ignored=next(r for r in plan['candidates'] if r['decision']=='ignore')
+    ignored['label_entity_id']=note['entity_id'];ignored['evidence_entity_ids'].append(note['entity_id'])
+    validate_plan(plan,pool,drawing)
+    drawing['understanding_plan']=plan
+    predicted=recognize(drawing,'test',mode='fusion')
+    assert len(predicted)==13 and all(p['label']!='FURNITURE / DESK' for p in predicted)
+    assert len(drawing['excluded_candidates'])==1
