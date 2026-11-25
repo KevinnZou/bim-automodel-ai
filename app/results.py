@@ -35,12 +35,22 @@ def interior_view(folder,predictions,meshes,layout,visible):
         st.caption('浅绿为交通空间，浅灰为房间，米色为设备空间；绿色菱形是门。可缩放查看，悬停核对名称与通行关系。')
     with cut:
         height=st.slider('剖切高度（mm）',min_value=800,max_value=3000,value=1400,step=100,key=f'interior_cut_{folder}')
-        fig=mesh_figure(clip_storey_meshes(meshes,predictions,sid,height),visible)
+        clipped=clip_storey_meshes(meshes,predictions,sid,height)
+        fig=mesh_figure(clipped,visible)
         for trace in fig.data:
             category=trace.name;trace.name=LABELS.get(category,category)
             if category in ('door','window'):trace.opacity=.35
-        fig.update_layout(height=460,showlegend=False,scene_camera=dict(eye=dict(x=.8,y=-1.1,z=1.6)))
-        st.plotly_chart(fig,width='stretch',key=f'interior_cut_view_{folder}_{sid}',config={'displaylogo':False})
+        vertices=[v for mesh in clipped for v in mesh['vertices_m']]
+        spans=[max(v[i] for v in vertices)-min(v[i] for v in vertices) for i in range(3)] if vertices else [1,1,1]
+        extent=max(max(spans),.001)
+        # Plotly's aspectmode=data scales a very flat floor around its geometric
+        # mean, putting the default camera inside long buildings. Keep true
+        # proportions while normalizing the largest extent for a fitted view.
+        fig.update_layout(height=460,showlegend=False,uirevision=f'interior-cut-{sid}',
+            scene=dict(aspectmode='manual',aspectratio=dict(zip(('x','y','z'),[max(2.7*v/extent,.001) for v in spans])),
+                xaxis=dict(visible=False),yaxis=dict(visible=False),zaxis=dict(visible=False)),
+            scene_camera=dict(eye=dict(x=.9,y=-1.2,z=1.4),projection=dict(type='orthographic')))
+        st.plotly_chart(fig,width='stretch',key=f'interior_cut_view_{folder}_{sid}',config={'displaylogo':False,'scrollZoom':False})
         st.caption('仅改变查看高度，下载的 IFC 保留构件原有完整高度。房间体量也写入 IFC，默认隐藏以便查看墙和门。')
     if selected!='all':
         space=next(s for s in spaces if s['space_id']==selected)
