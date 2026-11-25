@@ -69,13 +69,14 @@ def interior_view(folder,predictions,meshes,layout,visible,furniture=None):
 
 def furniture_view(folder,furniture):
     from bim_automodel.furniture import NAMES
+    from app.model_workbench import type_basis
     items=furniture['items'];summary=furniture['summary']
     st.write(f'识别到 {summary["count"]} 个家具符号，其中 {summary["unclassified_count"]} 个类型待确认。')
     st.caption('平面位置和包络尺寸取自源图；桌面、椅座、支腿、靠背和高度使用简化模板，并非恢复了原家具的精细三维造型。')
     sid=st.selectbox('家具所在楼层',['全部楼层',*dict.fromkeys(i['storey_id'] for i in items)],key=f'furniture_floor_{folder}')
     filtered=[i for i in items if sid=='全部楼层' or i['storey_id']==sid]
     st.dataframe(pd.DataFrame([{'家具':i['label'],'类型':NAMES[i['furniture_kind']],'楼层':i['storey_id'],'空间':i.get('space_name') or '未关联',
-        '类型依据':'原图名称' if i['type_basis']=='source_name' else ('智能推断，需核对' if i['type_basis'].startswith('llm') else '待确认'),
+        '类型依据':type_basis(i),
         '原图符号':i['source_name'],'平面长 (mm)':round(i['length_mm'],1),'平面宽 (mm)':round(i['width_mm'],1),
         '演示高度 (mm)':i['height_mm']} for i in filtered]),hide_index=True,width='stretch')
     st.download_button('下载家具清单 CSV',(folder/'furniture.csv').read_bytes(),file_name=f'{folder.name}_家具.csv',mime='text/csv')
@@ -83,6 +84,9 @@ def furniture_view(folder,furniture):
         st.image(str(folder/'furniture-symbols.png'),caption='从源图提取的家具符号分组；图中几何不由模型生成。')
         log=read_json(folder/'furniture_log.json')
         st.caption('家具类型智能复核已完成。' if log['status']=='success' else '本次保留本地识别结果；类型不明确的符号保持待确认。')
+        if furniture.get('symbol_library'):
+            library=furniture['symbol_library'];st.caption(f'符号库 {library["version"]} · 本地推断 {len(library["decisions"])} 个对象，类型仍需核对。')
+            st.json({'library_version':library['version'],'inferred_counts':library['inferred_counts'],'policy':library['policy']},expanded=False)
         st.caption('不支持的样条、椭圆和未恢复的自定义图块仍需核对源 CAD。未确认类型的家具以通用占位体保留。')
         st.json({'summary':summary,'unsupported':furniture['unsupported'],'rejected':furniture['rejected']},expanded=False)
 
@@ -254,13 +258,13 @@ def results():
             if has_furniture:st.caption(f'另含 {len(furniture["items"])} 个简化家具对象，已写入 IFC；{furniture["summary"]["unclassified_count"]} 个类型待确认，高度与造型为演示模板。')
             st.caption('可旋转查看模型，并下载到 BIM 软件中核对。' if case['ifc_count'] or has_furniture else '已完成图元解析和候选识别，当前没有满足完整尺寸要求的构件。')
             st.download_button('下载 IFC 模型',(folder/'model.ifc').read_bytes(),file_name=f'{selected}.ifc',mime='application/x-step',type='primary',width='stretch',disabled=not (case['ifc_count'] or has_furniture))
-            st.download_button('下载完整结果',zipped_folder(str(folder),(folder/'predictions.json').stat().st_mtime_ns),file_name=f'{selected}_结果.zip',mime='application/zip',width='stretch')
+            st.download_button('下载完整结果',zipped_folder(str(folder),max(p.stat().st_mtime_ns for p in folder.rglob('*') if p.is_file())),file_name=f'{selected}_结果.zip',mime='application/zip',width='stretch')
             st.divider();st.subheader('显示构件')
             counts=Counter(m['category'] for m in meshes)
             visible=[category for category in LABELS if counts[category] and st.checkbox(f'{LABELS[category]}  ·  {counts[category]}',value=True,key=f'visibility_{run.name}_{selected}_{category}')]
             st.caption('拖动旋转 · 工具栏缩放与复位')
     with left:
-        labels=(['内部布局','整栋三维','原始图纸','构件清单'] if has_interior else ['三维模型','原始图纸','构件清单'])+(['家具清单'] if has_furniture else [])
+        labels=(['内部布局','整栋三维','原始图纸','构件清单'] if has_interior else ['三维模型','原始图纸','构件清单'])+['查模与定位']+(['家具清单'] if has_furniture else [])
         tabs=st.tabs(labels)
         if has_interior:
             inside,view,plan,table=tabs[:4]
@@ -268,6 +272,9 @@ def results():
         else:view,plan,table=tabs[:3]
         if has_furniture:
             with tabs[-1]:furniture_view(folder,furniture)
+        with tabs[labels.index('查模与定位')]:
+            from app.model_workbench import workbench
+            workbench(folder,predictions,meshes,layout,furniture,manifest.get('allow_cloud',False))
         with view:
             if meshes:
                 fig=mesh_figure(meshes,visible)

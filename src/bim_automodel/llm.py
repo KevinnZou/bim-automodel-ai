@@ -37,11 +37,13 @@ def request_json(prompt,context,image_path,settings,accept,stage,source_tools=No
     """
     key,model=os.getenv('LLM_API_KEY'),os.getenv('LLM_MODEL')
     endpoint=os.getenv('LLM_BASE_URL','https://api.openai.com/v1').rstrip('/')+'/chat/completions'
-    encoded=base64.b64encode(Path(image_path).read_bytes()).decode()
+    content=[{'type':'text','text':json.dumps(context,ensure_ascii=False)}]
+    if image_path is not None:
+        encoded=base64.b64encode(Path(image_path).read_bytes()).decode()
+        content.append({'type':'image_url','image_url':{'url':f'data:image/png;base64,{encoded}'}})
     body=dict(model=model,response_format={'type':'json_object'},messages=[
         {'role':'system','content':prompt},
-        {'role':'user','content':[{'type':'text','text':json.dumps(context,ensure_ascii=False)},
-            {'type':'image_url','image_url':{'url':f'data:image/png;base64,{encoded}'}}]}])
+        {'role':'user','content':content}])
     if urlsplit(endpoint).hostname=='api.deepseek.com':
         body.update(thinking={'type':'disabled'},max_tokens=8192 if stage=='drawing_understanding' else 6144)
     calls=[];failures=0;tool_rounds=0;tool_count=0

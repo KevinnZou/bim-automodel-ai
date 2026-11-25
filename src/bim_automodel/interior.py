@@ -180,23 +180,32 @@ def detect_interiors(components, drawing, metadata=None):
     return result
 
 
-def clip_storey_meshes(meshes, components, sid, cut_height_mm=1400.):
+def clip_storey_meshes(meshes, components, sid, cut_height_mm=1400.,bounds_mm=None):
     """Display-only triangle clipping; original meshes and IFC remain untouched."""
     selected={c['component_id']:c for c in components if c['storey_id']==sid}
     base=next((c.get('storey_elevation_mm',0.) for c in selected.values()),0.)/1000
     plane=base+cut_height_mm/1000
+    planes=[(2,plane,1)]
+    if bounds_mm is not None:
+        xmin,ymin,xmax,ymax=bounds_mm
+        planes.extend([(0,xmin/1000,-1),(0,xmax/1000,1),(1,ymin/1000,-1),(1,ymax/1000,1)])
     output=[]
     for mesh in meshes:
         if mesh['component_id'] not in selected:continue
+        if bounds_mm is not None and mesh.get('bounds_m'):
+            low,high=mesh['bounds_m']
+            if high[0]<xmin/1000 or low[0]>xmax/1000 or high[1]<ymin/1000 or low[1]>ymax/1000:continue
         vertices=[];faces=[]
         for face in mesh['faces']:
             triangle=[mesh['vertices_m'][i] for i in face]
-            clipped=[]
-            for a,b in zip(triangle,triangle[1:]+triangle[:1]):
-                inside_a=a[2]<=plane;inside_b=b[2]<=plane
-                if inside_a:clipped.append(list(a))
-                if inside_a!=inside_b:
-                    ratio=(plane-a[2])/(b[2]-a[2]);clipped.append([a[0]+ratio*(b[0]-a[0]),a[1]+ratio*(b[1]-a[1]),plane])
+            clipped=triangle
+            for axis,limit,direction in planes:
+                polygon=clipped;clipped=[]
+                for a,b in zip(polygon,polygon[1:]+polygon[:1]):
+                    inside_a=direction*(a[axis]-limit)<=0;inside_b=direction*(b[axis]-limit)<=0
+                    if inside_a:clipped.append(list(a))
+                    if inside_a!=inside_b:
+                        ratio=(limit-a[axis])/(b[axis]-a[axis]);point=[a[j]+ratio*(b[j]-a[j]) for j in range(3)];point[axis]=limit;clipped.append(point)
             if len(clipped)<3:continue
             start=len(vertices);vertices.extend(clipped)
             faces.extend([[start,start+i,start+i+1] for i in range(1,len(clipped)-1)])

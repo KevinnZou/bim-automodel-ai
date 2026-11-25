@@ -119,6 +119,9 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
             interior=detect_interiors(components,drawing,drawing.get('architectural_demo'))
             from .furniture import detect_furniture,review_furniture
             furniture=detect_furniture(drawing,components,interior,drawing.get('architectural_demo'))
+            from .symbol_library import LIBRARY
+            shutil.copy2(LIBRARY,out/'furniture-symbol-library.json')
+            dump_json(out/'symbol_library_log.json',furniture['symbol_library'])
             furniture_log=review_furniture(furniture,out,allow_cloud=allow_cloud and mode=='fusion',settings=config.get('llm'))
             llm['calls'].extend(furniture_log['calls']);llm['stages']['furniture_semantics']=furniture_log['status']
             dump_json(out/'llm_log.json',llm)
@@ -127,7 +130,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
             dump_json(out/'furniture.json',furniture)
             write_csv(out/'furniture.csv',furniture['items'],fields=['component_id','storey_id','label','furniture_kind','type_basis',
                 'source_name','source_entity_ids','source_entity_paths','space_id','space_name','length_mm','width_mm','height_mm',
-                'footprint_basis','height_verified','semantic_confidence','modeling_assumptions','warnings','ifc_guid'])
+                'footprint_basis','height_verified','semantic_confidence','library_evidence','modeling_assumptions','warnings','ifc_guid'])
             dump_json(out/'interior.json',interior)
             write_csv(out/'spaces.csv',interior['spaces'],fields=['space_id','storey_id','name','name_basis','kind','area_m2',
                 'source_names','source_labels','boundary_component_ids','door_ids','height_mm','height_basis','height_verified','warnings','ifc_guid'])
