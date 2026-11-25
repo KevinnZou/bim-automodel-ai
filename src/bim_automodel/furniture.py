@@ -25,7 +25,7 @@ POSITIVE=re.compile(r'家具|FURN|座椅|CHAIR|SEAT|DESK|TABLE|CABINET|SOFA|桌|
 NEGATIVE=re.compile(r'TTLB|图框|标注|DIM|ANNO|洁具|BASIN|LVTRY|STAIR|楼梯|图例|LEGEND',re.I)
 TERMS={'chair':r'椅|CHAIR|SEAT','table':r'桌|DESK|TABLE','cabinet':r'柜|CABINET|SHELF','sofa':r'沙发|SOFA'}
 POLICY=dict(version='furniture-v1',min_short_mm=200.,max_long_mm=6500.,max_area_m2=20.,
-            line_snap_mm=.5,max_candidates=1000,source_overlap_rejection=.2,
+            line_snap_mm=.5,max_candidates=1000,source_overlap_rejection=.2,inferred_type_min_confidence=.7,
             heights_mm=HEIGHTS,geometry='source footprint; simplified 3D template, all vertical dimensions unverified')
 
 
@@ -230,7 +230,8 @@ def review_furniture(result,out,allow_cloud=False,settings=None):
                 and math.dist((cx,cy),centers[c['component_id']])<=radius]
             group['nearby_arrangement_examples'].append(dict(radius_mm=round(radius),nearby_group_counts=dict(Counter(group_by_item[c['component_id']] for c in neighbors))))
     log=dict(stage='furniture_semantics',status='not_run',model=os.getenv('LLM_MODEL'),calls=[],geometry_from_llm=False,
-             prompt_version='furniture-v1',prompt_sha256=hashlib.sha256(PROMPT.encode()).hexdigest(),group_count=len(groups))
+             prompt_version='furniture-v1',prompt_sha256=hashlib.sha256(PROMPT.encode()).hexdigest(),group_count=len(groups),
+             inferred_type_min_confidence=POLICY['inferred_type_min_confidence'],confidence_is_calibrated=False)
     (out/'furniture-prompt.txt').write_text(PROMPT,encoding='utf-8')
     render_groups(result,bindings,out/'furniture-symbols.png')
     dump_json(out/'furniture-context.json',dict(groups=groups))
@@ -257,7 +258,7 @@ def review_furniture(result,out,allow_cloud=False,settings=None):
             for row in calls[-1]['response']['groups']:
                 for c in bindings[row['group_id']]:
                     c['semantic_review']=row;c['semantic_confidence']=row['confidence']
-                    if c['furniture_kind']=='unknown' and row['kind']!='unknown' and row['confidence']>=.8:
+                    if c['furniture_kind']=='unknown' and row['kind']!='unknown' and row['confidence']>=POLICY['inferred_type_min_confidence']:
                         c.update(furniture_kind=row['kind'],type_basis='llm_source_symbol_inference_not_calibrated')
                         c['warnings']=[w for w in c['warnings'] if w!='FURNITURE_TYPE_UNCERTAIN']+['FURNITURE_TYPE_INFERRED_REQUIRES_REVIEW']
         else:log['status']='failed_or_partial'

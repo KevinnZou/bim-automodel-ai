@@ -99,20 +99,25 @@ def test_semantic_review_cannot_change_source_geometry_or_contradict_named_types
     assert f==before
 
 
-def test_inferred_type_changes_only_template_height_not_source_footprint(batch,tmp_path,monkeypatch):
+@pytest.mark.parametrize('confidence,adopt',[(.7,True),(.69,False)])
+def test_inferred_type_changes_only_template_height_not_source_footprint(batch,tmp_path,monkeypatch,confidence,adopt):
     from bim_automodel import llm
     _,_,f=artifacts(batch);before={i['component_id']:deepcopy(i) for i in f['items']}
     monkeypatch.setenv('LLM_API_KEY','test-value');monkeypatch.setenv('LLM_MODEL','test-model')
     def request(prompt,context,image_path,settings,accept,stage):
         payload={'groups':[dict(group_id=g['group_id'],kind=g['source_type'] if g['source_type']!='unknown' else 'cabinet',
-            confidence=.9,evidence_entity_ids=g['evidence_entity_ids'][:1],reason='source-supported test inference') for g in context['groups']]};accept(payload)
+            confidence=confidence,evidence_entity_ids=g['evidence_entity_ids'][:1],reason='source-supported test inference') for g in context['groups']]};accept(payload)
         return [dict(status='success',response=payload)]
     monkeypatch.setattr(llm,'request_json',request);review_furniture(f,tmp_path,True)
     for i in f['items']:
         old=before[i['component_id']]
         assert (i['footprint_mm'],i['x_mm'],i['y_mm'],i['length_mm'],i['width_mm'])==(old['footprint_mm'],old['x_mm'],old['y_mm'],old['length_mm'],old['width_mm'])
         assert i['height_verified'] is False
-    assert f['summary']['types']['cabinet']==4 and f['summary']['unclassified_count']==0
+    assert f['summary']['types']['cabinet']==(4 if adopt else 3)
+    assert f['summary']['unclassified_count']==(0 if adopt else 1)
+    inferred=[i for i in f['items'] if i['type_basis'].startswith('llm')]
+    assert len(inferred)==int(adopt)
+    assert all('FURNITURE_TYPE_INFERRED_REQUIRES_REVIEW' in i['warnings'] for i in inferred)
 
 
 def test_ui_and_floor_cutaway_include_furniture_and_can_hide_it(batch):
