@@ -74,6 +74,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
             input_dir = out / 'input'
             input_dir.mkdir()
             drawing = import_case(source, input_dir, unit_override or config.get('unit_override'))
+            summary['unit_assumptions']=drawing.get('unit_assumptions',[])
             dump_json(out / 'entities.json', drawing)
             write_csv(out / 'entities.csv', drawing['entities'])
             write_csv(out / 'layers.csv', [dict(layer=k, entity_count=v) for k, v in Counter(r['layer'] for r in drawing['entities']).items()])
@@ -91,7 +92,8 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
             dump_json(out/'llm_log.json',llm)
             topology = bind_topology(components)
             dump_json(out / 'topology.json', topology)
-            count = export_ifc(components, out / 'model.ifc', case_id, topology=topology)
+            count = export_ifc(components, out / 'model.ifc', case_id, topology=topology,
+                unit_assumptions=drawing.get('unit_assumptions'))
             validation = validate_ifc(out / 'model.ifc', out, run / 'minimum.ids')
             dump_json(out / 'predictions.json', components)
             write_csv(out / 'predictions.csv', components, fields=[

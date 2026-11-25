@@ -74,10 +74,19 @@ def results():
     case=next(c for c in cases if c['case_id']==selected);folder=run/'cases'/selected
     a,b=st.columns([4,1],vertical_alignment='center')
     needs_units=case.get('error_code')=='UNIT_REQUIRED' or 'no declared units' in (case.get('error') or '')
-    a.title('图纸已读取，请确认单位' if needs_units else ('模型已生成' if case['ifc_count'] and not case['unresolved_count'] else ('部分构件需要补充' if case['ifc_count'] else '图纸需要进一步处理')))
+    a.title('图纸可继续处理' if needs_units else ('模型已生成' if case['ifc_count'] and not case['unresolved_count'] else ('部分构件需要补充' if case['ifc_count'] else '图纸需要进一步处理')))
     b.button('新建模型',width='stretch',on_click=navigate,args=('new',),key='result_new')
     st.caption(f'{case_title(case)} · '+('合成示例' if case['dataset_kind'].startswith('synthetic') else '上传图纸')+' · '+('智能辅助' if manifest['mode']=='fusion' else '本地建模'))
-    steps(1 if case['status']=='failed' else 3)
+    steps(1 if case['status']=='failed' else (3 if case['ifc_count'] else 2))
+    if case.get('unit_assumptions'):
+        st.warning('原图未声明单位，已默认按毫米继续处理（尚未核实）。如尺寸比例不对，可调整单位后重新处理。')
+        with st.expander('调整图纸单位'):
+            st.caption('重新处理会生成一条新记录，保留本次结果。')
+            unit=st.selectbox('改用图纸单位',['自动（未声明时按毫米）','mm','cm','m'],key=f'rescale_{run.name}_{selected}')
+            original=folder/'input'/case['source_file']
+            if st.button('按所选单位重新处理',disabled=not original.is_file()):
+                from app.workspace import process
+                process([original],unit_override=None if unit.startswith('自动') else unit)
     if len(cases)>1:st.caption(f'本批次共 {len(cases)} 份图纸，已生成 {sum(c["ifc_count"] for c in cases)} 个构件。下方显示当前图纸。')
     if case['status']=='failed':
         error=case.get('error') or '';code=case.get('error_code')
@@ -88,16 +97,17 @@ def results():
             'DWG_CONVERSION_FAILED':'DWG 转换未完成。请在 CAD 中另存为标准 DXF，或查看本地转换日志。',
             'DWG_CONVERSION_TIMEOUT':'本地 DWG 转换超时。可先在 CAD 中另存为 DXF。',
             'DWG_INVALID':'DWG 文件头不完整或格式不正确，请重新导出文件。',
-            'UNIT_REQUIRED':'图纸已读取，但没有声明绘图单位。请核实是毫米、厘米还是米，避免模型尺寸出错。'}
+            'UNIT_REQUIRED':'这是旧版因单位缺失而停止的记录。现在可默认按毫米继续处理，并保留单位假定说明。'}
         (st.warning if code=='UNIT_REQUIRED' else st.error)(messages.get(code,'这份图纸没有完成处理，请核对文件格式、单位和详细原因。'))
         from bim_automodel.dwg import conversion_capabilities
         from app.workspace import process
         original=folder/'input'/case['source_file']
         if code=='UNIT_REQUIRED':
-            plan_tab,units_tab=st.tabs(['图纸预览','确认单位并继续'])
+            if st.button('默认按毫米继续',type='primary',disabled=not original.is_file()):process([original])
+            plan_tab,units_tab=st.tabs(['图纸预览','选择其他单位'])
             with units_tab:
-                unit=st.selectbox('已核实的原图单位',['请选择','毫米（mm）','厘米（cm）','米（m）'])
-                if st.button('按已核实单位重新读取',type='primary',disabled=unit=='请选择' or not original.is_file()):
+                unit=st.selectbox('原图单位',['毫米（mm）','厘米（cm）','米（m）'])
+                if st.button('按所选单位重新读取',disabled=not original.is_file()):
                     process([original],unit_override={'毫米（mm）':'mm','厘米（cm）':'cm','米（m）':'m'}[unit])
             with plan_tab:
                 previews=sorted((folder/'input').rglob('source-preview.png'))
@@ -123,8 +133,8 @@ def results():
         with st.container(key='result-summary'):
             st.subheader('建模结果')
             a,b=st.columns(2);a.metric('已生成构件',case['ifc_count']);b.metric('待补充',case['unresolved_count'])
-            st.caption('已按源图构件与尺寸生成 IFC。可以旋转查看、按类别显示，并下载到 BIM 软件中核对。')
-            st.download_button('下载 IFC 模型',(folder/'model.ifc').read_bytes(),file_name=f'{selected}.ifc',mime='application/x-step',type='primary',width='stretch')
+            st.caption('可旋转查看模型，并下载到 BIM 软件中核对。' if case['ifc_count'] else '已完成图元解析和候选识别，当前没有满足完整尺寸要求的构件。')
+            st.download_button('下载 IFC 模型',(folder/'model.ifc').read_bytes(),file_name=f'{selected}.ifc',mime='application/x-step',type='primary',width='stretch',disabled=not case['ifc_count'])
             st.download_button('下载完整结果',zipped_folder(str(folder),(folder/'predictions.json').stat().st_mtime_ns),file_name=f'{selected}_结果.zip',mime='application/zip',width='stretch')
             st.divider();st.subheader('显示构件')
             counts=Counter(m['category'] for m in meshes)
@@ -145,7 +155,13 @@ def results():
                 if not visible:st.caption('所有类别已隐藏。勾选右侧类别重新显示模型。')
             else:st.info('当前没有可显示的完整几何，请展开“待补充信息”查看原因。')
         with plan:
-            st.image(str(folder/'plan.png'),caption='由实际解析图元生成的预览',width='stretch')
+            previews=sorted((folder/'input').rglob('source-preview.png'))
+            if previews:
+                for preview in previews:
+                    pdf=preview.with_suffix('.pdf')
+                    if pdf.is_file():st.download_button('下载原图预览 PDF',pdf.read_bytes(),file_name=f'{selected}_原图预览.pdf',mime='application/pdf',key=str(pdf))
+                    st.image(str(preview),caption='原始 CAD 线条预览；建模尺寸按当前单位设置换算。',width='stretch')
+            else:st.image(str(folder/'plan.png'),caption='由实际解析图元生成的预览',width='stretch')
         with table:
             st.dataframe(pd.DataFrame([{'编号':p['label'],'类别':LABELS.get(p['category'],'待确认'),'状态':'已生成' if p.get('ifc_guid') else '待补充','长度 (mm)':p.get('length_mm'),'宽度 (mm)':p.get('width_mm'),'高度 (mm)':p.get('height_mm')} for p in predictions]),hide_index=True,width='stretch')
             st.download_button('下载构件清单 CSV',(folder/'predictions.csv').read_bytes(),file_name=f'{selected}_构件.csv',mime='text/csv')

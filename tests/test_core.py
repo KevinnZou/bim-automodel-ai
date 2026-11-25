@@ -121,7 +121,9 @@ def test_units(tmp_path,unit,scale):
     doc=ezdxf.new();doc.units=unit
     doc.modelspace().add_line((0,0),(1,2))
     p=tmp_path/'unit.dxf';doc.saveas(p)
-    r=parse_dxf(p)['entities'][0]
+    drawing=parse_dxf(p)
+    assert not drawing['unit_assumptions']
+    r=drawing['entities'][0]
     assert r['points_mm'][1][:2]==pytest.approx([scale,2*scale])
 
 
@@ -144,10 +146,37 @@ def test_nested_block_base_scale_rotation(tmp_path):
     assert row['points_mm'][2][:2]==pytest.approx([-100,1100])
 
 
-def test_undefined_units_require_override(tmp_path):
+def test_undefined_units_default_to_mm_but_record_assumption(tmp_path):
     d=ezdxf.new();d.units=0;d.modelspace().add_line((0,0),(1,1));p=tmp_path/'none.dxf';d.saveas(p)
-    with pytest.raises(DrawingError,match='no declared units'):parse_dxf(p)
-    assert parse_dxf(p,'m')['unit_scale_to_mm']==1000
+    drawing=parse_dxf(p)
+    assert drawing['source_unit_code']==0 and drawing['effective_unit_code']==4
+    assert drawing['unit_scale_to_mm']==1 and drawing['entities'][0]['points_mm'][1]==[1,1,0]
+    assert drawing['unit_assumptions']==[dict(source_file='none.dxf',assumed_unit='mm',reason='missing_declaration',verified=False)]
+    assert ezdxf.readfile(p).units==0
+    override=parse_dxf(p,'m')
+    assert override['unit_scale_to_mm']==1000 and not override['unit_assumptions']
+    assert override['entities'][0]['points_mm'][1]==[1000,1000,0]
+
+
+def test_unit_typo_is_not_silently_assumed_mm(tmp_path):
+    document=ezdxf.new();document.units=0;path=tmp_path/'input.dxf';document.saveas(path)
+    with pytest.raises(DrawingError,match='Unsupported unit override'):parse_dxf(path,'metre_typo')
+
+
+def test_unitless_file_reaches_ifc_and_retains_assumption_in_export(tmp_path):
+    from bim_automodel.common import sha256
+    from ifcopenshell.util.element import get_psets
+    source=tmp_path/'unitless.dxf'
+    document=ezdxf.readfile(ROOT/'data/synthetic_dev/demo_01_basic/plan.dxf')
+    document.units=0;document.saveas(source);original=sha256(source)
+    run=run_batch([source],tmp_path/'runs')
+    summary=json.loads((run/'manifest.json').read_text())['cases'][0]
+    assert summary['status']=='completed' and summary['ifc_count']==13 and summary['validation_passed']
+    assert summary['unit_assumptions'][0]['assumed_unit']=='mm' and summary['unit_assumptions'][0]['verified'] is False
+    model=ifcopenshell.open(str(run/'cases/unitless/model.ifc'))
+    saved=json.loads(get_psets(model.by_type('IfcProject')[0])['Pset_AutoModelInput']['UnitAssumptionsJSON'])
+    assert saved==summary['unit_assumptions']
+    assert sha256(source)==original and ezdxf.readfile(source).units==0
 
 
 @pytest.mark.parametrize('name,contents',[('empty.dxf',b''),('bad.dxf',b'not CAD'),('drawing.dwg',b'AC1027'),('scan.pdf',b'%PDF')])

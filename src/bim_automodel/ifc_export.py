@@ -8,9 +8,13 @@ import ifcopenshell.api as api
 from .common import IFC_CLASSES
 
 
-def export_ifc(components, path, case_id, topology=None):
+def export_ifc(components, path, case_id, topology=None, unit_assumptions=None):
     model = api.run('project.create_file', version='IFC4')
     project = api.run('root.create_entity', model, ifc_class='IfcProject', name=case_id)
+    if unit_assumptions:
+        pset=api.run('pset.add_pset',model,product=project,name='Pset_AutoModelInput')
+        api.run('pset.edit_pset',model,pset=pset,properties={
+            'UnitAssumptionsJSON':__import__('json').dumps(unit_assumptions,ensure_ascii=False)})
     # Explicit SI metres: 1000 internal mm -> 1 IFC metre.
     length = api.run('unit.add_si_unit', model, unit_type='LENGTHUNIT')
     area = api.run('unit.add_si_unit', model, unit_type='AREAUNIT')

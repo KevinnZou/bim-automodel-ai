@@ -168,7 +168,8 @@ def enrich(components, drawing, image_path, log_path, allow_cloud=False, setting
         for start in range(0,len(components),batch_size):
             batch=components[start:start+batch_size]
             context={'candidates':[{k:c.get(k) for k in ('candidate_uid','label','category','source_entity_ids','layer',
-                'length_mm','width_mm','height_mm','z_mm','source_schedule_category','source_schedule_category_evidence')} for c in batch],'drawing_text':texts}
+                'length_mm','width_mm','height_mm','z_mm','source_schedule_category','source_schedule_category_evidence')} for c in batch],'drawing_text':texts,
+                'unit_assumptions':drawing.get('unit_assumptions',[])}
             calls=request_json(prompt,context,image_path,settings,lambda payload:apply_semantics(batch,payload,known),'semantic_classification')
             for call in calls:call['batch']=start//batch_size
             log['calls'].extend(calls)

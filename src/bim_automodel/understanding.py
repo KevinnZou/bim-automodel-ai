@@ -102,6 +102,7 @@ def understand(drawing,out,allow_cloud=False,settings=None):
         elif not pool:log['reason']='No supported closed source geometry; model cannot invent missing outlines.'
         else:
             context=dict(geometry_candidates=pool,positioned_source_text=texts,
+                unit_assumptions=drawing.get('unit_assumptions',[]),
                 parsed_source_schedules=schedule_context(drawing),
                 layers=dict(Counter(e['layer'] for e in drawing['entities'])),
                 coordinate_system='Source coordinates in millimetres after per-sheet transformations. Preview Pxxx labels identify proposals, not real CAD component labels.')

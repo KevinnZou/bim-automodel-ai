@@ -68,7 +68,7 @@ def test_help_is_reachable_and_cloud_is_explicit_opt_in():
     assert not ui.exception and not ui.checkbox
 
 
-def test_unit_required_result_shows_preview_and_requires_deliberate_unit(tmp_path):
+def test_old_unit_required_result_can_continue_without_confirming_units(tmp_path):
     from PIL import Image
     case=dict(case_id='drawing',source_file='drawing.dwg',status='failed',ifc_count=0,
         unresolved_count=0,dataset_kind='unverified',error='DrawingError: no declared units',error_code='UNIT_REQUIRED')
@@ -80,9 +80,9 @@ def test_unit_required_result_shows_preview_and_requires_deliberate_unit(tmp_pat
     ui.session_state['page']='result';ui.session_state['active_run']=str(tmp_path)
     ui.run()
     assert not ui.exception and not ui.error
-    assert ui.title[0].value=='图纸已读取，请确认单位'
-    assert next(s for s in ui.selectbox if s.label=='已核实的原图单位').value=='请选择'
-    assert next(b for b in ui.button if b.label=='按已核实单位重新读取').disabled
+    assert ui.title[0].value=='图纸可继续处理'
+    assert not next(b for b in ui.button if b.label=='默认按毫米继续').disabled
+    assert next(s for s in ui.selectbox if s.label=='原图单位').value=='毫米（mm）'
     assert any(s.value=='原始图纸预览' for s in ui.subheader)
     assert not list(tmp_path.rglob('*.ifc'))
 
@@ -101,3 +101,21 @@ def test_old_missing_converter_result_offers_retry_if_converter_is_now_installed
     assert not ui.exception
     assert any('现已就绪' in message.value for message in ui.success)
     assert not next(b for b in ui.button if b.label=='重新读取这份图纸').disabled
+
+
+def test_unit_assumption_is_visible_and_scale_can_be_changed(tmp_path,monkeypatch):
+    import ezdxf
+    from bim_automodel.pipeline import run_batch
+    from app import workspace
+    source=tmp_path/'unitless.dxf'
+    doc=ezdxf.readfile(ROOT/'data/synthetic_dev/demo_01_basic/plan.dxf');doc.units=0;doc.saveas(source)
+    run=run_batch([source],tmp_path/'runs')
+    ui=AppTest.from_file(ROOT/'app/main.py',default_timeout=90)
+    ui.session_state['page']='result';ui.session_state['active_run']=str(run);ui.run()
+    assert not ui.exception and any('已默认按毫米' in w.value for w in ui.warning)
+    assert [m.value for m in ui.metric]==['13','0']
+    next(s for s in ui.selectbox if s.label=='改用图纸单位').select('m').run()
+    captured=[]
+    monkeypatch.setattr(workspace,'process',lambda paths,**kwargs:captured.append((paths,kwargs)))
+    next(b for b in ui.button if b.label=='按所选单位重新处理').click().run()
+    assert not ui.exception and captured[0][1]['unit_override']=='m'

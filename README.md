@@ -31,7 +31,7 @@ python3 -m venv .venv
 .venv/bin/python -m pytest -q
 ```
 
-`bim-automodel run --cases data/synthetic_dev` 与 `bim-automodel evaluate ...` 是等价入口。处理单个文件可直接传文件名；输入单位缺失时须依据原图核实，再显式添加 `--units mm/m/cm`，否则报错。
+`bim-automodel run --cases data/synthetic_dev` 与 `bim-automodel evaluate ...` 是等价入口。处理单个文件可直接传文件名；CAD 优先使用声明的单位，未声明时默认按毫米继续，并记录未核实的单位假定。需要改比例时可使用 `--units mm/m/cm`，网页结果页也提供单位调整后重新处理的入口。
 
 单张图纸可独立处理，多图案例使用 `case.yaml` 清单关联平面和尺寸表，网页上传时将整个案例目录压缩成 ZIP。多张几何图必须提供核验过的对齐信息；程序不会猜测对齐。空/坏/不支持文件会保留失败原因，并继续处理其他案例。CLI 只要有案例失败就返回非零退出码。
 
@@ -129,7 +129,7 @@ outputs/<run_id>/
 
 ## 目前限制与后续工作
 
-- DWG 优先使用本机 ODA File Converter（`ODA_CONVERTER`），也支持 GNU LibreDWG 的 `dwg2dxf`（`LIBREDWG_CONVERTER`，macOS 可用 `brew install libredwg`）。会记录转换版本、输入输出哈希和日志；自定义/代理对象可能无法完整保留。当前电脑已用 LibreDWG 实测用户提供的 AC1024 文件读取与预览。未声明单位时先显示原图预览，核实单位后才进入尺寸建模，不默认毫米。
+- DWG 优先使用本机 ODA File Converter（`ODA_CONVERTER`），也支持 GNU LibreDWG 的 `dwg2dxf`（`LIBREDWG_CONVERTER`，macOS 可用 `brew install libredwg`）。会记录转换版本、输入输出哈希和日志；自定义/代理对象可能无法完整保留。未声明 CAD 单位时默认按毫米继续处理，原文件保持不变，单位假定记录在结果、解析实体和 IFC 项目属性中。当前电脑已用用户提供的 AC1024 文件实测完整本地识别流程；没有可建模的完整尺寸构件，因此未生成 IFC 构件。
 - 矢量 PDF 仅导入清单中标定的一页，需要原图尺寸文字和两点距离；扫描 PDF/OCR 不支持。
 - 识别仅支持受限矩形几何与标注；复杂双线墙网络追踪、任意梁表门窗表、自动跨图配准、多层关联、异形构件和施工图通用识别尚未实现。
 - 正式工程图、独立人工真值、真实模型调用、算法对照、人工工时成本、至少 10 个实际失败案例、Word/PPT 和个人贡献仍需完善。当前三个合成样例只记录实际出现的问题，不凑数量。

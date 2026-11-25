@@ -12,7 +12,7 @@ sheets:
     role: schedule
 ```
 
-`schedule` 只贡献文字。独立尺寸表应包含编号、类别及明确毫米单位的长度、宽度、高度、底标高表头；门窗增加所属墙。示例见 `data/course_dev/course_01_lines`。源图单位不能通过修改扩展名或猜测比例解决。
+`schedule` 只贡献文字。独立尺寸表应包含编号、类别及明确毫米单位的长度、宽度、高度、底标高表头；门窗增加所属墙。示例见 `data/course_dev/course_01_lines`。CAD 有单位时按声明换算；未声明时默认按毫米继续，`unit_assumptions` 记录对应图纸、假定单位及未核实状态。可以在清单的每张图中指定 `units: mm/cm/m`、使用 CLI `--units`，或在网页结果页调整单位重新处理。默认毫米只解决坐标换算，不会补造高度、标高或表格尺寸；PDF 仍按下文的独立比例标定处理。
 
 多张 `plan` 图需要逐张填写 `alignment_verified: true`、文字 `alignment_evidence`，以及已核验的 `transform_mm: {rotation_deg: 0, translation: [0, 0]}`。变换顺序是绕原点旋转，再平移。不要将同一构件在不同视图中的投影直接叠加；当前不做跨视图自动去重。案例清单只代表一个楼层。
 

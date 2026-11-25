@@ -73,20 +73,18 @@ def parse_source(path,unit_override=None,calibration=None,work_dir=None):
         from .dwg import convert_dwg
         converted=Path(work_dir or tempfile.mkdtemp())/'converted'/f'{path.stem}.dxf'
         conversion=convert_dwg(path,converted)
-        try:
-            result=parse_dxf(converted,unit_override)
-        except DrawingError as exc:
-            if exc.code=='UNIT_REQUIRED':
-                # Preview remains possible before a user can verify real-world scale.
-                from .preview import render_source_preview
-                try:
-                    render_source_preview(converted,converted.parent)
-                    conversion['preview_status']='success'
-                except Exception as preview_error:
-                    conversion['preview_status']='failed'
-                    conversion['preview_error_type']=type(preview_error).__name__
-                dump_json(converted.parent/'conversion.json',conversion)
-            raise
+        result=parse_dxf(converted,unit_override)
+        for assumption in result['unit_assumptions']:assumption['source_file']=path.name
+        if result['unit_assumptions']:
+            from .preview import render_source_preview
+            try:
+                render_source_preview(converted,converted.parent)
+                conversion['preview_status']='success'
+            except Exception as preview_error:
+                conversion['preview_status']='failed'
+                conversion['preview_error_type']=type(preview_error).__name__
+        conversion['unit_assumptions']=result['unit_assumptions']
+        dump_json(converted.parent/'conversion.json',conversion)
         result['conversion']=conversion
         result['warnings'].extend(conversion.get('warnings',[]))
         result['converted_source']=str(converted)
@@ -128,7 +126,7 @@ def import_case(source,input_dir,unit_override=None):
     plans=[s for s in spec['sheets'] if s.get('role','plan')=='plan']
     if len(plans)>1 and not all(s.get('alignment_verified') is True and s.get('alignment_evidence') for s in plans):
         raise DrawingError('Multiple geometry sheets require explicit verified alignment and evidence for every plan; no alignment is guessed.')
-    entities,warnings,sheets=[],[],[]
+    entities,warnings,sheets,assumptions=[],[],[],[]
     for i,entry in enumerate(spec['sheets']):
         rel=Path(entry['file'])
         path=(source.parent/rel).resolve()
@@ -138,6 +136,7 @@ def import_case(source,input_dir,unit_override=None):
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(path,target)
         d=parse_source(target,entry.get('units',unit_override),entry.get('pdf_calibration'),input_dir/f'conversion_{i}')
+        assumptions.extend({**a,'source_file':rel.as_posix()} for a in d.get('unit_assumptions',[]))
         transform=entry.get('transform_mm',{})
         angle=math.radians(float(transform.get('rotation_deg',0)))
         tx,ty=transform.get('translation',[0,0])
@@ -159,6 +158,7 @@ def import_case(source,input_dir,unit_override=None):
         warnings.extend(d['warnings'])
     return dict(source_file=source.name,case_id=spec.get('case_id'),entities=entities,sheets=sheets,
         unit_scale_to_mm=1.,source_unit_code='PER_SHEET',unit_override=unit_override,
+        unit_assumptions=assumptions,
         dataset_kind='synthetic_dev' if any(s['dataset_kind']=='synthetic_dev' for s in sheets) else 'user_supplied_unverified',warnings=warnings)
 
 

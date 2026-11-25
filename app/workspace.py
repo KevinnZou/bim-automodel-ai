@@ -66,15 +66,15 @@ def new_model():
                 configured=True
                 st.caption('直接使用本地识别算法，不发送图纸。适合规范图纸和示例。')
             with st.expander('更多设置'):
-                unit=st.selectbox('图纸单位',['读取图纸声明','mm','cm','m'],key='new_units')
-                st.caption('仅在核实原图单位后覆盖。缺失尺寸会列为待补充，不会自动编造。')
+                unit=st.selectbox('图纸单位',['自动（未声明时按毫米）','mm','cm','m'],key='new_units')
+                st.caption('优先读取图纸声明；未声明时默认按毫米，并标明假定。比例不对时可改选厘米或米重新处理。')
     enabled=bool(uploads) and (engine!='智能辅助' or (cloud and configured))
     with st.container(key='start-action'):
         a,b=st.columns([1,2.6],vertical_alignment='center')
         start=a.button('开始建模',type='primary',width='stretch',disabled=not enabled)
         b.caption('请先上传一份图纸，或选择示例体验。' if not uploads else
             ('智能辅助需要勾选本次图纸发送许可。' if engine=='智能辅助' and not cloud else f'已选择 {len(uploads)} 份文件，准备开始。'))
-        if start:process(uploaded_paths(uploads),mode='fusion' if engine=='智能辅助' else 'expanded_rules',allow_cloud=cloud,unit_override=None if unit=='读取图纸声明' else unit)
+        if start:process(uploaded_paths(uploads),mode='fusion' if engine=='智能辅助' else 'expanded_rules',allow_cloud=cloud,unit_override=None if unit.startswith('自动') else unit)
 
 
 def history():

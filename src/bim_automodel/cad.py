@@ -26,14 +26,19 @@ def parse_dxf(path, unit_override=None):
     except Exception as exc:
         raise DrawingError(f'Invalid DXF: {type(exc).__name__}') from exc
     source_units = int(doc.units)
+    if unit_override is not None and unit_override not in ('mm','cm','m'):
+        raise DrawingError(f'Unsupported unit override {unit_override}')
     unit_code = {'mm': units.MM, 'm': units.M, 'cm': units.CM}.get(unit_override, source_units)
+    assumptions=[]
     if unit_code == 0:
-        raise DrawingError('DXF has no declared units. Specify --units mm/m/cm based on verified source information.',code='UNIT_REQUIRED')
+        unit_code=units.MM
+        assumptions=[dict(source_file=path.name,assumed_unit='mm',reason='missing_declaration',verified=False)]
     try:
         scale = float(units.conversion_factor(unit_code, units.MM))
     except Exception as exc:
         raise DrawingError(f'Unsupported unit code {unit_code}') from exc
     records, warnings = [], []
+    if assumptions:warnings.append('UNIT_ASSUMED_MM: source has no declared units; processing assumes millimetres, unverified.')
 
     def walk(entity, matrix, block_path=(), inherited_layer='0', stack=()):
         kind = entity.dxftype()
@@ -68,7 +73,8 @@ def parse_dxf(path, unit_override=None):
         rec = dict(uid=uid, type=kind, entity_id=handle, layer=layer,
                    block_path=list(block_path), matrix=list(matrix),
                    source_file=path.name, source_unit_code=source_units,
-                   unit_scale_to_mm=scale, unit_override=unit_override)
+                   unit_scale_to_mm=scale, unit_override=unit_override,
+                   unit_assumption='mm' if assumptions else None)
         try:
             raw_points, points = [], []
             transformed = entity.copy()
@@ -120,4 +126,5 @@ def parse_dxf(path, unit_override=None):
     synthetic = any('SYNTHETIC' in r.get('text', '').upper() for r in records)
     return dict(source_file=path.name, dataset_kind='synthetic_dev' if synthetic else 'user_supplied_unverified',
                 source_unit_code=source_units, unit_override=unit_override, unit_scale_to_mm=scale,
+                effective_unit_code=unit_code,unit_assumptions=assumptions,
                 entities=records, warnings=warnings)

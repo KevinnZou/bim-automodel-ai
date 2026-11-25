@@ -1,5 +1,5 @@
 version: '0.1'
-# Explicit input-unit overrides must be verified by the operator.
+# Read declared CAD units by default; undeclared CAD units fall back to mm with an assumption record.
 unit_override: null
 recognition:
   supported_geometry: rectangle_extrusions

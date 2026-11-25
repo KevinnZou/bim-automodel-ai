@@ -43,6 +43,18 @@ def test_multiple_plans_require_verified_alignment(tmp_path):
     with pytest.raises(DrawingError,match='alignment'):import_case(p,tmp_path/'input')
 
 
+def test_multisheet_case_preserves_which_sheet_assumed_units(tmp_path):
+    import shutil,ezdxf
+    source=tmp_path/'case'
+    shutil.copytree(ROOT/'data/course_dev/course_01_lines',source)
+    doc=ezdxf.readfile(source/'plan.dxf');doc.units=0;doc.saveas(source/'plan.dxf')
+    drawing=import_case(source/'case.yaml',tmp_path/'input')
+    assert drawing['unit_assumptions']==[dict(source_file='plan.dxf',assumed_unit='mm',reason='missing_declaration',verified=False)]
+    assert len(recognize(drawing,'test'))==13
+    assert any(e.get('unit_assumption')=='mm' for e in drawing['entities'] if e['source_file']=='plan.dxf')
+    assert all(not e.get('unit_assumption') for e in drawing['entities'] if e['source_file']=='schedule.dxf')
+
+
 def test_pdf_refuses_unverified_scale():
     p=ROOT/'data/course_dev/course_03_pdf/plan.pdf'
     with pytest.raises(DrawingError,match='calibration'):parse_pdf(p)

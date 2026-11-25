@@ -69,11 +69,12 @@ def test_converter_failures_never_report_success(source,tmp_path,monkeypatch,beh
     assert json.loads((tmp_path/'out/conversion.json').read_text())['status']=='failed'
 
 
-def test_unitless_dwg_has_readable_preview_without_inventing_scale(source,tmp_path,monkeypatch):
+def test_unitless_dwg_has_preview_and_continues_with_documented_mm_assumption(source,tmp_path,monkeypatch):
     from PIL import Image,ImageChops
     fake_converter(monkeypatch)
-    with pytest.raises(DrawingError) as error:parse_source(source,work_dir=tmp_path/'input')
-    assert error.value.code=='UNIT_REQUIRED'
+    drawing=parse_source(source,work_dir=tmp_path/'input')
+    assert drawing['unit_scale_to_mm']==1 and drawing['unit_assumptions'][0]['source_file']==source.name
+    assert drawing['unit_assumptions'][0]['verified'] is False
     folder=tmp_path/'input/converted'
     record=json.loads((folder/'conversion.json').read_text())
     assert record['status']=='success' and record['preview_status']=='success' and record['declared_units']==0
@@ -86,12 +87,12 @@ def test_unitless_dwg_has_readable_preview_without_inventing_scale(source,tmp_pa
     with pymupdf.open(folder/'source-preview.pdf') as document:assert len(document)==1
 
 
-def test_optional_preview_error_preserves_unit_guard(source,tmp_path,monkeypatch):
+def test_optional_preview_error_does_not_block_unitless_dwg_processing(source,tmp_path,monkeypatch):
     from bim_automodel import preview
     fake_converter(monkeypatch)
     def fail(*args):raise RuntimeError('render error')
     monkeypatch.setattr(preview,'render_source_preview',fail)
-    with pytest.raises(DrawingError) as error:parse_source(source,work_dir=tmp_path/'input')
-    assert error.value.code=='UNIT_REQUIRED'
+    drawing=parse_source(source,work_dir=tmp_path/'input')
+    assert drawing['entities'] and drawing['unit_assumptions'][0]['assumed_unit']=='mm'
     record=json.loads((tmp_path/'input/converted/conversion.json').read_text())
     assert record['status']=='success' and record['preview_status']=='failed'
