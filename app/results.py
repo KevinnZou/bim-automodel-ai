@@ -6,6 +6,7 @@ from bim_automodel.validation import mesh_figure
 from app.ui import LABELS,navigate,steps,case_title,read_json,zipped_folder
 
 WARNINGS={'NO_SUPPORTED_DIMENSION_SCHEDULE':'未找到可关联的尺寸表','SCHEDULE_GEOMETRY_MISMATCH':'图形尺寸与尺寸表不一致','CATEGORY_CONFLICT':'图层与尺寸表类别冲突','HOST_WALL_MISSING_OR_AMBIGUOUS':'门窗所属墙未确定','PARALLEL_PAIR_WALL_SOURCE_REQUIRED':'双线候选缺少墙体来源依据','UNSUPPORTED_NON_RECTANGULAR_OR_CURVED_FOOTPRINT':'暂不支持该异形或曲线轮廓'}
+WARNINGS.update(DEMO_VERTICAL_DIMENSIONS='高度与底标高使用演示参数',DEMO_OPEN_OUTLINE_CLOSED='开放轮廓按演示规则补闭合，需核对')
 
 
 def warning_text(values):
@@ -18,6 +19,9 @@ def result_details(folder,predictions,case,manifest):
         if unresolved:
             st.write('以下构件尚未生成完整模型，需要核对或补充原图信息。')
             st.dataframe(pd.DataFrame([{'构件':p['label'],'类别':LABELS.get(p['category'],p['category']),'原因':warning_text(p['warnings'])} for p in unresolved]),hide_index=True,width='stretch')
+        elif case.get('architectural_demo'):
+            demo=case['architectural_demo']
+            st.write(f'当前为简化演示模型；另有 {len(demo["rejected_source_entities"])} 条建筑源图元未建模。家具、图框及其他图幅已排除。门窗和复杂构造需继续核对。')
         else:st.write('当前图纸没有未解决项。仍建议与原图核对构件及尺寸。')
     with st.expander('尺寸与来源'):
         if predictions:
@@ -38,7 +42,9 @@ def result_details(folder,predictions,case,manifest):
         st.download_button('下载检查报告',(folder/'ids_report.html').read_bytes(),file_name=f'{case["case_id"]}_检查报告.html',mime='text/html')
     with st.expander('智能处理记录'):
         log=read_json(folder/'llm_log.json')
-        if not manifest.get('allow_cloud') or manifest['mode']!='fusion':
+        if case.get('architectural_demo'):
+            st.write('本次通过本地建筑轮廓和演示高度参数建模，没有调用大模型。')
+        elif not manifest.get('allow_cloud') or manifest['mode']!='fusion':
             st.write('本次使用本地建模，没有发送图纸或调用大模型。')
         else:
             st.write(f'模型：{log.get("model","未记录")} · 实际 API 请求：{len(log.get("calls",[]))} 次')
@@ -74,10 +80,24 @@ def results():
     case=next(c for c in cases if c['case_id']==selected);folder=run/'cases'/selected
     a,b=st.columns([4,1],vertical_alignment='center')
     needs_units=case.get('error_code')=='UNIT_REQUIRED' or 'no declared units' in (case.get('error') or '')
-    a.title('图纸可继续处理' if needs_units else ('模型已生成' if case['ifc_count'] and not case['unresolved_count'] else ('部分构件需要补充' if case['ifc_count'] else '图纸需要进一步处理')))
+    a.title('简化演示模型已生成' if case.get('architectural_demo') and case['ifc_count'] else ('图纸可继续处理' if needs_units else ('模型已生成' if case['ifc_count'] and not case['unresolved_count'] else ('部分构件需要补充' if case['ifc_count'] else '图纸需要进一步处理'))))
     b.button('新建模型',width='stretch',on_click=navigate,args=('new',),key='result_new')
-    st.caption(f'{case_title(case)} · '+('合成示例' if case['dataset_kind'].startswith('synthetic') else '上传图纸')+' · '+('智能辅助' if manifest['mode']=='fusion' else '本地建模'))
+    st.caption(f'{case_title(case)} · '+('合成示例' if case['dataset_kind'].startswith('synthetic') else '上传图纸')+' · '+('基础演示建模' if case.get('architectural_demo') else ('智能辅助' if manifest['mode']=='fusion' else '本地建模')))
     steps(1 if case['status']=='failed' else (3 if case['ifc_count'] else 2))
+    demo=case.get('architectural_demo')
+    if demo:
+        st.info(f'当前图幅：{demo["selected_region"]["label"]} · 平面轮廓来自 CAD · 墙高 {demo["parameters"]["wall_height_mm"]:g} mm 为演示参数，尚未核实。')
+        with st.expander('调整演示高度或切换图幅'):
+            regions={r['region_id']:r['label'] for r in demo['available_regions']}
+            chosen=st.selectbox('选择建模图幅',list(regions),index=list(regions).index(demo['selected_region']['region_id']),format_func=regions.get)
+            height=st.number_input('演示墙高（mm）',min_value=500,max_value=20000,value=int(demo['parameters']['wall_height_mm']),step=100)
+            st.caption('各图幅独立建模。墙体轮廓补闭合、演示高度和未建模图元均保留记录；结果不代表完整施工 BIM。')
+            if st.button('按当前图幅和高度重新建模',type='primary'):
+                from app.workspace import process
+                process([folder/'input'/case['source_file']],unit_override=manifest.get('unit_override'),
+                    demo_options={**manifest.get('architectural_demo_options',{}),'region_id':chosen,'wall_height_mm':height})
+        with st.expander('演示假定与未建模图元'):
+            st.json(demo,expanded=False)
     if case.get('unit_assumptions'):
         st.warning('原图未声明单位，已默认按毫米继续处理（尚未核实）。如尺寸比例不对，可调整单位后重新处理。')
         with st.expander('调整图纸单位'):
@@ -86,7 +106,7 @@ def results():
             original=folder/'input'/case['source_file']
             if st.button('按所选单位重新处理',disabled=not original.is_file()):
                 from app.workspace import process
-                process([original],unit_override=None if unit.startswith('自动') else unit)
+                process([original],unit_override=None if unit.startswith('自动') else unit,demo_options={**manifest.get('architectural_demo_options',{}),**({'region_id':demo['selected_region']['region_id']} if demo else {})})
     if len(cases)>1:st.caption(f'本批次共 {len(cases)} 份图纸，已生成 {sum(c["ifc_count"] for c in cases)} 个构件。下方显示当前图纸。')
     if case['status']=='failed':
         error=case.get('error') or '';code=case.get('error_code')
@@ -150,7 +170,8 @@ def results():
                     trace.name=LABELS.get(category,category)
                     trace.color={'wall':'#6fa9a3','column':'#4385b7','beam':'#d99b55','slab':'#dbe3e9','door':'#219b83','window':'#77bdd6'}.get(category,trace.color)
                     if category=='wall':trace.opacity=.65
-                fig.update_layout(height=460,showlegend=False,margin=dict(l=0,r=0,t=0,b=0),scene_camera=dict(eye=dict(x=1.7,y=-1.9,z=1.5)))
+                eye=dict(x=2.8,y=-3.2,z=2.5) if demo else dict(x=1.7,y=-1.9,z=1.5)
+                fig.update_layout(height=460,showlegend=False,margin=dict(l=0,r=0,t=0,b=0),scene_camera=dict(eye=eye))
                 st.plotly_chart(fig,width='stretch',key=f'viewer_{run.name}_{selected}',config={'displaylogo':False,'scrollZoom':False})
                 if not visible:st.caption('所有类别已隐藏。勾选右侧类别重新显示模型。')
             else:st.info('当前没有可显示的完整几何，请展开“待补充信息”查看原因。')

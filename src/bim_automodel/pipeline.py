@@ -27,7 +27,7 @@ DEFAULT_CONFIG = ROOT / 'configs/default.yaml'
 DEFAULT_EVALUATION = ROOT / 'configs/evaluation.yaml'
 
 
-def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_override=None, config_path=None):
+def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_override=None, config_path=None,demo_options=None):
     paths = list(paths)
     if not paths:
         raise ValueError('Select at least one input drawing.')
@@ -36,6 +36,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
         raise ValueError('mode must be rules, expanded_rules, layer_baseline or fusion')
     config_path = Path(config_path or DEFAULT_CONFIG)
     config = yaml.safe_load(config_path.read_text())
+    architecture_options={**config.get('architectural_demo',{}),**(demo_options or {})}
     stamp = datetime.now(ZoneInfo('Asia/Shanghai')).strftime('%Y%m%d_%H%M%S')
     run_id = f'{stamp}_{uuid.uuid4().hex[:8]}'
     run = Path(output_root or ROOT / 'outputs') / run_id
@@ -53,7 +54,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
     code_hashes = {str(p.relative_to(ROOT)): sha256(p) for p in sorted((ROOT / 'src').rglob('*.py'))}
     start = time.perf_counter()
     manifest = dict(run_id=run_id, created_at=datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(),
-        mode=mode, allow_cloud=allow_cloud, unit_override=unit_override, python=platform.python_version(),
+        mode=mode, allow_cloud=allow_cloud, unit_override=unit_override,architectural_demo_options=architecture_options, python=platform.python_version(),
         git_commit=commit, git_dirty=dirty, code_hashes=code_hashes,
         dependencies={n: importlib.metadata.version(n) for n in ('ezdxf','ifcopenshell','ifctester','shapely')},
         config_sha256=sha256(run / 'config.yaml'), evaluation_sha256=sha256(run / 'evaluation.yaml'),
@@ -78,22 +79,34 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
             dump_json(out / 'entities.json', drawing)
             write_csv(out / 'entities.csv', drawing['entities'])
             write_csv(out / 'layers.csv', [dict(layer=k, entity_count=v) for k, v in Counter(r['layer'] for r in drawing['entities']).items()])
-            interpretation=understand(drawing,out,allow_cloud=allow_cloud and mode=='fusion',settings=config.get('llm'))
-            components = recognize(drawing, case_id, mode=mode, settings=config.get('recognition'))
+            from .architectural import build_architectural_demo,has_dimension_schedule
+            demo=None
+            if architecture_options.get('enabled',True) and not drawing['dataset_kind'].startswith('synthetic') and not has_dimension_schedule(drawing):
+                demo=build_architectural_demo(drawing,case_id,architecture_options)
+            if demo:
+                components,modeling=demo
+                drawing['architectural_demo']=modeling
+                summary.update(modeling_profile='architectural_demo',architectural_demo=modeling)
+                dump_json(out/'architectural_demo.json',modeling)
+                interpretation=dict(status='not_run',calls=[],reason='Local source-outline demonstration; vertical dimensions are explicit adjustable parameters.')
+                dump_json(out/'understanding_log.json',interpretation)
+            else:
+                interpretation=understand(drawing,out,allow_cloud=allow_cloud and mode=='fusion',settings=config.get('llm'))
+                components = recognize(drawing, case_id, mode=mode, settings=config.get('recognition'))
             dump_json(out / 'entities.json', drawing)
             render_plan(drawing, components, out / 'plan.png')
             llm = enrich(components, drawing, out / 'plan.png', out / 'llm_log.json',
-                         allow_cloud=allow_cloud and mode == 'fusion', settings=config.get('llm'))
+                         allow_cloud=allow_cloud and mode == 'fusion' and not demo, settings=config.get('llm'))
             llm['stages']={'drawing_understanding':interpretation['status'],'semantic_classification':llm['status']}
             llm['calls']=[*interpretation['calls'],*llm['calls']]
-            if allow_cloud and mode=='fusion' and interpretation['status']!='success':
+            if allow_cloud and mode=='fusion' and interpretation['status']!='success' and not demo:
                 llm['status']='failed_or_partial'
                 llm['reason']='Drawing interpretation did not complete; see stage logs. Available rule/semantic results are retained.'
             dump_json(out/'llm_log.json',llm)
             topology = bind_topology(components)
             dump_json(out / 'topology.json', topology)
             count = export_ifc(components, out / 'model.ifc', case_id, topology=topology,
-                unit_assumptions=drawing.get('unit_assumptions'))
+                unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=drawing.get('architectural_demo'))
             validation = validate_ifc(out / 'model.ifc', out, run / 'minimum.ids')
             dump_json(out / 'predictions.json', components)
             write_csv(out / 'predictions.csv', components, fields=[

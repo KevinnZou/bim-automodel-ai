@@ -203,6 +203,7 @@ def update_status(c):
 
 
 def bind_topology(components):
+    def footprint(c):return Polygon(c['footprint_mm'],c.get('footprint_holes_mm',[]))
     walls = [c for c in components if c['category'] == 'wall' and c['geometry_status'] == 'resolved']
     edges = []
     for c in components:
@@ -210,13 +211,13 @@ def bind_topology(components):
             continue
         possible = []
         if c['geometry_status'] == 'resolved':
-            p = Polygon(c['footprint_mm'])
+            p = footprint(c)
             for w in walls:
                 if c['source_file'] != w['source_file'] or c['storey_id'] != w['storey_id']:
                     continue
                 if c.get('requested_host_label') and c['requested_host_label'] != w['label']:
                     continue
-                coverage = p.intersection(Polygon(w['footprint_mm'])).area / p.area
+                coverage = p.intersection(footprint(w)).area / p.area
                 if coverage > .99 and c['z_mm'] >= w['z_mm'] - .1 and c['z_mm'] + c['height_mm'] <= w['z_mm'] + w['height_mm'] + .1:
                     possible.append(w)
         if len(possible) == 1:
@@ -228,18 +229,18 @@ def bind_topology(components):
     # Wall adjacency is reported, not automatically healed.
     for i, w in enumerate(walls):
         for other in walls[i + 1:]:
-            if Polygon(w['footprint_mm']).distance(Polygon(other['footprint_mm'])) < 1:
+            if footprint(w).distance(footprint(other)) < 1:
                 edges.append(dict(type='wall_adjacent', component_id=w['component_id'], host_id=other['component_id']))
     resolved=[c for c in components if c['geometry_status']=='resolved']
     for beam in [c for c in resolved if c['category']=='beam']:
         for column in [c for c in resolved if c['category']=='column']:
             same_scope=(beam['case_id'],beam['storey_id'])==(column['case_id'],column['storey_id'])
             vertical=min(beam['z_mm']+beam['height_mm'],column['z_mm']+column['height_mm'])-max(beam['z_mm'],column['z_mm'])
-            if same_scope and vertical>0 and Polygon(beam['footprint_mm']).intersection(Polygon(column['footprint_mm'])).area>1:
+            if same_scope and vertical>0 and footprint(beam).intersection(footprint(column)).area>1:
                 edges.append(dict(type='beam_column_intersection',component_id=beam['component_id'],host_id=column['component_id'],basis='source footprints and vertical intervals; not a structural analysis'))
     for slab in [c for c in resolved if c['category']=='slab']:
         for element in [c for c in resolved if c['category'] in ('wall','column')]:
             if (slab['case_id'],slab['storey_id'])!=(element['case_id'],element['storey_id']):continue
-            if abs(element['z_mm']-slab['z_mm']-slab['height_mm'])<1 and Polygon(slab['footprint_mm']).covers(Polygon(element['footprint_mm'])):
+            if abs(element['z_mm']-slab['z_mm']-slab['height_mm'])<1 and footprint(slab).covers(footprint(element)):
                 edges.append(dict(type='base_at_slab_top',component_id=element['component_id'],host_id=slab['component_id'],basis='source footprints and elevations'))
     return edges

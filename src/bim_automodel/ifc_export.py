@@ -8,13 +8,17 @@ import ifcopenshell.api as api
 from .common import IFC_CLASSES
 
 
-def export_ifc(components, path, case_id, topology=None, unit_assumptions=None):
+def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,modeling_metadata=None):
     model = api.run('project.create_file', version='IFC4')
     project = api.run('root.create_entity', model, ifc_class='IfcProject', name=case_id)
     if unit_assumptions:
         pset=api.run('pset.add_pset',model,product=project,name='Pset_AutoModelInput')
         api.run('pset.edit_pset',model,pset=pset,properties={
             'UnitAssumptionsJSON':__import__('json').dumps(unit_assumptions,ensure_ascii=False)})
+    if modeling_metadata:
+        pset=api.run('pset.add_pset',model,product=project,name='Pset_AutoModelDemonstration')
+        api.run('pset.edit_pset',model,pset=pset,properties={'ModelingBasis':'architectural_demo',
+            'Verified':False,'SettingsJSON':__import__('json').dumps(modeling_metadata,ensure_ascii=False)})
     # Explicit SI metres: 1000 internal mm -> 1 IFC metre.
     length = api.run('unit.add_si_unit', model, unit_type='LENGTHUNIT')
     area = api.run('unit.add_si_unit', model, unit_type='AREAUNIT')
@@ -34,8 +38,23 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None):
     objects = {}
 
     def add_shape(product, c):
-        representation = api.run('geometry.add_wall_representation', model, context=body,
-            length=c['length_mm'] / 1000, thickness=c['width_mm'] / 1000, height=c['height_mm'] / 1000)
+        if c.get('footprint_kind')=='polygon':
+            def local_ring(points):
+                ring=[((p[0]-c['x_mm'])/1000,(p[1]-c['y_mm'])/1000) for p in points]
+                return ring+[ring[0]]
+            outer=local_ring(c['footprint_mm'])
+            holes=[local_ring(r) for r in c.get('footprint_holes_mm',[])]
+            if holes:
+                # The installed with-voids helper creates a 3D outer point list
+                # for 2D input. Build explicit IFC4 2D curves for valid profiles.
+                def curve(ring):
+                    return model.create_entity('IfcIndexedPolyCurve',Points=model.create_entity('IfcCartesianPointList2D',CoordList=ring),SelfIntersect=False)
+                profile=model.create_entity('IfcArbitraryProfileDefWithVoids',ProfileType='AREA',OuterCurve=curve(outer),InnerCurves=[curve(r) for r in holes])
+            else:profile=api.run('profile.add_arbitrary_profile',model,profile=outer)
+            representation=api.run('geometry.add_profile_representation',model,context=body,profile=profile,depth=c['height_mm']/1000,cardinal_point=None)
+        else:
+            representation = api.run('geometry.add_wall_representation', model, context=body,
+                length=c['length_mm'] / 1000, thickness=c['width_mm'] / 1000, height=c['height_mm'] / 1000)
         api.run('geometry.assign_representation', model, product=product, representation=representation)
         angle = math.radians(c['rotation_deg'])
         matrix = np.array([[math.cos(angle), -math.sin(angle), 0, c['x_mm'] / 1000],
@@ -61,6 +80,10 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None):
             'SourceEntities': ','.join(c['source_entity_ids']), 'GeometryStatus': c['geometry_status'],
             'StoreyId': c['storey_id'], 'EvidenceJSON': __import__('json').dumps(c['dimension_evidence'], ensure_ascii=False),
             'LengthMM': float(c['length_mm']), 'WidthMM': float(c['width_mm']), 'HeightMM': float(c['height_mm'])})
+        if c.get('modeling_basis'):
+            api.run('pset.edit_pset',model,pset=pset,properties={'ModelingBasis':c['modeling_basis'],
+                'AssumptionsJSON':__import__('json').dumps(c.get('modeling_assumptions',[]),ensure_ascii=False),
+                'SourceEntityPaths':','.join(c.get('source_entity_paths',[]))})
         objects[c['component_id']] = product
         c['ifc_guid'] = product.GlobalId
     for c in components:

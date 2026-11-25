@@ -65,7 +65,7 @@ def test_help_is_reachable_and_cloud_is_explicit_opt_in():
     assert not ui.exception and ui.title[0].value=='用三步完成建模'
     nav(ui,'new')
     next(r for r in ui.radio if r.label=='建模方式').set_value('本地快速建模').run()
-    assert not ui.exception and not ui.checkbox
+    assert not ui.exception and not any('发送给 DeepSeek' in c.label for c in ui.checkbox)
 
 
 def test_old_unit_required_result_can_continue_without_confirming_units(tmp_path):

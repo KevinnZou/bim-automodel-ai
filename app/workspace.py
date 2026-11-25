@@ -16,12 +16,12 @@ def uploaded_paths(uploads,prefix='cad_upload_'):
     return paths
 
 
-def process(paths,mode='expanded_rules',allow_cloud=False,unit_override=None):
+def process(paths,mode='expanded_rules',allow_cloud=False,unit_override=None,demo_options=None):
     with st.status('正在识别与建模，请稍候…',expanded=True) as status:
         st.write('读取原图和尺寸依据，生成 IFC，并检查模型。')
         if allow_cloud:st.caption('本次会调用 DeepSeek；复杂图纸可能需要更长时间。')
         try:
-            run=run_batch(paths,mode=mode,allow_cloud=allow_cloud,unit_override=unit_override)
+            run=run_batch(paths,mode=mode,allow_cloud=allow_cloud,unit_override=unit_override,demo_options=demo_options)
             status.update(label='处理完成',state='complete',expanded=False)
         except Exception as exc:
             status.update(label='处理未完成',state='error')
@@ -68,13 +68,17 @@ def new_model():
             with st.expander('更多设置'):
                 unit=st.selectbox('图纸单位',['自动（未声明时按毫米）','mm','cm','m'],key='new_units')
                 st.caption('优先读取图纸声明；未声明时默认按毫米，并标明假定。比例不对时可改选厘米或米重新处理。')
+                demo_enabled=st.checkbox('缺少尺寸表时生成简化演示模型',value=True)
+                demo_height=st.number_input('演示墙高（mm）',min_value=500,max_value=20000,value=3000,step=100)
+                st.caption('平面轮廓取自建筑图层，缺失的高度使用上方参数，并在结果和 IFC 中注明。图幅分别建模。')
     enabled=bool(uploads) and (engine!='智能辅助' or (cloud and configured))
     with st.container(key='start-action'):
         a,b=st.columns([1,2.6],vertical_alignment='center')
         start=a.button('开始建模',type='primary',width='stretch',disabled=not enabled)
         b.caption('请先上传一份图纸，或选择示例体验。' if not uploads else
             ('智能辅助需要勾选本次图纸发送许可。' if engine=='智能辅助' and not cloud else f'已选择 {len(uploads)} 份文件，准备开始。'))
-        if start:process(uploaded_paths(uploads),mode='fusion' if engine=='智能辅助' else 'expanded_rules',allow_cloud=cloud,unit_override=None if unit.startswith('自动') else unit)
+        if start:process(uploaded_paths(uploads),mode='fusion' if engine=='智能辅助' else 'expanded_rules',allow_cloud=cloud,unit_override=None if unit.startswith('自动') else unit,
+            demo_options={'enabled':demo_enabled,'wall_height_mm':demo_height})
 
 
 def history():
@@ -110,4 +114,5 @@ def help_page():
     with st.expander('当前支持范围'):
         st.write('当前为单层矩形构件原型，包含墙、柱、梁、楼板、门、窗。支持闭合轮廓及基础端点对齐双线墙；源尺寸表需要满足格式要求。复杂墙网、异形构件、扫描 PDF、任意多层自动翻模暂不支持。')
         st.write('IFC 检查通过代表文件和基本属性可用，仍需核对识别结果及原图尺寸。')
+        st.write('普通建筑图缺少尺寸表时，可用建筑图层的直线多边形轮廓生成简化演示模型，支持 L 形及内孔；高度是可调整的演示参数。可按图框和图名切换图幅，各图幅独立建模，尚未自动配准为多层建筑。门窗仅在有可用源轮廓和宿主墙时生成。')
     st.button('去新建模型',type='primary',on_click=navigate,args=('new',))

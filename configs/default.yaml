@@ -4,6 +4,9 @@ unit_override: null
 recognition:
   supported_geometry: rectangle_extrusions
   dimension_tolerance_mm: 2
+architectural_demo:
+  enabled: true
+  wall_height_mm: 3000
 llm:
   max_attempts: 2
   timeout_seconds: 45
