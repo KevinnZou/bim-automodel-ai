@@ -8,7 +8,7 @@ import ifcopenshell.api as api
 from .common import IFC_CLASSES
 
 
-def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,modeling_metadata=None,interior=None):
+def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,modeling_metadata=None,interior=None,furniture=None):
     model = api.run('project.create_file', version='IFC4')
     project = api.run('root.create_entity', model, ifc_class='IfcProject', name=case_id)
     if unit_assumptions:
@@ -31,9 +31,9 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
     api.run('aggregate.assign_object', model, products=[site], relating_object=project)
     api.run('aggregate.assign_object', model, products=[building], relating_object=site)
     storeys = {}
-    for sid in sorted({c['storey_id'] for c in components} or {'UNASSIGNED'}):
+    for sid in sorted({c['storey_id'] for c in [*components,*(furniture or {}).get('items',[])]} or {'UNASSIGNED'}):
         storey = api.run('root.create_entity', model, ifc_class='IfcBuildingStorey', name=sid)
-        elevations={c.get('storey_elevation_mm',0.) for c in components if c['storey_id']==sid}
+        elevations={c.get('storey_elevation_mm',0.) for c in [*components,*(furniture or {}).get('items',[])] if c['storey_id']==sid}
         if len(elevations)==1:storey.Elevation=next(iter(elevations))/1000
         api.run('aggregate.assign_object', model, products=[storey], relating_object=building)
         storeys[sid] = storey
@@ -141,6 +141,32 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
                 model.create_entity('IfcRelSpaceBoundary',GlobalId=ifcopenshell.guid.new(),
                     Name='Source-derived adjacency; geometry not supplied',RelatingSpace=product,
                     RelatedBuildingElement=related,PhysicalOrVirtualBoundary='PHYSICAL',InternalOrExternalBoundary='NOTDEFINED')
+    spaces_by_id={s['space_id']:model.by_guid(s['ifc_guid']) for s in (interior or {}).get('spaces',[])}
+    for item in (furniture or {}).get('items',[]):
+        product=api.run('root.create_entity',model,ifc_class='IfcFurniture',name=item['label'])
+        product.Tag=item['component_id'];product.ObjectType=item['furniture_kind']
+        product.PredefinedType={'chair':'CHAIR','table':'TABLE','cabinet':'USERDEFINED','sofa':'SOFA','unknown':'NOTDEFINED'}[item['furniture_kind']]
+        solids=[]
+        for part in item['geometry_parts']:
+            ring=[((p[0]-item['x_mm'])/1000,(p[1]-item['y_mm'])/1000) for p in part['footprint_mm']]
+            profile=api.run('profile.add_arbitrary_profile',model,profile=ring+[ring[0]])
+            position=model.create_entity('IfcAxis2Placement3D',Location=model.create_entity('IfcCartesianPoint',Coordinates=(0.,0.,(part['z_mm']-item['z_mm'])/1000)))
+            solids.append(model.create_entity('IfcExtrudedAreaSolid',SweptArea=profile,Position=position,
+                ExtrudedDirection=model.create_entity('IfcDirection',DirectionRatios=(0.,0.,1.)),Depth=part['height_mm']/1000))
+        representation=model.create_entity('IfcShapeRepresentation',ContextOfItems=body,RepresentationIdentifier='Body',RepresentationType='SweptSolid',Items=solids)
+        api.run('geometry.assign_representation',model,product=product,representation=representation)
+        matrix=np.eye(4);matrix[:3,3]=[item['x_mm']/1000,item['y_mm']/1000,item['z_mm']/1000]
+        api.run('geometry.edit_object_placement',model,product=product,matrix=matrix,is_si=True)
+        api.run('spatial.assign_container',model,products=[product],relating_structure=spaces_by_id.get(item['space_id']) or storeys[item['storey_id']])
+        pset=api.run('pset.add_pset',model,product=product,name='Pset_AutoModelFurniture')
+        api.run('pset.edit_pset',model,pset=pset,properties={
+            'ComponentId':item['component_id'],'StoreyId':item['storey_id'],'SourceFile':item['source_file'],
+            'SourceEntities':','.join(item['source_entity_ids']),'SourcePathsJSON':__import__('json').dumps(item['source_entity_paths']),
+            'FurnitureKind':item['furniture_kind'],'TypeBasis':item['type_basis'],'FootprintBasis':item['footprint_basis'],
+            'SpaceId':item['space_id'] or 'UNASSOCIATED','HeightVerified':False,'HeightMM':item['height_mm'],
+            'AssumptionsJSON':__import__('json').dumps(item['modeling_assumptions'],ensure_ascii=False),
+            'WarningsJSON':__import__('json').dumps(item['warnings']),'SemanticReviewJSON':__import__('json').dumps(item.get('semantic_review'),ensure_ascii=False)})
+        item['ifc_guid']=product.GlobalId
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     model.write(str(path))
     return len(objects)

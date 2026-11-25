@@ -227,6 +227,15 @@ def plan_figure(layout, components, sid, show_names=True, selected_space=None):
     for category,color in [('wall','#52706e'),('column','#34536b'),('door','#28a580'),('window','#60b6d5')]:
         polys=[polygon_of(c) for c in items if c['category']==category and c['z_mm']<base+3000]
         fill(polys,color,category,.7 if category=='door' else 1)
+    furniture=[c for c in items if c['category']=='furniture']
+    for kind in ('table','chair','cabinet','sofa','unknown'):
+        fill([polygon_of(c) for c in furniture if c['furniture_kind']==kind],
+            '#d4ae7d' if kind!='unknown' else '#d5d7d8','furniture',.85)
+    if furniture:
+        centers=[polygon_of(c).representative_point() for c in furniture]
+        fig.add_trace(go.Scatter(x=[p.x/1000 for p in centers],y=[p.y/1000 for p in centers],mode='markers',marker=dict(size=4,color='#987344'),
+            text=[f'{c["label"]} · {c.get("space_name") or "空间未关联"}<br>来源：{c["source_name"]}<br>高度为演示参数' for c in furniture],
+            hovertemplate='%{text}<extra></extra>',showlegend=False))
     for s in spaces:
         p=s['label_position_mm'];name=s['name'];aliases=' / '.join(s['source_names'])
         fig.add_trace(go.Scatter(x=[p[0]/1000],y=[p[1]/1000],mode='markers',marker=dict(size=6,color='#2b6d5d',opacity=.35),

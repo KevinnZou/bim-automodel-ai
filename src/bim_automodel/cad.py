@@ -51,6 +51,8 @@ def parse_dxf(path, unit_override=None):
             name = entity.dxf.name
             records.append(dict(uid=uid, type=kind, entity_id=handle, layer=layer,
                                 block_path=list(block_path), block_name=name,
+                                block_names=list(stack),source_file=path.name,unit_scale_to_mm=scale,
+                                points_mm=[[float(v)*scale for v in matrix.transform(entity.dxf.insert)]],
                                 raw_insert=list(entity.dxf.insert), matrix=list(matrix),
                                 insert_matrix=list(entity.matrix44())))
             if name in stack or len(stack) > 24:
@@ -71,7 +73,7 @@ def parse_dxf(path, unit_override=None):
                 walk(attribute, matrix, (*block_path, handle), layer, stack)
             return
         rec = dict(uid=uid, type=kind, entity_id=handle, layer=layer,
-                   block_path=list(block_path), matrix=list(matrix),
+                   block_path=list(block_path),block_names=list(stack), matrix=list(matrix),
                    source_file=path.name, source_unit_code=source_units,
                    unit_scale_to_mm=scale, unit_override=unit_override,
                    unit_assumption='mm' if assumptions else None)
@@ -99,11 +101,15 @@ def parse_dxf(path, unit_override=None):
                 raw_points = [list(entity.dxf.insert)]
                 points = [list(transformed.dxf.insert)]
             elif kind in ('ARC', 'CIRCLE'):
-                raw_points = [list(entity.dxf.center)]
-                points = [list(transformed.dxf.center)]
+                raw_points = [list(entity.ocs().to_wcs(entity.dxf.center))]
+                points = [list(transformed.ocs().to_wcs(transformed.dxf.center))]
                 rec['radius_mm'] = float(transformed.dxf.radius) * scale
                 if kind == 'ARC':
                     rec.update(start_angle=transformed.dxf.start_angle, end_angle=transformed.dxf.end_angle)
+                start=float(transformed.dxf.start_angle) if kind=='ARC' else 0.
+                span=(float(transformed.dxf.end_angle)-start)%360 if kind=='ARC' else 360.
+                count=max(2,math.ceil(span/5))
+                rec['curve_points_mm']=[[float(v)*scale for v in p] for p in transformed.vertices(start+span*i/count for i in range(count+1))]
             elif kind == 'DIMENSION':
                 rec['measurement'] = entity.get_measurement()
                 if hasattr(rec['measurement'], '__iter__'):
@@ -124,7 +130,8 @@ def parse_dxf(path, unit_override=None):
     for entity in doc.modelspace():
         walk(entity, Matrix44())
     synthetic = any('SYNTHETIC' in r.get('text', '').upper() for r in records)
-    return dict(source_file=path.name, dataset_kind='synthetic_dev' if synthetic else 'user_supplied_unverified',
+    outline_fixture=any('合成演示' in r.get('text','') or 'SYNTHETIC_ARCHITECTURE' in r.get('text','').upper() for r in records)
+    return dict(source_file=path.name, dataset_kind='synthetic_outline_dev' if outline_fixture else ('synthetic_dev' if synthetic else 'user_supplied_unverified'),
                 source_unit_code=source_units, unit_override=unit_override, unit_scale_to_mm=scale,
                 effective_unit_code=unit_code,unit_assumptions=assumptions,
                 entities=records, warnings=warnings)

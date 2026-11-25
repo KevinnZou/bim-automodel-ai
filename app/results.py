@@ -16,8 +16,9 @@ def warning_text(values):
     return '；'.join(WARNINGS.get(v,v) for v in values) or '请核对原图中的类别与完整尺寸'
 
 
-def interior_view(folder,predictions,meshes,layout,visible):
+def interior_view(folder,predictions,meshes,layout,visible,furniture=None):
     from bim_automodel.interior import plan_figure,clip_storey_meshes
+    predictions=[*predictions,*(furniture or {}).get('items',[])]
     levels=[s for s in layout['storeys'] if s['space_count']]
     sid=st.selectbox('查看楼层',[s['storey_id'] for s in levels],key=f'interior_level_{folder}')
     spaces=[s for s in layout['spaces'] if s['storey_id']==sid]
@@ -30,7 +31,7 @@ def interior_view(folder,predictions,meshes,layout,visible):
     plane,cut=st.tabs(['平面布局','单层剖切'])
     with plane:
         names=st.checkbox('显示原图房间名称',value=True,key=f'interior_names_{folder}')
-        fig=plan_figure(layout,predictions,sid,names,None if selected=='all' else selected)
+        fig=plan_figure(layout,[p for p in predictions if p['category']!='furniture' or 'furniture' in visible],sid,names,None if selected=='all' else selected)
         st.plotly_chart(fig,width='stretch',key=f'interior_plan_{folder}_{sid}',config={'displaylogo':False,'scrollZoom':True})
         st.caption('浅绿为交通空间，浅灰为房间，米色为设备空间；绿色菱形是门。可缩放查看，悬停核对名称与通行关系。')
     with cut:
@@ -66,6 +67,26 @@ def interior_view(folder,predictions,meshes,layout,visible):
         if layout['summary']['unassociated_label_count']:st.caption(f'整份图另有 {layout["summary"]["unassociated_label_count"]} 条名称未关联到闭合空间，已保留在识别记录中。')
 
 
+def furniture_view(folder,furniture):
+    from bim_automodel.furniture import NAMES
+    items=furniture['items'];summary=furniture['summary']
+    st.write(f'识别到 {summary["count"]} 个家具符号，其中 {summary["unclassified_count"]} 个类型待确认。')
+    st.caption('平面位置和包络尺寸取自源图；桌面、椅座、支腿、靠背和高度使用简化模板，并非恢复了原家具的精细三维造型。')
+    sid=st.selectbox('家具所在楼层',['全部楼层',*dict.fromkeys(i['storey_id'] for i in items)],key=f'furniture_floor_{folder}')
+    filtered=[i for i in items if sid=='全部楼层' or i['storey_id']==sid]
+    st.dataframe(pd.DataFrame([{'家具':i['label'],'类型':NAMES[i['furniture_kind']],'楼层':i['storey_id'],'空间':i.get('space_name') or '未关联',
+        '类型依据':'原图名称' if i['type_basis']=='source_name' else ('智能推断，需核对' if i['type_basis'].startswith('llm') else '待确认'),
+        '原图符号':i['source_name'],'平面长 (mm)':round(i['length_mm'],1),'平面宽 (mm)':round(i['width_mm'],1),
+        '演示高度 (mm)':i['height_mm']} for i in filtered]),hide_index=True,width='stretch')
+    st.download_button('下载家具清单 CSV',(folder/'furniture.csv').read_bytes(),file_name=f'{folder.name}_家具.csv',mime='text/csv')
+    with st.expander('家具识别依据与遗漏'):
+        st.image(str(folder/'furniture-symbols.png'),caption='从源图提取的家具符号分组；图中几何不由模型生成。')
+        log=read_json(folder/'furniture_log.json')
+        st.caption('家具类型智能复核已完成。' if log['status']=='success' else '本次保留本地识别结果；类型不明确的符号保持待确认。')
+        st.caption('不支持的样条、椭圆和未恢复的自定义图块仍需核对源 CAD。未确认类型的家具以通用占位体保留。')
+        st.json({'summary':summary,'unsupported':furniture['unsupported'],'rejected':furniture['rejected']},expanded=False)
+
+
 def result_details(folder,predictions,case,manifest):
     with st.expander('待补充信息',expanded=bool(case['unresolved_count'])):
         unresolved=[p for p in predictions if p['geometry_status']!='resolved']
@@ -74,7 +95,7 @@ def result_details(folder,predictions,case,manifest):
             st.dataframe(pd.DataFrame([{'构件':p['label'],'类别':LABELS.get(p['category'],p['category']),'已写入 IFC':bool(p.get('ifc_guid')),'原因':warning_text(p['warnings'])} for p in unresolved]),hide_index=True,width='stretch')
         elif case.get('architectural_demo'):
             demo=case['architectural_demo']
-            st.write(f'当前为简化演示模型；另有 {len(demo["rejected_source_entities"])} 条建筑源图元未建模。家具、图框及其他图幅已排除。门窗和复杂构造需继续核对。')
+            st.write(f'当前为简化演示模型；另有 {len(demo["rejected_source_entities"])} 条建筑源图元未建模。家具单独识别与统计；图框及其他图幅不作为建筑构件。门窗和复杂构造需继续核对。')
         else:st.write('当前图纸没有未解决项。仍建议与原图核对构件及尺寸。')
     with st.expander('尺寸与来源'):
         if predictions:
@@ -132,7 +153,9 @@ def results():
     a,b=st.columns([4,1],vertical_alignment='center')
     needs_units=case.get('error_code')=='UNIT_REQUIRED' or 'no declared units' in (case.get('error') or '')
     native=case.get('modeling_profile')=='source_architectural'
-    a.title('建筑模型已生成，部分信息待核对' if native and case['ifc_count'] else ('简化演示模型已生成' if case.get('architectural_demo') and case['ifc_count'] else ('图纸可继续处理' if needs_units else ('模型已生成' if case['ifc_count'] and not case['unresolved_count'] else ('部分构件需要补充' if case['ifc_count'] else '图纸需要进一步处理')))))
+    heading='建筑模型已生成，部分信息待核对' if native and case['ifc_count'] else ('简化演示模型已生成' if case.get('architectural_demo') and case['ifc_count'] else ('图纸可继续处理' if needs_units else ('模型已生成' if case['ifc_count'] and not case['unresolved_count'] else ('部分构件需要补充' if case['ifc_count'] else '图纸需要进一步处理'))))
+    if not case['ifc_count'] and case.get('furniture_summary',{}).get('count'):heading='室内布置已生成'
+    a.title(heading)
     b.button('新建模型',width='stretch',on_click=navigate,args=('new',),key='result_new')
     st.caption(f'{case_title(case)} · '+('合成示例' if case['dataset_kind'].startswith('synthetic') else '上传图纸')+' · '+
         (('源对象建模 + 智能复核' if manifest['mode']=='fusion' and manifest['allow_cloud'] else '源对象建模') if native else
@@ -217,6 +240,8 @@ def results():
         elif record.get('warnings'):st.caption('DWG 转换日志已保留，可在完整结果中核对。')
     layout=read_json(folder/'interior.json') if (folder/'interior.json').is_file() else None
     has_interior=bool(layout and layout['spaces'])
+    furniture=read_json(folder/'furniture.json') if (folder/'furniture.json').is_file() else {'items':[]}
+    has_furniture=bool(furniture['items'])
     left,right=st.columns([2,1],gap='large')
     with right:
         with st.container(key='result-summary'):
@@ -226,18 +251,23 @@ def results():
                 untyped=sum(p.get('is_untyped_opening') and bool(p.get('ifc_guid')) for p in predictions)
                 if untyped:st.caption(f'包含 {untyped} 个未定类型洞口：已开洞，未虚构门窗填充。')
             if has_interior:st.caption(f'另含 {layout["summary"]["space_count"]} 个空间对象，已写入 IFC，可在左侧按楼层查看内部布局。')
-            st.caption('可旋转查看模型，并下载到 BIM 软件中核对。' if case['ifc_count'] else '已完成图元解析和候选识别，当前没有满足完整尺寸要求的构件。')
-            st.download_button('下载 IFC 模型',(folder/'model.ifc').read_bytes(),file_name=f'{selected}.ifc',mime='application/x-step',type='primary',width='stretch',disabled=not case['ifc_count'])
+            if has_furniture:st.caption(f'另含 {len(furniture["items"])} 个简化家具对象，已写入 IFC；{furniture["summary"]["unclassified_count"]} 个类型待确认，高度与造型为演示模板。')
+            st.caption('可旋转查看模型，并下载到 BIM 软件中核对。' if case['ifc_count'] or has_furniture else '已完成图元解析和候选识别，当前没有满足完整尺寸要求的构件。')
+            st.download_button('下载 IFC 模型',(folder/'model.ifc').read_bytes(),file_name=f'{selected}.ifc',mime='application/x-step',type='primary',width='stretch',disabled=not (case['ifc_count'] or has_furniture))
             st.download_button('下载完整结果',zipped_folder(str(folder),(folder/'predictions.json').stat().st_mtime_ns),file_name=f'{selected}_结果.zip',mime='application/zip',width='stretch')
             st.divider();st.subheader('显示构件')
             counts=Counter(m['category'] for m in meshes)
             visible=[category for category in LABELS if counts[category] and st.checkbox(f'{LABELS[category]}  ·  {counts[category]}',value=True,key=f'visibility_{run.name}_{selected}_{category}')]
             st.caption('拖动旋转 · 工具栏缩放与复位')
     with left:
+        labels=(['内部布局','整栋三维','原始图纸','构件清单'] if has_interior else ['三维模型','原始图纸','构件清单'])+(['家具清单'] if has_furniture else [])
+        tabs=st.tabs(labels)
         if has_interior:
-            inside,view,plan,table=st.tabs(['内部布局','整栋三维','原始图纸','构件清单'])
-            with inside:interior_view(folder,predictions,meshes,layout,visible)
-        else:view,plan,table=st.tabs(['三维模型','原始图纸','构件清单'])
+            inside,view,plan,table=tabs[:4]
+            with inside:interior_view(folder,predictions,meshes,layout,visible,furniture)
+        else:view,plan,table=tabs[:3]
+        if has_furniture:
+            with tabs[-1]:furniture_view(folder,furniture)
         with view:
             if meshes:
                 fig=mesh_figure(meshes,visible)

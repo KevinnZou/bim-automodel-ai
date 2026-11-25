@@ -48,6 +48,8 @@ def new_model():
             b.caption('还没有图纸？用合成示例体验完整流程，无需调用大模型。')
             if st.button('体验内部布局示例',width='stretch'):
                 process([ROOT/'data/interior_dev/基础内部布局.dxf'])
+            if st.button('体验桌椅布置示例',width='stretch'):
+                process([ROOT/'data/furniture_dev/基础桌椅布置.dxf'])
     with right:
         with st.container(key='upload-guide'):
             st.subheader('开始前，了解这三件事')

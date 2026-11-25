@@ -173,6 +173,8 @@ def import_case(source,input_dir,unit_override=None):
             r['block_path']=[f'{prefix}:{h}' for h in r.get('block_path',[])]
             r['sheet_points_mm']=r.get('points_mm',[])
             r['points_mm']=[[x*math.cos(angle)-y*math.sin(angle)+tx,x*math.sin(angle)+y*math.cos(angle)+ty,z] for x,y,z in r.get('points_mm',[])]
+            if r.get('curve_points_mm'):
+                r['curve_points_mm']=[[x*math.cos(angle)-y*math.sin(angle)+tx,x*math.sin(angle)+y*math.cos(angle)+ty,z] for x,y,z in r['curve_points_mm']]
             r['alignment_evidence']=entry.get('alignment_evidence')
             r['storey_id']=spec.get('storey_id','UNASSIGNED')
             entities.append(r)

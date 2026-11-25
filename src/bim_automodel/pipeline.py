@@ -81,7 +81,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
             write_csv(out / 'layers.csv', [dict(layer=k, entity_count=v) for k, v in Counter(r['layer'] for r in drawing['entities']).items()])
             from .architectural import build_architectural_demo,has_dimension_schedule
             demo=None
-            if architecture_options.get('enabled',True) and not drawing['dataset_kind'].startswith('synthetic') and (
+            if architecture_options.get('enabled',True) and (not drawing['dataset_kind'].startswith('synthetic') or drawing['dataset_kind']=='synthetic_outline_dev') and (
                     any(e.get('native_component') for e in drawing['entities']) or not has_dimension_schedule(drawing)):
                 demo=build_architectural_demo(drawing,case_id,architecture_options)
             if demo:
@@ -117,15 +117,24 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
             dump_json(out / 'topology.json', topology)
             from .interior import detect_interiors,plan_figure
             interior=detect_interiors(components,drawing,drawing.get('architectural_demo'))
+            from .furniture import detect_furniture,review_furniture
+            furniture=detect_furniture(drawing,components,interior,drawing.get('architectural_demo'))
+            furniture_log=review_furniture(furniture,out,allow_cloud=allow_cloud and mode=='fusion',settings=config.get('llm'))
+            llm['calls'].extend(furniture_log['calls']);llm['stages']['furniture_semantics']=furniture_log['status']
+            dump_json(out/'llm_log.json',llm)
             count = export_ifc(components, out / 'model.ifc', case_id, topology=topology,
-                unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=drawing.get('architectural_demo'),interior=interior)
+                unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=drawing.get('architectural_demo'),interior=interior,furniture=furniture)
+            dump_json(out/'furniture.json',furniture)
+            write_csv(out/'furniture.csv',furniture['items'],fields=['component_id','storey_id','label','furniture_kind','type_basis',
+                'source_name','source_entity_ids','source_entity_paths','space_id','space_name','length_mm','width_mm','height_mm',
+                'footprint_basis','height_verified','semantic_confidence','modeling_assumptions','warnings','ifc_guid'])
             dump_json(out/'interior.json',interior)
             write_csv(out/'spaces.csv',interior['spaces'],fields=['space_id','storey_id','name','name_basis','kind','area_m2',
                 'source_names','source_labels','boundary_component_ids','door_ids','height_mm','height_basis','height_verified','warnings','ifc_guid'])
             write_csv(out/'door_spaces.csv',interior['door_connections'])
             for index,level in enumerate(interior['storeys']):
                 if level['space_count']:
-                    plan_figure(interior,components,level['storey_id']).write_html(str(out/f'interior-floor-{index+1}.html'),include_plotlyjs=True)
+                    plan_figure(interior,[*components,*furniture['items']],level['storey_id']).write_html(str(out/f'interior-floor-{index+1}.html'),include_plotlyjs=True)
             validation = validate_ifc(out / 'model.ifc', out, run / 'minimum.ids')
             dump_json(out / 'predictions.json', components)
             write_csv(out / 'predictions.csv', components, fields=[
@@ -142,6 +151,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
                 unresolved_count=sum(c['geometry_status'] != 'resolved' for c in components),
                 categories=dict(Counter(c['category'] for c in components)), topology_edges=len(topology),
                 interior_summary=interior['summary'],
+                furniture_summary=furniture['summary'],
                 llm_status=llm['status'], validation_passed=validation['passed'],
                 understanding_status=interpretation['status'],excluded_candidate_count=len(drawing.get('excluded_candidates',[])),
                 ids_pass_rate=validation['ids_component_pass_rate'],
