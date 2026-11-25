@@ -1,6 +1,7 @@
 """Local DWG conversion discovery and auditable, bounded LibreDWG fallback."""
 from __future__ import annotations
-import os,platform,shutil,subprocess,time
+import os,platform,re,shutil,subprocess,time
+from collections import Counter
 from pathlib import Path
 import ezdxf
 from .cad import DrawingError
@@ -57,9 +58,13 @@ def convert_dwg(source,destination):
             (destination.parent/'converter.stdout.log').write_text(completed.stdout,encoding='utf-8')
             (destination.parent/'converter.stderr.log').write_text(completed.stderr,encoding='utf-8')
             log.update(returncode=completed.returncode,stderr_present=bool(completed.stderr.strip()))
+            skipped=Counter(re.findall(r'Unhandled Class entity \d+ ([\w_]+)',completed.stderr))
+            log['skipped_custom_classes']=dict(skipped)
+            log['geometry_complete']=not bool(skipped)
             if completed.returncode!=0:
                 raise DrawingError('LibreDWG conversion failed; inspect converter.stderr.log or export a standard DXF in CAD.',code='DWG_CONVERSION_FAILED')
             log['warnings']=['LibreDWG conversion may not preserve all custom/proxy CAD objects; compare converted geometry with the original drawing.']
+            if skipped:log['warnings'].append(f'CUSTOM_OBJECTS_SKIPPED: {sum(skipped.values())} custom entities were omitted by DXF conversion; native recovery is required.')
         if not destination.is_file() or destination.stat().st_size==0:
             raise DrawingError('Converter produced no DXF output.',code='DWG_CONVERSION_FAILED')
         # Successful process exit is not enough: verify that ezdxf can open the result.

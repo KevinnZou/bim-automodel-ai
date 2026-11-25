@@ -14,12 +14,20 @@ from .preview import render_plan
 FIELDS = ('length_mm', 'width_mm', 'height_mm', 'z_mm')
 
 
+def measured_value(row,field):
+    if any(e.get('field')==field and e.get('source_type')=='DEMO_PARAMETER' for e in row.get('dimension_evidence',[])):
+        return None
+    return row.get(field)
+
+
 def polygon(row):
     points = row.get('footprint_mm')
     if isinstance(points, str):
         points = json.loads(points) if points else None
     if points:
-        p = Polygon(points)
+        holes=row.get('footprint_holes_mm',[])
+        if isinstance(holes,str):holes=json.loads(holes) if holes else []
+        p = Polygon(points,holes)
         if p.is_valid and p.area > 0:
             return p
     # CSV references may omit vertices: rebuild from documented local origin and angle.
@@ -77,13 +85,13 @@ def metrics(predictions, truth, minimum_iou=.5):
         row=dict(category=category,tp=tp,fp=nfp,fn=nfn,precision=precision,recall=recall,f1=f1,
                  low_f1_analysis_required=f1 is not None and f1<.6)
         for field in FIELDS:
-            errors=[abs(predictions[i][field]-truth[j][field]) for i,j,_ in good
-                    if finite_number(predictions[i].get(field)) and finite_number(truth[j].get(field))]
+            errors=[abs(measured_value(predictions[i],field)-truth[j][field]) for i,j,_ in good
+                    if finite_number(measured_value(predictions[i],field)) and finite_number(truth[j].get(field))]
             denominator=sum(finite_number(t.get(field)) and (category=='overall' or t['category']==category) for t in truth)
             row[field+'_mae']=sum(errors)/len(errors) if errors else None
             row[field+'_coverage']=len(errors)/denominator if denominator else None
         eligible=sum(finite_number(t.get(field)) and (category=='overall' or t['category']==category) for t in truth for field in FIELDS)
-        correct=sum(finite_number(predictions[i].get(field)) and finite_number(truth[j].get(field)) and abs(predictions[i][field]-truth[j][field])<=2
+        correct=sum(finite_number(measured_value(predictions[i],field)) and finite_number(truth[j].get(field)) and abs(measured_value(predictions[i],field)-truth[j][field])<=2
                     for i,j,_ in good for field in FIELDS)
         row['information_fields_evaluable']=eligible
         row['information_fields_correct_within_2mm']=correct
@@ -154,7 +162,7 @@ def evaluate_run(run, references):
         p,t=all_pred[i],all_truth[j]
         match_rows.append(dict(prediction_id=p['component_id'],reference_id=t['component_id'],case_id=t['case_id'],category=t['category'],iou=score))
         for field in FIELDS:
-            if finite_number(p.get(field)) and finite_number(t.get(field)) and abs(p[field]-t[field])>cfg['failure_dimension_threshold_mm']:
+            if finite_number(measured_value(p,field)) and finite_number(t.get(field)) and abs(p[field]-t[field])>cfg['failure_dimension_threshold_mm']:
                 failure('dimension_error',p,t,f'{field} 超过冻结阈值')
         if p['geometry_status']!='resolved':
             failure('unresolved_geometry',p,t,','.join(p.get('warnings',[])) or '输入尺寸不完整')
@@ -190,6 +198,22 @@ def evaluate_run(run, references):
     for row in rows: row['run_id']=manifest['run_id']
     write_csv(out/'metrics.csv',rows)
     write_csv(out/'matches.csv',match_rows,fields=['prediction_id','reference_id','case_id','category','iou'])
+    comparison=[]
+    for i,j,score in [*matched,*[(i,None,None) for i in fp],*[(None,j,None) for j in fn]]:
+        pred=all_pred[i] if i is not None else {};truth=all_truth[j] if j is not None else {};source=pred or truth
+        row=dict(case_id=source['case_id'],storey_id=source['storey_id'],category=source['category'],
+            match_status='TP' if i is not None and j is not None else ('FP' if i is not None else 'FN'),
+            prediction_id=pred.get('component_id'),reference_id=truth.get('component_id'),iou=score,
+            confidence=pred.get('semantic_confidence'),confidence_basis=pred.get('confidence_basis'),
+            geometry_status=pred.get('geometry_status'),ifc_guid=pred.get('ifc_guid'),
+            predicted_host=pred.get('host_id'),reference_host=truth.get('host_id'))
+        for field in ('x_mm','y_mm',*FIELDS,'rotation_deg'):
+            pv,tv=measured_value(pred,field),truth.get(field)
+            row.update({f'prediction_{field}':pred.get(field),f'reference_{field}':tv,
+                f'absolute_error_{field}':abs(pv-tv) if finite_number(pv) and finite_number(tv) else None,
+                f'assumed_{field}':pred.get(field) is not None and pv is None})
+        comparison.append(row)
+    write_csv(out/'component_comparison.csv',comparison)
     write_csv(out/'failures.csv',failures,fields=['failure_id','case_id','run_id','sheet_id','component_id','category','failure_type','screenshot_path','raw_prediction','ground_truth','root_cause','improvement'])
     dump_json(out/'failures.json',failures)
     synthetic=any(str(t.get('dataset_kind','')).startswith('synthetic') for t in all_truth) or any(str(c['dataset_kind']).startswith('synthetic') for c in manifest['cases'] if c['case_id'] in supplied)
@@ -198,15 +222,29 @@ def evaluate_run(run, references):
         synthetic_reference=synthetic,formal_evaluation=False,thresholds=cfg,
         limitations=['2D one-to-one same-category IoU matching; no engineering correctness certification.',
         'Dimension coverage denominator includes all known reference values, not just successful predictions.',
-        'Confidence is a rule score or model self-report, not calibrated probability.']))
+        'Confidence is a rule score or model self-report, not calibrated probability.',
+        'Demonstration parameters are excluded from dimension errors and correctness; their missing coverage remains visible.']))
     lines=['# 自动评测报告', '', f'运行：{manifest["run_id"]}',
         '数据：合成开发样例，不能计作真实工程识别结果。' if synthetic else '数据：用户提供参考；来源及独立标注情况需人工确认。',
         '', '| 类别 | TP | FP | FN | F1 | 高度误差 mm | 高度覆盖率 |', '|---|---:|---:|---:|---:|---:|---:|']
     for r in rows:
         lines.append(f'| {r["category"]} | {r["tp"]} | {r["fp"]} | {r["fn"]} | {r["f1"]} | {r["height_mm_mae"]} | {r["height_mm_coverage"]} |')
+    low=[]
+    for row in rows:
+        if not row['low_f1_analysis_required']:continue
+        problems=[f for f in failures if row['category']=='overall' or f['category']==row['category']]
+        warnings=Counter(w for f in problems for w in (f.get('raw_prediction') or {}).get('warnings',[]))
+        entry=dict(category=row['category'],f1=row['f1'],tp=row['tp'],fp=row['fp'],fn=row['fn'],
+            observed_failure_types=dict(Counter(f['failure_type'] for f in problems)),observed_warnings=dict(warnings),
+            analysis='实际匹配失败包含上述误报/漏报及源图检查提示；请结合失败截图核查类别、标注归属和几何覆盖。'
+                '该自动归因只是可复核线索，不冒充已完成的人工工程诊断。')
+        low.append(entry)
+        lines.extend(['',f'F1 < 0.6：{row["category"]}，TP={row["tp"]}、FP={row["fp"]}、FN={row["fn"]}。',
+            f'实际问题类型：{entry["observed_failure_types"]}；源图检查提示：{dict(warnings)}。',entry['analysis']])
+    write_csv(out/'low_f1_analysis.csv',low)
     lines.extend(['',f'本次检测到 {len(failures)} 条待分析问题记录。同一构件可有不同问题；记录数不等于独立失败场景数。',
         '失败截图由解析图元绘制；归因和改进栏需要人工复核。',
         '未凑满 10 例时如实保留数量；压力样例名称不作为已发生失败的证据。',
-        '工程数据、人工基线、大模型实际调用与完整课程评测仍需补齐。'])
+        '演示假定不计为原图尺寸提取成功。工程参考来源及实际人工基线需单独核实；调用情况以本次 llm_log.json 为准。'])
     (out/'report.md').write_text('\n'.join(lines),encoding='utf-8')
     return out

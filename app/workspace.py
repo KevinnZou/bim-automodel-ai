@@ -22,7 +22,9 @@ def process(paths,mode='expanded_rules',allow_cloud=False,unit_override=None,dem
         if allow_cloud:st.caption('本次会调用 DeepSeek；复杂图纸可能需要更长时间。')
         try:
             run=run_batch(paths,mode=mode,allow_cloud=allow_cloud,unit_override=unit_override,demo_options=demo_options)
-            status.update(label='处理完成',state='complete',expanded=False)
+            manifest=read_json(run/'manifest.json')
+            failed=any(c['status']=='failed' for c in manifest['cases'])
+            status.update(label='部分图纸未完成，请查看结果' if failed else '处理完成',state='error' if failed else 'complete',expanded=False)
         except Exception as exc:
             status.update(label='处理未完成',state='error')
             st.error(f'图纸处理失败：{type(exc).__name__}: {exc}')
@@ -112,7 +114,7 @@ def help_page():
     with st.expander('多图与 PDF 格式说明'):
         st.markdown((ROOT/'docs/input-format.md').read_text())
     with st.expander('当前支持范围'):
-        st.write('当前为单层矩形构件原型，包含墙、柱、梁、楼板、门、窗。支持闭合轮廓及基础端点对齐双线墙；源尺寸表需要满足格式要求。复杂墙网、异形构件、扫描 PDF、任意多层自动翻模暂不支持。')
+        st.write('支持墙、柱、梁、楼板、门、窗六类，尺寸来自几何、可解析标注表或受支持的源对象字段。天正 AC1024/v6 对象提供实验读取，并保留遗漏清单；可通过重复柱网自动对齐多个平面图，层间高度缺失时使用明确的演示参数。扫描 PDF、任意曲面和所有版本的自定义对象暂不支持。')
         st.write('IFC 检查通过代表文件和基本属性可用，仍需核对识别结果及原图尺寸。')
         st.write('普通建筑图缺少尺寸表时，可用建筑图层的直线多边形轮廓生成简化演示模型，支持 L 形及内孔；高度是可调整的演示参数。可按图框和图名切换图幅，各图幅独立建模，尚未自动配准为多层建筑。门窗仅在有可用源轮廓和宿主墙时生成。')
     st.button('去新建模型',type='primary',on_click=navigate,args=('new',))

@@ -62,9 +62,8 @@ def request_json(prompt,context,image_path,settings,accept,stage,source_tools=No
             call['http_status']=response.status_code
             response.raise_for_status();raw=response.json()
             call['usage']=raw.get('usage');usage=call['usage'] or {}
-            rates=(os.getenv('LLM_INPUT_USD_PER_MILLION'),os.getenv('LLM_OUTPUT_USD_PER_MILLION'))
-            call['estimated_usd']=((usage.get('prompt_tokens',0)*float(rates[0])+usage.get('completion_tokens',0)*float(rates[1]))/1e6) if all(rates) and call['usage'] is not None else None
-            call['cost_basis']='configured_rates_estimate_not_invoice' if all(rates) else 'rates_not_configured'
+            from .costs import estimate_usage
+            call.update(estimate_usage(call['usage'],model,endpoint))
             call['request_id']=response.headers.get('x-request-id') or raw.get('id')
             call['finish_reason']=raw['choices'][0].get('finish_reason')
             if call['finish_reason']=='length':raise ValueError('Truncated model output')

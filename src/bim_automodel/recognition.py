@@ -203,11 +203,12 @@ def update_status(c):
 
 
 def bind_topology(components):
+    merge_split_hosts(components)
     def footprint(c):return Polygon(c['footprint_mm'],c.get('footprint_holes_mm',[]))
     walls = [c for c in components if c['category'] == 'wall' and c['geometry_status'] == 'resolved']
     edges = []
     for c in components:
-        if c['category'] not in ('door', 'window'):
+        if c['category'] not in ('door', 'window') and not c.get('is_untyped_opening'):
             continue
         possible = []
         if c['geometry_status'] == 'resolved':
@@ -221,14 +222,32 @@ def bind_topology(components):
                 if coverage > .99 and c['z_mm'] >= w['z_mm'] - .1 and c['z_mm'] + c['height_mm'] <= w['z_mm'] + w['height_mm'] + .1:
                     possible.append(w)
         if len(possible) == 1:
-            c['host_id'] = possible[0]['component_id']
+            host=possible[0]
+            c['host_id'] = host['component_id']
+            # A window frame can be thinner than its host wall. Its opening
+            # must cut the full wall, while the filling retains source depth.
+            if c.get('modeling_basis')=='source_custom_object' and not host.get('footprint_kind'):
+                angle=math.radians(c['rotation_deg']);ux,uy=math.cos(angle),math.sin(angle);nx,ny=-uy,ux
+                wall_angle=math.radians(host['rotation_deg'])
+                if abs(math.sin(angle-wall_angle))<1e-5:
+                    amin=min(x*ux+y*uy for x,y in c['footprint_mm'])
+                    amax=max(x*ux+y*uy for x,y in c['footprint_mm'])
+                    bmin=min(x*nx+y*ny for x,y in host['footprint_mm'])-.1
+                    bmax=max(x*nx+y*ny for x,y in host['footprint_mm'])+.1
+                    points=[[ux*a+nx*b,uy*a+ny*b] for a,b in [(amin,bmin),(amax,bmin),(amax,bmax),(amin,bmax)]]
+                    c['opening_geometry']=dict(footprint_kind='polygon',footprint_mm=points,footprint_holes_mm=[],
+                        x_mm=points[0][0],y_mm=points[0][1],rotation_deg=0.,
+                        source_entity_ids=sorted(set(c['source_entity_ids']+host['source_entity_ids'])),
+                        calculation='Opening length from source filling; cut depth spans the source host footprint with 0.1mm Boolean tolerance.')
             edges.append(dict(type='opening_in_wall', component_id=c['component_id'], host_id=c['host_id']))
+            if c.get('is_untyped_opening'):c['geometry_status']='unclassified_opening'
         else:
             c['geometry_status'] = 'unresolved'
             c['warnings'].append('HOST_WALL_MISSING_OR_AMBIGUOUS')
     # Wall adjacency is reported, not automatically healed.
     for i, w in enumerate(walls):
         for other in walls[i + 1:]:
+            if (w['case_id'],w['storey_id'])!=(other['case_id'],other['storey_id']):continue
             if footprint(w).distance(footprint(other)) < 1:
                 edges.append(dict(type='wall_adjacent', component_id=w['component_id'], host_id=other['component_id']))
     resolved=[c for c in components if c['geometry_status']=='resolved']
@@ -244,3 +263,46 @@ def bind_topology(components):
             if abs(element['z_mm']-slab['z_mm']-slab['height_mm'])<1 and footprint(slab).covers(footprint(element)):
                 edges.append(dict(type='base_at_slab_top',component_id=element['component_id'],host_id=slab['component_id'],basis='source footprints and elevations'))
     return edges
+
+
+def merge_split_hosts(components):
+    """Join a unique pair of collinear source walls crossed by one opening.
+
+    No gaps are healed, corners bridged, elevations changed or endpoints moved.
+    The replacement rectangle must equal the union of both source footprints.
+    """
+    from shapely.ops import unary_union
+    for opening in list(components):
+        if opening.get('modeling_basis')!='source_custom_object' or opening['category'] not in ('door','window'):continue
+        footprint=Polygon(opening['footprint_mm'])
+        candidates=[w for w in components if w['category']=='wall' and w.get('modeling_basis')=='source_custom_object' and
+            (w['case_id'],w['storey_id'])==(opening['case_id'],opening['storey_id']) and
+            abs(w['z_mm']-opening['z_mm'])<=.1 and w['height_mm']>=opening['height_mm'] and
+            Polygon(w['footprint_mm']).intersection(footprint).area>1]
+        if any(Polygon(w['footprint_mm']).buffer(.01).covers(footprint) for w in candidates) or len(candidates)!=2:continue
+        a,b=candidates
+        if abs(a['z_mm']-b['z_mm'])>.01 or abs(a['height_mm']-b['height_mm'])>.01:continue
+        if abs(math.sin(math.radians(a['rotation_deg']-b['rotation_deg'])))>1e-5:continue
+        pa,pb=Polygon(a['footprint_mm']),Polygon(b['footprint_mm'])
+        if pa.distance(pb)>.01:continue
+        union=unary_union([pa,pb]);rect=union.minimum_rotated_rectangle
+        if union.geom_type!='Polygon' or not union.buffer(.01).covers(footprint) or rect.symmetric_difference(union).area>1:continue
+        geometry=rectangle([[x,y,0] for x,y in list(rect.exterior.coords)[:-1]])
+        if geometry is None:continue
+        # Preserve the long-axis convention for source wall/opening orientation.
+        if geometry['width_mm']>geometry['length_mm']:
+            points=geometry['footprint_mm'][1:]+geometry['footprint_mm'][:1]
+            geometry=rectangle([[x,y,0] for x,y in points])
+        ids=sorted(set(a['source_entity_ids']+b['source_entity_ids']))
+        merged={**a,**geometry,'source_entity_ids':ids,
+            'source_entity_paths':sorted(set(a.get('source_entity_paths',[])+b.get('source_entity_paths',[]))),
+            'merged_source_components':[a['component_id'],b['component_id']],
+            'geometry_derivation':'Exact union of touching collinear source walls crossed by one source opening'}
+        merged['dimension_evidence']=[]
+        for field in ('x_mm','y_mm','z_mm','length_mm','width_mm','height_mm','rotation_deg'):
+            prior=next((e for e in a['dimension_evidence'] if e['field']==field),{})
+            merged['dimension_evidence'].append({**prior,'field':field,'value':merged[field],
+                'source_type':prior.get('source_type') if field in ('height_mm','z_mm') else 'DERIVED',
+                'entity_ids':prior.get('entity_ids',[]) if prior.get('source_type')=='DEMO_PARAMETER' else ids,
+                'calculation':merged['geometry_derivation']+'; '+prior.get('calculation','')})
+        components.remove(a);components.remove(b);components.append(merged)

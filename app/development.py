@@ -9,6 +9,41 @@ from app.ui import DATASETS,navigate,read_json,stored_runs
 from app.workspace import process,uploaded_paths
 
 
+def human_baseline(run,manifest):
+    from bim_automodel.human import start_session,stop_session,sessions
+    import io
+    directory=ROOT/'data/human_sessions'
+    with st.expander('人工翻模计时与成本对照'):
+        st.caption('由实际操作者开始/停止计时；建对、出错数量需独立核对后填写。空值表示未知。人力为人民币假定单价，API 费用为美元估算，分别保留。')
+        selected=st.selectbox('人工对照案例',[c['case_id'] for c in manifest['cases']],key='human_case')
+        case=next(c for c in manifest['cases'] if c['case_id']==selected)
+        operator=st.text_input('操作者',key='human_operator')
+        scope=st.text_input('实际工作范围',placeholder='例如：首层墙、柱、门窗翻模',key='human_scope')
+        rate=st.number_input('人工时薪假定（元/小时，可留空）',min_value=0.,value=None,key='human_rate')
+        if st.button('开始人工计时',disabled=not operator.strip()):
+            row=start_session(directory,selected,operator,scope,rate,case.get('input_sha256'),manifest['run_id'])
+            st.success(f'计时已开始：{row["session_id"]}。实际工作完成后再停止。')
+        records=sessions(directory)
+        records=[r for r in records if r['case_id']==selected and (not r.get('input_sha256') or r['input_sha256']==case.get('input_sha256'))]
+        active=[r for r in records if not r.get('end_time')]
+        if active:
+            chosen=st.selectbox('正在计时的记录',[r['session_id'] for r in active],format_func=lambda value:next(f'{r["operator"]} · {r["scope"]} · {r["start_time"]}' for r in active if r['session_id']==value))
+            a,b=st.columns(2)
+            correct=a.number_input('独立核对的正确构件数',min_value=0,value=None,step=1)
+            incorrect=b.number_input('独立核对的错误构件数',min_value=0,value=None,step=1)
+            if st.button('停止所选计时'):
+                stop_session(directory,chosen,correct,incorrect);st.rerun()
+        if records:
+            st.dataframe(pd.DataFrame(records),hide_index=True,width='stretch')
+            data=pd.DataFrame(records).to_csv(index=False).encode('utf-8-sig')
+            st.download_button('下载实际人工记录 CSV',data,file_name='human_time_cost.csv')
+        cost=run/'time_cost.csv'
+        if cost.exists():
+            st.caption('本批次机器耗时与实际 API 用量；价格为可追溯估算，正式费用以服务商账单为准。')
+            st.dataframe(pd.read_csv(cost),hide_index=True,width='stretch')
+            st.download_button('下载机器耗时与 API 成本 CSV',cost.read_bytes(),file_name='machine_time_cost.csv')
+
+
 def evaluation(run,manifest):
     st.subheader('独立参考与评测')
     st.caption('此处用于课程实验：参考答案独立存放，合成样例不能计作真实工程案例。')
@@ -37,6 +72,7 @@ def evaluation(run,manifest):
     st.dataframe(pd.read_csv(ev/'metrics.csv'),hide_index=True,width='stretch')
     with st.expander('完整评测报告'):st.markdown((ev/'report.md').read_text())
     st.download_button('下载评测 CSV',(ev/'metrics.csv').read_bytes(),file_name='evaluation_metrics.csv')
+    if (ev/'component_comparison.csv').is_file():st.download_button('下载预测与真值对照 CSV',(ev/'component_comparison.csv').read_bytes(),file_name='component_comparison.csv')
     st.download_button('下载失败记录 CSV',(ev/'failures.csv').read_bytes(),file_name='failures.csv')
     failures=read_json(ev/'failures.json') if (ev/'failures.json').is_file() else []
     if failures:
@@ -81,3 +117,4 @@ def development():
     if st.button('打开模型结果'):navigate('result',run);st.rerun()
     with st.expander('运行配置与来源记录'):st.json(manifest,expanded=False)
     evaluation(run,manifest)
+    human_baseline(run,manifest)

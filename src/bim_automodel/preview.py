@@ -84,7 +84,8 @@ def render_plan(drawing, components, path, focus=None, bounds_mm=None, show_sour
         color = COLORS.get(c['category'], '#bd4052')
         pen.line(pts + [pts[0]], fill=color, width=5 if focus and c['component_id'] == focus['component_id'] else 3)
         x, y = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
-        pen.text((x + 3, y + 3), c['label'], fill=color, font=font(17))
+        if len(components)<=80 or c.get('geometry_status')=='unresolved':
+            pen.text((x + 3, y + 3), c['label'], fill=color, font=font(17))
     legend = '  '.join(f'{category}' for category in COLORS)
     pen.text((30, 945), legend, fill='#33485c', font=font(18))
     Path(path).parent.mkdir(parents=True, exist_ok=True)

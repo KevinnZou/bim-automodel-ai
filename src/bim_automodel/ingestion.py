@@ -74,11 +74,33 @@ def parse_source(path,unit_override=None,calibration=None,work_dir=None):
         converted=Path(work_dir or tempfile.mkdtemp())/'converted'/f'{path.stem}.dxf'
         conversion=convert_dwg(path,converted)
         result=parse_dxf(converted,unit_override)
+        if any(name.startswith('TCH_') for name in conversion.get('skipped_custom_classes',{})):
+            from .dwg import libredwg_executable
+            from .tianzheng import recover_dwg
+            reader=Path(libredwg_executable()).with_name('dwgread')
+            try:
+                if not reader.is_file():raise ValueError('dwgread is unavailable')
+                recovery=recover_dwg(path,result,converted.parent,reader)
+                conversion['custom_object_recovery']={k:v for k,v in recovery.items() if k!='objects'}
+                result['warnings'].append(f'CUSTOM_RECOVERY_EXPERIMENTAL: recovered {recovery["recovered_count"]} native custom entities; verify against enabled CAD.')
+            except Exception as exc:
+                conversion['custom_object_recovery']={'status':'failed','error_type':type(exc).__name__}
+                result['warnings'].append('CUSTOM_RECOVERY_FAILED: conversion is incomplete; see custom object inventory.')
         for assumption in result['unit_assumptions']:assumption['source_file']=path.name
         if result['unit_assumptions']:
             from .preview import render_source_preview
             try:
-                render_source_preview(converted,converted.parent)
+                preview_source=converted
+                recovered=[e for e in result['entities'] if e.get('adapter_version')]
+                if recovered:
+                    document=ezdxf.readfile(converted)
+                    space=document.modelspace()
+                    for e in recovered:
+                        if e['type']=='LWPOLYLINE':space.add_lwpolyline([p[:2] for p in e['raw_points']],close=True,dxfattribs={'layer':e['layer']})
+                        elif e.get('text'):space.add_text(e['text'],dxfattribs={'insert':e['raw_points'][0],'height':180,'layer':e['layer']})
+                    preview_source=converted.parent/'recovered-preview.dxf';document.saveas(preview_source)
+                    conversion['preview_basis']='converted DXF plus experimentally recovered source custom geometry; omitted classes listed separately'
+                render_source_preview(preview_source,converted.parent)
                 conversion['preview_status']='success'
             except Exception as preview_error:
                 conversion['preview_status']='failed'

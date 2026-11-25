@@ -17,7 +17,7 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
             'UnitAssumptionsJSON':__import__('json').dumps(unit_assumptions,ensure_ascii=False)})
     if modeling_metadata:
         pset=api.run('pset.add_pset',model,product=project,name='Pset_AutoModelDemonstration')
-        api.run('pset.edit_pset',model,pset=pset,properties={'ModelingBasis':'architectural_demo',
+        api.run('pset.edit_pset',model,pset=pset,properties={'ModelingBasis':modeling_metadata.get('profile','architectural_demo'),
             'Verified':False,'SettingsJSON':__import__('json').dumps(modeling_metadata,ensure_ascii=False)})
     # Explicit SI metres: 1000 internal mm -> 1 IFC metre.
     length = api.run('unit.add_si_unit', model, unit_type='LENGTHUNIT')
@@ -33,6 +33,8 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
     storeys = {}
     for sid in sorted({c['storey_id'] for c in components} or {'UNASSIGNED'}):
         storey = api.run('root.create_entity', model, ifc_class='IfcBuildingStorey', name=sid)
+        elevations={c.get('storey_elevation_mm',0.) for c in components if c['storey_id']==sid}
+        if len(elevations)==1:storey.Elevation=next(iter(elevations))/1000
         api.run('aggregate.assign_object', model, products=[storey], relating_object=building)
         storeys[sid] = storey
     objects = {}
@@ -87,16 +89,24 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
         objects[c['component_id']] = product
         c['ifc_guid'] = product.GlobalId
     for c in components:
-        if c['category'] not in ('door', 'window') or c['component_id'] not in objects:
+        untyped=c.get('is_untyped_opening') and c['geometry_status']=='unclassified_opening'
+        if not untyped and (c['category'] not in ('door', 'window') or c['component_id'] not in objects):
             continue
         host = objects.get(c.get('host_id'))
         if host is None:
             raise ValueError(f'IFC export requires a host wall for {c["component_id"]}')
         opening = api.run('root.create_entity', model, ifc_class='IfcOpeningElement', name=f'Opening-{c["label"]}')
         opening.PredefinedType = 'OPENING'
-        add_shape(opening, c)
+        add_shape(opening, {**c,**c.get('opening_geometry',{})})
         api.run('feature.add_feature', model, feature=opening, element=host)
-        api.run('feature.add_filling', model, opening=opening, element=objects[c['component_id']])
+        if untyped:
+            opening.Tag=c['component_id'];objects[c['component_id']]=opening;c['ifc_guid']=opening.GlobalId
+            pset=api.run('pset.add_pset',model,product=opening,name='Pset_AutoModelEvidence')
+            api.run('pset.edit_pset',model,pset=pset,properties={'ComponentId':c['component_id'],'Category':'unclassified_opening',
+                'SourceFile':c['source_file'],'SourceEntities':','.join(c['source_entity_ids']),'StoreyId':c['storey_id'],
+                'GeometryStatus':'unclassified_opening','EvidenceJSON':__import__('json').dumps(c['dimension_evidence'],ensure_ascii=False),
+                'ModelingBasis':c['modeling_basis'],'TypeStatus':'Source opening geometry is known; door/window filling type is unknown.'})
+        else:api.run('feature.add_filling', model, opening=opening, element=objects[c['component_id']])
     for edge in topology or []:
         if edge['type']=='opening_in_wall':continue
         a,b=objects.get(edge['component_id']),objects.get(edge['host_id'])

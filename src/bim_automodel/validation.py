@@ -58,6 +58,12 @@ def validate_ifc(path, out, ids_path):
             fillings = list(product.FillsVoids)
             valid = len(fillings) == 1 and len(fillings[0].RelatingOpeningElement.VoidsElements) == 1
             relations.append(dict(guid=product.GlobalId, opening_and_wall_valid=valid))
+    unfilled=[]
+    for opening in model.by_type('IfcOpeningElement'):
+        if not opening.HasFillings:
+            valid=len(opening.VoidsElements)==1
+            unfilled.append(dict(guid=opening.GlobalId,host_valid=valid,
+                note='Source opening retained without inventing a door/window filling type.'))
     applicable = sum(len(s.applicable_entities) for s in spec.specifications)
     passed = sum(len(s.passed_entities) for s in spec.specifications)
     ids_passed = all(s.status is not False for s in spec.specifications)
@@ -67,7 +73,9 @@ def validate_ifc(path, out, ids_path):
         ids_component_pass_rate=passed / applicable if applicable else None,
         ids_note='Information requirements only; does not certify recognition or engineering correctness.',
         opening_relations=relations,
-        passed=not issues and not geometry_errors and all(r['opening_and_wall_valid'] for r in relations) and ids_passed and len(meshes) > 0)
+        unclassified_openings=unfilled,
+        passed=not issues and not geometry_errors and all(r['opening_and_wall_valid'] for r in relations)
+            and all(r['host_valid'] for r in unfilled) and ids_passed and len(meshes) > 0)
     dump_json(out / 'meshes.json', meshes)
     dump_json(out / 'validation.json', summary)
     return summary
@@ -76,15 +84,22 @@ def validate_ifc(path, out, ids_path):
 def mesh_figure(meshes, selected=None):
     import plotly.graph_objects as go
     fig = go.Figure()
-    seen = set()
+    # One trace per class keeps large real drawings responsive. Per-vertex
+    # hover data still identifies the actual IFC element.
+    from collections import defaultdict
+    groups=defaultdict(list)
     for m in meshes:
-        if selected is not None and m['category'] not in selected:
-            continue
-        v, f = np.array(m['vertices_m']), np.array(m['faces'])
+        if selected is None or m['category'] in selected:groups[m['category']].append(m)
+    for category,items in groups.items():
+        vertices=[];faces=[];hover=[]
+        for m in items:
+            offset=len(vertices);vertices.extend(m['vertices_m'])
+            faces.extend([[index+offset for index in f] for f in m['faces']])
+            hover.extend([[m['label'],m['guid']] for _ in m['vertices_m']])
+        v,f=np.array(vertices),np.array(faces)
         fig.add_trace(go.Mesh3d(x=v[:, 0], y=v[:, 1], z=v[:, 2], i=f[:, 0], j=f[:, 1], k=f[:, 2],
-            name=m['category'], legendgroup=m['category'], color=COLORS[m['category']], opacity=.45 if m['category'] == 'slab' else .88,
-            hovertemplate=f'{m["label"]} / {m["category"]}<br>{m["guid"]}<extra></extra>', showlegend=m['category'] not in seen))
-        seen.add(m['category'])
+            name=category, legendgroup=category, color=COLORS[category], opacity=.45 if category == 'slab' else .88,
+            customdata=hover,hovertemplate='%{customdata[0]}<br>%{customdata[1]}<extra></extra>',showlegend=True))
     fig.update_layout(height=600, margin=dict(l=0, r=0, t=0, b=0), paper_bgcolor='white',
         scene=dict(aspectmode='data', xaxis_title='X (m)', yaxis_title='Y (m)', zaxis_title='Z (m)',
                    camera=dict(eye=dict(x=.9,y=-1.1,z=.8))),

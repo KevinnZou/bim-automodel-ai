@@ -86,6 +86,8 @@ def build_architectural_demo(drawing,case_id,options=None):
     parameters={key:float(options.get(key,value)) for key,value in DEFAULTS.items()}
     if any(not math.isfinite(v) or not 50<=v<=20000 for v in parameters.values()):
         raise ValueError('Demonstration dimensions must be finite and between 50 and 20000 mm.')
+    if any(e.get('native_component') for e in drawing['entities']):
+        return build_native_architecture(drawing,case_id,options,parameters)
     eligible=[e for e in drawing['entities'] if architectural_category(e['layer']) and e.get('points_mm')]
     regions=plan_regions(drawing)
     for region in regions:
@@ -147,4 +149,138 @@ def build_architectural_demo(drawing,case_id,options=None):
         ignored_nonarchitectural_entities=len(drawing['entities'])-len(eligible),
         component_counts=dict(Counter(c['category'] for c in components)),
         verified=False,note='Simplified source-outline model with explicit vertical parameters. Plans are independent, not aligned storeys; review against CAD.')
+    return components,metadata
+
+
+def _build_native_plan(drawing,case_id,options,parameters):
+    """Recover each source component, preserving its own height and identity."""
+    entities=[e for e in drawing['entities'] if e.get('native_component')]
+    regions=plan_regions(drawing)
+    for region in regions:
+        boundary=Polygon(region['boundary_mm']) if region['bounds'] else None
+        region['architectural_entity_count']=sum(boundary is None or
+            boundary.buffer(.5).covers(Polygon(e['native_component']['footprint_mm'])) for e in entities)
+    available=[r for r in regions if r['architectural_entity_count'] and not re.search('屋顶|roof',r['label'],re.I)]
+    if not available:return None
+    selected=options.get('region_id') or available[0]['region_id']
+    region=next((r for r in available if r['region_id']==selected),None)
+    if region is None:raise ValueError('Selected drawing plan is unavailable.')
+    boundary=Polygon(region['boundary_mm']) if region['bounds'] else None
+    components=[]
+    for entity in entities:
+        native=entity['native_component']
+        if boundary is not None and not boundary.buffer(.5).covers(Polygon(native['footprint_mm'])):continue
+        category=native['category'];ids=[entity['entity_id']]
+        component=dict(**native,component_id=f'{case_id}:tch-{entity["entity_id"]}',candidate_uid=entity['uid'],
+            case_id=case_id,storey_id=region['label'],label=f'{entity.get("source_family") or entity["custom_class"]} {entity["entity_id"]}',
+            source_file=entity['source_file'],source_entity_ids=ids,source_entity_paths=[entity['uid']],
+            layer=entity['layer'],geometry_status='resolved',is_untyped_opening=category=='unknown' and entity['custom_class']=='TCH_OPENING',
+            semantic_confidence=None,confidence_basis='source_custom_class_experimental_requires_review',
+            modeling_basis='source_custom_object',geometry_derivation=entity['custom_layout'],
+            host_id=None,warnings=['CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW'],modeling_assumptions=[],dimension_evidence=[],
+            source_schedule_category=category if category!='unknown' else None,source_schedule_category_evidence=ids)
+        if category=='unknown':
+            component['warnings'].append('CUSTOM_OPENING_FAMILY_UNKNOWN')
+            component['label']=f'未定类型洞口 {entity["entity_id"]}'
+        for field in ('x_mm','y_mm','length_mm','width_mm','height_mm','z_mm','rotation_deg'):
+            component['dimension_evidence'].append(dict(field=field,value=component[field],source_type='CUSTOM_OBJECT',
+                source_file=entity['source_file'],entity_ids=ids,
+                calculation=f'Experimental {entity["custom_class"]} decoder {entity["adapter_version"]}; '
+                    f'layout={entity["custom_layout"]}; field offsets={entity["field_offsets"]}; source units scale={drawing["unit_scale_to_mm"]}; '
+                    'original payload and hashes in input/converted/source-objects.json.'))
+        components.append(component)
+    metadata=dict(profile='source_architectural',parameters=parameters,selected_region=region,available_regions=available,
+        ignored_regions=[r for r in regions if r not in available],rejected_source_entities=[],
+        component_counts=dict(Counter(c['category'] for c in components)),verified=False,
+        custom_object_recovery={k:v for k,v in drawing.get('custom_object_recovery',{}).items() if k!='objects'},
+        note='Source custom-object model. Each wall/column/opening retains CAD geometry and vertical fields; '
+            'experimental adapter requires enabled-CAD verification. No beams, slabs or floor alignment invented.')
+    return (components,metadata) if components else None
+
+
+def column_translation(reference,target,tolerance=2.):
+    """Only accept a unique, well-supported translation of column constellations."""
+    import numpy as np
+    from scipy.spatial import cKDTree
+    def centers(components):
+        return np.array([[sum(p[i] for p in c['footprint_mm'])/len(c['footprint_mm']) for i in (0,1)]
+            for c in components if c['category']=='column'])
+    a,b=centers(reference),centers(target)
+    if min(len(a),len(b))<3:return None
+    votes=Counter(tuple(np.round((x-y)/tolerance).astype(int)) for x in a for y in b)
+    tree=cKDTree(a);scored=[]
+    for shift,_ in votes.most_common(30):
+        delta=np.array(shift,dtype=float)*tolerance
+        distances,indices=tree.query(b+delta)
+        matched=[i for i,d in enumerate(distances) if d<=tolerance]
+        if len({indices[i] for i in matched})!=len(matched):continue
+        if len(matched)<3:continue
+        delta=np.median([a[indices[i]]-b[i] for i in matched],axis=0)
+        distances,indices=tree.query(b+delta)
+        matched=[i for i,d in enumerate(distances) if d<=tolerance]
+        if any(math.dist(delta,s['translation_mm'])<tolerance for s in scored):continue
+        scored.append(dict(translation_mm=delta.tolist(),matched_columns=len(matched),
+            max_residual_mm=max(float(distances[i]) for i in matched),
+            source_pairs=[[int(indices[i]),int(i)] for i in matched]))
+    scored.sort(key=lambda r:-r['matched_columns'])
+    if not scored:return None
+    best=scored[0]
+    if best['matched_columns']<max(3,math.ceil(.8*min(len(a),len(b))),math.ceil(.5*max(len(a),len(b)))):return None
+    if len(scored)>1 and scored[1]['matched_columns']>=best['matched_columns']-max(1,math.ceil(best['matched_columns']*.1)):return None
+    pts=a[[pair[0] for pair in best['source_pairs']]]
+    if Polygon(pts).convex_hull.area<1_000_000:return None
+    ac=[c for c in reference if c['category']=='column'];bc=[c for c in target if c['category']=='column']
+    best['source_entity_pairs']=[[ac[i]['source_entity_ids'],bc[j]['source_entity_ids']] for i,j in best.pop('source_pairs')]
+    best.update(method='unique non-collinear repeated column constellation; translation only',verified=False)
+    return best
+
+
+def build_native_architecture(drawing,case_id,options,parameters):
+    first=_build_native_plan(drawing,case_id,{**options,'region_id':None},parameters)
+    if first is None:return None
+    plans=first[1]['available_regions']
+    if len(plans)==1:return _build_native_plan(drawing,case_id,options,parameters)
+    # Elevations between independent plans are explicit adjustable assumptions;
+    # horizontal transforms are independently supported by repeated source columns.
+    plan_results=[_build_native_plan(drawing,case_id,{**options,'region_id':p['region_id']},parameters) for p in plans]
+    reference=plan_results[0][0];alignments=[dict(translation_mm=[0.,0.],matched_columns=0,reference_plan=True)]
+    alignments.extend(column_translation(reference,result[0]) for result in plan_results[1:])
+    aligned=all(a is not None for a in alignments)
+    building=dict(region_id='building',label='整栋建筑（按柱网对齐）',bounds=None,
+        frame_entity_ids=[h for p in plans for h in p['frame_entity_ids']],title_entity_id=None,
+        architectural_entity_count=sum(p['architectural_entity_count'] for p in plans))
+    chosen=options.get('region_id') or ('building' if aligned else plans[0]['region_id'])
+    if chosen!='building':
+        result=_build_native_plan(drawing,case_id,{**options,'region_id':chosen},parameters)
+        if aligned:result[1]['available_regions']=[building,*plans]
+        return result
+    if not aligned:raise ValueError('Floor column patterns do not support a unique translation; select one independent plan.')
+    storey_height=float(options.get('storey_height_mm',3000.))
+    if not math.isfinite(storey_height) or not 500<=storey_height<=20000:raise ValueError('Invalid storey height')
+    components=[];levels=[]
+    for index,((items,meta),alignment) in enumerate(zip(plan_results,alignments)):
+        tx,ty=alignment['translation_mm'];base=index*storey_height
+        levels.append(dict(region_id=meta['selected_region']['region_id'],label=meta['selected_region']['label'],
+            elevation_mm=base,elevation_verified=False,alignment=alignment))
+        for c in items:
+            c['source_footprint_mm']=[list(p) for p in c['footprint_mm']]
+            c['source_z_mm']=c['z_mm'];c['storey_elevation_mm']=base
+            c['footprint_mm']=[[x+tx,y+ty] for x,y in c['footprint_mm']]
+            c['x_mm']+=tx;c['y_mm']+=ty;c['z_mm']+=base
+            c['modeling_assumptions'].append(dict(parameter='storey_elevation_mm',value=base,verified=False,
+                calculation=f'plan order × adjustable storey height {storey_height:g} mm; not an annotated floor elevation'))
+            c['warnings'].append('STOREY_ELEVATION_ASSUMED')
+            for e in c['dimension_evidence']:
+                if e['field'] in ('x_mm','y_mm'):
+                    e['value']=c[e['field']];e['source_type']='DERIVED'
+                    e['calculation']+=f'; source column translation {[tx,ty]}, matches={alignment.get("matched_columns",0)}; source pairs in modeling metadata'
+                if e['field']=='z_mm' and base:
+                    e.update(value=c['z_mm'],source_type='DEMO_PARAMETER',entity_ids=[],
+                        calculation=f'Source local z {c["source_z_mm"]:g} + unverified floor elevation {base:g} mm')
+            components.append(c)
+    metadata={**first[1],'profile':'source_architectural','selected_region':building,'available_regions':[building,*plans],
+        'parameters':{**parameters,'storey_height_mm':storey_height},'storeys':levels,
+        'component_counts':dict(Counter(c['category'] for c in components)),
+        'note':'Plans aligned by a unique repeated column constellation. Storey elevations are adjustable demonstration assumptions, '
+            'not recovered annotated elevations. Individual object heights/depths remain source values. No structural beams/slabs invented.'}
     return components,metadata

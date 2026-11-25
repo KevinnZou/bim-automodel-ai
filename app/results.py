@@ -7,6 +7,8 @@ from app.ui import LABELS,navigate,steps,case_title,read_json,zipped_folder
 
 WARNINGS={'NO_SUPPORTED_DIMENSION_SCHEDULE':'未找到可关联的尺寸表','SCHEDULE_GEOMETRY_MISMATCH':'图形尺寸与尺寸表不一致','CATEGORY_CONFLICT':'图层与尺寸表类别冲突','HOST_WALL_MISSING_OR_AMBIGUOUS':'门窗所属墙未确定','PARALLEL_PAIR_WALL_SOURCE_REQUIRED':'双线候选缺少墙体来源依据','UNSUPPORTED_NON_RECTANGULAR_OR_CURVED_FOOTPRINT':'暂不支持该异形或曲线轮廓'}
 WARNINGS.update(DEMO_VERTICAL_DIMENSIONS='高度与底标高使用演示参数',DEMO_OPEN_OUTLINE_CLOSED='开放轮廓按演示规则补闭合，需核对')
+WARNINGS.update(CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW='天正对象通过实验适配器读取，需与原 CAD 核对',
+    CUSTOM_OPENING_FAMILY_UNKNOWN='原门窗对象没有可识别的类型名称',STOREY_ELEVATION_ASSUMED='楼层间高程使用演示层高')
 
 
 def warning_text(values):
@@ -17,8 +19,8 @@ def result_details(folder,predictions,case,manifest):
     with st.expander('待补充信息',expanded=bool(case['unresolved_count'])):
         unresolved=[p for p in predictions if p['geometry_status']!='resolved']
         if unresolved:
-            st.write('以下构件尚未生成完整模型，需要核对或补充原图信息。')
-            st.dataframe(pd.DataFrame([{'构件':p['label'],'类别':LABELS.get(p['category'],p['category']),'原因':warning_text(p['warnings'])} for p in unresolved]),hide_index=True,width='stretch')
+            st.write('以下构件的类别或几何信息需要核对。类型不明但有可靠源几何的洞口已写入 IFC，不猜测它是门还是窗。')
+            st.dataframe(pd.DataFrame([{'构件':p['label'],'类别':LABELS.get(p['category'],p['category']),'已写入 IFC':bool(p.get('ifc_guid')),'原因':warning_text(p['warnings'])} for p in unresolved]),hide_index=True,width='stretch')
         elif case.get('architectural_demo'):
             demo=case['architectural_demo']
             st.write(f'当前为简化演示模型；另有 {len(demo["rejected_source_entities"])} 条建筑源图元未建模。家具、图框及其他图幅已排除。门窗和复杂构造需继续核对。')
@@ -42,9 +44,7 @@ def result_details(folder,predictions,case,manifest):
         st.download_button('下载检查报告',(folder/'ids_report.html').read_bytes(),file_name=f'{case["case_id"]}_检查报告.html',mime='text/html')
     with st.expander('智能处理记录'):
         log=read_json(folder/'llm_log.json')
-        if case.get('architectural_demo'):
-            st.write('本次通过本地建筑轮廓和演示高度参数建模，没有调用大模型。')
-        elif not manifest.get('allow_cloud') or manifest['mode']!='fusion':
+        if not manifest.get('allow_cloud') or manifest['mode']!='fusion':
             st.write('本次使用本地建模，没有发送图纸或调用大模型。')
         else:
             st.write(f'模型：{log.get("model","未记录")} · 实际 API 请求：{len(log.get("calls",[]))} 次')
@@ -80,22 +80,29 @@ def results():
     case=next(c for c in cases if c['case_id']==selected);folder=run/'cases'/selected
     a,b=st.columns([4,1],vertical_alignment='center')
     needs_units=case.get('error_code')=='UNIT_REQUIRED' or 'no declared units' in (case.get('error') or '')
-    a.title('简化演示模型已生成' if case.get('architectural_demo') and case['ifc_count'] else ('图纸可继续处理' if needs_units else ('模型已生成' if case['ifc_count'] and not case['unresolved_count'] else ('部分构件需要补充' if case['ifc_count'] else '图纸需要进一步处理'))))
+    native=case.get('modeling_profile')=='source_architectural'
+    a.title('建筑模型已生成，部分信息待核对' if native and case['ifc_count'] else ('简化演示模型已生成' if case.get('architectural_demo') and case['ifc_count'] else ('图纸可继续处理' if needs_units else ('模型已生成' if case['ifc_count'] and not case['unresolved_count'] else ('部分构件需要补充' if case['ifc_count'] else '图纸需要进一步处理')))))
     b.button('新建模型',width='stretch',on_click=navigate,args=('new',),key='result_new')
-    st.caption(f'{case_title(case)} · '+('合成示例' if case['dataset_kind'].startswith('synthetic') else '上传图纸')+' · '+('基础演示建模' if case.get('architectural_demo') else ('智能辅助' if manifest['mode']=='fusion' else '本地建模')))
+    st.caption(f'{case_title(case)} · '+('合成示例' if case['dataset_kind'].startswith('synthetic') else '上传图纸')+' · '+
+        (('源对象建模 + 智能复核' if manifest['mode']=='fusion' and manifest['allow_cloud'] else '源对象建模') if native else
+            ('基础演示建模' if case.get('architectural_demo') else ('智能辅助' if manifest['mode']=='fusion' else '本地建模'))))
     steps(1 if case['status']=='failed' else (3 if case['ifc_count'] else 2))
     demo=case.get('architectural_demo')
     if demo:
-        st.info(f'当前图幅：{demo["selected_region"]["label"]} · 平面轮廓来自 CAD · 墙高 {demo["parameters"]["wall_height_mm"]:g} mm 为演示参数，尚未核实。')
-        with st.expander('调整演示高度或切换图幅'):
+        if native:
+            st.info(f'当前范围：{demo["selected_region"]["label"]} · 墙、柱、门窗尺寸取自源对象。'+
+                (f'层间高度暂按 {demo["parameters"]["storey_height_mm"]:g} mm 演示，可在下方调整。' if demo.get('storeys') else '自定义对象适配结果仍需与原 CAD 核对。'))
+        else:st.info(f'当前图幅：{demo["selected_region"]["label"]} · 平面轮廓来自 CAD · 墙高 {demo["parameters"]["wall_height_mm"]:g} mm 为演示参数，尚未核实。')
+        with st.expander('切换建模范围与高度' if native else '调整演示高度或切换图幅'):
             regions={r['region_id']:r['label'] for r in demo['available_regions']}
             chosen=st.selectbox('选择建模图幅',list(regions),index=list(regions).index(demo['selected_region']['region_id']),format_func=regions.get)
-            height=st.number_input('演示墙高（mm）',min_value=500,max_value=20000,value=int(demo['parameters']['wall_height_mm']),step=100)
-            st.caption('各图幅独立建模。墙体轮廓补闭合、演示高度和未建模图元均保留记录；结果不代表完整施工 BIM。')
-            if st.button('按当前图幅和高度重新建模',type='primary'):
+            height=st.number_input('演示层间高度（mm）' if native else '演示墙高（mm）',min_value=500,max_value=20000,
+                value=int(demo['parameters'].get('storey_height_mm',demo['parameters']['wall_height_mm'])),step=100)
+            st.caption('整栋模式用重复柱网匹配图幅；水平对齐依据和未核实的楼层高程会写入 IFC。构件自身高度保留源值。' if native else '各图幅独立建模。墙体轮廓补闭合、演示高度和未建模图元均保留记录；结果不代表完整施工 BIM。')
+            if st.button('按当前范围重新建模' if native else '按当前图幅和高度重新建模',type='primary'):
                 from app.workspace import process
-                process([folder/'input'/case['source_file']],unit_override=manifest.get('unit_override'),
-                    demo_options={**manifest.get('architectural_demo_options',{}),'region_id':chosen,'wall_height_mm':height})
+                process([folder/'input'/case['source_file']],mode=manifest['mode'],allow_cloud=manifest['allow_cloud'],unit_override=manifest.get('unit_override'),
+                    demo_options={**manifest.get('architectural_demo_options',{}),'region_id':chosen,('storey_height_mm' if native else 'wall_height_mm'):height})
         with st.expander('演示假定与未建模图元'):
             st.json(demo,expanded=False)
     if case.get('unit_assumptions'):
@@ -106,8 +113,10 @@ def results():
             original=folder/'input'/case['source_file']
             if st.button('按所选单位重新处理',disabled=not original.is_file()):
                 from app.workspace import process
-                process([original],unit_override=None if unit.startswith('自动') else unit,demo_options={**manifest.get('architectural_demo_options',{}),**({'region_id':demo['selected_region']['region_id']} if demo else {})})
-    if len(cases)>1:st.caption(f'本批次共 {len(cases)} 份图纸，已生成 {sum(c["ifc_count"] for c in cases)} 个构件。下方显示当前图纸。')
+                process([original],mode=manifest['mode'],allow_cloud=manifest['allow_cloud'],unit_override=None if unit.startswith('自动') else unit,demo_options={**manifest.get('architectural_demo_options',{}),**({'region_id':demo['selected_region']['region_id']} if demo else {})})
+    if len(cases)>1:
+        st.caption(f'本批次共 {len(cases)} 份图纸，已生成 {sum(c["ifc_count"] for c in cases)} 个构件。下方显示当前图纸。')
+        st.download_button('下载整批模型与结果',zipped_folder(str(run),(run/'manifest.json').stat().st_mtime_ns),file_name=f'{run.name}_整批结果.zip',mime='application/zip')
     if case['status']=='failed':
         error=case.get('error') or '';code=case.get('error_code')
         # Older archived batches predate structured error codes.
@@ -147,12 +156,22 @@ def results():
     conversion=folder/'input'/'converted'/'conversion.json'
     if conversion.is_file():
         record=read_json(conversion)
-        if record.get('warnings'):st.warning('已通过本地转换读取 DWG；转换器对部分自定义对象有兼容性提示，请与原图核对。')
+        recovery=record.get('custom_object_recovery',{})
+        if recovery.get('recovered_count'):
+            with st.expander('DWG 自定义对象读取情况'):
+                st.write(f'已从源 DWG 恢复 {recovery["recovered_count"]} 个对象；仍有 {recovery.get("unrecovered_count",0)} 个自定义对象未恢复，包含标注、图块及部分特殊构造。')
+                st.caption('目前为天正 AC1024/v6 实验适配。没有源几何的梁、楼板不会凭空补出。源对象 JSON、字段偏移和遗漏清单均随完整结果下载。')
+                st.json(recovery,expanded=False)
+        elif record.get('skipped_custom_classes'):st.error('DWG 转换遗漏了自定义对象且未能恢复，当前模型不完整。请查看转换日志或使用天正导出标准 DXF。')
+        elif record.get('warnings'):st.caption('DWG 转换日志已保留，可在完整结果中核对。')
     left,right=st.columns([2,1],gap='large')
     with right:
         with st.container(key='result-summary'):
             st.subheader('建模结果')
-            a,b=st.columns(2);a.metric('已生成构件',case['ifc_count']);b.metric('待补充',case['unresolved_count'])
+            a,b=st.columns(2);a.metric('已生成构件',case['ifc_count']);b.metric('待核对' if native else '待补充',case['unresolved_count'])
+            if native:
+                untyped=sum(p.get('is_untyped_opening') and bool(p.get('ifc_guid')) for p in predictions)
+                if untyped:st.caption(f'包含 {untyped} 个未定类型洞口：已开洞，未虚构门窗填充。')
             st.caption('可旋转查看模型，并下载到 BIM 软件中核对。' if case['ifc_count'] else '已完成图元解析和候选识别，当前没有满足完整尺寸要求的构件。')
             st.download_button('下载 IFC 模型',(folder/'model.ifc').read_bytes(),file_name=f'{selected}.ifc',mime='application/x-step',type='primary',width='stretch',disabled=not case['ifc_count'])
             st.download_button('下载完整结果',zipped_folder(str(folder),(folder/'predictions.json').stat().st_mtime_ns),file_name=f'{selected}_结果.zip',mime='application/zip',width='stretch')

@@ -46,13 +46,13 @@ def shell():
 
 
 def stored_runs():
-    paths=[p.parent for p in (ROOT/'outputs').glob('*/manifest.json')]+[p.parent for p in (ROOT/'outputs').glob('comparison_*/runs/*/manifest.json')]
+    paths=[p.parent for p in (ROOT/'outputs').rglob('manifest.json') if not any(part.startswith('submission_') for part in p.parts)]
     rows=[]
     for p in sorted(paths,key=lambda p:p.name,reverse=True):
         try:
             data=read_json(p/'manifest.json')
             # A running batch writes a partial manifest; only list finalized batches.
-            if 'elapsed_seconds' in data:rows.append((p,data))
+            if 'elapsed_seconds' in data and data.get('run_id') and isinstance(data.get('cases'),list):rows.append((p,data))
         except (ValueError,OSError):continue
     return rows
 

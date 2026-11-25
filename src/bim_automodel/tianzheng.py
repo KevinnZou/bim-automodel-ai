@@ -1,0 +1,189 @@
+"""Bounded recovery of Tianzheng v6 entities from LibreDWG's lossless JSON.
+
+The DXF writer drops these classes. This experimental adapter reads the observed
+AC1024/v6 layouts, not screen pixels or LLM coordinates. Unsupported layouts are
+inventoried rather than guessed. Raw JSON and every field's bit offset are saved
+so the interpretation can be independently checked against an enabled CAD tool.
+It is deliberately not advertised as a general Tianzheng object enabler.
+"""
+from __future__ import annotations
+from collections import Counter
+import json
+import math
+from pathlib import Path
+import struct
+import subprocess
+from shapely.geometry import Polygon
+from .common import dump_json, sha256
+from .recognition import rectangle
+
+ADAPTER_VERSION='tch-ac1024-v6-experimental-1'
+
+
+class Bits:
+    def __init__(self, hex_data, offset=0):
+        if len(hex_data)>2_000_000:raise ValueError('Oversized custom entity')
+        self.data=''.join(f'{v:08b}' for v in bytes.fromhex(hex_data))
+        self.offset=offset
+
+    def integer(self, count):
+        if self.offset+count>len(self.data):raise ValueError('Truncated custom entity')
+        value=int(self.data[self.offset:self.offset+count],2)
+        self.offset+=count
+        return value
+
+    def raw(self, count):return bytes(self.integer(8) for _ in range(count))
+    def rd(self):return struct.unpack('<d',self.raw(8))[0]
+    def bd(self):
+        flag=self.integer(2)
+        if flag==0:return self.rd()
+        if flag==1:return 1.
+        if flag==2:return 0.
+        raise ValueError('Invalid DWG bitdouble')
+
+    def bs(self):
+        flag=self.integer(2)
+        return int.from_bytes(self.raw(2 if flag==0 else 1),'little') if flag<2 else (0 if flag==2 else 256)
+
+    def text_after(self, marker):
+        pattern=''.join(f'{v:08b}' for v in marker.encode('utf-16le'))
+        if self.data.count(pattern)!=1:raise ValueError('Missing/ambiguous custom string marker')
+        self.offset=self.data.index(pattern)+len(pattern)
+        length=self.bs()
+        if not 0<length<=4096:raise ValueError('Invalid custom string length')
+        return self.raw(2*length).decode('utf-16le')
+
+    def contains(self,text):
+        return ''.join(f'{v:08b}' for v in text.encode('utf-16le')) in self.data
+
+
+def _finite(values):return all(math.isfinite(v) and abs(v)<1e9 for v in values)
+
+
+def _decode_wall(hex_data):
+    for offset in (444,118):
+        bits=Bits(hex_data,offset)
+        try:values=struct.unpack('<7dI3d',bytes(v^0x0b for v in bits.raw(84)))
+        except (ValueError,struct.error):continue
+        x,y,z,ex,ey,ez,bulge,flags,left,right,height=values
+        length=math.hypot(ex-x,ey-y)
+        if not (_finite(values) and abs(z-ez)<.01 and abs(bulge)<1e-9 and
+                1<=length<=2_000_000 and 0<=left<=1000 and 0<=right<=1000 and
+                5<=left+right<=2000 and 50<=height<=20000 and flags<65536):continue
+        ux,uy=(ex-x)/length,(ey-y)/length;nx,ny=-uy,ux
+        points=[[x-nx*right,y-ny*right,z],[ex-nx*right,ey-ny*right,z],
+                [ex+nx*left,ey+ny*left,z],[x+nx*left,y+ny*left,z]]
+        return dict(category='wall',points=points,height=height,z=z,
+            layout=f'axis-widths-xor0b@{offset}',field_offsets={'axis_start':offset,'axis_end':offset+192,
+                'bulge':offset+384,'flags':offset+448,'left_width':offset+480,'right_width':offset+544,'height':offset+608},
+            axis=[[x,y,z],[ex,ey,ez]],left_width=left,right_width=right)
+    raise ValueError('Unsupported wall layout or curve')
+
+
+def _decode_column(hex_data):
+    bits=Bits(hex_data,272)
+    center=[bits.bd() for _ in range(3)]
+    if bits.raw(1)!=b'\x01' or bits.bs()!=4:raise ValueError('Unsupported column profile')
+    points=[[bits.rd(),bits.rd(),bits.bd()] for _ in range(4)]
+    height_offset=bits.offset;height=bits.bd()
+    geometry=rectangle(points)
+    if not (geometry and _finite([*center,height,*[v for p in points for v in p]]) and
+            50<=height<=20000 and 25<=min(geometry['length_mm'],geometry['width_mm']) and
+            max(geometry['length_mm'],geometry['width_mm'])<=10000 and
+            Polygon([p[:2] for p in points]).buffer(.1).covers(__import__('shapely').geometry.Point(center[:2]))):
+        raise ValueError('Invalid column geometry')
+    return dict(category='column',points=points,height=height,z=center[2],layout='rectangle-v6@272',
+        field_offsets={'center':272,'profile':424,'height':height_offset})
+
+
+def _decode_opening(hex_data):
+    source=Bits(hex_data)
+    terms={'普通窗':'window','平开窗':'window','推拉窗':'window','凸窗':'window',
+        '普通门':'door','防火门':'door','隔断门':'door','电梯门':'door','推拉门':'door'}
+    found=[(term,category) for term,category in terms.items() if source.contains(term)]
+    categories={category for _,category in found}
+    category=next(iter(categories)) if len(categories)==1 else 'unknown'
+    for offset in (128,140,122):
+        bits=Bits(hex_data,offset)
+        try:values=[bits.bd() for _ in range(7)]
+        except (ValueError,struct.error):continue
+        x,y,z,length,width,height,angle=values
+        if not (_finite(values) and abs(z)<=100000 and 50<=length<=20000 and 5<=width<=2000 and
+                50<=height<=20000 and -2*math.pi-.001<=angle<=2*math.pi+.001):continue
+        ux,uy=math.cos(angle),math.sin(angle);nx,ny=-uy,ux
+        points=[[x+ux*a+nx*b,y+uy*a+ny*b,z] for a,b in
+            [(-length/2,-width/2),(length/2,-width/2),(length/2,width/2),(-length/2,width/2)]]
+        return dict(category=category,points=points,height=height,z=z,layout=f'opening-v6@{offset}',
+            field_offsets={'center_length_depth_height_angle':offset},family=';'.join(term for term,_ in found),
+            center=[x,y,z])
+    raise ValueError('Unsupported opening layout')
+
+
+def recover_objects(payload, source_name, scale=1.):
+    """Pure decoder; does not read other drawings, truth or network services."""
+    classes={c['number']:c['dxfname'] for c in payload.get('CLASSES',[])}
+    objects=payload.get('OBJECTS',[])
+    if len(objects)>500_000:raise ValueError('DWG object inventory too large')
+    layers={o['handle'][-1]:o['name'] for o in objects if o.get('object')=='LAYER'}
+    recovered=[];inventory=[]
+    decoders={'TCH_WALL':_decode_wall,'TCH_COLUMN':_decode_column,'TCH_OPENING':_decode_opening}
+    for obj in objects:
+        name=classes.get(obj.get('type'),'')
+        if obj.get('entity')!='UNKNOWN_ENT' or not name.startswith('TCH_'):continue
+        handle=f'{obj["handle"][-1]:X}'
+        item=dict(entity_id=handle,class_name=name,status='unsupported',reason='Class not supported by adapter')
+        inventory.append(item)
+        try:
+            if obj.get('entmode')!=2:raise ValueError('Nested/paperspace custom entity requires an object enabler')
+            hex_data=obj.get('unknown_bits','')
+            if not hex_data.startswith('06000000000000'):raise ValueError('Unsupported custom object version')
+            bits=Bits(hex_data)
+            rec=dict(uid=f'tch/{handle}',entity_id=handle,layer=layers.get(obj['layer'][-1],'0'),
+                source_file=source_name,block_path=[],custom_class=name,adapter_version=ADAPTER_VERSION,
+                geometry_source_type='CUSTOM_OBJECT',custom_payload_sha256=__import__('hashlib').sha256(bytes.fromhex(hex_data)).hexdigest(),
+                requires_review=True,status='recovered_experimental')
+            if name=='TCH_TEXT':
+                bits.offset=94;point=[bits.bd() for _ in range(3)]
+                text=bits.text_after('TDBXDATAMAP_BLOCK_END_')
+                if not _finite(point) or any(ord(c)<32 and c not in '\n\t' for c in text):raise ValueError('Invalid source text')
+                rec.update(type='TEXT',text=text,raw_points=[point],points_mm=[[v*scale for v in point]])
+            elif name in decoders:
+                decoded=decoders[name](hex_data);geometry=rectangle(decoded['points'])
+                if not geometry:raise ValueError('Invalid recovered footprint')
+                native={**geometry,'height_mm':decoded['height'],'z_mm':decoded['z'],'category':decoded['category']}
+                for key in ('x_mm','y_mm','length_mm','width_mm','height_mm','z_mm'):native[key]*=scale
+                native['footprint_mm']=[[v*scale for v in p] for p in native['footprint_mm']]
+                rec.update(type='LWPOLYLINE',closed=True,curved=False,raw_points=decoded['points'],
+                    points_mm=[[v*scale for v in p] for p in decoded['points']],native_component=native,
+                    custom_layout=decoded['layout'],field_offsets=decoded['field_offsets'],
+                    source_family=decoded.get('family'),source_axis_mm=[[v*scale for v in p] for p in decoded.get('axis',[])])
+                item.update(layout=decoded['layout'],category=decoded['category'])
+            else:continue
+            recovered.append(rec);item.update(status='recovered_experimental',reason=None)
+        except (ValueError,KeyError,IndexError,UnicodeError,struct.error) as exc:item['reason']=str(exc)
+    return recovered,dict(adapter_version=ADAPTER_VERSION,experimental=True,independently_verified=False,
+        source_class_counts=dict(Counter(i['class_name'] for i in inventory)),
+        recovered_class_counts=dict(Counter(r['custom_class'] for r in recovered)),
+        unrecovered_count=sum(i['status']=='unsupported' for i in inventory),objects=inventory,
+        limitation='AC1024 Tianzheng v6 straight walls, rectangular columns, typed doors/windows and text only. '
+        'Source object fields recovered experimentally; verify in Tianzheng/AutoCAD before engineering use. '
+        'Unsupported classes/layouts and nested objects are retained in the raw JSON inventory.')
+
+
+def recover_dwg(source,drawing,folder,executable):
+    source,folder=Path(source),Path(folder)
+    with source.open('rb') as stream:header=stream.read(6)
+    if header!=b'AC1024':return {'status':'unsupported_version','recovered_count':0}
+    path=folder/'source-objects.json'
+    result=subprocess.run([str(executable),'-O','JSON','-o',str(path),str(source)],capture_output=True,text=True,
+        errors='replace',timeout=120)
+    (folder/'object-reader.log').write_text(result.stdout+'\n'+result.stderr,encoding='utf-8')
+    if result.returncode or not path.is_file() or path.stat().st_size>100*1024*1024:
+        raise ValueError('Custom object reader failed or exceeded size budget')
+    recovered,report=recover_objects(json.loads(path.read_text()),source.name,drawing['unit_scale_to_mm'])
+    report.update(status='partial_recovery' if report['unrecovered_count'] else 'recovered_experimental',
+        recovered_count=len(recovered),raw_json_sha256=sha256(path),raw_json_file=path.name)
+    drawing['entities'].extend(recovered)
+    drawing['custom_object_recovery']=report
+    dump_json(folder/'custom-object-recovery.json',report)
+    return report

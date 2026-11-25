@@ -81,15 +81,20 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
             write_csv(out / 'layers.csv', [dict(layer=k, entity_count=v) for k, v in Counter(r['layer'] for r in drawing['entities']).items()])
             from .architectural import build_architectural_demo,has_dimension_schedule
             demo=None
-            if architecture_options.get('enabled',True) and not drawing['dataset_kind'].startswith('synthetic') and not has_dimension_schedule(drawing):
+            if architecture_options.get('enabled',True) and not drawing['dataset_kind'].startswith('synthetic') and (
+                    any(e.get('native_component') for e in drawing['entities']) or not has_dimension_schedule(drawing)):
                 demo=build_architectural_demo(drawing,case_id,architecture_options)
             if demo:
                 components,modeling=demo
                 drawing['architectural_demo']=modeling
-                summary.update(modeling_profile='architectural_demo',architectural_demo=modeling)
+                summary.update(modeling_profile=modeling['profile'],architectural_demo=modeling)
                 dump_json(out/'architectural_demo.json',modeling)
-                interpretation=dict(status='not_run',calls=[],reason='Local source-outline demonstration; vertical dimensions are explicit adjustable parameters.')
-                dump_json(out/'understanding_log.json',interpretation)
+                render_plan(drawing,components,out/'plan.png')
+                from .architectural_ai import review_architecture
+                interpretation=review_architecture(components,drawing,out,allow_cloud=allow_cloud and mode=='fusion',settings=config.get('llm'))
+                modeling['component_counts']=dict(Counter(c['category'] for c in components))
+                modeling['semantic_exclusions']=drawing.get('excluded_candidates',[])
+                dump_json(out/'architectural_demo.json',modeling)
             else:
                 interpretation=understand(drawing,out,allow_cloud=allow_cloud and mode=='fusion',settings=config.get('llm'))
                 components = recognize(drawing, case_id, mode=mode, settings=config.get('recognition'))
@@ -99,6 +104,8 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
                          allow_cloud=allow_cloud and mode == 'fusion' and not demo, settings=config.get('llm'))
             llm['stages']={'drawing_understanding':interpretation['status'],'semantic_classification':llm['status']}
             llm['calls']=[*interpretation['calls'],*llm['calls']]
+            if demo:
+                llm.update(status=interpretation['status'],reason=interpretation.get('reason'),model=interpretation.get('model'))
             if allow_cloud and mode=='fusion' and interpretation['status']!='success' and not demo:
                 llm['status']='failed_or_partial'
                 llm['reason']='Drawing interpretation did not complete; see stage logs. Available rule/semantic results are retained.'
@@ -127,7 +134,8 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
                 ids_pass_rate=validation['ids_component_pass_rate'],
                 geometry_numeric_evidence_ratio=evidenced / len(numeric) if numeric else None,
                 warnings=drawing['warnings'],
-                limitation='Single-storey prototype; multiple plans require verified alignment; scanned PDFs and curved geometry are unsupported.')
+                custom_object_recovery={k:v for k,v in drawing.get('custom_object_recovery',{}).items() if k!='objects'},
+                limitation=modeling['note'] if demo else 'Bounded rectangular/source-outline prototype; scanned PDFs and arbitrary curved geometry are unsupported.')
         except Exception as exc:
             summary['error'] = f'{type(exc).__name__}: {exc}'
             summary['error_code'] = getattr(exc,'code',None)
@@ -146,12 +154,14 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
         calls = json.loads(log_path.read_text()).get('calls', []) if log_path.exists() else []
         usage = [c.get('usage') for c in calls]
         estimates = [c.get('estimated_usd') for c in calls]
+        lower=[c.get('estimated_usd_low',c.get('estimated_usd')) for c in calls]
         costs.append(dict(case_id=case['case_id'], llm_status=case['llm_status'], api_attempts=len(calls),
             prompt_tokens=sum(u.get('prompt_tokens', 0) for u in usage) if all(u is not None for u in usage) else None,
             completion_tokens=sum(u.get('completion_tokens', 0) for u in usage) if all(u is not None for u in usage) else None,
             api_estimated_usd=sum(estimates) if all(v is not None for v in estimates) else None,
-            cost_basis=('configured_rates_estimate_not_invoice' if all(v is not None for v in estimates)
-                else 'rates_not_configured_or_usage_unavailable') if calls else 'no_model_calls',
+            api_estimated_usd_low=sum(lower) if all(v is not None for v in lower) else None,
+            currency='USD',
+            cost_basis=';'.join(sorted({c.get('cost_basis','usage_unavailable') for c in calls})) if calls else 'no_model_calls',
             elapsed_seconds=case['elapsed_seconds'], human_minutes=None))
     write_csv(run / 'time_cost.csv', costs)
     (run / 'run.log').write_text('\n'.join(f'{c["case_id"]}: {c["status"]}; IFC={c["ifc_count"]}; unresolved={c["unresolved_count"]}; {c["elapsed_seconds"]}s' for c in manifest['cases']), encoding='utf-8')

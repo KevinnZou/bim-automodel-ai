@@ -1,0 +1,595 @@
+{
+  "provenance": "Small original-source regression sample; experimental schema decoding, not independent engineering truth.",
+  "CLASSES": [
+    {
+      "number": 523,
+      "dxfname": "TCH_TEXT",
+      "cppname": "TDbText",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 151,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 525,
+      "dxfname": "TCH_COLUMN",
+      "cppname": "TDbColumn",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 135,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 526,
+      "dxfname": "TCH_WALL",
+      "cppname": "TDbWall",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 468,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 527,
+      "dxfname": "TCH_OPENING",
+      "cppname": "TDbOpening",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 309,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    }
+  ],
+  "OBJECTS": [
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 104,
+      "type": 526,
+      "handle": [
+        0,
+        1,
+        108
+      ],
+      "size": 520,
+      "bitsize": 3790,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        1,
+        109,
+        109
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 4020,
+      "unknown_bits": "0600000000000016502030000903903905000000000000165010500000000000016501084210840E421030000400011540C00010000090BB79312387C8C344A8AFD5CD9879D394A0B0B0B0B0B0B0B0BAF9312384C4F344AF0F35CD9879D394A0B0B0B0B0B0B0B0B0B0B0B0B0B0B0B0B290B0B0B0B0B0B0B0B0B524B0B0B0B0B0B0B524B0B0B0B0B0B7BAC4B00424780066FE52B81E05594000100CC00000167000040DFFEFFFF58C000203C3FFFFFD61000000900100005940004008C2A00220021002C00220020802A0020802680208028002F80210026002780218025802F80210022802380248027002F8020AA80064006000C400640082AA00190018003100198020CA80064006000C8006200640082AA001900180032001B8020AA80064006000E600620081208053BF20CA80064006000E6006200680081B5AC22A8CCAC20AA80064006000E6006800820D2CAA2DA833CCB2A0AA80064006000E600700082AA001900180039801C80207BA9E52DC84B8832A00190018003A801880188020CA80064006000EA0062006C0082AA00190018003A801B0022CA80088008400B00088008200A80082009A008200A000BE00840098009E0086009600BE008A009C008800BE012B04545B545C10101080DC9080DC9080A61080A6105F90729072D073107350739073D07410745414145E945ED0101010"
+    },
+    {
+      "object": "LAYER",
+      "index": 105,
+      "type": 51,
+      "handle": [
+        0,
+        1,
+        109
+      ],
+      "size": 59,
+      "bitsize": 380,
+      "eed": [
+        {
+          "size": 9,
+          "handle": [
+            5,
+            1,
+            17
+          ],
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        }
+      ],
+      "is_xdic_missing": 0,
+      "ownerhandle": [
+        4,
+        1,
+        30,
+        30
+      ],
+      "xdicobjhandle": [
+        3,
+        1,
+        110,
+        110
+      ],
+      "name": "A-WALL-填充墙",
+      "is_xref_resolved": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "flag0": 1008,
+      "linewt": 31,
+      "color": {
+        "index": 256,
+        "rgb": "c3000029"
+      },
+      "plotstyle": [
+        5,
+        1,
+        9,
+        9
+      ],
+      "material": [
+        5,
+        1,
+        12,
+        12
+      ],
+      "ltype": [
+        5,
+        1,
+        16,
+        16
+      ]
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 121,
+      "type": 527,
+      "handle": [
+        0,
+        1,
+        126
+      ],
+      "size": 279,
+      "bitsize": 2082,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        1,
+        127,
+        127
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 2092,
+      "unknown_bits": "0600000000000016502030000405650502E5464CF55BCFD0460F757D25A96324180000000000709740000000000000165000000000000C0A24026F850D53EC8425000C063EE5064CF55BCFD0460F757D2B1943241A000000000000031000000000000005940000000000000111000000000000004440A41D540000000000002CA0209D12B2EF450EA292081B7330D484BBD230A80088008400B00088008200A80082009A008200A000BE00840098009E0086009600BE0084008A008E0092009C00BE008B2A00220021002C00220020802A0020802680208028002F80210026002780218025802F802280270022002F8053E01D45FD460D463505B1470D471146814641471F0F"
+    },
+    {
+      "object": "LAYER",
+      "index": 122,
+      "type": 51,
+      "handle": [
+        0,
+        1,
+        127
+      ],
+      "size": 65,
+      "bitsize": 430,
+      "eed": [
+        {
+          "size": 5,
+          "handle": [
+            5,
+            1,
+            130
+          ],
+          "code": 71,
+          "value": 0
+        },
+        {
+          "size": 9,
+          "handle": [
+            5,
+            1,
+            17
+          ],
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        }
+      ],
+      "is_xdic_missing": 0,
+      "ownerhandle": [
+        4,
+        1,
+        30,
+        30
+      ],
+      "xdicobjhandle": [
+        3,
+        1,
+        128,
+        128
+      ],
+      "name": "A-DOOR-门窗",
+      "is_xref_resolved": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "flag0": 1008,
+      "linewt": 31,
+      "color": {
+        "index": 256,
+        "rgb": "c300008d"
+      },
+      "plotstyle": [
+        5,
+        1,
+        9,
+        9
+      ],
+      "material": [
+        5,
+        1,
+        12,
+        12
+      ],
+      "ltype": [
+        5,
+        1,
+        16,
+        16
+      ]
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 217,
+      "type": 525,
+      "handle": [
+        0,
+        1,
+        222
+      ],
+      "size": 378,
+      "bitsize": 2897,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        1,
+        223,
+        223
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 2884,
+      "unknown_bits": "060000000000001650203000090390842103000040001050000000000001650108062A26064CF3FCCF90470F557D25C9B354180504A8981933FBF43E4170F557D2309A3541AA26064CFEFD0F905C3D55F4A2270D506A8981933A3F23E4170F557D2889C3541AA26064CE8FC8F905C3D55F48C268D50600000000001C29D00040CF2000000000000001510118540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F004155000C800C0018800C00105540032003000730031004168A512DEFDDB775447D5D055400320030007300320042D0400B401400154010800B4012001040150010C01200105540032003000730033004155000C800C001CC00D001055400320030007300350040E8A512DECF1E116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F005E06A8EFA104E8A1013D210536A8BD28BDF"
+    },
+    {
+      "object": "LAYER",
+      "index": 218,
+      "type": 51,
+      "handle": [
+        0,
+        1,
+        223
+      ],
+      "size": 53,
+      "bitsize": 348,
+      "eed": [
+        {
+          "size": 9,
+          "handle": [
+            5,
+            1,
+            17
+          ],
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        }
+      ],
+      "is_xdic_missing": 1,
+      "ownerhandle": [
+        4,
+        1,
+        30,
+        30
+      ],
+      "name": "A-COLUMN",
+      "is_xref_resolved": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "flag0": 1008,
+      "linewt": 31,
+      "color": {
+        "index": 5,
+        "rgb": "c30000ff"
+      },
+      "plotstyle": [
+        5,
+        1,
+        9,
+        9
+      ],
+      "material": [
+        5,
+        1,
+        12,
+        12
+      ],
+      "ltype": [
+        5,
+        1,
+        16,
+        16
+      ]
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 257,
+      "type": 527,
+      "handle": [
+        0,
+        2,
+        262
+      ],
+      "size": 285,
+      "bitsize": 2106,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        1,
+        127,
+        127
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 2132,
+      "unknown_bits": "060000000000001650203000040565052A26064CDE6A0FD0439F457D230E535418000000000068A04000000000000016500000000000068A040060B51153EC87E4FC08022A26064CF4298FD0439F457D230E5354180002000000000000031000000000000005940000000000000111000000000000004440A41D540000000000002CA0209D12B2EF450EA292081B7330D48744AA30A80088008400B00088008200A80082009A008200A000BE00840098009E0086009600BE0084008A008E0092009C00BE008B2A00220021002C00220020802A0020802680208028002F80210026002780218025802F802280270022002F8053E01D45FD48041D480451080415470D471146814641471F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 402,
+      "type": 523,
+      "handle": [
+        0,
+        2,
+        407
+      ],
+      "size": 165,
+      "bitsize": 1275,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        408,
+        408
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1172,
+      "unknown_bits": "060000000000001A50200808D7FC53D99D7C3F413234D0D27DFB4D5060000000000003F0FE0700461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F004089D66154C780EA40330A24D"
+    },
+    {
+      "object": "LAYER",
+      "index": 403,
+      "type": 51,
+      "handle": [
+        0,
+        2,
+        408
+      ],
+      "size": 63,
+      "bitsize": 432,
+      "eed": [
+        {
+          "size": 6,
+          "handle": [
+            5,
+            1,
+            220
+          ],
+          "code": 0,
+          "value": ""
+        },
+        {
+          "code": 0,
+          "value": ""
+        },
+        {
+          "size": 5,
+          "handle": [
+            5,
+            1,
+            130
+          ],
+          "code": 71,
+          "value": 0
+        },
+        {
+          "size": 9,
+          "handle": [
+            5,
+            1,
+            17
+          ],
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        }
+      ],
+      "is_xdic_missing": 1,
+      "ownerhandle": [
+        4,
+        1,
+        30,
+        30
+      ],
+      "name": "房间名称",
+      "is_xref_resolved": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "flag0": 1008,
+      "linewt": 31,
+      "color": {
+        "index": 256,
+        "rgb": "c3000003"
+      },
+      "plotstyle": [
+        5,
+        1,
+        9,
+        9
+      ],
+      "material": [
+        5,
+        1,
+        12,
+        12
+      ],
+      "ltype": [
+        5,
+        1,
+        16,
+        16
+      ]
+    }
+  ]
+}
