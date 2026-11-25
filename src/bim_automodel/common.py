@@ -7,6 +7,7 @@ from pathlib import Path
 
 CATEGORIES = ('wall', 'column', 'beam', 'slab', 'door', 'window')
 IFC_CLASSES = dict(zip(CATEGORIES, ('IfcWall', 'IfcColumn', 'IfcBeam', 'IfcSlab', 'IfcDoor', 'IfcWindow')))
+IFC_CLASSES['reference'] = 'IfcBuildingElementProxy'
 COLORS = dict(zip(CATEGORIES, ('#63778a', '#d58b47', '#9672ad', '#c5dce7', '#27a47a', '#378bc7')))
 
 

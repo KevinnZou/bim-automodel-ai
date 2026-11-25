@@ -119,3 +119,36 @@ def test_unit_assumption_is_visible_and_scale_can_be_changed(tmp_path,monkeypatc
     monkeypatch.setattr(workspace,'process',lambda paths,**kwargs:captured.append((paths,kwargs)))
     next(b for b in ui.button if b.label=='按所选单位重新处理').click().run()
     assert not ui.exception and captured[0][1]['unit_override']=='m'
+
+
+def test_classroom_reference_result_can_view_and_download_without_workbench(tmp_path,monkeypatch):
+    import ezdxf
+    from bim_automodel.pipeline import run_batch
+    from app import model_workbench
+    def forbidden(*args,**kwargs):raise RuntimeError('optional workbench must not execute')
+    monkeypatch.setattr(model_workbench,'workbench',forbidden)
+    source=tmp_path/'unknown.dxf';doc=ezdxf.new();doc.units=0
+    doc.modelspace().add_line((1000,2000),(9000,2000));doc.saveas(source)
+    run=run_batch([source],output_root=tmp_path/'out',classroom=True)
+    ui=AppTest.from_file(ROOT/'app/main.py',default_timeout=90)
+    ui.session_state['page']='result';ui.session_state['active_run']=str(run);ui.run()
+    assert not ui.exception and not ui.error
+    assert ui.title[0].value=='轮廓参考模型已生成'
+    assert any(t.label=='三维模型' for t in ui.tabs) and not any(t.label=='查模与定位' for t in ui.tabs)
+    buttons=ui.get('download_button')
+    assert any(b.label=='下载 IFC 模型' and not b.disabled for b in buttons)
+
+
+def test_classroom_optional_panels_cannot_break_core_view_or_download(tmp_path,monkeypatch):
+    from bim_automodel.pipeline import run_batch
+    from app import results as result_module
+    def fail(*args,**kwargs):raise RuntimeError('injected panel failure')
+    monkeypatch.setattr(result_module,'interior_view',fail)
+    monkeypatch.setattr(result_module,'furniture_view',fail)
+    run=run_batch([ROOT/'data/furniture_dev/基础桌椅布置.dxf'],output_root=tmp_path/'out',classroom=True)
+    ui=AppTest.from_file(ROOT/'app/main.py',default_timeout=90)
+    ui.session_state['page']='result';ui.session_state['active_run']=str(run);ui.run()
+    assert not ui.exception and not ui.error
+    assert any(t.label=='整栋三维' for t in ui.tabs)
+    assert any(b.label=='下载 IFC 模型' and not b.disabled for b in ui.get('download_button'))
+    assert any('辅助视图暂不可用' in c.value for c in ui.caption)

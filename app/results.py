@@ -159,12 +159,18 @@ def results():
     native=case.get('modeling_profile')=='source_architectural'
     heading='建筑模型已生成，部分信息待核对' if native and case['ifc_count'] else ('简化演示模型已生成' if case.get('architectural_demo') and case['ifc_count'] else ('图纸可继续处理' if needs_units else ('模型已生成' if case['ifc_count'] and not case['unresolved_count'] else ('部分构件需要补充' if case['ifc_count'] else '图纸需要进一步处理'))))
     if not case['ifc_count'] and case.get('furniture_summary',{}).get('count'):heading='室内布置已生成'
+    if case.get('reference_only'):heading='轮廓参考模型已生成'
     a.title(heading)
     b.button('新建模型',width='stretch',on_click=navigate,args=('new',),key='result_new')
     st.caption(f'{case_title(case)} · '+('合成示例' if case['dataset_kind'].startswith('synthetic') else '上传图纸')+' · '+
         (('源对象建模 + 智能复核' if manifest['mode']=='fusion' and manifest['allow_cloud'] else '源对象建模') if native else
             ('基础演示建模' if case.get('architectural_demo') else ('智能辅助' if manifest['mode']=='fusion' else '本地建模'))))
     steps(1 if case['status']=='failed' else (3 if case['ifc_count'] else 2))
+    if case.get('reference_only'):
+        st.warning('已按图纸的实际线条生成可导出的轮廓参考模型。建筑类别和高度尚未可靠识别，这份结果不能视为完整建筑 BIM。')
+    if case.get('fallback_events') or case.get('export_errors'):
+        with st.expander('本次简化与局部遗漏'):
+            st.json({'处理记录':case.get('fallback_events',[]),'未导出的对象':case.get('export_errors',[])},expanded=False)
     demo=case.get('architectural_demo')
     if demo:
         if native:
@@ -184,7 +190,7 @@ def results():
         with st.expander('演示假定与未建模图元'):
             st.json(demo,expanded=False)
     if case.get('unit_assumptions'):
-        st.warning('原图未声明单位，已默认按毫米继续处理（尚未核实）。如尺寸比例不对，可调整单位后重新处理。')
+        st.warning('PDF 比例未标定：优先采用唯一的印刷比例，否则暂按 1:100；尺寸尚未核实。' if any('mm_per_pt' in a for a in case['unit_assumptions']) else '原图未声明单位，已默认按毫米继续处理（尚未核实）。如尺寸比例不对，可调整单位后重新处理。')
         with st.expander('调整图纸单位'):
             st.caption('重新处理会生成一条新记录，保留本次结果。')
             unit=st.selectbox('改用图纸单位',['自动（未声明时按毫米）','mm','cm','m'],key=f'rescale_{run.name}_{selected}')
@@ -254,8 +260,8 @@ def results():
             if native:
                 untyped=sum(p.get('is_untyped_opening') and bool(p.get('ifc_guid')) for p in predictions)
                 if untyped:st.caption(f'包含 {untyped} 个未定类型洞口：已开洞，未虚构门窗填充。')
-            if has_interior:st.caption(f'另含 {layout["summary"]["space_count"]} 个空间对象，已写入 IFC，可在左侧按楼层查看内部布局。')
-            if has_furniture:st.caption(f'另含 {len(furniture["items"])} 个简化家具对象，已写入 IFC；{furniture["summary"]["unclassified_count"]} 个类型待确认，高度与造型为演示模板。')
+            if has_interior:st.caption(f'另含 {layout["summary"].get("exported_count",layout["summary"]["space_count"])} 个空间对象，已写入 IFC，可在左侧按楼层查看内部布局。')
+            if has_furniture:st.caption(f'另含 {furniture["summary"].get("exported_count",len(furniture["items"]))} 个简化家具对象，已写入 IFC；{furniture["summary"]["unclassified_count"]} 个类型待确认，高度与造型为演示模板。')
             st.caption('可旋转查看模型，并下载到 BIM 软件中核对。' if case['ifc_count'] or has_furniture else '已完成图元解析和候选识别，当前没有满足完整尺寸要求的构件。')
             st.download_button('下载 IFC 模型',(folder/'model.ifc').read_bytes(),file_name=f'{selected}.ifc',mime='application/x-step',type='primary',width='stretch',disabled=not (case['ifc_count'] or has_furniture))
             st.download_button('下载完整结果',zipped_folder(str(folder),max(p.stat().st_mtime_ns for p in folder.rglob('*') if p.is_file())),file_name=f'{selected}_结果.zip',mime='application/zip',width='stretch')
@@ -264,17 +270,26 @@ def results():
             visible=[category for category in LABELS if counts[category] and st.checkbox(f'{LABELS[category]}  ·  {counts[category]}',value=True,key=f'visibility_{run.name}_{selected}_{category}')]
             st.caption('拖动旋转 · 工具栏缩放与复位')
     with left:
-        labels=(['内部布局','整栋三维','原始图纸','构件清单'] if has_interior else ['三维模型','原始图纸','构件清单'])+['查模与定位']+(['家具清单'] if has_furniture else [])
+        classroom=manifest.get('classroom',False)
+        def supplemental_panel(render):
+            try:render()
+            except Exception:
+                if not classroom:raise
+                st.caption('此辅助视图暂不可用；三维主体和 IFC 下载保留，原始清单可在完整结果中查看。')
+        advanced=not classroom or st.checkbox('显示查模与定位工具',value=False,key=f'advanced_{run.name}_{selected}')
+        labels=((['整栋三维','内部布局','原始图纸','构件清单'] if classroom else ['内部布局','整栋三维','原始图纸','构件清单']) if has_interior else ['三维模型','原始图纸','构件清单'])+(['查模与定位'] if advanced else [])+(['家具清单'] if has_furniture else [])
         tabs=st.tabs(labels)
         if has_interior:
-            inside,view,plan,table=tabs[:4]
-            with inside:interior_view(folder,predictions,meshes,layout,visible,furniture)
+            if classroom:view,inside,plan,table=tabs[:4]
+            else:inside,view,plan,table=tabs[:4]
+            with inside:supplemental_panel(lambda:interior_view(folder,predictions,meshes,layout,visible,furniture))
         else:view,plan,table=tabs[:3]
         if has_furniture:
-            with tabs[-1]:furniture_view(folder,furniture)
-        with tabs[labels.index('查模与定位')]:
-            from app.model_workbench import workbench
-            workbench(folder,predictions,meshes,layout,furniture,manifest.get('allow_cloud',False))
+            with tabs[-1]:supplemental_panel(lambda:furniture_view(folder,furniture))
+        if advanced:
+            with tabs[labels.index('查模与定位')]:
+                from app.model_workbench import workbench
+                supplemental_panel(lambda:workbench(folder,predictions,meshes,layout,furniture,manifest.get('allow_cloud',False)))
         with view:
             if meshes:
                 fig=mesh_figure(meshes,visible)

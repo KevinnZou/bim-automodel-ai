@@ -78,7 +78,8 @@ def validate_ifc(path, out, ids_path):
     passed = sum(len(s.passed_entities) for s in spec.specifications)
     ids_passed = all(s.status is not False for s in spec.specifications)
     summary = dict(schema_issue_count=len(issues), schema_issues=issues, geometry_error_count=len(geometry_errors),
-        geometry_errors=geometry_errors, mesh_count=sum(m['category']!='furniture' for m in meshes),
+        geometry_errors=geometry_errors, mesh_count=sum(m['category'] in CATEGORIES for m in meshes),
+        reference_mesh_count=sum(m['category']=='reference' for m in meshes),
         furniture_mesh_count=sum(m['category']=='furniture' for m in meshes),total_mesh_count=len(meshes),ids_status='passed' if ids_passed else 'failed',
         ids_applicable_components=applicable, ids_passed_components=passed,
         ids_component_pass_rate=passed / applicable if applicable else None,

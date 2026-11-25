@@ -83,3 +83,55 @@ def convert_dwg(source,destination):
     finally:
         log['elapsed_seconds']=round(time.perf_counter()-started,3)
         dump_json(destination.parent/'conversion.json',log)
+
+
+_convert_once=convert_dwg
+
+
+def convert_dwg(source,destination,resilient=False):
+    """Strict default; classroom can retain readable partial output or retry writers."""
+    if not resilient:return _convert_once(source,destination)
+    source,destination=Path(source),Path(destination)
+    try:return _convert_once(source,destination)
+    except DrawingError as original:
+        if original.code in ('DWG_INVALID','DWG_CONVERTER_MISSING'):raise
+        log_path=destination.parent/'conversion.json'
+        import json
+        log=json.loads(log_path.read_text()) if log_path.exists() else {}
+        attempts=[dict(backend=log.get('backend'),error_code=original.code,returncode=log.get('returncode'))]
+        executable=libredwg_executable()
+        commands=[]
+        if executable:
+            commands.append([executable,'--as','r2000','-y','-o',str(destination.resolve()),str(source.resolve())])
+            reader=Path(executable).with_name('dwgread')
+            if reader.is_file():commands.append([str(reader),'-O','DXF','-o',str(destination.resolve()),str(source.resolve())])
+        def readable():
+            try:
+                from ezdxf import recover
+                doc,auditor=recover.readfile(destination)
+                if not len(doc.modelspace()) and not any(len(l) for l in doc.layouts if l.name!='Model'):return None
+                return doc
+            except Exception:return None
+        document=readable()
+        for index,command in enumerate(commands):
+            if document is not None:break
+            destination.unlink(missing_ok=True)
+            attempt=dict(command=command)
+            try:
+                result=subprocess.run(command,capture_output=True,text=True,errors='replace',timeout=45)
+                attempt['returncode']=result.returncode
+                (destination.parent/f'converter.retry{index+1}.stderr.log').write_text(result.stderr,encoding='utf-8')
+                (destination.parent/f'converter.retry{index+1}.stdout.log').write_text(result.stdout,encoding='utf-8')
+                document=readable()
+            except Exception as exc:attempt['error_type']=type(exc).__name__
+            attempts.append(attempt)
+        log['attempts']=attempts
+        if document is None:
+            dump_json(log_path,log);raise original
+        document.saveas(destination)
+        log.update(status='success',partial_output=True,geometry_complete=False,
+            output_file=destination.name,output_sha256=sha256(destination),output_bytes=destination.stat().st_size,
+            dxf_version=document.dxfversion,declared_units=int(document.units),modelspace_entity_count=len(document.modelspace()))
+        log.setdefault('warnings',[]).append('DWG_PARTIAL_RECOVERY: converter failed; readable source geometry retained after local recovery/retry. Completeness is unverified.')
+        dump_json(log_path,log)
+        return log

@@ -66,14 +66,18 @@ def converter_status():
     return oda_available()
 
 
-def parse_source(path,unit_override=None,calibration=None,work_dir=None):
+def parse_source(path,unit_override=None,calibration=None,work_dir=None,classroom=False):
     path=Path(path)
-    if path.suffix.lower()=='.pdf':return parse_pdf(path,calibration)
+    if path.suffix.lower()=='.pdf':
+        if classroom and not calibration:
+            from .pdf_auto import parse_pdf_auto
+            return parse_pdf_auto(path)
+        return parse_pdf(path,calibration)
     if path.suffix.lower()=='.dwg':
         from .dwg import convert_dwg
         converted=Path(work_dir or tempfile.mkdtemp())/'converted'/f'{path.stem}.dxf'
-        conversion=convert_dwg(path,converted)
-        result=parse_dxf(converted,unit_override)
+        conversion=convert_dwg(path,converted,resilient=True) if classroom else convert_dwg(path,converted)
+        result=parse_dxf(converted,unit_override,recover_errors=classroom)
         if any(name.startswith('TCH_') for name in conversion.get('skipped_custom_classes',{})):
             from .dwg import libredwg_executable
             from .tianzheng import recover_dwg
@@ -114,10 +118,10 @@ def parse_source(path,unit_override=None,calibration=None,work_dir=None):
         for r in result['entities']:r['source_file']=path.name;r['converted_source_file']=converted.name
         result['source_file']=path.name
         return result
-    return parse_dxf(path,unit_override)
+    return parse_dxf(path,unit_override,recover_errors=classroom)
 
 
-def import_case(source,input_dir,unit_override=None):
+def import_case(source,input_dir,unit_override=None,classroom=False):
     source=Path(source)
     input_dir=Path(input_dir);input_dir.mkdir(parents=True,exist_ok=True)
     if source.suffix.lower() == '.zip':
@@ -135,13 +139,13 @@ def import_case(source,input_dir,unit_override=None):
                 archive.extractall(temp)
             manifests=[*temp.rglob('case.yaml'),*temp.rglob('case.yml')]
             if len(manifests)!=1:raise DrawingError('Upload one case.zip containing exactly one case.yaml and its referenced sheets')
-            result=import_case(manifests[0],input_dir,unit_override)
+            result=import_case(manifests[0],input_dir,unit_override,classroom=classroom)
             result['archive_source_file']=source.name
             return result
     if source.suffix.lower() not in ('.yaml','.yml'):
 
         shutil.copy2(source,input_dir/source.name)
-        return parse_source(input_dir/source.name,unit_override,work_dir=input_dir)
+        return parse_source(input_dir/source.name,unit_override,work_dir=input_dir,classroom=classroom)
     spec=yaml.safe_load(source.read_text(encoding='utf-8'))
     if not isinstance(spec,dict) or not spec.get('sheets'):raise DrawingError('case.yaml requires a nonempty sheets array')
     shutil.copy2(source,input_dir/source.name)
@@ -157,7 +161,7 @@ def import_case(source,input_dir,unit_override=None):
         target=input_dir/rel
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(path,target)
-        d=parse_source(target,entry.get('units',unit_override),entry.get('pdf_calibration'),input_dir/f'conversion_{i}')
+        d=parse_source(target,entry.get('units',unit_override),entry.get('pdf_calibration'),input_dir/f'conversion_{i}',classroom=classroom)
         assumptions.extend({**a,'source_file':rel.as_posix()} for a in d.get('unit_assumptions',[]))
         transform=entry.get('transform_mm',{})
         angle=math.radians(float(transform.get('rotation_deg',0)))

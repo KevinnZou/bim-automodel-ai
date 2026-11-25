@@ -1,0 +1,210 @@
+"""Resilient import -> source-derived IFC route for classroom demonstrations.
+
+Strict evaluation stays in pipeline.py. Reference proxies and assumed heights
+are explicitly separate from measured building components and accuracy metrics.
+"""
+from collections import Counter
+from copy import deepcopy
+import json
+import math
+from pathlib import Path
+import re
+import time
+import zipfile
+from shapely.geometry import LineString,Polygon
+from shapely.ops import unary_union
+from .common import CATEGORIES,dump_json,write_csv
+from .cad import DrawingError
+
+
+def expand_archives(paths,root):
+    expanded=[]
+    for index,path in enumerate(paths):
+        path=Path(path)
+        if path.suffix.lower()!='.zip':expanded.append(path);continue
+        folder=Path(root)/f'archive_{index+1}'
+        try:
+            with zipfile.ZipFile(path) as archive:
+                infos=archive.infolist()
+                if len(infos)>500 or sum(i.file_size for i in infos)>200*1024*1024:raise DrawingError('Archive exceeds limits')
+                for item in infos:
+                    if not (folder/item.filename).resolve().is_relative_to(folder.resolve()) or (item.external_attr>>16)&0o170000==0o120000:
+                        raise DrawingError('Archive contains an invalid path or symlink')
+                manifests=[i for i in infos if Path(i.filename).name in ('case.yaml','case.yml')]
+                if len(manifests)==1:expanded.append(path);continue
+                archive.extractall(folder)
+            drawings=sorted(p for p in folder.rglob('*') if p.suffix.lower() in ('.dxf','.dwg','.pdf') and '__MACOSX' not in p.parts and not p.name.startswith('.'))
+            expanded.extend(drawings or [path])
+        except Exception:expanded.append(path) # normal import records an honest error
+    return expanded
+
+
+def complete_verticals(components,options):
+    from .architectural import DEFAULTS
+    from .recognition import update_status
+    defaults={**DEFAULTS,**options}
+    for c in components:
+        cat=c['category']
+        if cat not in CATEGORIES:continue
+        if c.get('geometry_status') in ('resolved','unclassified_opening'):continue
+        for field,value in [('height_mm',defaults[f'{cat}_height_mm']),('z_mm',defaults['window_sill_mm'] if cat=='window' else 0.)]:
+            if c.get(field) is None:
+                c[field]=float(value);c.setdefault('modeling_assumptions',[]).append(dict(parameter=field,value=float(value),unit='mm',verified=False))
+                c['dimension_evidence'].append(dict(field=field,value=c[field],source_type='DEMO_PARAMETER',source_file=c['source_file'],entity_ids=[],calculation='Classroom vertical default; not measured from CAD.'))
+                c['modeling_basis']='classroom_vertical_default';c['warnings'].append('DEMO_VERTICAL_DIMENSIONS')
+        # Known wall layers with actual paired source lines are allowed without
+        # a dimension schedule, with source-derived thickness and explicit height.
+        if cat=='wall' and c.get('layer') and c.get('geometry_derivation'):
+            c['warnings']=[w for w in c['warnings'] if w!='PARALLEL_PAIR_WALL_SOURCE_REQUIRED']
+        update_status(c)
+    return components
+
+
+def reference_components(drawing,case_id):
+    """Actual source lines/ink become neutral proxies, never invented walls."""
+    grouped={};sources={};result=[]
+    entities=drawing['entities']
+    points=[p for e in entities for p in e.get('curve_points_mm',e.get('points_mm',[])) if len(p)>=2 and all(math.isfinite(v) for v in p[:2])]
+    if not points:return []
+    span=max(max(p[i] for p in points)-min(p[i] for p in points) for i in (0,1))
+    stroke=max(.5,min(100.,span/2000));height=max(1.,min(1000.,span/30))
+    for e in entities:
+        if e.get('status')=='parse_error' or e['type'] not in ('LINE','LWPOLYLINE','POLYLINE','ARC','CIRCLE','ELLIPSE','SPLINE'):continue
+        if re.search(r'DIM|TEXT|ANNO|图框|标注|文字|TTLB',e.get('layer',''),re.I):continue
+        pts=e.get('curve_points_mm') or e.get('points_mm',[])
+        if len(pts)<2 or not all(math.isfinite(v) for p in pts for v in p[:2]):continue
+        xy=[p[:2] for p in pts]
+        sid=e.get('storey_id','轮廓参考')
+        key=(e.get('source_file',drawing['source_file']),sid)
+        try:
+            if e.get('raster_ink'):poly=Polygon(xy,e.get('footprint_holes_mm',[]))
+            else:
+                if e.get('closed') and xy[0]!=xy[-1]:xy.append(xy[0])
+                poly=LineString(xy).buffer(stroke/2,cap_style='flat',join_style='mitre')
+            if poly.is_empty or not poly.is_valid or poly.area<=0:continue
+            grouped.setdefault(key,[]).append(poly);sources.setdefault(key,[]).append(e)
+        except Exception:continue
+    for key,polys in grouped.items():
+        merged=unary_union(polys)
+        polygons=[merged] if merged.geom_type=='Polygon' else list(getattr(merged,'geoms',[]))
+        for polygon in polygons:
+            if polygon.geom_type!='Polygon' or polygon.area<=0:continue
+            ids=[e['entity_id'] for p,e in zip(polys,sources[key]) if p.intersects(polygon)]
+            n=len(result)+1;xmin,ymin,xmax,ymax=polygon.bounds
+            result.append(dict(component_id=f'{case_id}:reference{n}',candidate_uid=f'reference{n}',case_id=case_id,
+                storey_id=key[1],label=f'轮廓参考 {n:03}',category='reference',source_file=key[0],source_entity_ids=list(dict.fromkeys(ids)),
+                geometry_status='resolved',semantic_confidence=None,confidence_basis='unclassified_source_geometry',host_id=None,
+                footprint_kind='polygon',footprint_mm=[list(p) for p in polygon.exterior.coords[:-1]],
+                footprint_holes_mm=[[list(p) for p in ring.coords[:-1]] for ring in polygon.interiors],
+                x_mm=xmin,y_mm=ymin,z_mm=0.,length_mm=xmax-xmin,width_mm=ymax-ymin,height_mm=height,rotation_deg=0.,
+                modeling_basis='source_ink_reference_not_architectural_bim',modeling_assumptions=[dict(parameter='reference_extrusion_height_mm',value=height,verified=False),dict(parameter='line_stroke_mm',value=stroke,verified=False)],
+                warnings=['REFERENCE_ONLY_NO_ARCHITECTURAL_CLASS','DEMO_VERTICAL_DIMENSIONS'],dimension_evidence=[dict(field='footprint_mm',value=None,source_type='DERIVED',source_file=key[0],entity_ids=ids,calculation='Source line buffer / raster ink trace; no building type inferred.')]))
+    return result
+
+
+def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_override,ids_path):
+    from .ingestion import import_case
+    from .architectural import build_architectural_demo,has_dimension_schedule
+    from .recognition import recognize,bind_topology
+    from .ifc_export import export_ifc
+    from .validation import validate_ifc,mesh_figure
+    from .preview import render_plan
+    from .interior import detect_interiors,plan_figure
+    from .furniture import detect_furniture,review_furniture
+    from .understanding import understand
+    from .architectural_ai import review_architecture
+    from .llm import enrich
+    events=[];export_errors=[]
+    def attempt(stage,fn,fallback):
+        try:return fn()
+        except Exception as exc:
+            events.append(dict(stage=stage,error_type=type(exc).__name__,action='retained_available_source_model'))
+            return fallback() if callable(fallback) else fallback
+    drawing=import_case(source,out/'input',unit_override,classroom=True)
+    dump_json(out/'entities.json',drawing)
+    def preview(components):
+        def placeholder():
+            from PIL import Image
+            Image.new('RGB',(1000,700),'white').save(out/'plan.png')
+        attempt('plan_preview',lambda:render_plan(drawing,components,out/'plan.png'),placeholder)
+    demo=None
+    if options.get('enabled',True) and not has_dimension_schedule(drawing) and not drawing.get('pdf_reference'):
+        demo=attempt('source_architecture',lambda:build_architectural_demo(drawing,case_id,options),None)
+    if demo:components,modeling=demo;drawing['architectural_demo']=modeling
+    else:components=attempt('local_recognition',lambda:recognize(drawing,case_id,mode='expanded_rules',settings=config.get('recognition')),[]);modeling=None
+    complete_verticals(components,options)
+    topology=attempt('topology',lambda:bind_topology(components),[])
+    # Write a real core IFC before any cloud or optional detail processing.
+    export_ifc(components,out/'model.ifc',case_id,topology=topology,unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=modeling,tolerant=True,export_errors=export_errors)
+    preview(components)
+    llm=dict(status='not_requested',calls=[],stages={})
+    settings={**config.get('llm',{}),'max_attempts':1,'timeout_seconds':15,'max_tool_rounds':1,'max_tool_calls':3,'repair_associations':False,'_deadline':time.monotonic()+35}
+    cloud=allow_cloud and mode=='fusion' and not drawing.get('pdf_reference')
+    if cloud:
+        before=deepcopy(components)
+        if demo:
+            log=attempt('architectural_ai',lambda:review_architecture(components,drawing,out,allow_cloud=True,settings=settings),None)
+            if log is None:components=before
+        else:
+            log=attempt('drawing_understanding',lambda:understand(drawing,out,allow_cloud=True,settings=settings),None)
+            if log and log.get('status')=='success':
+                components=attempt('semantic_recognition',lambda:recognize(drawing,case_id,mode='fusion',settings=config.get('recognition')),before)
+                complete_verticals(components,options)
+            semantic=attempt('semantic_review',lambda:enrich(components,drawing,out/'plan.png',out/'llm_log.json',allow_cloud=True,settings=settings),None)
+            if semantic:llm['calls'].extend(semantic.get('calls',[]));llm['stages']['semantic_classification']=semantic['status']
+        if log:llm.update(status=log['status'],model=log.get('model'));llm['calls'].extend(log.get('calls',[]));llm['stages']['drawing_understanding']=log['status']
+        else:llm['status']='failed_or_partial'
+        complete_verticals(components,options)
+        topology=attempt('reviewed_topology',lambda:bind_topology(components),topology)
+    empty_interior=dict(spaces=[],door_connections=[],storeys=[],excluded_regions=[],unassociated_labels=[],policy={},summary=dict(space_count=0,named_space_count=0))
+    interior=attempt('interiors',lambda:detect_interiors(components,drawing,modeling),empty_interior)
+    empty_furniture=dict(items=[],rejected=[],unsupported=[],policy={},summary=dict(count=0,types={},unclassified_count=0),symbol_library=dict(version='unavailable',decisions=[]))
+    furniture=attempt('furniture',lambda:detect_furniture(drawing,components,interior,modeling),empty_furniture)
+    log=attempt('furniture_review',lambda:review_furniture(furniture,out,allow_cloud=cloud,settings=settings),dict(calls=[],status='failed'))
+    llm['calls'].extend(log.get('calls',[]));llm['stages']['furniture_semantics']=log['status']
+    for c in components:c.pop('ifc_guid',None)
+    count=export_ifc(components,out/'model.ifc',case_id,topology=topology,unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=modeling,interior=interior,furniture=furniture,tolerant=True,export_errors=export_errors)
+    validation=validate_ifc(out/'model.ifc',out,ids_path)
+    # Reject only objects whose actual OpenCascade shape failed. Re-export the
+    # remaining source model once, including removal of orphaned openings.
+    bad={e['guid'] for e in validation.get('geometry_errors',[]) if e.get('guid')}
+    bad.update(e['guid'] for e in validation.get('spaces',[]) if not e['valid'])
+    if bad:
+        for c in [*components,*interior['spaces'],*furniture['items']]:
+            if c.get('ifc_guid') in bad:
+                export_errors.append(dict(stage='geometry_validation',object_id=c.get('component_id',c.get('space_id')),error_type='InvalidIFCGeometry'))
+                c['geometry_status']='export_skipped';c.pop('ifc_guid',None)
+        interior['spaces']=[s for s in interior['spaces'] if s.get('geometry_status')!='export_skipped']
+        furniture['items']=[s for s in furniture['items'] if s.get('geometry_status')!='export_skipped']
+        count=export_ifc(components,out/'model.ifc',case_id,topology=topology,unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=modeling,interior=interior,furniture=furniture,tolerant=True,export_errors=export_errors)
+        validation=validate_ifc(out/'model.ifc',out,ids_path)
+    reference=False
+    if not validation['total_mesh_count']:
+        proxies=reference_components(drawing,case_id)
+        if not proxies:raise DrawingError('No usable source geometry remained; original input and parsed entities retained.',code='NO_USABLE_GEOMETRY')
+        components.extend(proxies);reference=True
+        count=export_ifc(components,out/'model.ifc',case_id,unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=modeling,interior=interior,furniture=furniture,tolerant=True,export_errors=export_errors)
+        validation=validate_ifc(out/'model.ifc',out,ids_path)
+        events.append(dict(stage='source_reference',action='source_linework_or_ink_extruded_as_neutral_proxy',architectural_bim=False))
+    preview(components)
+    if modeling:
+        modeling['component_counts']=dict(Counter(c['category'] for c in components));dump_json(out/'architectural_demo.json',modeling)
+    furniture['summary']['exported_count']=sum(bool(c.get('ifc_guid')) for c in furniture['items'])
+    interior['summary']['exported_count']=sum(bool(c.get('ifc_guid')) for c in interior['spaces'])
+    dump_json(out/'entities.json',drawing);write_csv(out/'entities.csv',drawing['entities'])
+    write_csv(out/'layers.csv',[dict(layer=k,entity_count=v) for k,v in Counter(e['layer'] for e in drawing['entities']).items()])
+    for name,data in [('predictions',components),('topology',topology),('interior',interior),('furniture',furniture),('llm_log',llm),('fallback_log',dict(events=events,export_errors=export_errors))]:dump_json(out/f'{name}.json',data)
+    for name,rows in [('predictions',components),('spaces',interior['spaces']),('door_spaces',interior['door_connections']),('furniture',furniture['items'])]:write_csv(out/f'{name}.csv',rows)
+    meshes=json.loads((out/'meshes.json').read_text())
+    attempt('html_viewer',lambda:mesh_figure(meshes).write_html(str(out/'viewer.html'),include_plotlyjs=True),None)
+    dump_json(out/'fallback_log.json',dict(events=events,export_errors=export_errors))
+    numeric=[(c,k) for c in components if c.get('ifc_guid') and c['category'] in CATEGORIES for k in ('x_mm','y_mm','z_mm','length_mm','width_mm','height_mm','rotation_deg')]
+    evidenced=sum(any(e['field']==k and e['value']==c[k] and e['entity_ids'] for e in c['dimension_evidence']) for c,k in numeric)
+    return dict(status='completed' if validation['passed'] else 'validation_failed',dataset_kind=drawing['dataset_kind'],
+        entity_count=len(drawing['entities']),predicted_count=len(components),ifc_count=count,unresolved_count=sum(c['geometry_status']!='resolved' for c in components),
+        categories=dict(Counter(c['category'] for c in components)),topology_edges=len(topology),unit_assumptions=drawing.get('unit_assumptions',[]),
+        interior_summary=interior['summary'],furniture_summary=furniture['summary'],llm_status=llm['status'],understanding_status=llm['stages'].get('drawing_understanding','not_requested'),
+        validation_passed=validation['passed'],ids_pass_rate=validation['ids_component_pass_rate'],geometry_numeric_evidence_ratio=evidenced/len(numeric) if numeric else None,
+        warnings=drawing['warnings'],excluded_candidate_count=len(drawing.get('excluded_candidates',[])),fallback_events=events,export_errors=export_errors,
+        reference_only=reference,modeling_profile=modeling['profile'] if modeling else ('source_reference' if reference else 'classroom'),architectural_demo=modeling,
+        limitation='Source-derived classroom model. Missing vertical dimensions are explicit assumptions; neutral reference proxies do not certify architectural recognition.')

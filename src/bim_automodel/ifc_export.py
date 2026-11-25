@@ -8,7 +8,15 @@ import ifcopenshell.api as api
 from .common import IFC_CLASSES
 
 
-def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,modeling_metadata=None,interior=None,furniture=None):
+def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,modeling_metadata=None,interior=None,furniture=None,tolerant=False,export_errors=None):
+    export_errors = export_errors if export_errors is not None else []
+    def discard(product, item, stage, exc):
+        if not tolerant:raise exc
+        if product is not None:api.run('root.remove_product',model,product=product)
+        item.pop('ifc_guid',None)
+        item['geometry_status']='export_skipped'
+        item.setdefault('warnings',[]).append(f'IFC_OBJECT_SKIPPED:{stage}:{type(exc).__name__}')
+        export_errors.append(dict(stage=stage,object_id=item.get('component_id',item.get('space_id')),error_type=type(exc).__name__))
     model = api.run('project.create_file', version='IFC4')
     project = api.run('root.create_entity', model, ifc_class='IfcProject', name=case_id)
     if unit_assumptions:
@@ -40,6 +48,8 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
     objects = {}
 
     def add_shape(product, c):
+        if not all(isinstance(c.get(k),(int,float)) and math.isfinite(c[k]) for k in ('x_mm','y_mm','z_mm','rotation_deg','height_mm')) or c['height_mm']<=0:
+            raise ValueError('Invalid or non-positive extrusion dimensions')
         if c.get('footprint_kind')=='polygon':
             def local_ring(points):
                 ring=[((p[0]-c['x_mm'])/1000,(p[1]-c['y_mm'])/1000) for p in points]
@@ -67,46 +77,59 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
     for c in components:
         if c['geometry_status'] != 'resolved':
             continue
-        product = api.run('root.create_entity', model, ifc_class=IFC_CLASSES[c['category']], name=c['label'])
-        product.Tag = c['component_id']
-        if c['category'] == 'slab':
-            product.PredefinedType = 'FLOOR'
-        if c['category'] in ('door', 'window'):
-            product.OverallWidth = c['length_mm'] / 1000
-            product.OverallHeight = c['height_mm'] / 1000
-        add_shape(product, c)
-        api.run('spatial.assign_container', model, products=[product], relating_structure=storeys[c['storey_id']])
-        pset = api.run('pset.add_pset', model, product=product, name='Pset_AutoModelEvidence')
-        api.run('pset.edit_pset', model, pset=pset, properties={
-            'ComponentId': c['component_id'], 'Category': c['category'], 'SourceFile': c['source_file'],
-            'SourceEntities': ','.join(c['source_entity_ids']), 'GeometryStatus': c['geometry_status'],
-            'StoreyId': c['storey_id'], 'EvidenceJSON': __import__('json').dumps(c['dimension_evidence'], ensure_ascii=False),
-            'LengthMM': float(c['length_mm']), 'WidthMM': float(c['width_mm']), 'HeightMM': float(c['height_mm'])})
-        if c.get('modeling_basis'):
-            api.run('pset.edit_pset',model,pset=pset,properties={'ModelingBasis':c['modeling_basis'],
-                'AssumptionsJSON':__import__('json').dumps(c.get('modeling_assumptions',[]),ensure_ascii=False),
-                'SourceEntityPaths':','.join(c.get('source_entity_paths',[]))})
-        objects[c['component_id']] = product
-        c['ifc_guid'] = product.GlobalId
+        product=None
+        try:
+            product = api.run('root.create_entity', model, ifc_class=IFC_CLASSES[c['category']], name=c['label'])
+            product.Tag = c['component_id']
+            if c['category'] == 'slab':
+                product.PredefinedType = 'FLOOR'
+            if c['category'] in ('door', 'window'):
+                product.OverallWidth = c['length_mm'] / 1000
+                product.OverallHeight = c['height_mm'] / 1000
+            add_shape(product, c)
+            api.run('spatial.assign_container', model, products=[product], relating_structure=storeys[c['storey_id']])
+            pset = api.run('pset.add_pset', model, product=product, name='Pset_AutoModelEvidence')
+            api.run('pset.edit_pset', model, pset=pset, properties={
+                'ComponentId': c['component_id'], 'Category': c['category'], 'SourceFile': c['source_file'],
+                'SourceEntities': ','.join(c['source_entity_ids']), 'GeometryStatus': c['geometry_status'],
+                'StoreyId': c['storey_id'], 'EvidenceJSON': __import__('json').dumps(c['dimension_evidence'], ensure_ascii=False),
+                'LengthMM': float(c['length_mm']), 'WidthMM': float(c['width_mm']), 'HeightMM': float(c['height_mm'])})
+            if c.get('modeling_basis'):
+                api.run('pset.edit_pset',model,pset=pset,properties={'ModelingBasis':c['modeling_basis'],
+                    'AssumptionsJSON':__import__('json').dumps(c.get('modeling_assumptions',[]),ensure_ascii=False),
+                    'SourceEntityPaths':','.join(c.get('source_entity_paths',[]))})
+            objects[c['component_id']] = product
+            c['ifc_guid'] = product.GlobalId
+        except Exception as exc:
+            objects.pop(c['component_id'],None)
+            discard(product,c,'component',exc)
     for c in components:
         untyped=c.get('is_untyped_opening') and c['geometry_status']=='unclassified_opening'
         if not untyped and (c['category'] not in ('door', 'window') or c['component_id'] not in objects):
             continue
         host = objects.get(c.get('host_id'))
         if host is None:
-            raise ValueError(f'IFC export requires a host wall for {c["component_id"]}')
-        opening = api.run('root.create_entity', model, ifc_class='IfcOpeningElement', name=f'Opening-{c["label"]}')
-        opening.PredefinedType = 'OPENING'
-        add_shape(opening, {**c,**c.get('opening_geometry',{})})
-        api.run('feature.add_feature', model, feature=opening, element=host)
-        if untyped:
-            opening.Tag=c['component_id'];objects[c['component_id']]=opening;c['ifc_guid']=opening.GlobalId
-            pset=api.run('pset.add_pset',model,product=opening,name='Pset_AutoModelEvidence')
-            api.run('pset.edit_pset',model,pset=pset,properties={'ComponentId':c['component_id'],'Category':'unclassified_opening',
-                'SourceFile':c['source_file'],'SourceEntities':','.join(c['source_entity_ids']),'StoreyId':c['storey_id'],
-                'GeometryStatus':'unclassified_opening','EvidenceJSON':__import__('json').dumps(c['dimension_evidence'],ensure_ascii=False),
-                'ModelingBasis':c['modeling_basis'],'TypeStatus':'Source opening geometry is known; door/window filling type is unknown.'})
-        else:api.run('feature.add_filling', model, opening=opening, element=objects[c['component_id']])
+            exc=ValueError(f'IFC export requires a host wall for {c["component_id"]}')
+            discard(objects.pop(c['component_id'],None),c,'opening_host',exc)
+            continue
+        opening=None
+        try:
+            opening = api.run('root.create_entity', model, ifc_class='IfcOpeningElement', name=f'Opening-{c["label"]}')
+            opening.PredefinedType = 'OPENING'
+            add_shape(opening, {**c,**c.get('opening_geometry',{})})
+            api.run('feature.add_feature', model, feature=opening, element=host)
+            if untyped:
+                opening.Tag=c['component_id'];objects[c['component_id']]=opening;c['ifc_guid']=opening.GlobalId
+                pset=api.run('pset.add_pset',model,product=opening,name='Pset_AutoModelEvidence')
+                api.run('pset.edit_pset',model,pset=pset,properties={'ComponentId':c['component_id'],'Category':'unclassified_opening',
+                    'SourceFile':c['source_file'],'SourceEntities':','.join(c['source_entity_ids']),'StoreyId':c['storey_id'],
+                    'GeometryStatus':'unclassified_opening','EvidenceJSON':__import__('json').dumps(c['dimension_evidence'],ensure_ascii=False),
+                    'ModelingBasis':c['modeling_basis'],'TypeStatus':'Source opening geometry is known; door/window filling type is unknown.'})
+            else:api.run('feature.add_filling', model, opening=opening, element=objects[c['component_id']])
+        except Exception as exc:
+            if not tolerant:raise
+            if opening is not None:api.run('root.remove_product',model,product=opening)
+            discard(objects.pop(c['component_id'],None),c,'opening_geometry',exc)
     for edge in topology or []:
         if edge['type']=='opening_in_wall':continue
         a,b=objects.get(edge['component_id']),objects.get(edge['host_id'])
@@ -114,60 +137,66 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
             model.create_entity('IfcRelConnectsElements',GlobalId=ifcopenshell.guid.new(),
                 Name=edge['type'],RelatingElement=a,RelatedElement=b)
     for space in (interior or {}).get('spaces', []):
-        product=api.run('root.create_entity',model,ifc_class='IfcSpace',name=space['name'])
-        product.LongName=' / '.join(space['source_names']) or space['name']
-        product.PredefinedType='INTERNAL'
-        api.run('aggregate.assign_object',model,products=[product],relating_object=storeys[space['storey_id']])
-        add_shape(product,space)
-        space['ifc_guid']=product.GlobalId
-        pset=api.run('pset.add_pset',model,product=product,name='Pset_AutoModelSpace')
-        api.run('pset.edit_pset',model,pset=pset,properties={
-            'SpaceId':space['space_id'],'StoreyId':space['storey_id'],'SourceFile':space['source_file'],
-            'NameBasis':space['name_basis'],'SourceLabelsJSON':__import__('json').dumps(space['source_labels'],ensure_ascii=False),
-            'BoundaryComponentIdsJSON':__import__('json').dumps(space['boundary_component_ids']),
-            'DoorIdsJSON':__import__('json').dumps(space['door_ids']),
-            'HeightBasis':space['height_basis'],'HeightVerified':False,'Verified':False,
-            'BoundaryHeightEvidenceJSON':__import__('json').dumps(space['boundary_height_evidence'],ensure_ascii=False),
-            'WarningsJSON':__import__('json').dumps(space['warnings']),
-            'DetectionPolicyJSON':__import__('json').dumps(interior['policy']),
-            'NetPlanAreaM2':float(space['area_m2'])})
-        qto=api.run('pset.add_qto',model,product=product,name='Qto_SpaceBaseQuantities')
-        api.run('pset.edit_qto',model,qto=qto,properties={'NetFloorArea':float(space['area_m2'])})
-        # Source-wall adjacency only; connection geometry and thermal boundaries
-        # are not inferred. Door IDs retain the passage graph independently.
-        for cid in dict.fromkeys([*space['boundary_component_ids'],*space['door_ids']]):
-            related=objects.get(cid)
-            if related is not None:
-                model.create_entity('IfcRelSpaceBoundary',GlobalId=ifcopenshell.guid.new(),
-                    Name='Source-derived adjacency; geometry not supplied',RelatingSpace=product,
-                    RelatedBuildingElement=related,PhysicalOrVirtualBoundary='PHYSICAL',InternalOrExternalBoundary='NOTDEFINED')
-    spaces_by_id={s['space_id']:model.by_guid(s['ifc_guid']) for s in (interior or {}).get('spaces',[])}
+        product=None
+        try:
+            product=api.run('root.create_entity',model,ifc_class='IfcSpace',name=space['name'])
+            product.LongName=' / '.join(space['source_names']) or space['name']
+            product.PredefinedType='INTERNAL'
+            api.run('aggregate.assign_object',model,products=[product],relating_object=storeys[space['storey_id']])
+            add_shape(product,space)
+            space['ifc_guid']=product.GlobalId
+            pset=api.run('pset.add_pset',model,product=product,name='Pset_AutoModelSpace')
+            api.run('pset.edit_pset',model,pset=pset,properties={
+                'SpaceId':space['space_id'],'StoreyId':space['storey_id'],'SourceFile':space['source_file'],
+                'NameBasis':space['name_basis'],'SourceLabelsJSON':__import__('json').dumps(space['source_labels'],ensure_ascii=False),
+                'BoundaryComponentIdsJSON':__import__('json').dumps(space['boundary_component_ids']),
+                'DoorIdsJSON':__import__('json').dumps(space['door_ids']),
+                'HeightBasis':space['height_basis'],'HeightVerified':False,'Verified':False,
+                'BoundaryHeightEvidenceJSON':__import__('json').dumps(space['boundary_height_evidence'],ensure_ascii=False),
+                'WarningsJSON':__import__('json').dumps(space['warnings']),
+                'DetectionPolicyJSON':__import__('json').dumps(interior['policy']),
+                'NetPlanAreaM2':float(space['area_m2'])})
+            qto=api.run('pset.add_qto',model,product=product,name='Qto_SpaceBaseQuantities')
+            api.run('pset.edit_qto',model,qto=qto,properties={'NetFloorArea':float(space['area_m2'])})
+            # Source-wall adjacency only; connection geometry and thermal boundaries
+            # are not inferred. Door IDs retain the passage graph independently.
+            for cid in dict.fromkeys([*space['boundary_component_ids'],*space['door_ids']]):
+                related=objects.get(cid)
+                if related is not None:
+                    model.create_entity('IfcRelSpaceBoundary',GlobalId=ifcopenshell.guid.new(),
+                        Name='Source-derived adjacency; geometry not supplied',RelatingSpace=product,
+                        RelatedBuildingElement=related,PhysicalOrVirtualBoundary='PHYSICAL',InternalOrExternalBoundary='NOTDEFINED')
+        except Exception as exc:discard(product,space,'space',exc)
+    spaces_by_id={s['space_id']:model.by_guid(s['ifc_guid']) for s in (interior or {}).get('spaces',[]) if s.get('ifc_guid')}
     for item in (furniture or {}).get('items',[]):
-        product=api.run('root.create_entity',model,ifc_class='IfcFurniture',name=item['label'])
-        product.Tag=item['component_id'];product.ObjectType=item['furniture_kind']
-        product.PredefinedType={'chair':'CHAIR','table':'TABLE','cabinet':'USERDEFINED','sofa':'SOFA','unknown':'NOTDEFINED'}[item['furniture_kind']]
-        solids=[]
-        for part in item['geometry_parts']:
-            ring=[((p[0]-item['x_mm'])/1000,(p[1]-item['y_mm'])/1000) for p in part['footprint_mm']]
-            profile=api.run('profile.add_arbitrary_profile',model,profile=ring+[ring[0]])
-            position=model.create_entity('IfcAxis2Placement3D',Location=model.create_entity('IfcCartesianPoint',Coordinates=(0.,0.,(part['z_mm']-item['z_mm'])/1000)))
-            solids.append(model.create_entity('IfcExtrudedAreaSolid',SweptArea=profile,Position=position,
-                ExtrudedDirection=model.create_entity('IfcDirection',DirectionRatios=(0.,0.,1.)),Depth=part['height_mm']/1000))
-        representation=model.create_entity('IfcShapeRepresentation',ContextOfItems=body,RepresentationIdentifier='Body',RepresentationType='SweptSolid',Items=solids)
-        api.run('geometry.assign_representation',model,product=product,representation=representation)
-        matrix=np.eye(4);matrix[:3,3]=[item['x_mm']/1000,item['y_mm']/1000,item['z_mm']/1000]
-        api.run('geometry.edit_object_placement',model,product=product,matrix=matrix,is_si=True)
-        api.run('spatial.assign_container',model,products=[product],relating_structure=spaces_by_id.get(item['space_id']) or storeys[item['storey_id']])
-        pset=api.run('pset.add_pset',model,product=product,name='Pset_AutoModelFurniture')
-        api.run('pset.edit_pset',model,pset=pset,properties={
-            'ComponentId':item['component_id'],'StoreyId':item['storey_id'],'SourceFile':item['source_file'],
-            'SourceEntities':','.join(item['source_entity_ids']),'SourcePathsJSON':__import__('json').dumps(item['source_entity_paths']),
-            'FurnitureKind':item['furniture_kind'],'TypeBasis':item['type_basis'],'FootprintBasis':item['footprint_basis'],
-            'SpaceId':item['space_id'] or 'UNASSOCIATED','HeightVerified':False,'HeightMM':item['height_mm'],
-            'AssumptionsJSON':__import__('json').dumps(item['modeling_assumptions'],ensure_ascii=False),
-            'WarningsJSON':__import__('json').dumps(item['warnings']),'SemanticReviewJSON':__import__('json').dumps(item.get('semantic_review'),ensure_ascii=False),
-            'LibraryEvidenceJSON':__import__('json').dumps(item.get('library_evidence'),ensure_ascii=False)})
-        item['ifc_guid']=product.GlobalId
+        product=None
+        try:
+            product=api.run('root.create_entity',model,ifc_class='IfcFurniture',name=item['label'])
+            product.Tag=item['component_id'];product.ObjectType=item['furniture_kind']
+            product.PredefinedType={'chair':'CHAIR','table':'TABLE','cabinet':'USERDEFINED','sofa':'SOFA','unknown':'NOTDEFINED'}[item['furniture_kind']]
+            solids=[]
+            for part in item['geometry_parts']:
+                ring=[((p[0]-item['x_mm'])/1000,(p[1]-item['y_mm'])/1000) for p in part['footprint_mm']]
+                profile=api.run('profile.add_arbitrary_profile',model,profile=ring+[ring[0]])
+                position=model.create_entity('IfcAxis2Placement3D',Location=model.create_entity('IfcCartesianPoint',Coordinates=(0.,0.,(part['z_mm']-item['z_mm'])/1000)))
+                solids.append(model.create_entity('IfcExtrudedAreaSolid',SweptArea=profile,Position=position,
+                    ExtrudedDirection=model.create_entity('IfcDirection',DirectionRatios=(0.,0.,1.)),Depth=part['height_mm']/1000))
+            representation=model.create_entity('IfcShapeRepresentation',ContextOfItems=body,RepresentationIdentifier='Body',RepresentationType='SweptSolid',Items=solids)
+            api.run('geometry.assign_representation',model,product=product,representation=representation)
+            matrix=np.eye(4);matrix[:3,3]=[item['x_mm']/1000,item['y_mm']/1000,item['z_mm']/1000]
+            api.run('geometry.edit_object_placement',model,product=product,matrix=matrix,is_si=True)
+            api.run('spatial.assign_container',model,products=[product],relating_structure=spaces_by_id.get(item['space_id']) or storeys[item['storey_id']])
+            pset=api.run('pset.add_pset',model,product=product,name='Pset_AutoModelFurniture')
+            api.run('pset.edit_pset',model,pset=pset,properties={
+                'ComponentId':item['component_id'],'StoreyId':item['storey_id'],'SourceFile':item['source_file'],
+                'SourceEntities':','.join(item['source_entity_ids']),'SourcePathsJSON':__import__('json').dumps(item['source_entity_paths']),
+                'FurnitureKind':item['furniture_kind'],'TypeBasis':item['type_basis'],'FootprintBasis':item['footprint_basis'],
+                'SpaceId':item['space_id'] or 'UNASSOCIATED','HeightVerified':False,'HeightMM':item['height_mm'],
+                'AssumptionsJSON':__import__('json').dumps(item['modeling_assumptions'],ensure_ascii=False),
+                'WarningsJSON':__import__('json').dumps(item['warnings']),'SemanticReviewJSON':__import__('json').dumps(item.get('semantic_review'),ensure_ascii=False),
+                'LibraryEvidenceJSON':__import__('json').dumps(item.get('library_evidence'),ensure_ascii=False)})
+            item['ifc_guid']=product.GlobalId
+        except Exception as exc:discard(product,item,'furniture',exc)
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     model.write(str(path))
     return len(objects)

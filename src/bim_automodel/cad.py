@@ -13,7 +13,7 @@ class DrawingError(ValueError):
         self.code=code
 
 
-def parse_dxf(path, unit_override=None):
+def parse_dxf(path, unit_override=None,recover_errors=False):
     path = Path(path)
     if path.suffix.lower() != '.dxf':
         reason = ('DWG needs explicit conversion to DXF (e.g. ODA File Converter); renaming is invalid.'
@@ -21,8 +21,14 @@ def parse_dxf(path, unit_override=None):
         raise DrawingError(reason)
     if not path.is_file() or path.stat().st_size == 0:
         raise DrawingError('Input is missing or empty.')
+    recovery_note=[]
     try:
-        doc = ezdxf.readfile(path)
+        try:doc = ezdxf.readfile(path)
+        except Exception:
+            if not recover_errors:raise
+            from ezdxf import recover
+            doc,auditor=recover.readfile(path)
+            recovery_note=[f'DXF_RECOVERED: fixes={len(auditor.fixes)}, remaining_errors={len(auditor.errors)}; source file preserved.']
     except Exception as exc:
         raise DrawingError(f'Invalid DXF: {type(exc).__name__}') from exc
     source_units = int(doc.units)
@@ -37,7 +43,7 @@ def parse_dxf(path, unit_override=None):
         scale = float(units.conversion_factor(unit_code, units.MM))
     except Exception as exc:
         raise DrawingError(f'Unsupported unit code {unit_code}') from exc
-    records, warnings = [], []
+    records, warnings = [], list(recovery_note)
     if assumptions:warnings.append('UNIT_ASSUMED_MM: source has no declared units; processing assumes millimetres, unverified.')
 
     def walk(entity, matrix, block_path=(), inherited_layer='0', stack=()):
@@ -59,7 +65,13 @@ def parse_dxf(path, unit_override=None):
                 warnings.append(f'{uid}: cyclic/deep block skipped')
                 return
             if entity.mcount > 1:
-                warnings.append(f'{uid}: MINSERT array unsupported; geometry skipped')
+                if recover_errors:
+                    from itertools import islice
+                    for index,insert in enumerate(islice(entity.multi_insert(),4096)):
+                        insert.dxf.handle=handle # virtual INSERT retains its source array handle
+                        walk(insert,matrix,(*block_path,f'array{index}'),layer,stack)
+                    if entity.mcount>4096:warnings.append(f'{uid}: array limited to 4096 instances')
+                else:warnings.append(f'{uid}: MINSERT array unsupported; geometry skipped')
                 return
             block = doc.blocks.get(name)
             if block is None:
@@ -119,6 +131,15 @@ def parse_dxf(path, unit_override=None):
                 rec['status'] = 'retained_unsupported'
             rec['raw_points'] = raw_points
             rec['points_mm'] = [[float(v) * scale for v in p] for p in points]
+            if recover_errors and (kind in ('SPLINE','ELLIPSE') or rec.get('curved')):
+                from ezdxf.path import make_path
+                from itertools import islice
+                curve=make_path(entity).transform(matrix)
+                samples=list(islice(curve.flattening(distance=max(.5/scale,1e-6)),8193))
+                if len(samples)>8192:samples=samples[:8192];warnings.append(f'{uid}: curve sampling limited to 8192 points')
+                rec['curve_points_mm']=[[float(v)*scale for v in p] for p in samples]
+                if not rec['points_mm']:rec['points_mm']=rec['curve_points_mm']
+                rec['status']='sampled_source_curve'
             if any(not math.isfinite(v) for p in rec['points_mm'] for v in p):
                 raise ValueError('nonfinite coordinates')
         except Exception as exc:
@@ -127,7 +148,12 @@ def parse_dxf(path, unit_override=None):
             warnings.append(f'{uid}: {kind} parse failed ({type(exc).__name__})')
         records.append(rec)
 
-    for entity in doc.modelspace():
+    layout=doc.modelspace()
+    if recover_errors and not len(layout):
+        alternatives=[l for l in doc.layouts if l.name!='Model' and len(l)]
+        if alternatives:
+            layout=max(alternatives,key=len);warnings.append(f'PAPERSPACE_IMPORTED: {layout.name}; modelspace was empty.')
+    for entity in layout:
         walk(entity, Matrix44())
     synthetic = any('SYNTHETIC' in r.get('text', '').upper() for r in records)
     outline_fixture=any('合成演示' in r.get('text','') or 'SYNTHETIC_ARCHITECTURE' in r.get('text','').upper() for r in records)

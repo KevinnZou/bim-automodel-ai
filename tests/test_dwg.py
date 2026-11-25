@@ -96,3 +96,35 @@ def test_optional_preview_error_does_not_block_unitless_dwg_processing(source,tm
     assert drawing['entities'] and drawing['unit_assumptions'][0]['assumed_unit']=='mm'
     record=json.loads((tmp_path/'input/converted/conversion.json').read_text())
     assert record['status']=='success' and record['preview_status']=='failed'
+
+
+def test_classroom_retains_readable_partial_dwg_conversion(source,tmp_path,monkeypatch):
+    def run(command,**kwargs):
+        if command[-1]=='--version':return SimpleNamespace(stdout='LibreDWG test',stderr='',returncode=0)
+        document=ezdxf.new('R2010');document.units=4
+        document.modelspace().add_line((0,0),(100,40))
+        document.saveas(command[command.index('-o')+1])
+        return SimpleNamespace(stdout='partial conversion',stderr='unsupported custom data',returncode=1)
+    monkeypatch.setattr(dwg,'conversion_capabilities',lambda:dict(available=True,backend='libredwg'))
+    monkeypatch.setattr(dwg,'libredwg_executable',lambda:'/test/dwg2dxf')
+    monkeypatch.setattr(dwg.subprocess,'run',run)
+    record=dwg.convert_dwg(source,tmp_path/'partial/output.dxf',resilient=True)
+    assert record['status']=='success' and record['partial_output'] and record['geometry_complete'] is False
+    assert record['attempts'][0]['returncode']==1 and any('PARTIAL_RECOVERY' in w for w in record['warnings'])
+
+
+def test_classroom_retries_dwg_writer_when_first_output_is_unreadable(source,tmp_path,monkeypatch):
+    commands=[]
+    def run(command,**kwargs):
+        if command[-1]=='--version':return SimpleNamespace(stdout='LibreDWG test',stderr='',returncode=0)
+        commands.append(command)
+        if len(commands)==1:return SimpleNamespace(stdout='',stderr='write failure',returncode=1)
+        document=ezdxf.new('R2000');document.modelspace().add_line((0,0),(100,40))
+        document.saveas(command[command.index('-o')+1])
+        return SimpleNamespace(stdout='recovered',stderr='',returncode=0)
+    monkeypatch.setattr(dwg,'conversion_capabilities',lambda:dict(available=True,backend='libredwg'))
+    monkeypatch.setattr(dwg,'libredwg_executable',lambda:'/test/dwg2dxf')
+    monkeypatch.setattr(dwg.subprocess,'run',run)
+    record=dwg.convert_dwg(source,tmp_path/'retry/output.dxf',resilient=True)
+    assert record['status']=='success' and len(commands)==2 and commands[1][2]=='r2000'
+    assert len(record['attempts'])==2

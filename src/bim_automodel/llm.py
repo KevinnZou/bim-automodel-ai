@@ -51,6 +51,8 @@ def request_json(prompt,context,image_path,settings,accept,stage,source_tools=No
     max_rounds=min(max(int(settings.get('max_tool_rounds',4)),0),6)
     max_tools=min(max(int(settings.get('max_tool_calls',12)),0),24)
     while failures<max_attempts:
+        remaining=settings.get('_deadline',float('inf'))-time.monotonic()
+        if remaining<=0:break
         tools_enabled=source_tools is not None and tool_rounds<max_rounds and tool_count<max_tools
         if tools_enabled:
             body['tools']=source_tools.definitions
@@ -60,7 +62,7 @@ def request_json(prompt,context,image_path,settings,accept,stage,source_tools=No
         t0=time.perf_counter();call=dict(stage=stage,attempt=len(calls)+1);payload=None
         try:
             response=requests.post(endpoint,headers={'Authorization':f'Bearer {key}'},json=body,
-                timeout=(10,int(settings.get('timeout_seconds',45))))
+                timeout=(min(10,max(1,remaining)),min(float(settings.get('timeout_seconds',45)),max(1,remaining))))
             call['http_status']=response.status_code
             response.raise_for_status();raw=response.json()
             call['usage']=raw.get('usage');usage=call['usage'] or {}

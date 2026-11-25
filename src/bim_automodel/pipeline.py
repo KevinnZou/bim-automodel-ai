@@ -27,7 +27,7 @@ DEFAULT_CONFIG = ROOT / 'configs/default.yaml'
 DEFAULT_EVALUATION = ROOT / 'configs/evaluation.yaml'
 
 
-def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_override=None, config_path=None,demo_options=None):
+def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_override=None, config_path=None,demo_options=None,classroom=False):
     paths = list(paths)
     if not paths:
         raise ValueError('Select at least one input drawing.')
@@ -41,6 +41,9 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
     run_id = f'{stamp}_{uuid.uuid4().hex[:8]}'
     run = Path(output_root or ROOT / 'outputs') / run_id
     run.mkdir(parents=True, exist_ok=False)
+    if classroom:
+        from .classroom import expand_archives
+        paths=expand_archives(paths,run/'archive_inputs')
     shutil.copy2(config_path, run / 'config.yaml')
     shutil.copy2(DEFAULT_EVALUATION, run / 'evaluation.yaml')
     shutil.copy2(PROMPT, run / 'prompt.txt')
@@ -54,7 +57,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
     code_hashes = {str(p.relative_to(ROOT)): sha256(p) for p in sorted((ROOT / 'src').rglob('*.py'))}
     start = time.perf_counter()
     manifest = dict(run_id=run_id, created_at=datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(),
-        mode=mode, allow_cloud=allow_cloud, unit_override=unit_override,architectural_demo_options=architecture_options, python=platform.python_version(),
+        mode=mode, classroom=classroom, allow_cloud=allow_cloud, unit_override=unit_override,architectural_demo_options=architecture_options, python=platform.python_version(),
         git_commit=commit, git_dirty=dirty, code_hashes=code_hashes,
         dependencies={n: importlib.metadata.version(n) for n in ('ezdxf','ifcopenshell','ifctester','shapely')},
         config_sha256=sha256(run / 'config.yaml'), evaluation_sha256=sha256(run / 'evaluation.yaml'),
@@ -72,96 +75,101 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
                        dataset_kind='unverified', predicted_count=0, ifc_count=0, unresolved_count=0, llm_status='not_run')
         try:
             summary['input_sha256'] = sha256(source)
-            input_dir = out / 'input'
-            input_dir.mkdir()
-            drawing = import_case(source, input_dir, unit_override or config.get('unit_override'))
-            summary['unit_assumptions']=drawing.get('unit_assumptions',[])
-            dump_json(out / 'entities.json', drawing)
-            write_csv(out / 'entities.csv', drawing['entities'])
-            write_csv(out / 'layers.csv', [dict(layer=k, entity_count=v) for k, v in Counter(r['layer'] for r in drawing['entities']).items()])
-            from .architectural import build_architectural_demo,has_dimension_schedule
-            demo=None
-            if architecture_options.get('enabled',True) and (not drawing['dataset_kind'].startswith('synthetic') or drawing['dataset_kind']=='synthetic_outline_dev') and (
-                    any(e.get('native_component') for e in drawing['entities']) or not has_dimension_schedule(drawing)):
-                demo=build_architectural_demo(drawing,case_id,architecture_options)
-            if demo:
-                components,modeling=demo
-                drawing['architectural_demo']=modeling
-                summary.update(modeling_profile=modeling['profile'],architectural_demo=modeling)
-                dump_json(out/'architectural_demo.json',modeling)
-                render_plan(drawing,components,out/'plan.png')
-                from .architectural_ai import review_architecture
-                interpretation=review_architecture(components,drawing,out,allow_cloud=allow_cloud and mode=='fusion',settings=config.get('llm'))
-                modeling['component_counts']=dict(Counter(c['category'] for c in components))
-                modeling['semantic_exclusions']=drawing.get('excluded_candidates',[])
-                dump_json(out/'architectural_demo.json',modeling)
+            if classroom:
+                from .classroom import process_case
+                summary.update(process_case(source,out,case_id,config,architecture_options,mode,allow_cloud,
+                    unit_override or config.get('unit_override'),run/'minimum.ids'))
             else:
-                interpretation=understand(drawing,out,allow_cloud=allow_cloud and mode=='fusion',settings=config.get('llm'))
-                components = recognize(drawing, case_id, mode=mode, settings=config.get('recognition'))
-            dump_json(out / 'entities.json', drawing)
-            render_plan(drawing, components, out / 'plan.png')
-            llm = enrich(components, drawing, out / 'plan.png', out / 'llm_log.json',
-                         allow_cloud=allow_cloud and mode == 'fusion' and not demo, settings=config.get('llm'))
-            llm['stages']={'drawing_understanding':interpretation['status'],'semantic_classification':llm['status']}
-            llm['calls']=[*interpretation['calls'],*llm['calls']]
-            if demo:
-                llm.update(status=interpretation['status'],reason=interpretation.get('reason'),model=interpretation.get('model'))
-            if allow_cloud and mode=='fusion' and interpretation['status']!='success' and not demo:
-                llm['status']='failed_or_partial'
-                llm['reason']='Drawing interpretation did not complete; see stage logs. Available rule/semantic results are retained.'
-            dump_json(out/'llm_log.json',llm)
-            topology = bind_topology(components)
-            if demo:
-                modeling['component_counts']=dict(Counter(c['category'] for c in components))
-                dump_json(out/'architectural_demo.json',modeling)
-            dump_json(out / 'topology.json', topology)
-            from .interior import detect_interiors,plan_figure
-            interior=detect_interiors(components,drawing,drawing.get('architectural_demo'))
-            from .furniture import detect_furniture,review_furniture
-            furniture=detect_furniture(drawing,components,interior,drawing.get('architectural_demo'))
-            from .symbol_library import LIBRARY
-            shutil.copy2(LIBRARY,out/'furniture-symbol-library.json')
-            dump_json(out/'symbol_library_log.json',furniture['symbol_library'])
-            furniture_log=review_furniture(furniture,out,allow_cloud=allow_cloud and mode=='fusion',settings=config.get('llm'))
-            llm['calls'].extend(furniture_log['calls']);llm['stages']['furniture_semantics']=furniture_log['status']
-            dump_json(out/'llm_log.json',llm)
-            count = export_ifc(components, out / 'model.ifc', case_id, topology=topology,
-                unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=drawing.get('architectural_demo'),interior=interior,furniture=furniture)
-            dump_json(out/'furniture.json',furniture)
-            write_csv(out/'furniture.csv',furniture['items'],fields=['component_id','storey_id','label','furniture_kind','type_basis',
-                'source_name','source_entity_ids','source_entity_paths','space_id','space_name','length_mm','width_mm','height_mm',
-                'footprint_basis','height_verified','semantic_confidence','library_evidence','modeling_assumptions','warnings','ifc_guid'])
-            dump_json(out/'interior.json',interior)
-            write_csv(out/'spaces.csv',interior['spaces'],fields=['space_id','storey_id','name','name_basis','kind','area_m2',
-                'source_names','source_labels','boundary_component_ids','door_ids','height_mm','height_basis','height_verified','warnings','ifc_guid'])
-            write_csv(out/'door_spaces.csv',interior['door_connections'])
-            for index,level in enumerate(interior['storeys']):
-                if level['space_count']:
-                    plan_figure(interior,[*components,*furniture['items']],level['storey_id']).write_html(str(out/f'interior-floor-{index+1}.html'),include_plotlyjs=True)
-            validation = validate_ifc(out / 'model.ifc', out, run / 'minimum.ids')
-            dump_json(out / 'predictions.json', components)
-            write_csv(out / 'predictions.csv', components, fields=[
-                'component_id','case_id','storey_id','label','category','geometry_status','x_mm','y_mm','z_mm',
-                'length_mm','width_mm','height_mm','rotation_deg','semantic_confidence','confidence_basis','host_id',
-                'source_file','source_entity_ids','dimension_evidence','warnings','ifc_guid','footprint_mm'])
-            meshes = json.loads((out / 'meshes.json').read_text())
-            mesh_figure(meshes).write_html(str(out / 'viewer.html'), include_plotlyjs=True)
-            numeric = [(c, k) for c in components if c.get('ifc_guid') for k in ('x_mm','y_mm','z_mm','length_mm','width_mm','height_mm','rotation_deg')]
-            evidenced = sum(any(e['field'] == k and e['value'] == c[k] and e['entity_ids'] for e in c['dimension_evidence']) for c, k in numeric)
-            summary.update(status='completed' if validation['passed'] else 'validation_failed',
-                dataset_kind=drawing['dataset_kind'], entity_count=len(drawing['entities']),
-                predicted_count=len(components), ifc_count=count,
-                unresolved_count=sum(c['geometry_status'] != 'resolved' for c in components),
-                categories=dict(Counter(c['category'] for c in components)), topology_edges=len(topology),
-                interior_summary=interior['summary'],
-                furniture_summary=furniture['summary'],
-                llm_status=llm['status'], validation_passed=validation['passed'],
-                understanding_status=interpretation['status'],excluded_candidate_count=len(drawing.get('excluded_candidates',[])),
-                ids_pass_rate=validation['ids_component_pass_rate'],
-                geometry_numeric_evidence_ratio=evidenced / len(numeric) if numeric else None,
-                warnings=drawing['warnings'],
-                custom_object_recovery={k:v for k,v in drawing.get('custom_object_recovery',{}).items() if k!='objects'},
-                limitation=modeling['note'] if demo else 'Bounded rectangular/source-outline prototype; scanned PDFs and arbitrary curved geometry are unsupported.')
+                input_dir = out / 'input'
+                input_dir.mkdir()
+                drawing = import_case(source, input_dir, unit_override or config.get('unit_override'))
+                summary['unit_assumptions']=drawing.get('unit_assumptions',[])
+                dump_json(out / 'entities.json', drawing)
+                write_csv(out / 'entities.csv', drawing['entities'])
+                write_csv(out / 'layers.csv', [dict(layer=k, entity_count=v) for k, v in Counter(r['layer'] for r in drawing['entities']).items()])
+                from .architectural import build_architectural_demo,has_dimension_schedule
+                demo=None
+                if architecture_options.get('enabled',True) and (not drawing['dataset_kind'].startswith('synthetic') or drawing['dataset_kind']=='synthetic_outline_dev') and (
+                        any(e.get('native_component') for e in drawing['entities']) or not has_dimension_schedule(drawing)):
+                    demo=build_architectural_demo(drawing,case_id,architecture_options)
+                if demo:
+                    components,modeling=demo
+                    drawing['architectural_demo']=modeling
+                    summary.update(modeling_profile=modeling['profile'],architectural_demo=modeling)
+                    dump_json(out/'architectural_demo.json',modeling)
+                    render_plan(drawing,components,out/'plan.png')
+                    from .architectural_ai import review_architecture
+                    interpretation=review_architecture(components,drawing,out,allow_cloud=allow_cloud and mode=='fusion',settings=config.get('llm'))
+                    modeling['component_counts']=dict(Counter(c['category'] for c in components))
+                    modeling['semantic_exclusions']=drawing.get('excluded_candidates',[])
+                    dump_json(out/'architectural_demo.json',modeling)
+                else:
+                    interpretation=understand(drawing,out,allow_cloud=allow_cloud and mode=='fusion',settings=config.get('llm'))
+                    components = recognize(drawing, case_id, mode=mode, settings=config.get('recognition'))
+                dump_json(out / 'entities.json', drawing)
+                render_plan(drawing, components, out / 'plan.png')
+                llm = enrich(components, drawing, out / 'plan.png', out / 'llm_log.json',
+                             allow_cloud=allow_cloud and mode == 'fusion' and not demo, settings=config.get('llm'))
+                llm['stages']={'drawing_understanding':interpretation['status'],'semantic_classification':llm['status']}
+                llm['calls']=[*interpretation['calls'],*llm['calls']]
+                if demo:
+                    llm.update(status=interpretation['status'],reason=interpretation.get('reason'),model=interpretation.get('model'))
+                if allow_cloud and mode=='fusion' and interpretation['status']!='success' and not demo:
+                    llm['status']='failed_or_partial'
+                    llm['reason']='Drawing interpretation did not complete; see stage logs. Available rule/semantic results are retained.'
+                dump_json(out/'llm_log.json',llm)
+                topology = bind_topology(components)
+                if demo:
+                    modeling['component_counts']=dict(Counter(c['category'] for c in components))
+                    dump_json(out/'architectural_demo.json',modeling)
+                dump_json(out / 'topology.json', topology)
+                from .interior import detect_interiors,plan_figure
+                interior=detect_interiors(components,drawing,drawing.get('architectural_demo'))
+                from .furniture import detect_furniture,review_furniture
+                furniture=detect_furniture(drawing,components,interior,drawing.get('architectural_demo'))
+                from .symbol_library import LIBRARY
+                shutil.copy2(LIBRARY,out/'furniture-symbol-library.json')
+                dump_json(out/'symbol_library_log.json',furniture['symbol_library'])
+                furniture_log=review_furniture(furniture,out,allow_cloud=allow_cloud and mode=='fusion',settings=config.get('llm'))
+                llm['calls'].extend(furniture_log['calls']);llm['stages']['furniture_semantics']=furniture_log['status']
+                dump_json(out/'llm_log.json',llm)
+                count = export_ifc(components, out / 'model.ifc', case_id, topology=topology,
+                    unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=drawing.get('architectural_demo'),interior=interior,furniture=furniture)
+                dump_json(out/'furniture.json',furniture)
+                write_csv(out/'furniture.csv',furniture['items'],fields=['component_id','storey_id','label','furniture_kind','type_basis',
+                    'source_name','source_entity_ids','source_entity_paths','space_id','space_name','length_mm','width_mm','height_mm',
+                    'footprint_basis','height_verified','semantic_confidence','library_evidence','modeling_assumptions','warnings','ifc_guid'])
+                dump_json(out/'interior.json',interior)
+                write_csv(out/'spaces.csv',interior['spaces'],fields=['space_id','storey_id','name','name_basis','kind','area_m2',
+                    'source_names','source_labels','boundary_component_ids','door_ids','height_mm','height_basis','height_verified','warnings','ifc_guid'])
+                write_csv(out/'door_spaces.csv',interior['door_connections'])
+                for index,level in enumerate(interior['storeys']):
+                    if level['space_count']:
+                        plan_figure(interior,[*components,*furniture['items']],level['storey_id']).write_html(str(out/f'interior-floor-{index+1}.html'),include_plotlyjs=True)
+                validation = validate_ifc(out / 'model.ifc', out, run / 'minimum.ids')
+                dump_json(out / 'predictions.json', components)
+                write_csv(out / 'predictions.csv', components, fields=[
+                    'component_id','case_id','storey_id','label','category','geometry_status','x_mm','y_mm','z_mm',
+                    'length_mm','width_mm','height_mm','rotation_deg','semantic_confidence','confidence_basis','host_id',
+                    'source_file','source_entity_ids','dimension_evidence','warnings','ifc_guid','footprint_mm'])
+                meshes = json.loads((out / 'meshes.json').read_text())
+                mesh_figure(meshes).write_html(str(out / 'viewer.html'), include_plotlyjs=True)
+                numeric = [(c, k) for c in components if c.get('ifc_guid') for k in ('x_mm','y_mm','z_mm','length_mm','width_mm','height_mm','rotation_deg')]
+                evidenced = sum(any(e['field'] == k and e['value'] == c[k] and e['entity_ids'] for e in c['dimension_evidence']) for c, k in numeric)
+                summary.update(status='completed' if validation['passed'] else 'validation_failed',
+                    dataset_kind=drawing['dataset_kind'], entity_count=len(drawing['entities']),
+                    predicted_count=len(components), ifc_count=count,
+                    unresolved_count=sum(c['geometry_status'] != 'resolved' for c in components),
+                    categories=dict(Counter(c['category'] for c in components)), topology_edges=len(topology),
+                    interior_summary=interior['summary'],
+                    furniture_summary=furniture['summary'],
+                    llm_status=llm['status'], validation_passed=validation['passed'],
+                    understanding_status=interpretation['status'],excluded_candidate_count=len(drawing.get('excluded_candidates',[])),
+                    ids_pass_rate=validation['ids_component_pass_rate'],
+                    geometry_numeric_evidence_ratio=evidenced / len(numeric) if numeric else None,
+                    warnings=drawing['warnings'],
+                    custom_object_recovery={k:v for k,v in drawing.get('custom_object_recovery',{}).items() if k!='objects'},
+                    limitation=modeling['note'] if demo else 'Bounded rectangular/source-outline prototype; scanned PDFs and arbitrary curved geometry are unsupported.')
         except Exception as exc:
             summary['error'] = f'{type(exc).__name__}: {exc}'
             summary['error_code'] = getattr(exc,'code',None)

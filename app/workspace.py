@@ -16,12 +16,12 @@ def uploaded_paths(uploads,prefix='cad_upload_'):
     return paths
 
 
-def process(paths,mode='expanded_rules',allow_cloud=False,unit_override=None,demo_options=None):
+def process(paths,mode='expanded_rules',allow_cloud=False,unit_override=None,demo_options=None,classroom=True):
     with st.status('正在识别与建模，请稍候…',expanded=True) as status:
         st.write('读取原图和尺寸依据，生成 IFC，并检查模型。')
         if allow_cloud:st.caption('本次会调用 DeepSeek；复杂图纸可能需要更长时间。')
         try:
-            run=run_batch(paths,mode=mode,allow_cloud=allow_cloud,unit_override=unit_override,demo_options=demo_options)
+            run=run_batch(paths,mode=mode,allow_cloud=allow_cloud,unit_override=unit_override,demo_options=demo_options,classroom=classroom)
             manifest=read_json(run/'manifest.json')
             failed=any(c['status']=='failed' for c in manifest['cases'])
             status.update(label='部分图纸未完成，请查看结果' if failed else '处理完成',state='error' if failed else 'complete',expanded=False)
@@ -40,7 +40,7 @@ def new_model():
     with left:
         st.subheader('上传图纸')
         uploads=st.file_uploader('选择图纸文件',type=['dxf','dwg','pdf','zip'],accept_multiple_files=True,label_visibility='collapsed',key='new_uploads')
-        st.caption('单份文件最大 200MB。PDF 和多图案例需按右侧说明准备。')
+        st.caption('单份文件最大 200MB。可直接上传 PDF，或用 ZIP 打包多份图纸。')
         with st.container(key='sample-action'):
             a,b=st.columns([1,2.4],vertical_alignment='center')
             if a.button('体验示例',width='stretch'):
@@ -57,7 +57,7 @@ def new_model():
             dwg_copy='本机已就绪，上传后自动在本地转为 DXF；转换警告会保留。' if capabilities['available'] else '本机尚无转换器。可安装 ODA / LibreDWG，或先在 CAD 中另存为 DXF。'
             formats=[('DXF 可以直接上传','推荐格式。保留原图单位、构件编号与尺寸信息。'),
                 ('DWG 自动转换已就绪' if capabilities['available'] else 'DWG 需要本机转换器',dwg_copy),
-                ('PDF 与多图 ZIP 查看格式说明','仅支持矢量 PDF；需用 case.yaml 提供比例标定，并与图纸一起压成 ZIP。扫描图暂不支持。')]
+                ('PDF 与多图 ZIP 可直接上传','PDF 优先读取矢量线条；扫描页按可见线条生成参考模型。无标定时采用明确的比例假定。ZIP 内多份图纸分别处理。')]
             st.html(''.join(f'<div class="format-row"><span class="num">{i}</span><div><strong>{title}</strong><p>{copy}</p></div></div>' for i,(title,copy) in enumerate(formats,1)))
             st.divider();st.subheader('建模方式')
             engine=st.radio('建模方式',['智能辅助','本地快速建模'],label_visibility='collapsed',key='new_engine')
@@ -77,13 +77,13 @@ def new_model():
                 demo_enabled=st.checkbox('缺少尺寸表时生成简化演示模型',value=True)
                 demo_height=st.number_input('演示墙高（mm）',min_value=500,max_value=20000,value=3000,step=100)
                 st.caption('平面轮廓取自建筑图层，缺失的高度使用上方参数，并在结果和 IFC 中注明。图幅分别建模。')
-    enabled=bool(uploads) and (engine!='智能辅助' or (cloud and configured))
+    enabled=bool(uploads)
     with st.container(key='start-action'):
         a,b=st.columns([1,2.6],vertical_alignment='center')
         start=a.button('开始建模',type='primary',width='stretch',disabled=not enabled)
         b.caption('请先上传一份图纸，或选择示例体验。' if not uploads else
-            ('智能辅助需要勾选本次图纸发送许可。' if engine=='智能辅助' and not cloud else f'已选择 {len(uploads)} 份文件，准备开始。'))
-        if start:process(uploaded_paths(uploads),mode='fusion' if engine=='智能辅助' else 'expanded_rules',allow_cloud=cloud,unit_override=None if unit.startswith('自动') else unit,
+            ('将使用本地建模，可直接开始；勾选许可后才调用 DeepSeek。' if engine=='智能辅助' and not cloud else f'已选择 {len(uploads)} 份文件，准备开始。'))
+        if start:process(uploaded_paths(uploads),mode='fusion' if engine=='智能辅助' else 'expanded_rules',allow_cloud=cloud and configured,unit_override=None if unit.startswith('自动') else unit,
             demo_options={'enabled':demo_enabled,'wall_height_mm':demo_height})
 
 
@@ -121,7 +121,7 @@ def help_page():
     with st.expander('多图与 PDF 格式说明'):
         st.markdown((ROOT/'docs/input-format.md').read_text())
     with st.expander('当前支持范围'):
-        st.write('支持墙、柱、梁、楼板、门、窗六类，尺寸来自几何、可解析标注表或受支持的源对象字段。天正 AC1024/v6 对象提供实验读取，并保留遗漏清单；可通过重复柱网自动对齐多个平面图，层间高度缺失时使用明确的演示参数。扫描 PDF、任意曲面和所有版本的自定义对象暂不支持。')
+        st.write('支持墙、柱、梁、楼板、门、窗六类，尺寸来自几何、可解析标注表或受支持的源对象字段。天正 AC1024/v6 对象提供实验读取，并保留遗漏清单；可通过重复柱网自动对齐多个平面图，层间高度缺失时使用明确的演示参数。未标定或扫描 PDF 可输出轮廓参考模型，尚不保证建筑类别与实测尺寸；任意曲面和所有版本的自定义对象暂不支持。')
         st.write('IFC 检查通过代表文件和基本属性可用，仍需核对识别结果及原图尺寸。')
         st.write('普通建筑图缺少尺寸表时，可用建筑图层的直线多边形轮廓生成简化演示模型，支持 L 形及内孔；高度是可调整的演示参数。普通图幅独立建模，受支持的天正源对象可依据重复柱网对齐多层。门窗仅在有可用源轮廓和宿主墙时生成。')
         st.write('内部空间根据墙柱围合推导，低隔断和共享开放区不会自动加墙。“上空”和室外标注区域排除。家具支持图块名称、家具图层中的闭合符号和类型复核；匿名符号可能保留待确认，复杂自定义图块仍可能遗漏。楼梯、精细装修及房间净高尚未完整识别。空间数量不是识别准确率。')

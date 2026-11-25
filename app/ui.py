@@ -4,7 +4,7 @@ import io,json,zipfile
 import streamlit as st
 from bim_automodel.pipeline import ROOT
 
-LABELS={'wall':'墙体','column':'柱','beam':'梁','slab':'楼板','door':'门','window':'窗','furniture':'家具','unknown':'待确认'}
+LABELS={'wall':'墙体','column':'柱','beam':'梁','slab':'楼板','door':'门','window':'窗','furniture':'家具','reference':'轮廓参考','unknown':'待确认'}
 DATASETS={'合成测试样例':'synthetic_dev','施工图风格样例':'course_dev','AI推理测试样例':'ai_dev','工具调用与双线墙样例':'tool_dev','压力测试场景':'stress_dev'}
 NAMES={'course_01_lines':'基础建筑 · 中文尺寸表','course_02_tables':'旋转平面 · 中文尺寸表','course_03_pdf':'矢量 PDF · 独立尺寸表','demo_01_basic':'基础建筑','demo_02_rotated':'旋转建筑','demo_03_incomplete':'尺寸缺失示例','tool_01_parallel_mixed':'双线墙与编号偏移','tool_02_parallel_rotated':'旋转双线墙','ai_01_neutral_lines':'普通图层','ai_02_label_furniture':'编号偏移与家具干扰','ai_03_conflict_layer':'图层类别冲突'}
 
