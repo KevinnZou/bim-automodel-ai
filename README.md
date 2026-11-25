@@ -2,6 +2,8 @@
 
 可运行的课程技术原型。流程：上传 DXF / DWG / 多图 ZIP / PDF → 本地图元与尺寸解析 → 可选 DeepSeek 源图理解与工具检查 → 构件及宿主关系 → IFC4 → IDS、几何检查 → 三维与 CSV → 独立参考评测。Word/PPT 按用户要求后置。
 
+实际工程样本的输出数量、准确率边界、未支持内容及 Git 里程碑见 [当前技术状态](docs/current-status.md)。
+
 ## 启动
 
 本机已配置 Python 3.12 环境，双击 `scripts/start.command`，或在项目目录运行：
