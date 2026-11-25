@@ -8,7 +8,8 @@ from app.ui import LABELS,navigate,steps,case_title,read_json,zipped_folder
 WARNINGS={'NO_SUPPORTED_DIMENSION_SCHEDULE':'未找到可关联的尺寸表','SCHEDULE_GEOMETRY_MISMATCH':'图形尺寸与尺寸表不一致','CATEGORY_CONFLICT':'图层与尺寸表类别冲突','HOST_WALL_MISSING_OR_AMBIGUOUS':'门窗所属墙未确定','PARALLEL_PAIR_WALL_SOURCE_REQUIRED':'双线候选缺少墙体来源依据','UNSUPPORTED_NON_RECTANGULAR_OR_CURVED_FOOTPRINT':'暂不支持该异形或曲线轮廓'}
 WARNINGS.update(DEMO_VERTICAL_DIMENSIONS='高度与底标高使用演示参数',DEMO_OPEN_OUTLINE_CLOSED='开放轮廓按演示规则补闭合，需核对')
 WARNINGS.update(CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW='天正对象通过实验适配器读取，需与原 CAD 核对',
-    CUSTOM_OPENING_FAMILY_UNKNOWN='原门窗对象没有可识别的类型名称',STOREY_ELEVATION_ASSUMED='楼层间高程使用演示层高')
+    CUSTOM_OPENING_FAMILY_UNKNOWN='原门窗对象没有可识别的类型名称',STOREY_ELEVATION_ASSUMED='楼层间高程使用演示层高',
+    SEMANTIC_REVIEW_UNCERTAIN='智能复核建议进一步核对源图')
 
 
 def warning_text(values):
@@ -189,7 +190,7 @@ def results():
                     trace.name=LABELS.get(category,category)
                     trace.color={'wall':'#6fa9a3','column':'#4385b7','beam':'#d99b55','slab':'#dbe3e9','door':'#219b83','window':'#77bdd6'}.get(category,trace.color)
                     if category=='wall':trace.opacity=.65
-                eye=dict(x=2.8,y=-3.2,z=2.5) if demo else dict(x=1.7,y=-1.9,z=1.5)
+                eye=dict(x=2.8,y=-3.2,z=2.5) if demo and not native else dict(x=1.7,y=-1.9,z=1.5)
                 fig.update_layout(height=460,showlegend=False,margin=dict(l=0,r=0,t=0,b=0),scene_camera=dict(eye=eye))
                 st.plotly_chart(fig,width='stretch',key=f'viewer_{run.name}_{selected}',config={'displaylogo':False,'scrollZoom':False})
                 if not visible:st.caption('所有类别已隐藏。勾选右侧类别重新显示模型。')
