@@ -106,11 +106,13 @@ def test_missing_room_or_floor_cannot_turn_into_a_global_count(batch,tmp_path,qu
     assert log['status']=='needs_clarification' and not log['result']['object_ids']
 
 
-@pytest.mark.parametrize('attack',['extra_dimensions','foreign_room','broaden_scope'])
+@pytest.mark.parametrize('attack',['extra_dimensions','foreign_room','broaden_scope','wrong_category','wrong_furniture_type'])
 def test_query_plans_reject_invented_geometry_ids_or_broadened_room_scope(batch,attack):
     folder,layout,components,furniture,catalog=result_data(batch);baseline=local_plan('办公室有多少椅子？',catalog);plan=deepcopy(baseline)
     if attack=='extra_dimensions':plan['height_mm']=8000
     elif attack=='foreign_room':plan['space_ids']=['foreign']
+    elif attack=='wrong_category':plan.update(category='wall',furniture_kinds=[])
+    elif attack=='wrong_furniture_type':plan['furniture_kinds']=['cabinet']
     else:plan['space_ids']=[]
     with pytest.raises((ValueError,ValidationError)):validate_plan(plan,catalog,'办公室有多少椅子？',baseline)
 
@@ -150,6 +152,8 @@ def test_workbench_ui_queries_and_focuses_an_actual_room(batch):
     next(b for b in ui.button if b.label=='查询并定位').click().run()
     assert not ui.exception and any('找到 2 个对象' in m.value for m in ui.markdown)
     selected=next(s for s in ui.selectbox if s.label=='定位对象');assert '办公室' in selected.options[selected.index]
+    restored=AppTest.from_file(ROOT/'app/main.py',default_timeout=90);restored.session_state['page']='result';restored.session_state['active_run']=str(batch);restored.run()
+    assert not restored.exception and any('找到 2 个对象' in m.value for m in restored.markdown)
 
 
 @pytest.mark.parametrize('invalid',[False,True])

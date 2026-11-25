@@ -92,7 +92,7 @@ def model_focus_figure(meshes,catalog,item,cut_height_mm=1400):
     spans=[max(v[j] for v in vertices)-min(v[j] for v in vertices) for j in range(3)] if vertices else [bounds[2]-bounds[0],bounds[3]-bounds[1],1400]
     extent=max(max(spans),.001)
     fig.update_layout(height=460,showlegend=False,uirevision='focus-'+item['component_id'],
-        scene=dict(aspectmode='manual',aspectratio=dict(zip(('x','y','z'),[max(2.7*s/extent,.001) for s in spans])),
+        scene=dict(aspectmode='manual',aspectratio=dict(zip(('x','y','z'),[max(1.9*s/extent,.001) for s in spans])),
             xaxis=dict(visible=False),yaxis=dict(visible=False),zaxis=dict(visible=False)),
         scene_camera=dict(eye=dict(x=.9,y=-1.2,z=1.4),projection=dict(type='orthographic')))
     return fig

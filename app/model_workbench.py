@@ -25,7 +25,18 @@ def workbench(folder,components,meshes,layout,furniture,allow_cloud=False):
     catalog=object_catalog(components,layout,furniture)
     if not catalog:st.info('当前没有可查询的识别对象。');return
     prefix=f'workbench_{folder}';focus_key=prefix+'_object';history_key=prefix+'_queries';filter_key=prefix+'_category';search_key=prefix+'_search'
-    history=st.session_state.setdefault(history_key,[])
+    if history_key not in st.session_state:
+        records=[]
+        for path in sorted((folder/'queries').glob('*/query.json'))[-8:]:
+            try:
+                record=json.loads(path.read_text())
+                if 'result' in record and 'mode' in record:records.append(record)
+            except (OSError,ValueError):continue
+        st.session_state[history_key]=records
+    history=st.session_state[history_key]
+    if history and focus_key not in st.session_state:
+        latest_focus=history[-1]['result'].get('focus_id')
+        if latest_focus in catalog:st.session_state[focus_key]=latest_focus
     st.write('输入问题查数量和位置，或从清单选中对象，对照原图与三维模型。')
     cloud=st.checkbox('使用 DeepSeek 理解问题',value=allow_cloud,key=prefix+'_cloud')
     st.caption('智能查询会发送问题与当前图纸的房间名称；统计和尺寸查询由本地程序计算。关闭后可使用基础查询规则。')
@@ -109,9 +120,4 @@ def workbench(folder,components,meshes,layout,furniture,allow_cloud=False):
             with st.expander('图纸坐标与模型对齐依据'):st.json(evidence,expanded=False)
         else:st.info('这条历史记录没有源图元数据，请重新建模后查看。')
     if item['category']=='space':st.caption(f'净平面面积 {item["area_m2"]:.2f} m²；空间体量高度尚未核实。')
-    else:
-        st.dataframe(pd.DataFrame([{'尺寸':label,'数值 (mm)':item.get(field)} for field,label in [('length_mm','平面长'),('width_mm','平面宽'),('height_mm','高度')]]),hide_index=True,width='stretch')
-        if item['category']=='furniture':st.caption('家具平面包络来自 CAD，高度与细部造型为演示模板。')
-    with st.expander('对象来源与推断依据'):
-        st.json({k:item.get(k) for k in ('component_id','ifc_guid','source_file','source_entity_ids','source_entity_paths','library_evidence',
-            'type_basis','semantic_review','dimension_evidence','modeling_assumptions','warnings')},expanded=False)
+    elif item['category']=='furniture':st.caption('家具平面包络来自 CAD，高度与细部造型为演示模板。')

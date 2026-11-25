@@ -105,6 +105,8 @@ def validate_plan(plan,catalog,question,baseline=None):
         if baseline['storey_id'] and plan['storey_id']!=baseline['storey_id']:raise ValueError('Explicit floor cannot be broadened or changed')
         if baseline['space_ids'] and set(plan['space_ids'])!=set(baseline['space_ids']):raise ValueError('Explicit room scope cannot be broadened or changed')
         if baseline['object_ids'] and set(plan['object_ids'])!=set(baseline['object_ids']):raise ValueError('Explicit object scope cannot be changed')
+        if baseline['category']!='all' and baseline['operation']!='unsupported' and plan['category']!=baseline['category']:raise ValueError('Explicit category cannot be changed')
+        if baseline['furniture_kinds'] and set(plan['furniture_kinds'])!=set(baseline['furniture_kinds']):raise ValueError('Explicit furniture types cannot be changed')
     if baseline:
         for field in ('storey_id','space_ids','object_ids'):
             if baseline[field] and plan[field]!=baseline[field]:raise ValueError('Explicit source scope must not be changed')
@@ -168,7 +170,9 @@ def ask_model(question,catalog,layout,out,allow_cloud=False,previous=None,settin
     load_dotenv(ROOT/'.env',override=False);query_id=datetime.now().strftime('%Y%m%d_%H%M%S_')+uuid.uuid4().hex[:8]
     out=Path(out)/'queries'/query_id;out.mkdir(parents=True);prompt=PROMPT.read_text();calls=[];fallback=None
     log=dict(query_id=query_id,question=question,mode='local',model=None,calls=calls,read_only=True,
-        prompt_version='model-query-v1',prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),cache_used=False)
+        prompt_version='model-query-v1',prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),cache_used=False,
+        implementation_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        result_files_sha256={name:hashlib.sha256((out.parent.parent/name).read_bytes()).hexdigest() for name in ('predictions.json','furniture.json','interior.json') if (out.parent.parent/name).is_file()})
     try:
         baseline=local_plan(question,catalog,previous);plan=baseline
         context=dict(question=question,previous_plan=previous,storeys=list(dict.fromkeys(c['storey_id'] for c in catalog.values())),
