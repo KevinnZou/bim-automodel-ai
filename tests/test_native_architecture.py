@@ -185,6 +185,9 @@ def test_split_collinear_wall_and_unclassified_source_opening_have_real_voids(so
     assert wall['source_entity_ids']==['a','b'] and wall['length_mm']==pytest.approx(5000)
     assert unknown['geometry_status']=='unclassified_opening' and unknown['host_id']
     assert window['host_id']==wall['component_id']
+    repeated=bind_topology(items)
+    assert repeated==edges
+    assert unknown['geometry_status']=='unclassified_opening' and unknown['host_id']==wall['component_id']
     assert export_ifc(items,tmp_path/'model.ifc','voids',edges)==3
     create_ids(tmp_path/'minimum.ids')
     check=validate_ifc(tmp_path/'model.ifc',tmp_path,tmp_path/'minimum.ids')

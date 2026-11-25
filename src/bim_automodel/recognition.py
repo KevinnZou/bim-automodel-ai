@@ -211,7 +211,7 @@ def bind_topology(components):
         if c['category'] not in ('door', 'window') and not c.get('is_untyped_opening'):
             continue
         possible = []
-        if c['geometry_status'] == 'resolved':
+        if c['geometry_status'] == 'resolved' or (c.get('is_untyped_opening') and c['geometry_status']=='unclassified_opening'):
             p = footprint(c)
             for w in walls:
                 if c['source_file'] != w['source_file'] or c['storey_id'] != w['storey_id']:

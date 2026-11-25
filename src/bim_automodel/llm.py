@@ -176,7 +176,7 @@ def enrich(components, drawing, image_path, log_path, allow_cloud=False, setting
             calls=request_json(prompt,context,image_path,settings,lambda payload:apply_semantics(batch,payload,known),'semantic_classification')
             for call in calls:call['batch']=start//batch_size
             log['calls'].extend(calls)
-            all_ok &= calls[-1]['status']=='success'
+            all_ok &= bool(calls) and calls[-1]['status']=='success'
         log['status'] = 'success' if all_ok else 'failed_or_partial'
         if not all_ok:
             log['reason'] = 'Failed batches retain rule predictions; this is not a completed LLM experiment.'

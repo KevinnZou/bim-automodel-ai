@@ -73,7 +73,7 @@ def review_architecture(components,drawing,out,allow_cloud=False,settings=None):
         if source_tools:source_tools.definitions=[d for d in source_tools.definitions if d['function']['name']!='check_plan']
         calls=request_json(PROMPT,context,out/'plan.png',settings,accept,'architectural_source_understanding',source_tools)
         log['calls']=calls
-        if calls[-1]['status']=='success':
+        if calls and calls[-1]['status']=='success':
             plan=calls[-1]['response'];dump_json(out/'architectural-understanding-plan.json',plan)
             for row in plan['groups']:
                 for c in bindings[row['group_id']]:
