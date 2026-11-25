@@ -8,7 +8,7 @@ import ifcopenshell.api as api
 from .common import IFC_CLASSES
 
 
-def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,modeling_metadata=None):
+def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,modeling_metadata=None,interior=None):
     model = api.run('project.create_file', version='IFC4')
     project = api.run('root.create_entity', model, ifc_class='IfcProject', name=case_id)
     if unit_assumptions:
@@ -113,6 +113,34 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
         if a is not None and b is not None:
             model.create_entity('IfcRelConnectsElements',GlobalId=ifcopenshell.guid.new(),
                 Name=edge['type'],RelatingElement=a,RelatedElement=b)
+    for space in (interior or {}).get('spaces', []):
+        product=api.run('root.create_entity',model,ifc_class='IfcSpace',name=space['name'])
+        product.LongName=' / '.join(space['source_names']) or space['name']
+        product.PredefinedType='INTERNAL'
+        api.run('aggregate.assign_object',model,products=[product],relating_object=storeys[space['storey_id']])
+        add_shape(product,space)
+        space['ifc_guid']=product.GlobalId
+        pset=api.run('pset.add_pset',model,product=product,name='Pset_AutoModelSpace')
+        api.run('pset.edit_pset',model,pset=pset,properties={
+            'SpaceId':space['space_id'],'StoreyId':space['storey_id'],'SourceFile':space['source_file'],
+            'NameBasis':space['name_basis'],'SourceLabelsJSON':__import__('json').dumps(space['source_labels'],ensure_ascii=False),
+            'BoundaryComponentIdsJSON':__import__('json').dumps(space['boundary_component_ids']),
+            'DoorIdsJSON':__import__('json').dumps(space['door_ids']),
+            'HeightBasis':space['height_basis'],'HeightVerified':False,'Verified':False,
+            'BoundaryHeightEvidenceJSON':__import__('json').dumps(space['boundary_height_evidence'],ensure_ascii=False),
+            'WarningsJSON':__import__('json').dumps(space['warnings']),
+            'DetectionPolicyJSON':__import__('json').dumps(interior['policy']),
+            'NetPlanAreaM2':float(space['area_m2'])})
+        qto=api.run('pset.add_qto',model,product=product,name='Qto_SpaceBaseQuantities')
+        api.run('pset.edit_qto',model,qto=qto,properties={'NetFloorArea':float(space['area_m2'])})
+        # Source-wall adjacency only; connection geometry and thermal boundaries
+        # are not inferred. Door IDs retain the passage graph independently.
+        for cid in dict.fromkeys([*space['boundary_component_ids'],*space['door_ids']]):
+            related=objects.get(cid)
+            if related is not None:
+                model.create_entity('IfcRelSpaceBoundary',GlobalId=ifcopenshell.guid.new(),
+                    Name='Source-derived adjacency; geometry not supplied',RelatingSpace=product,
+                    RelatedBuildingElement=related,PhysicalOrVirtualBoundary='PHYSICAL',InternalOrExternalBoundary='NOTDEFINED')
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     model.write(str(path))
     return len(objects)

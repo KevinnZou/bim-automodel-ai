@@ -16,6 +16,46 @@ def warning_text(values):
     return '；'.join(WARNINGS.get(v,v) for v in values) or '请核对原图中的类别与完整尺寸'
 
 
+def interior_view(folder,predictions,meshes,layout,visible):
+    from bim_automodel.interior import plan_figure,clip_storey_meshes
+    levels=[s for s in layout['storeys'] if s['space_count']]
+    sid=st.selectbox('查看楼层',[s['storey_id'] for s in levels],key=f'interior_level_{folder}')
+    spaces=[s for s in layout['spaces'] if s['storey_id']==sid]
+    named=sum(bool(s['source_names']) for s in spaces)
+    connections=[d for d in layout['door_connections'] if d['storey_id']==sid and d['status']=='two_spaces']
+    st.caption(f'{len(spaces)} 个闭合空间 · {named} 个有原图名称 · {len(connections)} 樘门已关联两侧空间')
+    selected=st.selectbox('定位空间',['all',*[s['space_id'] for s in spaces]],
+        format_func=lambda value:'查看整层' if value=='all' else next(f'{s["name"]} · {s["area_m2"]:.1f} m² · {i+1:02}' for i,s in enumerate(spaces) if s['space_id']==value),
+        key=f'interior_space_{folder}_{sid}')
+    plane,cut=st.tabs(['平面布局','单层剖切'])
+    with plane:
+        names=st.checkbox('显示原图房间名称',value=True,key=f'interior_names_{folder}')
+        fig=plan_figure(layout,predictions,sid,names,None if selected=='all' else selected)
+        st.plotly_chart(fig,width='stretch',key=f'interior_plan_{folder}_{sid}',config={'displaylogo':False,'scrollZoom':True})
+        st.caption('浅绿为交通空间，浅灰为房间，米色为设备空间；绿色菱形是门。可缩放查看，悬停核对名称与通行关系。')
+    with cut:
+        height=st.slider('剖切高度（mm）',min_value=800,max_value=3000,value=1400,step=100,key=f'interior_cut_{folder}')
+        fig=mesh_figure(clip_storey_meshes(meshes,predictions,sid,height),visible)
+        for trace in fig.data:
+            category=trace.name;trace.name=LABELS.get(category,category)
+            if category in ('door','window'):trace.opacity=.35
+        fig.update_layout(height=460,showlegend=False,scene_camera=dict(eye=dict(x=.8,y=-1.1,z=1.6)))
+        st.plotly_chart(fig,width='stretch',key=f'interior_cut_view_{folder}_{sid}',config={'displaylogo':False})
+        st.caption('仅改变查看高度，下载的 IFC 保留构件原有完整高度。房间体量也写入 IFC，默认隐藏以便查看墙和门。')
+    if selected!='all':
+        space=next(s for s in spaces if s['space_id']==selected)
+        st.write(f'**{space["name"]}** · 净平面面积 {space["area_m2"]:.1f} m² · 关联门 {len(space["door_ids"])} 樘')
+        st.caption('原图名称：'+(' / '.join(space['source_names']) or '未找到名称，使用自动编号'))
+        if len(space['source_names'])>1:st.info('这些标注位于同一闭合空间，保留为共享区域；没有自动添加分隔墙。')
+    with st.expander('空间清单与识别范围'):
+        st.dataframe(pd.DataFrame([{'空间':s['name'],'原图名称':' / '.join(s['source_names']) or '无',
+            '净平面面积 (m²)':round(s['area_m2'],1),'关联门':len(s['door_ids']),'名称来源':'原图' if s['source_names'] else '自动编号'} for s in spaces]),hide_index=True,width='stretch')
+        st.download_button('下载空间清单 CSV',(folder/'spaces.csv').read_bytes(),file_name=f'{folder.name}_空间.csv',mime='text/csv')
+        st.download_button('下载门与空间关系 CSV',(folder/'door_spaces.csv').read_bytes(),file_name=f'{folder.name}_门与空间.csv',mime='text/csv')
+        st.caption('仅识别源墙柱围合的基础空间；矮隔断不作为整间分隔墙。“上空”和室外标注区域排除。未命名空间可能是楼梯或管井，房间净高未核实。')
+        if layout['summary']['unassociated_label_count']:st.caption(f'整份图另有 {layout["summary"]["unassociated_label_count"]} 条名称未关联到闭合空间，已保留在识别记录中。')
+
+
 def result_details(folder,predictions,case,manifest):
     with st.expander('待补充信息',expanded=bool(case['unresolved_count'])):
         unresolved=[p for p in predictions if p['geometry_status']!='resolved']
@@ -165,6 +205,8 @@ def results():
                 st.json(recovery,expanded=False)
         elif record.get('skipped_custom_classes'):st.error('DWG 转换遗漏了自定义对象且未能恢复，当前模型不完整。请查看转换日志或使用天正导出标准 DXF。')
         elif record.get('warnings'):st.caption('DWG 转换日志已保留，可在完整结果中核对。')
+    layout=read_json(folder/'interior.json') if (folder/'interior.json').is_file() else None
+    has_interior=bool(layout and layout['spaces'])
     left,right=st.columns([2,1],gap='large')
     with right:
         with st.container(key='result-summary'):
@@ -173,6 +215,7 @@ def results():
             if native:
                 untyped=sum(p.get('is_untyped_opening') and bool(p.get('ifc_guid')) for p in predictions)
                 if untyped:st.caption(f'包含 {untyped} 个未定类型洞口：已开洞，未虚构门窗填充。')
+            if has_interior:st.caption(f'另含 {layout["summary"]["space_count"]} 个空间对象，已写入 IFC，可在左侧按楼层查看内部布局。')
             st.caption('可旋转查看模型，并下载到 BIM 软件中核对。' if case['ifc_count'] else '已完成图元解析和候选识别，当前没有满足完整尺寸要求的构件。')
             st.download_button('下载 IFC 模型',(folder/'model.ifc').read_bytes(),file_name=f'{selected}.ifc',mime='application/x-step',type='primary',width='stretch',disabled=not case['ifc_count'])
             st.download_button('下载完整结果',zipped_folder(str(folder),(folder/'predictions.json').stat().st_mtime_ns),file_name=f'{selected}_结果.zip',mime='application/zip',width='stretch')
@@ -181,7 +224,10 @@ def results():
             visible=[category for category in LABELS if counts[category] and st.checkbox(f'{LABELS[category]}  ·  {counts[category]}',value=True,key=f'visibility_{run.name}_{selected}_{category}')]
             st.caption('拖动旋转 · 工具栏缩放与复位')
     with left:
-        view,plan,table=st.tabs(['三维模型','原始图纸','构件清单'])
+        if has_interior:
+            inside,view,plan,table=st.tabs(['内部布局','整栋三维','原始图纸','构件清单'])
+            with inside:interior_view(folder,predictions,meshes,layout,visible)
+        else:view,plan,table=st.tabs(['三维模型','原始图纸','构件清单'])
         with view:
             if meshes:
                 fig=mesh_figure(meshes,visible)

@@ -115,8 +115,17 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
                 modeling['component_counts']=dict(Counter(c['category'] for c in components))
                 dump_json(out/'architectural_demo.json',modeling)
             dump_json(out / 'topology.json', topology)
+            from .interior import detect_interiors,plan_figure
+            interior=detect_interiors(components,drawing,drawing.get('architectural_demo'))
             count = export_ifc(components, out / 'model.ifc', case_id, topology=topology,
-                unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=drawing.get('architectural_demo'))
+                unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=drawing.get('architectural_demo'),interior=interior)
+            dump_json(out/'interior.json',interior)
+            write_csv(out/'spaces.csv',interior['spaces'],fields=['space_id','storey_id','name','name_basis','kind','area_m2',
+                'source_names','source_labels','boundary_component_ids','door_ids','height_mm','height_basis','height_verified','warnings','ifc_guid'])
+            write_csv(out/'door_spaces.csv',interior['door_connections'])
+            for index,level in enumerate(interior['storeys']):
+                if level['space_count']:
+                    plan_figure(interior,components,level['storey_id']).write_html(str(out/f'interior-floor-{index+1}.html'),include_plotlyjs=True)
             validation = validate_ifc(out / 'model.ifc', out, run / 'minimum.ids')
             dump_json(out / 'predictions.json', components)
             write_csv(out / 'predictions.csv', components, fields=[
@@ -132,6 +141,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
                 predicted_count=len(components), ifc_count=count,
                 unresolved_count=sum(c['geometry_status'] != 'resolved' for c in components),
                 categories=dict(Counter(c['category'] for c in components)), topology_edges=len(topology),
+                interior_summary=interior['summary'],
                 llm_status=llm['status'], validation_passed=validation['passed'],
                 understanding_status=interpretation['status'],excluded_candidate_count=len(drawing.get('excluded_candidates',[])),
                 ids_pass_rate=validation['ids_component_pass_rate'],

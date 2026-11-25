@@ -64,6 +64,15 @@ def validate_ifc(path, out, ids_path):
             valid=len(opening.VoidsElements)==1
             unfilled.append(dict(guid=opening.GlobalId,host_valid=valid,
                 note='Source opening retained without inventing a door/window filling type.'))
+    spaces=[]
+    for space in model.by_type('IfcSpace'):
+        try:
+            shape=ifcopenshell.geom.create_shape(settings,space)
+            volume=float(ifcopenshell.util.shape.get_volume(shape.geometry))
+            valid=volume>0 and len(space.Decomposes)==1 and space.Decomposes[0].RelatingObject.is_a('IfcBuildingStorey')
+            spaces.append(dict(guid=space.GlobalId,name=space.Name,volume_m3=volume,valid=valid))
+        except Exception as exc:
+            spaces.append(dict(guid=space.GlobalId,name=space.Name,valid=False,error=type(exc).__name__))
     applicable = sum(len(s.applicable_entities) for s in spec.specifications)
     passed = sum(len(s.passed_entities) for s in spec.specifications)
     ids_passed = all(s.status is not False for s in spec.specifications)
@@ -74,8 +83,9 @@ def validate_ifc(path, out, ids_path):
         ids_note='Information requirements only; does not certify recognition or engineering correctness.',
         opening_relations=relations,
         unclassified_openings=unfilled,
+        spaces=spaces,space_count=len(spaces),space_geometry_error_count=sum(not s['valid'] for s in spaces),
         passed=not issues and not geometry_errors and all(r['opening_and_wall_valid'] for r in relations)
-            and all(r['host_valid'] for r in unfilled) and ids_passed and len(meshes) > 0)
+            and all(r['host_valid'] for r in unfilled) and all(s['valid'] for s in spaces) and ids_passed and len(meshes) > 0)
     dump_json(out / 'meshes.json', meshes)
     dump_json(out / 'validation.json', summary)
     return summary

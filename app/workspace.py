@@ -46,6 +46,8 @@ def new_model():
             if a.button('体验示例',width='stretch'):
                 process([ROOT/'data/course_dev/course_01_lines/case.yaml'])
             b.caption('还没有图纸？用合成示例体验完整流程，无需调用大模型。')
+            if st.button('体验内部布局示例',width='stretch'):
+                process([ROOT/'data/interior_dev/基础内部布局.dxf'])
     with right:
         with st.container(key='upload-guide'):
             st.subheader('开始前，了解这三件事')
@@ -110,11 +112,13 @@ def help_page():
     st.write('智能辅助会让 DeepSeek 查看图纸预览、文字和候选图元，并调用局部检查工具；首次运行需要勾选发送许可。本地快速建模不调用模型。示例体验采用本地方式。')
     st.subheader('3. 查看并下载')
     st.write('拖动三维模型旋转，勾选右侧类别控制显示。下载 IFC 后可在 BIM 软件中打开。遇到待补充项，展开列表查看原因和原始尺寸依据。')
+    st.write('识别到闭合空间时，结果页会显示“内部布局”：可切换楼层、定位房间、查看平面与单层剖切。房间名称取自原图，门与空间关系、空间对象随 IFC 一起导出。')
     st.download_button('下载可运行的示例 ZIP',sample_zip(),file_name='基础建筑示例.zip',mime='application/zip')
     with st.expander('多图与 PDF 格式说明'):
         st.markdown((ROOT/'docs/input-format.md').read_text())
     with st.expander('当前支持范围'):
         st.write('支持墙、柱、梁、楼板、门、窗六类，尺寸来自几何、可解析标注表或受支持的源对象字段。天正 AC1024/v6 对象提供实验读取，并保留遗漏清单；可通过重复柱网自动对齐多个平面图，层间高度缺失时使用明确的演示参数。扫描 PDF、任意曲面和所有版本的自定义对象暂不支持。')
         st.write('IFC 检查通过代表文件和基本属性可用，仍需核对识别结果及原图尺寸。')
-        st.write('普通建筑图缺少尺寸表时，可用建筑图层的直线多边形轮廓生成简化演示模型，支持 L 形及内孔；高度是可调整的演示参数。可按图框和图名切换图幅，各图幅独立建模，尚未自动配准为多层建筑。门窗仅在有可用源轮廓和宿主墙时生成。')
+        st.write('普通建筑图缺少尺寸表时，可用建筑图层的直线多边形轮廓生成简化演示模型，支持 L 形及内孔；高度是可调整的演示参数。普通图幅独立建模，受支持的天正源对象可依据重复柱网对齐多层。门窗仅在有可用源轮廓和宿主墙时生成。')
+        st.write('内部空间根据墙柱围合推导，低隔断和共享开放区不会自动加墙。“上空”和室外标注区域排除；楼梯、家具、精细装修及房间净高尚未完整识别。空间数量不是识别准确率。')
     st.button('去新建模型',type='primary',on_click=navigate,args=('new',))
