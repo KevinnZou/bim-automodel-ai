@@ -111,6 +111,9 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
                 llm['reason']='Drawing interpretation did not complete; see stage logs. Available rule/semantic results are retained.'
             dump_json(out/'llm_log.json',llm)
             topology = bind_topology(components)
+            if demo:
+                modeling['component_counts']=dict(Counter(c['category'] for c in components))
+                dump_json(out/'architectural_demo.json',modeling)
             dump_json(out / 'topology.json', topology)
             count = export_ifc(components, out / 'model.ifc', case_id, topology=topology,
                 unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=drawing.get('architectural_demo'))

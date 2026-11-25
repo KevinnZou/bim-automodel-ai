@@ -154,7 +154,12 @@ def build_architectural_demo(drawing,case_id,options=None):
 
 def _build_native_plan(drawing,case_id,options,parameters):
     """Recover each source component, preserving its own height and identity."""
-    entities=[e for e in drawing['entities'] if e.get('native_component')]
+    native=[e for e in drawing['entities'] if e.get('native_component')]
+    # Furniture/legend glyphs may themselves have been authored with TCH_WALL.
+    # Keep this exclusion deterministic across local and cloud runs.
+    negative=re.compile(r'家具|FURN|TTLB|图框|LEGEND|图例',re.I)
+    excluded=[e for e in native if negative.search(e['layer'])]
+    entities=[e for e in native if not negative.search(e['layer'])]
     regions=plan_regions(drawing)
     for region in regions:
         boundary=Polygon(region['boundary_mm']) if region['bounds'] else None
@@ -190,7 +195,9 @@ def _build_native_plan(drawing,case_id,options,parameters):
                     'original payload and hashes in input/converted/source-objects.json.'))
         components.append(component)
     metadata=dict(profile='source_architectural',parameters=parameters,selected_region=region,available_regions=available,
-        ignored_regions=[r for r in regions if r not in available],rejected_source_entities=[],
+        ignored_regions=[r for r in regions if r not in available],rejected_source_entities=[
+            dict(source_entity_path=e['uid'],reason='SOURCE_NON_BUILDING_LAYER',layer=e['layer']) for e in excluded
+            if boundary is None or boundary.buffer(.5).covers(Polygon(e['native_component']['footprint_mm']))],
         component_counts=dict(Counter(c['category'] for c in components)),verified=False,
         custom_object_recovery={k:v for k,v in drawing.get('custom_object_recovery',{}).items() if k!='objects'},
         note='Source custom-object model. Each wall/column/opening retains CAD geometry and vertical fields; '
@@ -281,6 +288,7 @@ def build_native_architecture(drawing,case_id,options,parameters):
     metadata={**first[1],'profile':'source_architectural','selected_region':building,'available_regions':[building,*plans],
         'parameters':{**parameters,'storey_height_mm':storey_height},'storeys':levels,
         'component_counts':dict(Counter(c['category'] for c in components)),
+        'rejected_source_entities':[r for _,meta in plan_results for r in meta['rejected_source_entities']],
         'note':'Plans aligned by a unique repeated column constellation. Storey elevations are adjustable demonstration assumptions, '
             'not recovered annotated elevations. Individual object heights/depths remain source values. No structural beams/slabs invented.'}
     return components,metadata

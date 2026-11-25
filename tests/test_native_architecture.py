@@ -138,6 +138,12 @@ def test_group_ai_can_exclude_source_furniture_but_cannot_supply_geometry(source
     sample.update(uid='tch/FURN',entity_id='FURN',layer='家具');entities.append(sample)
     drawing=dict(source_file='source.dwg',entities=entities,unit_scale_to_mm=1.,dataset_kind='user_supplied_unverified')
     components,meta=build_architectural_demo(drawing,'native');drawing['architectural_demo']=meta
+    assert not any(c['layer']=='家具' for c in components)
+    assert any(e['source_entity_path']=='tch/FURN' for e in meta['rejected_source_entities'])
+    # Exercise AI exclusion validation independently of the earlier deterministic screen.
+    furniture=deepcopy(next(c for c in components if c['category']=='wall'))
+    furniture.update(component_id='furniture',candidate_uid='tch/FURN',source_entity_ids=['FURN'],layer='家具')
+    components.append(furniture)
     baseline={c['candidate_uid']:deepcopy(c['footprint_mm']) for c in components}
     Image.new('RGB',(100,100)).save(tmp_path/'plan.png')
     monkeypatch.setenv('LLM_API_KEY','test');monkeypatch.setenv('LLM_MODEL','test-model')
