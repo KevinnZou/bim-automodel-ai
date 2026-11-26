@@ -1,0 +1,62 @@
+{
+  "verification_date": "2026-11-26",
+  "code_commit": "0c29048ecab89c4ee34985f65ebbc31ef38103c5",
+  "run": "outputs/20261126_082001_2bc07086",
+  "source_sha256": "f4203bca03e0417dbc09bf6d285424850a6672b1b47be01cbdaa83bc657eeaa7",
+  "ifc_sha256": "87983ee26fa20e80a2253ad88ed3c023609003452ff8446e7acbde19989fe978",
+  "browser_download_matches": true,
+  "core_preserved_count": 866,
+  "core_numeric_changes": 0,
+  "flat_plate_stair_conflicts": [],
+  "ifc_count": 1116,
+  "categories": {
+    "column": 135,
+    "wall": 427,
+    "door": 140,
+    "window": 160,
+    "unknown": 6,
+    "stair": 9,
+    "railing": 19,
+    "roof": 3,
+    "slab": 4,
+    "beam": 213
+  },
+  "inferred_count": 236,
+  "spaces": 103,
+  "furniture": {
+    "count": 457,
+    "types": {
+      "chair": 260,
+      "unknown": 185,
+      "table": 12
+    },
+    "unclassified_count": 185,
+    "associated_space_count": 457,
+    "unsupported_count": 0,
+    "rejected_count": 0,
+    "vertical_dimensions_verified": false,
+    "type_basis_counts": {
+      "source_name": 80,
+      "unclassified_source_symbol": 185,
+      "symbol_library_inference_requires_review": 192
+    },
+    "exported_count": 457
+  },
+  "schema_issues": 0,
+  "geometry_errors": 0,
+  "total_meshes": 1567,
+  "ids_applicable": 1110,
+  "ids_passed": 1110,
+  "fallback_events": [],
+  "export_errors": [],
+  "tests": {
+    "full_passed": 178,
+    "extended_passed_after_final_metadata_change": 13
+  },
+  "limitations": [
+    "One real source only; no independent accuracy ground truth",
+    "Units, storey elevations and vertical detail assumptions remain",
+    "Inferred beams/slabs do not recover structural design",
+    "Complex roof assemblies, MEP and arbitrary proprietary objects remain unsupported"
+  ]
+}
