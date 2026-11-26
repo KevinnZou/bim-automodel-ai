@@ -158,6 +158,28 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
         topology=attempt('reviewed_topology',lambda:bind_topology(components),topology)
     empty_interior=dict(spaces=[],door_connections=[],storeys=[],excluded_regions=[],unassociated_labels=[],policy={},summary=dict(space_count=0,named_space_count=0))
     interior=attempt('interiors',lambda:detect_interiors(components,drawing,modeling),empty_interior)
+    from .extended_building import detect_extended_components,cut_slab_stair_voids
+    extended=attempt('extended_building',lambda:detect_extended_components(components,drawing,interior,modeling,case_id,options),dict(components=[],summary={},rejected=[]))
+    components.extend(extended['components'])
+    extended_ids={h for c in extended['components'] for h in c['source_entity_ids']}
+    def supersedes(old,new):
+        if old['storey_id']!=new['storey_id'] or not set(old['source_entity_ids'])<=set(new['source_entity_ids']):return False
+        if old['category']=='unknown':return True
+        return (new['category'] in ('roof','stair','railing','curtain_wall') and old['category']!=new['category']
+            and new.get('modeling_basis','').startswith('source_') and old['layer']==new['layer']
+            and set(old['source_entity_ids'])==set(new['source_entity_ids']))
+    superseded=[c for c in components if c not in extended['components'] and not c.get('is_untyped_opening')
+        and set(c['source_entity_ids'])<=extended_ids and any(supersedes(c,x) for x in extended['components'])]
+    extended['superseded_components']=superseded
+    components[:]=[c for c in components if c not in superseded]
+    components,floor_voids=attempt('slab_stair_voids',lambda:cut_slab_stair_voids(components),(components,[]))
+    extended['floor_void_adjustments']=floor_voids
+    if modeling and extended['components']:
+        modeling['source_model_note']=modeling['note']
+        modeling['note']='Source architectural components retained; source roof/stair/railing additions and explicitly inferred floor/beam completion are separately archived in building_completion.json. Inferred structure and vertical parameters are unverified.'
+        modeling['component_counts']=dict(Counter(c['category'] for c in components))
+    topology=attempt('completed_topology',lambda:bind_topology(components),topology)
+    dump_json(out/'building_completion.json',extended)
     empty_furniture=dict(items=[],rejected=[],unsupported=[],policy={},summary=dict(count=0,types={},unclassified_count=0),symbol_library=dict(version='unavailable',decisions=[]))
     furniture=attempt('furniture',lambda:detect_furniture(drawing,components,interior,modeling),empty_furniture)
     log=attempt('furniture_review',lambda:review_furniture(furniture,out,allow_cloud=cloud,settings=settings),dict(calls=[],status='failed'))
@@ -198,12 +220,15 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
     meshes=json.loads((out/'meshes.json').read_text())
     attempt('html_viewer',lambda:mesh_figure(meshes).write_html(str(out/'viewer.html'),include_plotlyjs=True),None)
     dump_json(out/'fallback_log.json',dict(events=events,export_errors=export_errors))
-    numeric=[(c,k) for c in components if c.get('ifc_guid') and c['category'] in CATEGORIES for k in ('x_mm','y_mm','z_mm','length_mm','width_mm','height_mm','rotation_deg')]
+    inferred=lambda c:c.get('modeling_basis','').startswith(('inferred_','assumed_'))
+    numeric=[(c,k) for c in components if c.get('ifc_guid') and c['category'] in CATEGORIES and not inferred(c) for k in ('x_mm','y_mm','z_mm','length_mm','width_mm','height_mm','rotation_deg')]
     evidenced=sum(any(e['field']==k and e['value']==c[k] and e['entity_ids'] for e in c['dimension_evidence']) for c,k in numeric)
     return dict(status='completed' if validation['passed'] else 'validation_failed',dataset_kind=drawing['dataset_kind'],
         entity_count=len(drawing['entities']),predicted_count=len(components),ifc_count=count,unresolved_count=sum(c['geometry_status']!='resolved' for c in components),
         categories=dict(Counter(c['category'] for c in components)),topology_edges=len(topology),unit_assumptions=drawing.get('unit_assumptions',[]),
         interior_summary=interior['summary'],furniture_summary=furniture['summary'],llm_status=llm['status'],understanding_status=llm['stages'].get('drawing_understanding','not_requested'),
+        building_completion_summary=extended['summary'],
+        inferred_component_count=sum(inferred(c) and bool(c.get('ifc_guid')) for c in components),
         validation_passed=validation['passed'],ids_pass_rate=validation['ids_component_pass_rate'],geometry_numeric_evidence_ratio=evidenced/len(numeric) if numeric else None,
         warnings=drawing['warnings'],excluded_candidate_count=len(drawing.get('excluded_candidates',[])),fallback_events=events,export_errors=export_errors,
         reference_only=reference,modeling_profile=modeling['profile'] if modeling else ('source_reference' if reference else 'classroom'),architectural_demo=modeling,

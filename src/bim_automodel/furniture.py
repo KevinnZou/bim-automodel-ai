@@ -36,7 +36,7 @@ def kind_from_name(name):
 
 def source_points(entity):
     if entity.get('status')=='parse_error':return []
-    if entity['type'] not in ('LINE','LWPOLYLINE','POLYLINE','ARC','CIRCLE'):return []
+    if entity['type'] not in ('LINE','LWPOLYLINE','POLYLINE','ARC','CIRCLE','ELLIPSE','SPLINE'):return []
     if entity.get('curved') and not entity.get('curve_points_mm'):return []
     return entity.get('curve_points_mm') or entity.get('points_mm',[])
 
@@ -81,6 +81,9 @@ def detect_furniture(drawing,components,interior,metadata=None):
             return (scope is None or scope.buffer(1).covers(poly)) and (domain is None or domain.covers(translated))
         def add(poly,sources,basis,kind='unknown',source_name='',claim=True):
             if len(result['items'])+len(accepted)>=POLICY['max_candidates']:raise ValueError('Furniture candidate budget exceeded; split this drawing.')
+            if poly.is_valid and poly.minimum_clearance<.01:
+                repaired=set_precision(poly.simplify(.01,preserve_topology=True),.01)
+                if repaired.geom_type=='Polygon' and not repaired.is_empty:poly=repaired
             if not _acceptable(poly) or not in_scope(poly,sources):return False
             shifted=translate(poly,tx,ty)
             if not solids.is_empty and shifted.intersection(solids).area/poly.area>POLICY['source_overlap_rejection']:
@@ -88,6 +91,12 @@ def detect_furniture(drawing,components,interior,metadata=None):
             for old in accepted:
                 other=polygon_of(old)
                 if shifted.intersection(other).area/min(shifted.area,other.area)>.92:
+                    if other.buffer(.5).covers(shifted):
+                        new=[e for e in sources if e['uid'] not in old['source_entity_paths']]
+                        old['source_entity_ids']=sorted(set(old['source_entity_ids'])|{e['entity_id'] for e in new})
+                        old['source_entity_paths']=sorted(set(old['source_entity_paths'])|{e['uid'] for e in new})
+                        old.setdefault('symbol_lines_mm',[]).extend([[[p[0]+tx,p[1]+ty] for p in source_points(e)] for e in new if len(source_points(e))>1])
+                        claimed.update(e['uid'] for e in new)
                     return False
             rect=rectangle([[x,y,0.] for x,y in shifted.minimum_rotated_rectangle.exterior.coords][:-1])
             paths=sorted({e['uid'] for e in sources});key=hashlib.sha256((sid+'|'+basis+'|'+','.join(paths)).encode()).hexdigest()[:14]
@@ -117,7 +126,7 @@ def detect_furniture(drawing,components,interior,metadata=None):
             poly=MultiPoint(points).minimum_rotated_rectangle
             outer=[]
             for child in children:
-                if child['type']=='CIRCLE' or (child['type'] in ('LWPOLYLINE','POLYLINE') and child.get('closed')):
+                if child['type']=='CIRCLE' or (child['type'] in ('LWPOLYLINE','POLYLINE','ELLIPSE','SPLINE') and child.get('closed')):
                     outline=Polygon([p[:2] for p in source_points(child)])
                     if outline.is_valid and outline.buffer(1).covers(MultiPoint(points)):outer.append(outline)
             if outer:poly=min(outer,key=lambda p:p.area)
@@ -130,7 +139,7 @@ def detect_furniture(drawing,components,interior,metadata=None):
         for e in geometry:
             if e['uid'] in claimed or not eligible(e):continue
             points=source_points(e)
-            if e['type']=='CIRCLE' or (e['type'] in ('LWPOLYLINE','POLYLINE') and e.get('closed')):
+            if e['type']=='CIRCLE' or (e['type'] in ('LWPOLYLINE','POLYLINE','ELLIPSE','SPLINE') and e.get('closed')):
                 if len(points)>=3:loose.append((Polygon([p[:2] for p in points]),e))
         # Larger outer outlines absorb nested detail outlines, not other nearby
         # furniture. Open curves are never closed merely by a bounding rectangle.
@@ -139,7 +148,7 @@ def detect_furniture(drawing,components,interior,metadata=None):
         # Exploded LINE/ARC outlines: only exact bounded loops after 0.5mm snap.
         grouped=defaultdict(list)
         for e in geometry:
-            if e['uid'] not in claimed and eligible(e) and e['type'] in ('LINE','ARC'):
+            if e['uid'] not in claimed and eligible(e) and e['type'] in ('LINE','ARC','ELLIPSE','SPLINE'):
                 grouped[(tuple(e.get('block_path',[])),e['layer'],e.get('source_file'))].append(e)
         for _,sources in grouped.items():
             lines=[set_precision(LineString([p[:2] for p in source_points(e)]),POLICY['line_snap_mm']) for e in sources if len(source_points(e))>1]
@@ -154,8 +163,8 @@ def detect_furniture(drawing,components,interior,metadata=None):
             else:item['warnings'].append('FURNITURE_SPACE_UNASSOCIATED')
         result['items'].extend(accepted)
     for e in entities:
-        if eligible(e) and e['type'] in ('ELLIPSE','SPLINE'):
-            result['unsupported'].append(dict(source_entity_id=e['entity_id'],reason='Furniture curve unsupported; retained without invented bounds.'))
+        if eligible(e) and e['type'] in ('ELLIPSE','SPLINE') and not any(e['entity_id'] in item['source_entity_ids'] for item in result['items']):
+            result['unsupported'].append(dict(source_entity_id=e['entity_id'],reason='Source curve is open or outside modeled scope; no complete furniture footprint established.'))
     from .symbol_library import apply_library
     apply_library(result)
     refresh_furniture(result)

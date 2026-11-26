@@ -6,9 +6,14 @@ import math
 from pathlib import Path
 
 CATEGORIES = ('wall', 'column', 'beam', 'slab', 'door', 'window')
+EXTENDED_CATEGORIES = ('roof','stair','railing','curtain_wall')
+MEASURABLE_CATEGORIES = (*CATEGORIES,*EXTENDED_CATEGORIES)
 IFC_CLASSES = dict(zip(CATEGORIES, ('IfcWall', 'IfcColumn', 'IfcBeam', 'IfcSlab', 'IfcDoor', 'IfcWindow')))
 IFC_CLASSES['reference'] = 'IfcBuildingElementProxy'
+IFC_CLASSES.update(roof='IfcRoof',stair='IfcStair',railing='IfcRailing',curtain_wall='IfcCurtainWall')
+COLORS_EXTRA={'roof':'#94a9b9','stair':'#c7a179','railing':'#63768a','curtain_wall':'#81c6d7'}
 COLORS = dict(zip(CATEGORIES, ('#63778a', '#d58b47', '#9672ad', '#c5dce7', '#27a47a', '#378bc7')))
+COLORS.update(COLORS_EXTRA)
 
 
 def dump_json(path, data):

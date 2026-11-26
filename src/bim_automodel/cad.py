@@ -89,6 +89,25 @@ def parse_dxf(path, unit_override=None,recover_errors=False):
                    source_file=path.name, source_unit_code=source_units,
                    unit_scale_to_mm=scale, unit_override=unit_override,
                    unit_assumption='mm' if assumptions else None)
+        if kind=='HATCH' and recover_errors:
+            try:
+                from ezdxf.path import from_hatch
+                from itertools import islice
+                from shapely.geometry import Polygon
+                filled=Polygon()
+                for boundary in islice(from_hatch(entity),512):
+                    samples=list(islice(boundary.transform(matrix).flattening(distance=max(.5/scale,1e-6)),8192))
+                    poly=Polygon([(p.x*scale,p.y*scale) for p in samples])
+                    if poly.is_valid and not poly.is_empty:filled=filled.symmetric_difference(poly)
+                polys=[filled] if filled.geom_type=='Polygon' else list(getattr(filled,'geoms',[]))
+                for index,poly in enumerate(polys):
+                    if poly.geom_type!='Polygon' or poly.is_empty:continue
+                    points=[[x,y,0.] for x,y in poly.exterior.coords[:-1]]
+                    records.append({**rec,'uid':f'{uid}:hatch{index}','type':'LWPOLYLINE','closed':True,'curved':False,
+                        'points_mm':points,'raw_points':[],'footprint_holes_mm':[[list(p) for p in ring.coords[:-1]] for ring in poly.interiors],
+                        'status':'sampled_hatch_boundary','geometry_source_type':'CAD_HATCH_BOUNDARY'})
+                return
+            except Exception as exc:warnings.append(f'{uid}: hatch boundary recovery failed ({type(exc).__name__})')
         try:
             raw_points, points = [], []
             transformed = entity.copy()
@@ -108,6 +127,10 @@ def parse_dxf(path, unit_override=None,recover_errors=False):
             elif kind == 'LINE':
                 raw_points = [list(entity.dxf.start), list(entity.dxf.end)]
                 points = [list(transformed.dxf.start), list(transformed.dxf.end)]
+            elif kind in ('3DFACE','SOLID','TRACE') and recover_errors:
+                raw_points=[list(p) for p in entity.wcs_vertices()]
+                points=[list(matrix.transform(p)) for p in entity.wcs_vertices()]
+                rec['closed']=True
             elif kind in ('TEXT', 'MTEXT', 'ATTRIB'):
                 rec['text'] = entity.plain_text() if kind == 'MTEXT' else entity.dxf.text
                 raw_points = [list(entity.dxf.insert)]
@@ -138,11 +161,23 @@ def parse_dxf(path, unit_override=None,recover_errors=False):
                 samples=list(islice(curve.flattening(distance=max(.5/scale,1e-6)),8193))
                 if len(samples)>8192:samples=samples[:8192];warnings.append(f'{uid}: curve sampling limited to 8192 points')
                 rec['curve_points_mm']=[[float(v)*scale for v in p] for p in samples]
+                rec['closed']=bool(curve.is_closed)
                 if not rec['points_mm']:rec['points_mm']=rec['curve_points_mm']
                 rec['status']='sampled_source_curve'
             if any(not math.isfinite(v) for p in rec['points_mm'] for v in p):
                 raise ValueError('nonfinite coordinates')
         except Exception as exc:
+            if recover_errors and kind in ('ARC','CIRCLE','ELLIPSE','SPLINE','LWPOLYLINE','POLYLINE'):
+                try:
+                    from ezdxf.path import make_path
+                    from itertools import islice
+                    curve=make_path(entity).transform(matrix)
+                    samples=list(islice(curve.flattening(distance=max(.5/scale,1e-6)),8192))
+                    rec.update(curve_points_mm=[[float(v)*scale for v in p] for p in samples],
+                        points_mm=[[float(v)*scale for v in p] for p in samples],closed=bool(curve.is_closed),
+                        status='sampled_source_curve',curved=True)
+                    records.append(rec);return
+                except Exception:pass
             rec['status'] = 'parse_error'
             rec['error'] = type(exc).__name__
             warnings.append(f'{uid}: {kind} parse failed ({type(exc).__name__})')

@@ -75,7 +75,7 @@ def outline_polygon(entity):
         candidates=[p for p in candidates if p.is_valid and p.area>=2500 and 2*p.area/p.length<=1000]
         if len(candidates)!=1:return None,'ambiguous_open_ends'
         polygon=candidates[0];basis='derived_orthogonal_closure'
-    else:polygon=Polygon(points)
+    else:polygon=Polygon(points,entity.get('footprint_holes_mm',[]))
     if not polygon.is_valid or polygon.area<2500:return None,'invalid_or_tiny_outline'
     if implicit and 2*polygon.area/polygon.length>1000:return None,'open_outline_too_wide'
     return polygon,basis

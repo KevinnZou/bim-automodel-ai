@@ -87,7 +87,7 @@ def furniture_view(folder,furniture):
         if furniture.get('symbol_library'):
             library=furniture['symbol_library'];st.caption(f'符号库 {library["version"]} · 本地推断 {len(library["decisions"])} 个对象，类型仍需核对。')
             st.json({'library_version':library['version'],'inferred_counts':library['inferred_counts'],'policy':library['policy']},expanded=False)
-        st.caption('不支持的样条、椭圆和未恢复的自定义图块仍需核对源 CAD。未确认类型的家具以通用占位体保留。')
+        st.caption('闭合样条、椭圆和受支持的天正图块已纳入识别；开放曲线和未恢复图块的遗漏见下方记录。未确认类型的家具以通用占位体保留。')
         st.json({'summary':summary,'unsupported':furniture['unsupported'],'rejected':furniture['rejected']},expanded=False)
 
 
@@ -244,7 +244,7 @@ def results():
         if recovery.get('recovered_count'):
             with st.expander('DWG 自定义对象读取情况'):
                 st.write(f'已从源 DWG 恢复 {recovery["recovered_count"]} 个对象；仍有 {recovery.get("unrecovered_count",0)} 个自定义对象未恢复，包含标注、图块及部分特殊构造。')
-                st.caption('目前为天正 AC1024/v6 实验适配。没有源几何的梁、楼板不会凭空补出。源对象 JSON、字段偏移和遗漏清单均随完整结果下载。')
+                st.caption('目前为天正 AC1024/v6 实验适配。梁板可按墙围合与相邻柱轴推导补全，截面和高程等假定会单独标记。源对象 JSON、字段偏移和遗漏清单均随完整结果下载。')
                 st.json(recovery,expanded=False)
         elif record.get('skipped_custom_classes'):st.error('DWG 转换遗漏了自定义对象且未能恢复，当前模型不完整。请查看转换日志或使用天正导出标准 DXF。')
         elif record.get('warnings'):st.caption('DWG 转换日志已保留，可在完整结果中核对。')
@@ -257,8 +257,10 @@ def results():
         with st.container(key='result-summary'):
             st.subheader('建模结果')
             a,b=st.columns(2);a.metric('已生成构件',case['ifc_count']);b.metric('待核对' if native else '待补充',case['unresolved_count'])
+            if case.get('building_completion_summary',{}).get('count'):
+                st.caption(f'已包含屋顶、楼梯、栏杆等扩展构件。其中 {case.get("inferred_component_count",0)} 个为推导或模板补全，源图依据与假定随 IFC 保存，不能当作已核验的结构设计。')
             if native:
-                untyped=sum(p.get('is_untyped_opening') and bool(p.get('ifc_guid')) for p in predictions)
+                untyped=sum(bool(p.get('is_untyped_opening')) and bool(p.get('ifc_guid')) for p in predictions)
                 if untyped:st.caption(f'包含 {untyped} 个未定类型洞口：已开洞，未虚构门窗填充。')
             if has_interior:st.caption(f'另含 {layout["summary"].get("exported_count",layout["summary"]["space_count"])} 个空间对象，已写入 IFC，可在左侧按楼层查看内部布局。')
             if has_furniture:st.caption(f'另含 {furniture["summary"].get("exported_count",len(furniture["items"]))} 个简化家具对象，已写入 IFC；{furniture["summary"]["unclassified_count"]} 个类型待确认，高度与造型为演示模板。')

@@ -1,0 +1,2378 @@
+{
+  "provenance": {
+    "source": "user-supplied DWG; raw object regression only, not independently verified engineering truth",
+    "sha256": "f4203bca03e0417dbc09bf6d285424850a6672b1b47be01cbdaa83bc657eeaa7"
+  },
+  "CLASSES": [
+    {
+      "number": 500,
+      "dxfname": "ACDBDICTIONARYWDFLT",
+      "cppname": "AcDbDictionaryWithDefault",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 0,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 22,
+      "maint_version": 42
+    },
+    {
+      "number": 501,
+      "dxfname": "ACDBPLACEHOLDER",
+      "cppname": "AcDbPlaceHolder",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 0,
+      "num_instances": 3,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 22,
+      "maint_version": 42
+    },
+    {
+      "number": 502,
+      "dxfname": "LAYOUT",
+      "cppname": "AcDbLayout",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 0,
+      "num_instances": 2,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 22,
+      "maint_version": 42
+    },
+    {
+      "number": 503,
+      "dxfname": "DICTIONARYVAR",
+      "cppname": "AcDbDictionaryVar",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 0,
+      "num_instances": 10,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 20,
+      "maint_version": 0
+    },
+    {
+      "number": 504,
+      "dxfname": "TABLESTYLE",
+      "cppname": "AcDbTableStyle",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 4095,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 25,
+      "maint_version": 20
+    },
+    {
+      "number": 505,
+      "dxfname": "MATERIAL",
+      "cppname": "AcDbMaterial",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 3,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 23,
+      "maint_version": 14
+    },
+    {
+      "number": 506,
+      "dxfname": "VISUALSTYLE",
+      "cppname": "AcDbVisualStyle",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 4095,
+      "num_instances": 25,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 26,
+      "maint_version": 0
+    },
+    {
+      "number": 507,
+      "dxfname": "GROUND_PLANE_BACKGROUND",
+      "cppname": "AcDbGroundPlaneBackground",
+      "appname": "SCENEOE",
+      "proxyflag": 4095,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 25,
+      "maint_version": 0
+    },
+    {
+      "number": 508,
+      "dxfname": "NPOCOLLECTION",
+      "cppname": "AcDbImpNonPersistentObjectsCollection",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 26,
+      "maint_version": 0
+    },
+    {
+      "number": 509,
+      "dxfname": "ACSH_CONE_CLASS",
+      "cppname": "AcDbShCone",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 26,
+      "maint_version": 0
+    },
+    {
+      "number": 510,
+      "dxfname": "ACAD_EVALUATION_GRAPH",
+      "cppname": "AcDbEvalGraph",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 25,
+      "maint_version": 55
+    },
+    {
+      "number": 511,
+      "dxfname": "ACSH_HISTORY_CLASS",
+      "cppname": "AcDbShHistory",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 26,
+      "maint_version": 0
+    },
+    {
+      "number": 512,
+      "dxfname": "SOLID_BACKGROUND",
+      "cppname": "AcDbSolidBackground",
+      "appname": "SCENEOE",
+      "proxyflag": 4095,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 25,
+      "maint_version": 0
+    },
+    {
+      "number": 513,
+      "dxfname": "ACSH_BOX_CLASS",
+      "cppname": "AcDbShBox",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 26,
+      "maint_version": 0
+    },
+    {
+      "number": 514,
+      "dxfname": "SCALE",
+      "cppname": "AcDbScale",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 33,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 27,
+      "maint_version": 1
+    },
+    {
+      "number": 515,
+      "dxfname": "MLEADERSTYLE",
+      "cppname": "AcDbMLeaderStyle",
+      "appname": "ACDB_MLEADERSTYLE_CLASS",
+      "proxyflag": 4095,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 31,
+      "maint_version": 105
+    },
+    {
+      "number": 516,
+      "dxfname": "WIPEOUTVARIABLES",
+      "cppname": "AcDbWipeoutVariables",
+      "appname": "\"WipeOut|Product Desc:     WipeOut Dbx Application|Company:          Autodesk, Inc.|WEB Address:      www.autodesk.com\"",
+      "proxyflag": 0,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 25,
+      "maint_version": 0
+    },
+    {
+      "number": 517,
+      "dxfname": "CELLSTYLEMAP",
+      "cppname": "AcDbCellStyleMap",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1152,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 27,
+      "maint_version": 1
+    },
+    {
+      "number": 518,
+      "dxfname": "ACDBSECTIONVIEWSTYLE",
+      "cppname": "AcDbSectionViewStyle",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1025,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 31,
+      "maint_version": 105
+    },
+    {
+      "number": 519,
+      "dxfname": "ACDBDETAILVIEWSTYLE",
+      "cppname": "AcDbDetailViewStyle",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1025,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 31,
+      "maint_version": 105
+    },
+    {
+      "number": 520,
+      "dxfname": "TCH_DBCONFIG",
+      "cppname": "TDbConfig",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 255,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 521,
+      "dxfname": "SORTENTSTABLE",
+      "cppname": "AcDbSortentsTable",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 0,
+      "num_instances": 28,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 20,
+      "maint_version": 0
+    },
+    {
+      "number": 522,
+      "dxfname": "TCH_DIMENSION",
+      "cppname": "TDbDimension",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 523,
+      "dxfname": "TCH_TEXT",
+      "cppname": "TDbText",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 151,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 524,
+      "dxfname": "TCH_MODI",
+      "cppname": "TDbSymbModi",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 525,
+      "dxfname": "TCH_COLUMN",
+      "cppname": "TDbColumn",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 135,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 526,
+      "dxfname": "TCH_WALL",
+      "cppname": "TDbWall",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 468,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 527,
+      "dxfname": "TCH_OPENING",
+      "cppname": "TDbOpening",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 309,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 528,
+      "dxfname": "TCH_BLOCK_INSERT",
+      "cppname": "TDbBlockInsert",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 126,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 529,
+      "dxfname": "TCH_DIMENSION2",
+      "cppname": "TDbDimension2",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 34,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 530,
+      "dxfname": "TCH_SPACE",
+      "cppname": "TDbSpace",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 4,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 531,
+      "dxfname": "TCH_RECTSTAIR",
+      "cppname": "TDbRectStair",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 9,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 532,
+      "dxfname": "TCH_DRAWINGINDEX",
+      "cppname": "TDbSymbDrawingIndex",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 533,
+      "dxfname": "TCH_AXIS_LABEL",
+      "cppname": "TDbAxisLabelSet",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 16,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 534,
+      "dxfname": "TCH_MULTILEADER",
+      "cppname": "TDbSymbMultiLeader",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 4,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 535,
+      "dxfname": "TCH_RUPTURE",
+      "cppname": "TDbSymbRupture",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 536,
+      "dxfname": "TCH_ELEVATION",
+      "cppname": "TDbSymbElevation",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 16,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 537,
+      "dxfname": "TCH_LINESTAIR",
+      "cppname": "TDbLineStair",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 538,
+      "dxfname": "TCH_ARROW",
+      "cppname": "TDbSymbArrow",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 46,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 539,
+      "dxfname": "TCH_DRAWINGNAME",
+      "cppname": "TDbDrawingName",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 4,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 540,
+      "dxfname": "TCH_CURTAIN_WALL",
+      "cppname": "TDbCurtainWall",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 4,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 541,
+      "dxfname": "TCH_MTEXTNEW",
+      "cppname": "TDbMTextNew",
+      "appname": "\"TCH_PIPEWIRE|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 542,
+      "dxfname": "TCH_SYMB_SECTION",
+      "cppname": "TDbSymbSection",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 3,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 543,
+      "dxfname": "LSDEFINITION",
+      "cppname": "AcDbLSDefinition",
+      "appname": "AcDgnLS",
+      "proxyflag": 0,
+      "num_instances": 0,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 544,
+      "dxfname": "LSINTERNALCOMPONENT",
+      "cppname": "AcDbLSInternalComponent",
+      "appname": "AcDgnLS",
+      "proxyflag": 0,
+      "num_instances": 0,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 545,
+      "dxfname": "LSSTROKEPATTERNCOMPONENT",
+      "cppname": "AcDbLSStrokePatternComponent",
+      "appname": "AcDgnLS",
+      "proxyflag": 0,
+      "num_instances": 0,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 546,
+      "dxfname": "LSCOMPOUNDCOMPONENT",
+      "cppname": "AcDbLSCompoundComponent",
+      "appname": "AcDgnLS",
+      "proxyflag": 0,
+      "num_instances": 0,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 547,
+      "dxfname": "LSPOINTCOMPONENT",
+      "cppname": "AcDbLSPointComponent",
+      "appname": "AcDgnLS",
+      "proxyflag": 0,
+      "num_instances": 0,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 548,
+      "dxfname": "LSSYMBOLCOMPONENT",
+      "cppname": "AcDbLSSymbolComponent",
+      "appname": "AcDgnLS",
+      "proxyflag": 0,
+      "num_instances": 0,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 549,
+      "dxfname": "TCH_HANDRAIL",
+      "cppname": "TDbHandRail",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 550,
+      "dxfname": "TCH_SLAB",
+      "cppname": "TDbSlab",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 551,
+      "dxfname": "TCH_ERRORMSG",
+      "cppname": "TDbPromptMark",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 552,
+      "dxfname": "TCH_EQUIPMENT",
+      "cppname": "TDbEquipment",
+      "appname": "\"TCH_PIPEWIRE|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 553,
+      "dxfname": "TCH_PIPE",
+      "cppname": "TDbPipe",
+      "appname": "\"TCH_PIPEWIRE|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 554,
+      "dxfname": "TCH_PIPEFITTING",
+      "cppname": "TDbPipeFitting",
+      "appname": "\"TCH_PIPEWIRE|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 555,
+      "dxfname": "TCH_SHEET",
+      "cppname": "TDbSheet",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 556,
+      "dxfname": "TCH_PIPEVALVE",
+      "cppname": "TDbPipeValve",
+      "appname": "\"TCH_PIPEWIRE|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 557,
+      "dxfname": "TCH_VPIPEDIM",
+      "cppname": "TDbVPipeDim",
+      "appname": "\"TCH_PIPEWIRE|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 558,
+      "dxfname": "ACDB_BLKREFOBJECTCONTEXTDATA_CLASS",
+      "cppname": "AcDbBlkRefObjectContextData",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 27,
+      "maint_version": 0
+    },
+    {
+      "number": 559,
+      "dxfname": "TCH_AUTOSTAIR",
+      "cppname": "TDbAutoStair",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 560,
+      "dxfname": "WIPEOUT",
+      "cppname": "AcDbWipeout",
+      "appname": "WipeOut|Product Desc: Object Enabler for WipeOut entity | Company: Autodesk, Inc. | WEB Address: www.autodesk.com",
+      "proxyflag": 2175,
+      "num_instances": 4,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 105
+    },
+    {
+      "number": 561,
+      "dxfname": "IMAGEDEF",
+      "cppname": "AcDbRasterImageDef",
+      "appname": "ISM",
+      "proxyflag": 0,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 20,
+      "maint_version": 0
+    },
+    {
+      "number": 562,
+      "dxfname": "RASTERVARIABLES",
+      "cppname": "AcDbRasterVariables",
+      "appname": "ISM",
+      "proxyflag": 0,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 20,
+      "maint_version": 0
+    },
+    {
+      "number": 563,
+      "dxfname": "IMAGEDEF_REACTOR",
+      "cppname": "AcDbRasterImageDefReactor",
+      "appname": "ISM",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 20,
+      "maint_version": 0
+    },
+    {
+      "number": 564,
+      "dxfname": "IMAGE",
+      "cppname": "AcDbRasterImage",
+      "appname": "ISM",
+      "proxyflag": 2175,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 20,
+      "maint_version": 0
+    },
+    {
+      "number": 565,
+      "dxfname": "EXACXREFPANELOBJECT",
+      "cppname": "ExAcXREFPanelObject",
+      "appname": "EXAC_ESW",
+      "proxyflag": 1025,
+      "num_instances": 0,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 566,
+      "dxfname": "TCH_MTEXT",
+      "cppname": "TDbMText",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 567,
+      "dxfname": "TCH_NORTHTHUMB",
+      "cppname": "TDbSymbNorthThumb",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 568,
+      "dxfname": "TCH_COMPOSING",
+      "cppname": "TDbSymbComposing",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 569,
+      "dxfname": "AEC_REFEDIT_STATUS_TRACKER",
+      "cppname": "AecDbRefEditStatusTracker",
+      "appname": "AecArchBase70|Product Desc: Autodesk Architectural Desktop 2007 |Company: Autodesk,Inc. |WEB Address: www.autodesk.com",
+      "proxyflag": 129,
+      "num_instances": 0,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 570,
+      "dxfname": "TCH_PATH_ARRAY",
+      "cppname": "TDbPolyPathArray",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 571,
+      "dxfname": "TCH_COORD",
+      "cppname": "TDbSymbCoord",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 572,
+      "dxfname": "TCH_INDEXPOINTER",
+      "cppname": "TDbSymbIndexPointer",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    },
+    {
+      "number": 573,
+      "dxfname": "SPATIAL_FILTER",
+      "cppname": "AcDbSpatialFilter",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 0,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 20,
+      "maint_version": 0
+    },
+    {
+      "number": 574,
+      "dxfname": "RAPIDRTRENDERSETTINGS",
+      "cppname": "AcDbRapidRTRenderSettings",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1024,
+      "num_instances": 7,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 31,
+      "maint_version": 105
+    },
+    {
+      "number": 575,
+      "dxfname": "MENTALRAYRENDERSETTINGS",
+      "cppname": "AcDbMentalRayRenderSettings",
+      "appname": "SCENEOE",
+      "proxyflag": 1024,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 31,
+      "maint_version": 105
+    },
+    {
+      "number": 576,
+      "dxfname": "BLOCKLINEARPARAMETER",
+      "cppname": "AcDbBlockLinearParameter",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 25,
+      "maint_version": 55
+    },
+    {
+      "number": 577,
+      "dxfname": "BLOCKLINEARGRIP",
+      "cppname": "AcDbBlockLinearGrip",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 25,
+      "maint_version": 55
+    },
+    {
+      "number": 578,
+      "dxfname": "BLOCKGRIPLOCATIONCOMPONENT",
+      "cppname": "AcDbBlockGripExpr",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 25,
+      "maint_version": 20
+    },
+    {
+      "number": 579,
+      "dxfname": "BLOCKSTRETCHACTION",
+      "cppname": "AcDbBlockStretchAction",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 25,
+      "maint_version": 55
+    },
+    {
+      "number": 580,
+      "dxfname": "ACDB_DYNAMICBLOCKPURGEPREVENTER_VERSION",
+      "cppname": "AcDbDynamicBlockPurgePreventer",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 25,
+      "maint_version": 61
+    },
+    {
+      "number": 581,
+      "dxfname": "ACDB_BLOCKREPRESENTATION_DATA",
+      "cppname": "AcDbBlockRepresentationData",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 25,
+      "maint_version": 58
+    },
+    {
+      "number": 582,
+      "dxfname": "DATALINK",
+      "cppname": "AcDbDataLink",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1152,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 27,
+      "maint_version": 1
+    },
+    {
+      "number": 583,
+      "dxfname": "TjBoundaryGroupLib",
+      "cppname": "TjBoundaryGroupLib",
+      "appname": "_T(\"TJ3D3S\")",
+      "proxyflag": 3071,
+      "num_instances": 2,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 584,
+      "dxfname": "TJCHECKDESIGNGROUPLIB",
+      "cppname": "TjCheckDesignGroupLib",
+      "appname": "_T(\"TJ3D3S\")",
+      "proxyflag": 3071,
+      "num_instances": 2,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 585,
+      "dxfname": "TjConstructionStageLib",
+      "cppname": "TjConstructionStageLib",
+      "appname": "_T(\"TJ3D3S\")",
+      "proxyflag": 3071,
+      "num_instances": 2,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 586,
+      "dxfname": "TJDIVIDEAREAGROUPLIB",
+      "cppname": "TjDivideAreaGroupLib",
+      "appname": "_T(\"TJ3D3S\")",
+      "proxyflag": 3071,
+      "num_instances": 2,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 587,
+      "dxfname": "TJEPSLOADLIBNEW",
+      "cppname": "TjEPSLoadLibNew",
+      "appname": "_T(\"TJ3D3S\")",
+      "proxyflag": 3071,
+      "num_instances": 2,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 588,
+      "dxfname": "TJGKLIB",
+      "cppname": "TjGkLib",
+      "appname": "_T(\"TJ3D3S\")",
+      "proxyflag": 3071,
+      "num_instances": 2,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 589,
+      "dxfname": "TJSTRUCTUREGROUP",
+      "cppname": "TjStructureGroup",
+      "appname": "_T(\"TJ3D3S\")",
+      "proxyflag": 3071,
+      "num_instances": 2,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 590,
+      "dxfname": "TjLoadGroupLib",
+      "cppname": "TjLoadGroupLib",
+      "appname": "_T(\"TJ3D3S\")",
+      "proxyflag": 3071,
+      "num_instances": 2,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 591,
+      "dxfname": "TjLoadGroupLibNew",
+      "cppname": "TjLoadGroupLibNew",
+      "appname": "_T(\"TJ3D3S\")",
+      "proxyflag": 3071,
+      "num_instances": 2,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 592,
+      "dxfname": "TjSectionLib",
+      "cppname": "TjSectionLib",
+      "appname": "_T(\"TJ3D3S\")",
+      "proxyflag": 3071,
+      "num_instances": 2,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 593,
+      "dxfname": "TlSecLibExt",
+      "cppname": "TlSecLibExt",
+      "appname": "_T(\"TJ3D3S\")",
+      "proxyflag": 3071,
+      "num_instances": 2,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 594,
+      "dxfname": "TLPRPTTIMEMATLIB",
+      "cppname": "TlPrptTimeMatLib",
+      "appname": "_T(\"TJ3D3S\")",
+      "proxyflag": 3071,
+      "num_instances": 2,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 595,
+      "dxfname": "TJMESHMATERIALLIB",
+      "cppname": "TjMeshMaterialLib",
+      "appname": "_T(\"TJ3D3S\")",
+      "proxyflag": 3071,
+      "num_instances": 2,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 596,
+      "dxfname": "CHighRiseGeneralInfoEntity",
+      "cppname": "CHighRiseGeneralInfoEntity",
+      "appname": "_T(\"TJ3D3S\")",
+      "proxyflag": 3071,
+      "num_instances": 2,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 0,
+      "maint_version": 0
+    }
+  ],
+  "OBJECTS": [
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 643,
+      "type": 531,
+      "handle": [
+        0,
+        2,
+        648
+      ],
+      "size": 422,
+      "bitsize": 3153,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        470,
+        470
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 3228,
+      "unknown_bits": "060000000000001A502010240D655950702400030C0814A89819332FB23E411C3D55F48604CD106060B51153EC87E4FC0000000000C062400000000000301C9000000000000C8994000000000001C25D003C3C000000000090AA40000000000008231000400080000000000004E408050606000000000000001A5000000000000005E4000000000000017900D29234FC7C4D7B4025EDB960506263100000000000000004E40000000000000139000000000000188540195CCB4E14B0780FC0000000000000C40000000000030249000000000000C09240000000000030249000000000000C09240425060A4E7C69AD7B34598765575B4042939060B4E7C69AD7B34598765575B4042D39066B5845511F77695F9C987282461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F006604A900EB2103F82107AA202900F228282900F22900CD290112A9011670F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 647,
+      "type": 531,
+      "handle": [
+        0,
+        2,
+        652
+      ],
+      "size": 422,
+      "bitsize": 3153,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        470,
+        470
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 3228,
+      "unknown_bits": "060000000000001A502010240D655950702400030C0814A89819332FB23E411C3D55F487260C906060B51153EC87E4FC0000000000C062400000000000301C9000000000000C8994000000000001C25D003C3C000000000090AA40000000000008231000800080000000000004E408050606000000000000001A5000000000000005E4000000000000017900D29234FC7C4D7B4025EDB960506263100000000000000004E40000000000000139000000000000188540195CCB4E14B0780FC0000000000000C40000000000030249000000000000C09240000000000030249000000000000C09240425060A4E7C69AD7B34598765575B4042939060B4E7C69AD7B34598765575B4042D39066B5845511F77695F9C987282461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F006604A900EB2100FE2103FE202900F228282900F22900CD290112A9011670F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 825,
+      "type": 531,
+      "handle": [
+        0,
+        2,
+        832
+      ],
+      "size": 416,
+      "bitsize": 3153,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        470,
+        470
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 3180,
+      "unknown_bits": "060000000000001A502010040D655950702400030C08148898193383853F411C3D55F49726CD50634884CDFDF36449000000000000C062400000000000301C9000000000000C8994000000000001C25D003C3C000000000090AA40000000000008231000004080000000000004E408050606000000000000001A5000000000000005E4000000000000017900D29234FC7C4D7B4025EDB960506263100000000000000004E40000000000000139000000000000188540195CCB4E14B0780FC0000000000000C40000000000030249000000000000C09240000000000030249000000000000C09240425060A4E7C69AD7B34598765575B4042939060B4E7C69AD7B34598765575B4042D39066B5845511F77695F9C987282461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F006604A900EB202900F228282900F22900CD290112A9011670F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 849,
+      "type": 531,
+      "handle": [
+        0,
+        2,
+        856
+      ],
+      "size": 422,
+      "bitsize": 3153,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        470,
+        470
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 3228,
+      "unknown_bits": "060000000000001A502010240D655950702400030C081492981933AF863F411C3D55F498080D10634884CDFDF36449000000000000C062400000000000301C9000000000000C8994000000000001C25D003C3C000000000090AA40000000000008231000404080000000000004E408050606000000000000001A5000000000000005E4000000000000017900D29234FC7C4D7B4025EDB960506263100000000000000004E40000000000000139000000000000188540195CCB4E14B0780FC0000000000000C40000000000030249000000000000C09240000000000030249000000000000C09240425060A4E7C69AD7B34598765575B4042939060B4E7C69AD7B34598765575B4042D39066B5845511F77695F9C987282461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F006604A900EB2101A7A103F6A02900F228282900F22900CD290112A9011670F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 871,
+      "type": 531,
+      "handle": [
+        0,
+        2,
+        878
+      ],
+      "size": 422,
+      "bitsize": 3153,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        470,
+        470
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 3228,
+      "unknown_bits": "060000000000001A502010240D655950702400030C081488981933AF863F411C3D55F499294C90634884CDFDF36449000000000000C062400000000000301C9000000000000C8994000000000001C25D003C3C000000000090AA40000000000008231000804080000000000004E408050606000000000000001A5000000000000005E4000000000000017900D29234FC7C4D7B4025EDB960506263100000000000000004E40000000000000139000000000000188540195CCB4E14B0780FC0000000000000C40000000000030249000000000000C09240000000000030249000000000000C09240425060A4E7C69AD7B34598765575B4042939060B4E7C69AD7B34598765575B4042D39066B5845511F77695F9C987282461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F006604A900EB2101B4A103FD202900F228282900F22900CD290112A9011670F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 1983,
+      "type": 528,
+      "handle": [
+        0,
+        2,
+        1997
+      ],
+      "size": 175,
+      "bitsize": 1304,
+      "preview_exists": 1,
+      "ownerhandle": [
+        12,
+        1,
+        6,
+        1991
+      ],
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        670,
+        670
+      ],
+      "ltype": [
+        5,
+        2,
+        494,
+        494
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 0,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 3,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1252,
+      "unknown_bits": "00083D2ECD0A9D90000587927DC1CA040AB81E85EB51B8CE3F060B51153EC84250290200030000000000000D281008048C2A00220021002C00220020802A0020802680208028002F80210026002780218025802F80210022802380248027002F8022CA80088008400B00088008200A80082009A008200A000BE00840098009E0086009600BE008A009C008800BE01E805C10652029E5201EE5207CE5"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 2138,
+      "type": 528,
+      "handle": [
+        0,
+        2,
+        2153
+      ],
+      "size": 174,
+      "bitsize": 1308,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        670,
+        670
+      ],
+      "ltype": [
+        5,
+        2,
+        494,
+        494
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 3,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1244,
+      "unknown_bits": "14AC83D19DC28FD04AE526ACCDBC832419C000000000003C2FC060B51153EC87E4FE90200030000000000000B281008048C2A00220021002C00220020802A0020802680208028002F80210026002780218025802F80210022802380248027002F8022CA80088008400B00088008200A80082009A008200A000BE00840098009E0086009600BE008A009C008800BE01E80552029E5201EE52086A500F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 2496,
+      "type": 531,
+      "handle": [
+        0,
+        2,
+        2519
+      ],
+      "size": 412,
+      "bitsize": 3089,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        470,
+        470
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 3148,
+      "unknown_bits": "060000000000001A502010240D655950702400030C0814A4981933FBF43E411C3D55F4B33F4D50680000000000C062400000000000301C9000000000000209C40000000000008271003C3C0000000000E8AC40000000000008231000000080000000000004E408050606000000000000001A5000000000000005E40000000000000179001443DCFB13F379401DB784409D8DA3500000000000000004E40000000000000139000000000000188540195CCB4E14B0780FC0000000000000C40000000000030249000000000000C09240000000000030249000000000000C09240425060A4E7C69AD7B34598765575B4042939060B4E7C69AD7B34598765575B4042D39066B5845511F77695F9C987282461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F006604A900EB20F0A0F4202900F228282900F22900CD290112A9011670F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 2634,
+      "type": 531,
+      "handle": [
+        0,
+        2,
+        2657
+      ],
+      "size": 414,
+      "bitsize": 3089,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        470,
+        470
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 3164,
+      "unknown_bits": "060000000000001A502010240D655950702400030C0814A4981933FBF43E411C3D55F4B4208D10680000000000C062400000000000301C9000000000000209C40000000000008271003C3C0000000000E8AC40000000000008231000400080000000000004E408050606000000000000001A5000000000000005E40000000000000179001443DCFB13F379401DB784409D8DA3500000000000000004E40000000000000139000000000000188540195CCB4E14B0780FC0000000000000C40000000000030249000000000000C09240000000000030249000000000000C09240425060A4E7C69AD7B34598765575B4042939060B4E7C69AD7B34598765575B4042D39066B5845511F77695F9C987282461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F006604A900EB2100D0A104F6202900F228282900F22900CD290112A9011670F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 2635,
+      "type": 531,
+      "handle": [
+        0,
+        2,
+        2658
+      ],
+      "size": 414,
+      "bitsize": 3089,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        470,
+        470
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 3164,
+      "unknown_bits": "060000000000001A502010240D655950702400030C0814A4981933FBF43E411C3D55F4B501CCD0680000000000C062400000000000301C9000000000000209C40000000000008271003C3C0000000000E8AC40000000000008231000800080000000000004E408050606000000000000001A5000000000000005E40000000000000179001443DCFB13F379401DB784409D8DA3500000000000000004E40000000000000139000000000000188540195CCB4E14B0780FC0000000000000C40000000000030249000000000000C09240000000000030249000000000000C09240425060A4E7C69AD7B34598765575B4042939060B4E7C69AD7B34598765575B4042D39066B5845511F77695F9C987282461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F006604A900EB210512A10515202900F228282900F22900CD290112A9011670F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 3108,
+      "type": 531,
+      "handle": [
+        0,
+        2,
+        3134
+      ],
+      "size": 421,
+      "bitsize": 3153,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        470,
+        470
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 3220,
+      "unknown_bits": "060000000000001A502010240D655950702400030C0814A99819332FB23E411C3D55F485238D506060B51153EC87E4FC0000000000C062400000000000301C9000000000000C8994000000000001C25D003C3C000000000090AA40000000000008231000000080000000000004E408050606000000000000001A5000000000000005E4000000000000017900D29234FC7C4D7B4025EDB960506263100000000000000004E40000000000000139000000000000188540195CCB4E14B0780FC0000000000000C40000000000030249000000000000C09240000000000030249000000000000C09240425060A4E7C69AD7B34598765575B4042939060B4E7C69AD7B34598765575B4042D39066B5845511F77695F9C987282461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F006604A900EB20F62103FBA02900F228282900F22900CD290112A901167"
+    },
+    {
+      "object": "BLOCK_HEADER",
+      "index": 1984,
+      "type": 49,
+      "handle": [
+        0,
+        2,
+        1998
+      ],
+      "size": 162,
+      "bitsize": 658,
+      "is_xdic_missing": 1,
+      "ownerhandle": [
+        4,
+        1,
+        1,
+        1
+      ],
+      "name": "$plan$00003836",
+      "is_xref_resolved": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "anonymous": 0,
+      "hasattrs": 0,
+      "blkisxref": 0,
+      "xrefoverlaid": 0,
+      "xref_loaded": 0,
+      "base_pt": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "xref_pname": "",
+      "description": "二维图库,plan,00003836",
+      "preview": "",
+      "insert_units": 0,
+      "explodable": 1,
+      "block_scaling": 0,
+      "block_entity": [
+        3,
+        2,
+        1999,
+        1999
+      ],
+      "entities": [
+        [
+          3,
+          2,
+          2000,
+          2000
+        ],
+        [
+          3,
+          2,
+          2001,
+          2001
+        ],
+        [
+          3,
+          2,
+          2002,
+          2002
+        ],
+        [
+          3,
+          2,
+          2003,
+          2003
+        ],
+        [
+          3,
+          2,
+          2004,
+          2004
+        ],
+        [
+          3,
+          2,
+          2005,
+          2005
+        ],
+        [
+          3,
+          2,
+          2006,
+          2006
+        ],
+        [
+          3,
+          2,
+          2007,
+          2007
+        ],
+        [
+          3,
+          2,
+          2008,
+          2008
+        ],
+        [
+          3,
+          2,
+          2009,
+          2009
+        ],
+        [
+          3,
+          2,
+          2010,
+          2010
+        ],
+        [
+          3,
+          2,
+          2011,
+          2011
+        ],
+        [
+          3,
+          2,
+          2012,
+          2012
+        ],
+        [
+          3,
+          2,
+          2013,
+          2013
+        ],
+        [
+          3,
+          2,
+          2014,
+          2014
+        ],
+        [
+          3,
+          2,
+          2015,
+          2015
+        ],
+        [
+          3,
+          2,
+          2016,
+          2016
+        ],
+        [
+          3,
+          2,
+          2017,
+          2017
+        ],
+        [
+          3,
+          2,
+          2018,
+          2018
+        ],
+        [
+          3,
+          2,
+          2019,
+          2019
+        ]
+      ],
+      "endblk_entity": [
+        3,
+        2,
+        2020,
+        2020
+      ],
+      "inserts": [
+        [
+          4,
+          2,
+          1997,
+          1997
+        ],
+        [
+          4,
+          2,
+          2021,
+          2021
+        ],
+        [
+          4,
+          2,
+          2022,
+          2022
+        ]
+      ],
+      "layout": [
+        5,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "object": "BLOCK_HEADER",
+      "index": 2139,
+      "type": 49,
+      "handle": [
+        0,
+        2,
+        2154
+      ],
+      "size": 369,
+      "bitsize": 1042,
+      "is_xdic_missing": 0,
+      "ownerhandle": [
+        4,
+        1,
+        1,
+        1
+      ],
+      "xdicobjhandle": [
+        3,
+        2,
+        2155,
+        2155
+      ],
+      "name": "$plan$00002414",
+      "is_xref_resolved": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "anonymous": 0,
+      "hasattrs": 0,
+      "blkisxref": 0,
+      "xrefoverlaid": 0,
+      "xref_loaded": 0,
+      "base_pt": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "xref_pname": "",
+      "description": "二维图库,plan,00002414",
+      "preview": "",
+      "insert_units": 0,
+      "explodable": 1,
+      "block_scaling": 0,
+      "block_entity": [
+        3,
+        2,
+        2157,
+        2157
+      ],
+      "entities": [
+        [
+          3,
+          2,
+          2158,
+          2158
+        ],
+        [
+          3,
+          2,
+          2159,
+          2159
+        ],
+        [
+          3,
+          2,
+          2160,
+          2160
+        ],
+        [
+          3,
+          2,
+          2161,
+          2161
+        ],
+        [
+          3,
+          2,
+          2162,
+          2162
+        ],
+        [
+          3,
+          2,
+          2175,
+          2175
+        ],
+        [
+          3,
+          2,
+          2176,
+          2176
+        ],
+        [
+          3,
+          2,
+          2177,
+          2177
+        ],
+        [
+          3,
+          2,
+          2178,
+          2178
+        ],
+        [
+          3,
+          2,
+          2179,
+          2179
+        ],
+        [
+          3,
+          2,
+          2180,
+          2180
+        ],
+        [
+          3,
+          2,
+          2181,
+          2181
+        ],
+        [
+          3,
+          2,
+          2182,
+          2182
+        ],
+        [
+          3,
+          2,
+          2183,
+          2183
+        ],
+        [
+          3,
+          2,
+          2184,
+          2184
+        ],
+        [
+          3,
+          2,
+          2185,
+          2185
+        ],
+        [
+          3,
+          2,
+          2186,
+          2186
+        ],
+        [
+          3,
+          2,
+          2187,
+          2187
+        ],
+        [
+          3,
+          2,
+          2188,
+          2188
+        ],
+        [
+          3,
+          2,
+          2189,
+          2189
+        ],
+        [
+          3,
+          2,
+          2190,
+          2190
+        ],
+        [
+          3,
+          2,
+          2191,
+          2191
+        ],
+        [
+          3,
+          2,
+          2192,
+          2192
+        ],
+        [
+          3,
+          2,
+          2193,
+          2193
+        ]
+      ],
+      "endblk_entity": [
+        3,
+        2,
+        2194,
+        2194
+      ],
+      "inserts": [
+        [
+          4,
+          2,
+          2291,
+          2291
+        ],
+        [
+          4,
+          2,
+          2292,
+          2292
+        ],
+        [
+          4,
+          2,
+          2293,
+          2293
+        ],
+        [
+          4,
+          2,
+          2393,
+          2393
+        ],
+        [
+          4,
+          2,
+          2394,
+          2394
+        ],
+        [
+          4,
+          2,
+          2395,
+          2395
+        ],
+        [
+          4,
+          2,
+          2396,
+          2396
+        ],
+        [
+          4,
+          2,
+          2397,
+          2397
+        ],
+        [
+          4,
+          2,
+          2398,
+          2398
+        ],
+        [
+          4,
+          2,
+          2399,
+          2399
+        ],
+        [
+          4,
+          2,
+          2400,
+          2400
+        ],
+        [
+          4,
+          2,
+          2407,
+          2407
+        ],
+        [
+          4,
+          2,
+          2408,
+          2408
+        ],
+        [
+          4,
+          2,
+          2409,
+          2409
+        ],
+        [
+          4,
+          2,
+          2410,
+          2410
+        ],
+        [
+          4,
+          2,
+          2412,
+          2412
+        ],
+        [
+          4,
+          2,
+          2413,
+          2413
+        ],
+        [
+          4,
+          2,
+          2414,
+          2414
+        ],
+        [
+          4,
+          2,
+          2415,
+          2415
+        ],
+        [
+          4,
+          2,
+          2416,
+          2416
+        ],
+        [
+          4,
+          2,
+          2417,
+          2417
+        ],
+        [
+          4,
+          2,
+          2419,
+          2419
+        ],
+        [
+          4,
+          2,
+          2420,
+          2420
+        ],
+        [
+          4,
+          2,
+          2422,
+          2422
+        ],
+        [
+          4,
+          2,
+          2423,
+          2423
+        ],
+        [
+          4,
+          2,
+          2424,
+          2424
+        ],
+        [
+          4,
+          2,
+          2425,
+          2425
+        ],
+        [
+          4,
+          2,
+          2427,
+          2427
+        ],
+        [
+          4,
+          2,
+          2428,
+          2428
+        ],
+        [
+          4,
+          2,
+          2437,
+          2437
+        ],
+        [
+          4,
+          2,
+          2438,
+          2438
+        ],
+        [
+          4,
+          2,
+          2439,
+          2439
+        ],
+        [
+          4,
+          2,
+          2440,
+          2440
+        ],
+        [
+          4,
+          2,
+          2448,
+          2448
+        ],
+        [
+          4,
+          2,
+          2504,
+          2504
+        ],
+        [
+          4,
+          2,
+          2505,
+          2505
+        ],
+        [
+          4,
+          2,
+          2506,
+          2506
+        ],
+        [
+          4,
+          2,
+          2507,
+          2507
+        ],
+        [
+          4,
+          2,
+          2509,
+          2509
+        ],
+        [
+          4,
+          2,
+          2510,
+          2510
+        ],
+        [
+          4,
+          2,
+          3219,
+          3219
+        ],
+        [
+          4,
+          2,
+          3220,
+          3220
+        ],
+        [
+          4,
+          2,
+          3221,
+          3221
+        ],
+        [
+          4,
+          2,
+          3222,
+          3222
+        ],
+        [
+          4,
+          2,
+          3225,
+          3225
+        ],
+        [
+          4,
+          2,
+          3226,
+          3226
+        ],
+        [
+          4,
+          2,
+          3509,
+          3509
+        ],
+        [
+          4,
+          2,
+          2153,
+          2153
+        ],
+        [
+          4,
+          2,
+          2195,
+          2195
+        ],
+        [
+          4,
+          2,
+          2196,
+          2196
+        ],
+        [
+          4,
+          2,
+          2197,
+          2197
+        ]
+      ],
+      "layout": [
+        5,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

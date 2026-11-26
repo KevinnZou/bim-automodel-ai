@@ -50,6 +50,27 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
     def add_shape(product, c):
         if not all(isinstance(c.get(k),(int,float)) and math.isfinite(c[k]) for k in ('x_mm','y_mm','z_mm','rotation_deg','height_mm')) or c['height_mm']<=0:
             raise ValueError('Invalid or non-positive extrusion dimensions')
+        if c.get('geometry_parts') or c.get('mesh_vertices_mm') or c.get('geometry_mesh_parts'):
+            if c.get('geometry_mesh_parts'):
+                vertices=[[[(p[0]-c['x_mm'])/1000,(p[1]-c['y_mm'])/1000,(p[2]-c['z_mm'])/1000] for p in part['vertices_mm']] for part in c['geometry_mesh_parts']]
+                representation=api.run('geometry.add_mesh_representation',model,context=body,vertices=vertices,faces=[part['faces'] for part in c['geometry_mesh_parts']])
+            elif c.get('mesh_vertices_mm'):
+                vertices=[[(p[0]-c['x_mm'])/1000,(p[1]-c['y_mm'])/1000,(p[2]-c['z_mm'])/1000] for p in c['mesh_vertices_mm']]
+                representation=api.run('geometry.add_mesh_representation',model,context=body,vertices=[vertices],faces=[c['mesh_faces']])
+            else:
+                solids=[]
+                for part in c['geometry_parts']:
+                    if part['height_mm']<=0:raise ValueError('Non-positive part height')
+                    ring=[((p[0]-c['x_mm'])/1000,(p[1]-c['y_mm'])/1000) for p in part['footprint_mm']]
+                    profile=api.run('profile.add_arbitrary_profile',model,profile=ring+[ring[0]])
+                    position=model.create_entity('IfcAxis2Placement3D',Location=model.create_entity('IfcCartesianPoint',Coordinates=(0.,0.,(part['z_mm']-c['z_mm'])/1000)))
+                    solids.append(model.create_entity('IfcExtrudedAreaSolid',SweptArea=profile,Position=position,
+                        ExtrudedDirection=model.create_entity('IfcDirection',DirectionRatios=(0.,0.,1.)),Depth=part['height_mm']/1000))
+                representation=model.create_entity('IfcShapeRepresentation',ContextOfItems=body,RepresentationIdentifier='Body',RepresentationType='SweptSolid',Items=solids)
+            api.run('geometry.assign_representation',model,product=product,representation=representation)
+            matrix=np.eye(4);matrix[:3,3]=[c['x_mm']/1000,c['y_mm']/1000,c['z_mm']/1000]
+            api.run('geometry.edit_object_placement',model,product=product,matrix=matrix,is_si=True)
+            return
         if c.get('footprint_kind')=='polygon':
             def local_ring(points):
                 ring=[((p[0]-c['x_mm'])/1000,(p[1]-c['y_mm'])/1000) for p in points]
@@ -83,6 +104,9 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
             product.Tag = c['component_id']
             if c['category'] == 'slab':
                 product.PredefinedType = 'FLOOR'
+            elif c['category']=='roof':product.PredefinedType=c.get('predefined_type','FLAT_ROOF')
+            elif c['category']=='stair':product.PredefinedType=c.get('predefined_type','HALF_TURN_STAIR')
+            elif c['category']=='railing':product.PredefinedType='GUARDRAIL'
             if c['category'] in ('door', 'window'):
                 product.OverallWidth = c['length_mm'] / 1000
                 product.OverallHeight = c['height_mm'] / 1000
@@ -98,6 +122,10 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
                 api.run('pset.edit_pset',model,pset=pset,properties={'ModelingBasis':c['modeling_basis'],
                     'AssumptionsJSON':__import__('json').dumps(c.get('modeling_assumptions',[]),ensure_ascii=False),
                     'SourceEntityPaths':','.join(c.get('source_entity_paths',[]))})
+            if c.get('extended_metadata'):
+                api.run('pset.edit_pset',model,pset=pset,properties={'Verified':False,
+                    'Inferred':c.get('modeling_basis','').startswith(('inferred_','assumed_')),
+                    'ExtendedGeometryJSON':__import__('json').dumps(c['extended_metadata'],ensure_ascii=False)})
             objects[c['component_id']] = product
             c['ifc_guid'] = product.GlobalId
         except Exception as exc:

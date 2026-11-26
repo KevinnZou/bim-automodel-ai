@@ -8,13 +8,14 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 from shapely.geometry import Polygon
 import yaml
-from .common import CATEGORIES, dump_json, write_csv, finite_number, sha256
+from .common import CATEGORIES, EXTENDED_CATEGORIES, MEASURABLE_CATEGORIES, dump_json, write_csv, finite_number, sha256
 from .preview import render_plan
 
 FIELDS = ('length_mm', 'width_mm', 'height_mm', 'z_mm')
 
 
 def measured_value(row,field):
+    if row.get('modeling_basis','').startswith(('inferred_','assumed_')):return None
     if any(e.get('field')==field and e.get('source_type')=='DEMO_PARAMETER' for e in row.get('dimension_evidence',[])):
         return None
     return row.get(field)
@@ -42,7 +43,7 @@ def polygon(row):
 def match(predictions, truth, minimum_iou=.5):
     matches = []
     unmatched_p, unmatched_t = set(range(len(predictions))), set(range(len(truth)))
-    for category in (*CATEGORIES, 'unknown'):
+    for category in (*MEASURABLE_CATEGORIES, 'unknown'):
         pi = [i for i, p in enumerate(predictions) if p['category'] == category]
         ti = [i for i, t in enumerate(truth) if t['category'] == category]
         if not pi or not ti:
@@ -74,7 +75,8 @@ def match(predictions, truth, minimum_iou=.5):
 def metrics(predictions, truth, minimum_iou=.5):
     matched, fp, fn = match(predictions, truth, minimum_iou)
     rows=[]
-    for category in (*CATEGORIES, 'overall'):
+    extra=[c for c in EXTENDED_CATEGORIES if any(p['category']==c for p in [*predictions,*truth])]
+    for category in (*CATEGORIES, *extra, 'overall'):
         good=[(i,j,s) for i,j,s in matched if category=='overall' or truth[j]['category']==category]
         nfp=sum(category=='overall' or predictions[i]['category']==category for i in fp)
         nfn=sum(category=='overall' or truth[j]['category']==category for j in fn)
@@ -113,7 +115,7 @@ def load_reference(path):
     if not isinstance(rows,list):
         raise ValueError('Reference must be an array of components')
     for row in rows:
-        if not row.get('case_id') or not row.get('storey_id') or row.get('category') not in CATEGORIES or polygon(row) is None:
+        if not row.get('case_id') or not row.get('storey_id') or row.get('category') not in MEASURABLE_CATEGORIES or polygon(row) is None:
             raise ValueError('Reference requires case_id, storey_id, known category and valid footprint')
     return rows
 

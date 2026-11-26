@@ -84,7 +84,7 @@ def parse_source(path,unit_override=None,calibration=None,work_dir=None,classroo
             reader=Path(libredwg_executable()).with_name('dwgread')
             try:
                 if not reader.is_file():raise ValueError('dwgread is unavailable')
-                recovery=recover_dwg(path,result,converted.parent,reader)
+                recovery=recover_dwg(path,result,converted.parent,reader,extended=True) if classroom else recover_dwg(path,result,converted.parent,reader)
                 conversion['custom_object_recovery']={k:v for k,v in recovery.items() if k!='objects'}
                 result['warnings'].append(f'CUSTOM_RECOVERY_EXPERIMENTAL: recovered {recovery["recovered_count"]} native custom entities; verify against enabled CAD.')
             except Exception as exc:
@@ -94,10 +94,10 @@ def parse_source(path,unit_override=None,calibration=None,work_dir=None,classroo
         if result['unit_assumptions']:
             from .preview import render_source_preview
             try:
-                preview_source=converted
+                preview_source=converted.parent/'custom-blocks-recovered.dxf' if (converted.parent/'custom-blocks-recovered.dxf').is_file() else converted
                 recovered=[e for e in result['entities'] if e.get('adapter_version')]
                 if recovered:
-                    document=ezdxf.readfile(converted)
+                    document=ezdxf.readfile(preview_source)
                     space=document.modelspace()
                     for e in recovered:
                         if e['type']=='LWPOLYLINE':space.add_lwpolyline([p[:2] for p in e['raw_points']],close=True,dxfattribs={'layer':e['layer']})

@@ -7,12 +7,12 @@ import ifcopenshell.geom
 import ifcopenshell.util.shape
 import ifcopenshell.validate
 from ifctester import ids, reporter
-from .common import CATEGORIES, COLORS, IFC_CLASSES, dump_json
+from .common import CATEGORIES, MEASURABLE_CATEGORIES, COLORS, IFC_CLASSES, dump_json
 
 
 def create_ids(path):
     spec = ids.Ids(title='AutoModel course minimum information requirements', version='0.1')
-    for category in CATEGORIES:
+    for category in MEASURABLE_CATEGORIES:
         requirement = ids.Specification(name=f'{category}: source traceability', minOccurs=0, ifcVersion=['IFC4'])
         requirement.applicability.append(ids.Entity(name=IFC_CLASSES[category].upper()))
         requirement.requirements.append(ids.Attribute(name='Name'))
@@ -80,6 +80,7 @@ def validate_ifc(path, out, ids_path):
     summary = dict(schema_issue_count=len(issues), schema_issues=issues, geometry_error_count=len(geometry_errors),
         geometry_errors=geometry_errors, mesh_count=sum(m['category'] in CATEGORIES for m in meshes),
         reference_mesh_count=sum(m['category']=='reference' for m in meshes),
+        extended_mesh_count=sum(m['category'] in ('roof','stair','railing','curtain_wall') for m in meshes),
         furniture_mesh_count=sum(m['category']=='furniture' for m in meshes),total_mesh_count=len(meshes),ids_status='passed' if ids_passed else 'failed',
         ids_applicable_components=applicable, ids_passed_components=passed,
         ids_component_pass_rate=passed / applicable if applicable else None,
@@ -111,7 +112,7 @@ def mesh_figure(meshes, selected=None):
             hover.extend([[m['label'],m['guid']] for _ in m['vertices_m']])
         v,f=np.array(vertices),np.array(faces)
         fig.add_trace(go.Mesh3d(x=v[:, 0], y=v[:, 1], z=v[:, 2], i=f[:, 0], j=f[:, 1], k=f[:, 2],
-            name=category, legendgroup=category, color=COLORS.get(category,'#bd965f'), opacity=.45 if category == 'slab' else .88,
+            name=category, legendgroup=category, color=COLORS.get(category,'#bd965f'), opacity=.25 if category in ('slab','roof') else .88,
             customdata=hover,hovertemplate='%{customdata[0]}<br>%{customdata[1]}<extra></extra>',showlegend=True))
     fig.update_layout(height=600, margin=dict(l=0, r=0, t=0, b=0), paper_bgcolor='white',
         scene=dict(aspectmode='data', xaxis_title='X (m)', yaxis_title='Y (m)', zaxis_title='Z (m)',

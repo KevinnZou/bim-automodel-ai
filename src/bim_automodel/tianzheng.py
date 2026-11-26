@@ -60,19 +60,29 @@ class Bits:
 def _finite(values):return all(math.isfinite(v) and abs(v)<1e9 for v in values)
 
 
-def _decode_wall(hex_data):
+def _decode_wall(hex_data,allow_curves=False,curtain=False):
     for offset in (444,118):
         bits=Bits(hex_data,offset)
         try:values=struct.unpack('<7dI3d',bytes(v^0x0b for v in bits.raw(84)))
         except (ValueError,struct.error):continue
         x,y,z,ex,ey,ez,bulge,flags,left,right,height=values
         length=math.hypot(ex-x,ey-y)
-        if not (_finite(values) and abs(z-ez)<.01 and abs(bulge)<1e-9 and
+        if not (_finite(values) and abs(z-ez)<.01 and (abs(bulge)<1e-9 or allow_curves and abs(bulge)<=2) and
                 1<=length<=2_000_000 and 0<=left<=1000 and 0<=right<=1000 and
-                5<=left+right<=2000 and 50<=height<=20000 and flags<65536):continue
+                5<=left+right<=2000 and 50<=height<=20000 and flags<(1048576 if curtain else 65536)):continue
         ux,uy=(ex-x)/length,(ey-y)/length;nx,ny=-uy,ux
         points=[[x-nx*right,y-ny*right,z],[ex-nx*right,ey-ny*right,z],
                 [ex+nx*left,ey+ny*left,z],[x+nx*left,y+ny*left,z]]
+        if abs(bulge)>1e-9:
+            from shapely.geometry import LineString
+            angle=4*math.atan(bulge);radius=length*(1+bulge*bulge)/(4*abs(bulge))
+            cx,cy=(x+ex)/2+nx*length*(1-bulge*bulge)/(4*bulge),(y+ey)/2+ny*length*(1-bulge*bulge)/(4*bulge)
+            start=math.atan2(y-cy,x-cx);count=max(16,math.ceil(abs(angle)/math.radians(2)))
+            axis=LineString([(cx+radius*math.cos(start+angle*i/count),cy+radius*math.sin(start+angle*i/count)) for i in range(count+1)])
+            from shapely.ops import unary_union
+            poly=unary_union([axis.buffer(left,single_sided=True),axis.buffer(-right,single_sided=True)])
+            if poly.geom_type!='Polygon' or not poly.is_valid:continue
+            points=[[a,b,z] for a,b in poly.exterior.coords[:-1]]
         return dict(category='wall',points=points,height=height,z=z,
             layout=f'axis-widths-xor0b@{offset}',field_offsets={'axis_start':offset,'axis_end':offset+192,
                 'bulge':offset+384,'flags':offset+448,'left_width':offset+480,'right_width':offset+544,'height':offset+608},
@@ -170,7 +180,7 @@ def recover_objects(payload, source_name, scale=1.):
         'Unsupported classes/layouts and nested objects are retained in the raw JSON inventory.')
 
 
-def recover_dwg(source,drawing,folder,executable):
+def recover_dwg(source,drawing,folder,executable,extended=False):
     source,folder=Path(source),Path(folder)
     with source.open('rb') as stream:header=stream.read(6)
     if header!=b'AC1024':return {'status':'unsupported_version','recovered_count':0}
@@ -180,9 +190,25 @@ def recover_dwg(source,drawing,folder,executable):
     (folder/'object-reader.log').write_text(result.stdout+'\n'+result.stderr,encoding='utf-8')
     if result.returncode or not path.is_file() or path.stat().st_size>100*1024*1024:
         raise ValueError('Custom object reader failed or exceeded size budget')
-    recovered,report=recover_objects(json.loads(path.read_text()),source.name,drawing['unit_scale_to_mm'])
+    payload=json.loads(path.read_text())
+    recovered,report=recover_objects(payload,source.name,drawing['unit_scale_to_mm'])
+    if extended:
+        from .tianzheng_extra import recover_extra_objects,restore_block_inserts
+        extra,inventory=recover_extra_objects(payload,source.name,drawing['unit_scale_to_mm'],{e['entity_id'] for e in recovered})
+        recovered.extend(extra)
+        for item in report['objects']:
+            if item['entity_id'] in inventory:item.update(inventory[item['entity_id']])
+        report['recovered_class_counts']=dict(Counter(e['custom_class'] for e in recovered))
+        report['unrecovered_count']=sum(i['status']=='unsupported' for i in report['objects'])
+        report['extended_adapter']='source-stairs-curves-curtain-and-blocks-v1'
+        report['block_restoration']=restore_block_inserts(payload,drawing,folder,source.name)
+        restored_ids={o['entity_id'] for o in report['block_restoration']['objects']}
+        for item in report['objects']:
+            if item['entity_id'] in restored_ids:item.update(status='restored_block_definition',reason=None)
+        report['recovered_class_counts']['TCH_BLOCK_INSERT']=len(restored_ids)
+        report['unrecovered_count']=sum(i['status']=='unsupported' for i in report['objects'])
     report.update(status='partial_recovery' if report['unrecovered_count'] else 'recovered_experimental',
-        recovered_count=len(recovered),raw_json_sha256=sha256(path),raw_json_file=path.name)
+        recovered_count=sum(i['status']!='unsupported' for i in report['objects']),raw_json_sha256=sha256(path),raw_json_file=path.name)
     drawing['entities'].extend(recovered)
     drawing['custom_object_recovery']=report
     dump_json(folder/'custom-object-recovery.json',report)
