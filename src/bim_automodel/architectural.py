@@ -30,6 +30,50 @@ def has_dimension_schedule(drawing):
     return any(SCHEDULE.match(e.get('text','').strip()) for e in drawing['entities']) or bool(extract_tables(drawing['entities']))
 
 
+def complete_mixed_outlines(components,drawing,metadata,case_id):
+    """Keep ordinary closed wall/column outlines alongside native CAD objects.
+
+    Native import must not erase an ordinary polyline on the same sheet. Only
+    the additional area is modeled; annotation ancestry and existing solids
+    are excluded. Heights remain explicit floor-span assumptions.
+    """
+    if metadata.get('profile')!='source_architectural':return []
+    from shapely.affinity import translate
+    from .extended_building import make_component
+    from .interior import polygon_of,polygons
+    inserts={tuple([*e.get('block_path',[]),e['entity_id']]):e for e in drawing['entities'] if e['type']=='INSERT'}
+    regions={r['region_id']:Polygon(r['boundary_mm']) for r in metadata.get('available_regions',[]) if r.get('boundary_mm')}
+    result=[]
+    for level in metadata.get('storeys',[]):
+        scope=regions.get(level.get('region_id'));tx,ty=level['alignment']['translation_mm']
+        occupied={cat:unary_union([polygon_of(c) for c in components if c['storey_id']==level['label'] and c['category']==cat and c['geometry_status']=='resolved']) for cat in ('wall','column')}
+        for e in drawing['entities']:
+            if e.get('native_component') or e.get('status')=='parse_error':continue
+            category=architectural_category(e['layer'])
+            if category not in occupied or e['type'] not in ('LWPOLYLINE','POLYLINE'):continue
+            ancestors=[inserts.get(tuple(e.get('block_path',[])[:i])) for i in range(1,len(e.get('block_path',[]))+1)]
+            if any(a and re.search(r'TTLB|ANNO|DIM|图框|标注|图例|家具|FURN',a['layer'],re.I) for a in ancestors):continue
+            if e.get('storey_id') and e['storey_id']!=level['label']:continue
+            if scope is None and len(metadata.get('storeys',[]))>1 and not e.get('storey_id'):continue
+            # No endpoint completion in this supplement; only actual loops.
+            pts=e.get('points_mm',[])
+            if not pts or not (e.get('closed') or math.dist(pts[0][:2],pts[-1][:2])<.5):continue
+            p,basis=outline_polygon(e)
+            if p is None or (category=='wall' and 2*p.area/p.length>1000):continue
+            if scope is not None and not scope.buffer(1).covers(p):continue
+            p=translate(p,tx,ty)
+            additional=p.difference(occupied[category].buffer(.5))
+            if additional.area<max(2500,p.area*.02):continue
+            for part in polygons(additional):
+                if part.area<2500:continue
+                c=make_component(part,category,level,[e],case_id,'source_additional_closed_outline_with_assumed_height',level['elevation_mm'],level.get('height_mm',3000.),
+                    [dict(parameter='additional_outline_height_mm',value=level.get('height_mm',3000.),verified=False)])
+                c['label']=('补充源墙' if category=='wall' else '补充源柱')+' '+c['candidate_uid'][-5:]
+                result.append(c)
+            occupied[category]=unary_union([occupied[category],p])
+    return result
+
+
 def plan_regions(drawing):
     frames=[]
     for e in drawing['entities']:

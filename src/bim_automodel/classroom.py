@@ -136,6 +136,12 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
     from .vertical_annotations import apply_vertical_annotations
     annotation_metadata=modeling if modeling is not None else {}
     annotations=attempt('vertical_annotations',lambda:apply_vertical_annotations(components,drawing,annotation_metadata),dict(applied=[],conflicts=[],accepted=[]))
+    from .level_context import reconcile_full_height_members
+    annotations['full_height_reconciliation']=attempt('full_height_reconciliation',lambda:reconcile_full_height_members(components,annotation_metadata),[])
+    from .architectural import complete_mixed_outlines
+    additional=attempt('mixed_source_outlines',lambda:complete_mixed_outlines(components,drawing,annotation_metadata,case_id),[])
+    components.extend(additional)
+    annotations['additional_source_outline_count']=len(additional)
     dump_json(out/'vertical_annotations.json',annotations)
     topology=attempt('topology',lambda:bind_topology(components),[])
     # Write a real core IFC before any cloud or optional detail processing.
@@ -228,6 +234,8 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
     for name,data in [('predictions',components),('topology',topology),('interior',interior),('furniture',furniture),('llm_log',llm),('fallback_log',dict(events=events,export_errors=export_errors))]:dump_json(out/f'{name}.json',data)
     for name,rows in [('predictions',components),('spaces',interior['spaces']),('door_spaces',interior['door_connections']),('furniture',furniture['items'])]:write_csv(out/f'{name}.csv',rows)
     meshes=json.loads((out/'meshes.json').read_text())
+    from .source_comparison import compare_source_ifc
+    comparison=attempt('source_ifc_comparison',lambda:compare_source_ifc(drawing,components,furniture,meshes,annotation_metadata,out),dict(floors=[]))
     attempt('html_viewer',lambda:mesh_figure(meshes).write_html(str(out/'viewer.html'),include_plotlyjs=True),None)
     dump_json(out/'fallback_log.json',dict(events=events,export_errors=export_errors))
     inferred=lambda c:c.get('modeling_basis','').startswith(('inferred_','assumed_'))
@@ -239,8 +247,10 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
         interior_summary=interior['summary'],furniture_summary=furniture['summary'],llm_status=llm['status'],understanding_status=llm['stages'].get('drawing_understanding','not_requested'),
         building_completion_summary=extended['summary'],
         annotation_summary=dict(accepted_count=len(annotations['accepted']),applied_field_count=len(annotations['applied']),conflict_count=len(annotations['conflicts']),
+            contextual_floor_count=len(annotations.get('contextual_elevations',{}).get('accepted',[])),full_height_reconciliation_count=len(annotations.get('full_height_reconciliation',[])),
             changed_floor_count=len(annotations.get('level_changes',[])),source_symbols_requiring_review=sum(r.get('reason')=='NATIVE_ELEVATION_UNIT_AND_LOCAL_SCOPE_REQUIRE_REVIEW' for r in annotations.get('rejected',[]))),
         building_connection_summary=connections['summary'],
+        source_comparison_summary=dict(floor_count=len(comparison['floors']),report='source-ifc-comparison.json'),
         inferred_component_count=sum(inferred(c) and bool(c.get('ifc_guid')) for c in components),
         validation_passed=validation['passed'],ids_pass_rate=validation['ids_component_pass_rate'],geometry_numeric_evidence_ratio=evidenced/len(numeric) if numeric else None,
         warnings=drawing['warnings'],excluded_candidate_count=len(drawing.get('excluded_candidates',[])),fallback_events=events,export_errors=export_errors,

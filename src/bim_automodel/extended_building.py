@@ -46,7 +46,7 @@ def make_component(poly,category,level,sources,case_id,basis,z,height,assumption
     paths=sorted({e['uid'] for e in sources});ids=sorted({e['entity_id'] for e in sources})
     ident=hashlib.sha256((category+'|'+level['label']+'|'+basis+'|'+','.join(paths)+'|'+poly.wkt).encode()).hexdigest()[:14]
     c=dict(component_id=f'{case_id}:extended-{ident}',candidate_uid=f'extended-{ident}',case_id=case_id,
-        label=f'{NAMES[category]} {ident[:5]}',category=category,storey_id=level['label'],storey_elevation_mm=level['elevation_mm'],
+        label=f'{NAMES.get(category,category)} {ident[:5]}',category=category,storey_id=level['label'],storey_elevation_mm=level['elevation_mm'],
         source_file=sources[0]['source_file'],source_entity_ids=ids,source_entity_paths=paths,
         layer=';'.join(sorted({e['layer'] for e in sources})),geometry_status='resolved',host_id=None,
         footprint_kind='polygon',footprint_mm=[list(p) for p in poly.exterior.coords[:-1]],
@@ -114,7 +114,7 @@ def _in_level(e,level):
     pts=points(e)
     if not pts:return False
     if e.get('storey_id') and e['storey_id']!=level['label']:return False
-    return level['scope'] is None or level['scope'].buffer(1).covers(Point(pts[0][:2]))
+    return level.get('scope') is None or level['scope'].buffer(1).covers(Point(pts[0][:2]))
 
 
 def cut_slab_stair_voids(components):
@@ -168,7 +168,7 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
     def append_unique(c):
         if c is None:return False
         p=polygon_of(c)
-        if c['category']=='roof' and not c.get('mesh_vertices_mm') and not c.get('extended_metadata',{}).get('voids_processed'):
+        if c['category']=='roof' and not c.get('mesh_vertices_mm') and not c.get('geometry_mesh_parts') and not c.get('extended_metadata',{}).get('voids_processed'):
             stairs=[s for s in result if s['category']=='stair' and abs(s['z_mm']+s['height_mm']-c['z_mm']-c['height_mm'])<1 and polygon_of(s).intersection(p).area>1]
             if stairs:
                 parts=polygons(p.difference(unary_union([polygon_of(s) for s in stairs])))
@@ -277,6 +277,9 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
                 alignment=shifts[0];alignment.update(method='unique matching source roof outline',verified=False)
                 levels.append(dict(label=region['label'],elevation_mm=top['elevation_mm']+height_of(top),height_mm=height_of(top),region_id=region['region_id'],scope=scope,alignment=alignment,is_roof=True))
                 alignments.append(dict(region_id=region['region_id'],**alignment))
+    from .roof_surfaces import build_roof_surfaces
+    roof_network=build_roof_surfaces(drawing,metadata,levels,case_id,parameters['plate_thickness_mm'])
+    for c in roof_network['components']:append_unique(c)
     # Explicit source roof/slab/beam outlines, and source railing paths.
     for level in levels:
         floor_height=height_of(level);local_parameters=parameters_of(level)
@@ -289,6 +292,7 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
                 if e.get('closed') and math.dist(shifted[0],shifted[-1])>1:shifted.append(shifted[0])
                 append_unique(make_railing(shifted,level,[e],case_id,'source_railing_path_with_assumed_section',parameters['railing_height_mm']));continue
             category='curtain_wall' if CURTAIN.search(layer) else ('roof' if ROOF.search(layer) else ('slab' if SLAB.search(layer) else ('beam' if BEAM.search(layer) else None)))
+            if category=='roof' and e['uid'] in roof_network['consumed_paths']:continue
             if e.get('native_component') and category=='roof':
                 if level.get('is_roof') and poly is not None and e['native_component']['category']=='wall':
                     append_unique(make_component(translate(poly,tx,ty),'wall',level,[e],case_id,'source_roof_plan_wall',base,e['native_component']['height_mm'],
@@ -342,7 +346,7 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
         if floor_plates and options.get('infer_roof_cap',True):
             top_base=max(c['storey_elevation_mm'] for c in floor_plates);top=[c for c in floor_plates if c['storey_elevation_mm']==top_base]
             top_level=next(l for l in levels if l['label']==top[0]['storey_id']);floor_height=height_of(top_level)
-            existing=unary_union([polygon_of(c) for c in result if c['category']=='roof' and abs(c['z_mm']+c['height_mm']-(top_base+floor_height))<1])
+            existing=unary_union([polygon_of(c) for c in result if c['category']=='roof' and (c.get('geometry_mesh_parts') or abs(c['z_mm']+c['height_mm']-(top_base+floor_height))<1)])
             for plate in top:
                 rest=polygon_of(plate).difference(existing)
                 level=next(l for l in levels if l['label']==plate['storey_id'])
@@ -375,5 +379,6 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
                     beam['extended_metadata']['vertical_annotation_evidence']=annotation_parameters.get(level['label'],{})
                     append_unique(beam)
     return dict(components=result,policy=parameters,source_roof_alignments=alignments,rejected=rejected,
+        roof_network={k:v for k,v in roof_network.items() if k!='components'},
         summary=dict(count=len(result),categories=dict(Counter(c['category'] for c in result)),inferred_count=sum(c['modeling_basis'].startswith('inferred_') or c['modeling_basis'].startswith('assumed_') for c in result),
             source_based_count=sum(c['modeling_basis'].startswith('source_') for c in result)))

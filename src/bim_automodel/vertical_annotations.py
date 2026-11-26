@@ -46,7 +46,7 @@ def _value(number,unit,field):
     value=float(number.replace('−','-').replace('±',''))
     if unit:
         value*=dict(mm=1.,cm=10.,m=1000.,毫米=1.,厘米=10.,米=1000.)[unit.lower()]
-    elif '.' in number:
+    elif '.' in number or (field=='elevation_mm' and value!=0):
         # A decimal elevation convention without a declared unit is ambiguous.
         return None
     if not math.isfinite(value):return None
@@ -105,7 +105,19 @@ def apply_vertical_annotations(components,drawing,metadata=None):
     """Update only defaults and floor placement; preserve native local dimensions."""
     metadata={} if metadata is None else metadata
     report=collect_annotations(drawing,metadata);report.update(applied=[],level_changes=[],unassociated=[])
+    from .level_context import infer_floor_datums
+    contextual=infer_floor_datums(drawing,metadata,floor_key)
+    report['contextual_elevations']=contextual
+    if contextual.get('accepted'):metadata['elevation_display_factor_to_mm']=contextual['display_factor_to_mm']
+    # Explicit quantities have priority. Never replace an explicit conflict by
+    # a contextual guess, or override a named source floor annotation.
+    for row in contextual['accepted']:
+        if any(r['field']=='elevation_mm' and r['floor_key']==row['floor_key'] for r in report['candidates']):continue
+        report['accepted'].append(row)
+    contextual_ids={h for row in report['accepted'] if row.get('inferred') for h in row['entity_ids']}
+    report['rejected']=[r for r in report['rejected'] if not (r.get('entity_id') in contextual_ids and r.get('reason')=='NATIVE_ELEVATION_UNIT_AND_LOCAL_SCOPE_REQUIRE_REVIEW')]
     levels=metadata.get('storeys') or [dict(label=sid,elevation_mm=next((c.get('storey_elevation_mm',0.) for c in components if c['storey_id']==sid),0.),region_id=metadata.get('selected_region',{}).get('region_id'),alignment={'translation_mm':[0.,0.]}) for sid in dict.fromkeys(c['storey_id'] for c in components)]
+    if levels and all(isinstance(floor_key(l['label']),int) for l in levels):levels=sorted(levels,key=lambda l:floor_key(l['label']))
     params={};floor_rows={}
     for level in levels:
         label=level['label'];key=floor_key(label) or label;values={}
@@ -121,15 +133,15 @@ def apply_vertical_annotations(components,drawing,metadata=None):
     # explicit height may establish the next elevation. No unnamed number does.
     previous=None
     for level in levels:
-        label=level['label'];values=params[label];old=level['elevation_mm'];row=values.get('elevation_mm')
+        label=level['label'];values=params[label];old=level['elevation_mm'];level['old_elevation_mm']=old;row=values.get('elevation_mm')
         if row:
-            level.update(elevation_mm=row['value_mm'],elevation_verified=True,elevation_evidence=[row])
+            level.update(elevation_mm=row['value_mm'],elevation_verified=not row.get('inferred',False),
+                elevation_inferred=row.get('inferred',False),elevation_evidence=[row])
         elif previous:
             prior,prior_values=previous;height=prior_values.get('storey_height_mm')
             if height:
                 level.update(elevation_mm=prior['elevation_mm']+height['value_mm'],elevation_verified=prior.get('elevation_verified',False),
                     elevation_evidence=[*prior.get('elevation_evidence',[]),height])
-        if old!=level['elevation_mm']:report['level_changes'].append(dict(storey_id=label,old_mm=old,new_mm=level['elevation_mm']))
         level['old_elevation_mm']=old;previous=(level,values)
     for index,level in enumerate(levels):
         values=params[level['label']];row=values.get('storey_height_mm');height=row['value_mm'] if row else metadata.get('parameters',{}).get('storey_height_mm',3000.)
@@ -139,7 +151,19 @@ def apply_vertical_annotations(components,drawing,metadata=None):
             if level.get('elevation_verified') and other.get('elevation_verified') and 500<=delta<=20000:
                 if row and abs(delta-height)>1:report['conflicts'].append(dict(reason='ELEVATION_HEIGHT_CONFLICT',storey_id=level['label'],height=row,delta_mm=delta))
                 height=delta;evidence=[*level.get('elevation_evidence',[]),*other.get('elevation_evidence',[])]
-        level.update(height_mm=height,height_verified=bool(evidence),height_evidence=evidence)
+        if index+1<len(levels) and not row:
+            other=levels[index+1];delta=other['elevation_mm']-level['elevation_mm']
+            if level.get('elevation_evidence') and other.get('elevation_evidence') and 500<=delta<=20000:
+                height=delta;evidence=[*level['elevation_evidence'],*other['elevation_evidence']]
+        inherited=False
+        if index==len(levels)-1 and index and not row and not evidence and levels[index-1].get('height_evidence'):
+            # Top floor has no next-floor datum; preserve this as an explicit
+            # repeated-storey assumption rather than pretending it is measured.
+            height=levels[index-1]['height_mm'];inherited=True
+        level.update(height_mm=height,height_verified=bool(evidence) and not any(e.get('inferred') for e in evidence),
+            height_inferred=inherited or any(e.get('inferred') for e in evidence),height_evidence=evidence)
+        if abs(level['old_elevation_mm']-level['elevation_mm'])>1:
+            report['level_changes'].append(dict(storey_id=level['label'],old_elevation_mm=level['old_elevation_mm'],elevation_mm=level['elevation_mm'],inferred=level.get('elevation_inferred',False)))
         floor_rows[level['label']]=level
     for c in components:
         label=c['storey_id'];level=floor_rows.get(label)
@@ -160,14 +184,19 @@ def apply_vertical_annotations(components,drawing,metadata=None):
         for field,key in [('height_mm',height_key),('z_mm','window_sill_mm')]:
             if field=='z_mm' and c['category']!='window':continue
             row=values.get(key)
-            if row is None and field=='height_mm' and c['category'] in ('wall','column'):row=values.get('storey_height_mm')
+            if row is None and field=='height_mm' and c['category'] in ('wall','column'):
+                row=values.get('storey_height_mm')
+                if row is None and level.get('height_evidence'):
+                    refs=level['height_evidence']
+                    row=dict(value_mm=level['height_mm'],source_file=c['source_file'],entity_ids=sorted({h for r in refs for h in r['entity_ids']}),
+                        text='Difference between scoped floor elevation annotations',inferred=any(r.get('inferred') for r in refs))
             if row is None:continue
             old_evidence=[e for e in c['dimension_evidence'] if e['field']==field]
             # Never overwrite measured schedule/custom geometry with a note.
             if old_evidence and any(e['source_type']!='DEMO_PARAMETER' for e in old_evidence):continue
             new=row['value_mm']+(base if field=='z_mm' else 0.)
             c[field]=new;c['dimension_evidence']=[e for e in c['dimension_evidence'] if e['field']!=field]
-            c['dimension_evidence'].append(dict(field=field,value=new,source_type='ANNOTATION',source_file=row['source_file'],entity_ids=row['entity_ids'],calculation=row['text']+'; unambiguous quantity/floor association; not independently verified.'))
+            c['dimension_evidence'].append(dict(field=field,value=new,source_type='DEMO_PARAMETER' if row.get('inferred') else 'ANNOTATION',source_file=row['source_file'],entity_ids=[] if row.get('inferred') else row['entity_ids'],calculation=row['text']+'; see annotation association evidence; not independently verified.'))
             c['modeling_assumptions']=[a for a in c.get('modeling_assumptions',[]) if a.get('parameter') not in (field,key,f"{c['category']}_{field}")]
             report['applied'].append(dict(component_id=c['component_id'],field=field,value_mm=new,annotation=row))
         if c['category'] in ('slab','beam') and all(e['source_type']=='DEMO_PARAMETER' for e in c['dimension_evidence'] if e['field']=='z_mm'):

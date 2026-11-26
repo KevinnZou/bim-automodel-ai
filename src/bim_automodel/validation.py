@@ -41,6 +41,7 @@ def validate_ifc(path, out, ids_path):
     settings.set(settings.USE_WORLD_COORDS, True)
     guid_category = {cls: cat for cat, cls in IFC_CLASSES.items()}
     guid_category['IfcFurniture']='furniture'
+    guid_category['IfcSanitaryTerminal']='furniture'
     for product in model.by_type('IfcElement'):
         if product.is_a() not in guid_category:
             continue

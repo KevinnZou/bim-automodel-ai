@@ -94,7 +94,7 @@ def apply_library(result,path=LIBRARY):
     policy=library['policy']['seating_ring'];rings=[]
     polys={i['component_id']:polygon_of(i) for i in items}
     for table in items:
-        if table['furniture_kind']!='unknown':continue
+        if table['furniture_kind'] not in ('unknown','table'):continue
         poly=polys[table['component_id']];r=math.sqrt(poly.area/math.pi)
         if not policy['radius_mm'][0]<=r<=policy['radius_mm'][1] or 4*math.pi*poly.area/poly.length**2<.98:continue
         center=poly.centroid;candidates=[]
@@ -116,7 +116,7 @@ def apply_library(result,path=LIBRARY):
         if len(peers)<policy['min_repeated_tables']:continue
         evidence=dict(source_entity_ids=table['source_entity_ids'],seat_component_ids=[r[2]['component_id'] for r in cluster],
             measured_radius_mm=round(radius,1),repeated_layout_count=len(peers))
-        infer(table,'table','repeated_circular_seating_layout',evidence)
+        if table['furniture_kind']=='unknown':infer(table,'table','repeated_circular_seating_layout',evidence)
         for distance,angle,seat in cluster:
             if seat['furniture_kind']=='unknown':infer(seat,'chair','repeated_circular_seating_layout',dict(source_entity_ids=seat['source_entity_ids'],
                 table_component_id=table['component_id'],measured_center_distance_mm=round(distance,1),seat_count=len(cluster)))

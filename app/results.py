@@ -262,6 +262,8 @@ def results():
             annotations=case.get('annotation_summary',{})
             if annotations.get('applied_field_count') or annotations.get('changed_floor_count'):
                 st.caption(f'已用源标注更新 {annotations.get("applied_field_count",0)} 个尺寸字段、{annotations.get("changed_floor_count",0)} 个楼层高程。')
+            if annotations.get('contextual_floor_count'):
+                st.caption(f'{annotations["contextual_floor_count"]} 层高程通过跨图幅标高与空间上下文推断，显示单位和补高处理仍需核对。')
             if annotations.get('source_symbols_requiring_review'):
                 st.caption(f'另读到 {annotations["source_symbols_requiring_review"]} 个源标高符号，单位与局部范围尚需核对，未强行替换层高。')
             if native:
@@ -311,6 +313,14 @@ def results():
                 if not visible:st.caption('所有类别已隐藏。勾选右侧类别重新显示模型。')
             else:st.info('当前没有可显示的完整几何，请展开“待补充信息”查看原因。')
         with plan:
+            comparison_path=folder/'source-ifc-comparison.json'
+            if comparison_path.is_file():
+                comparison=read_json(comparison_path)
+                floors=comparison.get('floors',[])
+                if floors:
+                    chosen=st.selectbox('按楼层核对原图与 IFC',[f['storey_id'] for f in floors],key=f'overlay_{run.name}_{selected}')
+                    floor=next(f for f in floors if f['storey_id']==chosen)
+                    st.image(str(folder/floor['image']),caption='灰色为源 CAD 线条，彩色为导出 IFC 的实际俯视投影；仅覆盖可读取图元。',width='stretch')
             previews=sorted((folder/'input').rglob('source-preview.png'))
             if previews:
                 for preview in previews:

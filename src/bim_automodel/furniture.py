@@ -19,11 +19,12 @@ from .common import dump_json
 from .interior import polygon_of,polygons
 from .recognition import rectangle
 
-NAMES={'table':'桌','chair':'椅','cabinet':'柜','sofa':'沙发','unknown':'待确认家具'}
-HEIGHTS={'table':750.,'chair':850.,'cabinet':1800.,'sofa':850.,'unknown':750.}
-POSITIVE=re.compile(r'家具|FURN|座椅|CHAIR|SEAT|DESK|TABLE|CABINET|SOFA|桌|椅|柜|沙发',re.I)
-NEGATIVE=re.compile(r'TTLB|图框|标注|DIM|ANNO|洁具|BASIN|LVTRY|STAIR|楼梯|图例|LEGEND',re.I)
-TERMS={'chair':r'椅|CHAIR|SEAT','table':r'桌|DESK|TABLE','cabinet':r'柜|CABINET|SHELF','sofa':r'沙发|SOFA'}
+NAMES={'table':'桌','chair':'椅','cabinet':'柜','sofa':'沙发','unknown':'待确认家具','toilet':'坐便器','washbasin':'洗手盆','sanitary':'洁具'}
+HEIGHTS={'table':750.,'chair':850.,'cabinet':1800.,'sofa':850.,'unknown':750.,'toilet':420.,'washbasin':800.,'sanitary':600.}
+POSITIVE=re.compile(r'家具|FURN|座椅|CHAIR|SEAT|DESK|TABLE|CABINET|SOFA|桌|椅|柜|沙发|SANITARY|LVTRY|BASIN|TOILET|洁具|便器|洗手盆',re.I)
+NEGATIVE=re.compile(r'TTLB|图框|标注|DIM|ANNO|STAIR|楼梯|图例|LEGEND',re.I)
+TERMS={'chair':r'椅|CHAIR|SEAT','table':r'桌|DESK|TABLE','cabinet':r'柜|CABINET|SHELF','sofa':r'沙发|SOFA',
+    'toilet':r'坐便|马桶|便器|TOILET|WATER.?CLOSET','washbasin':r'洗手盆|洗脸盆|BASIN|LAVATORY'}
 POLICY=dict(version='furniture-v1',min_short_mm=200.,max_long_mm=6500.,max_area_m2=20.,
             line_snap_mm=.5,max_candidates=1000,source_overlap_rejection=.2,inferred_type_min_confidence=.7,
             heights_mm=HEIGHTS,geometry='source footprint; simplified 3D template, all vertical dimensions unverified')
@@ -31,6 +32,8 @@ POLICY=dict(version='furniture-v1',min_short_mm=200.,max_long_mm=6500.,max_area_
 
 def kind_from_name(name):
     matches=[kind for kind,pattern in TERMS.items() if re.search(pattern,name,re.I)]
+    if len(matches)>1 and 'sanitary' in matches:matches.remove('sanitary')
+    if not matches and re.search(r'洁具|LVTRY|SANITARY',name,re.I):return 'sanitary'
     return matches[0] if len(matches)==1 else 'unknown'
 
 
@@ -165,6 +168,20 @@ def detect_furniture(drawing,components,interior,metadata=None):
                 if not _acceptable(poly):continue
                 contributors=[e for e in sources if LineString([p[:2] for p in source_points(e)]).distance(poly.boundary)<=1.]
                 if contributors:add(poly,contributors,'source_connected_closed_lines',kind_from_name(contributors[0]['layer']),contributors[0]['layer'],False)
+        # Open, detailed symbols (e.g. exploded seat/back curves) need not form
+        # a closed loop. Group only physically connected source strokes within
+        # the same block/layer; retain the measured hull and literal ink as an
+        # unclassified symbol, never manufacture a semantic furniture type.
+        for _,sources in grouped.items():
+            remaining=[e for e in sources if e['uid'] not in claimed]
+            if len(remaining)<2 or len(remaining)>3000:continue
+            strokes=[(e,LineString([p[:2] for p in source_points(e)])) for e in remaining]
+            connected=unary_union([line.buffer(15.,quad_segs=2) for _,line in strokes])
+            for cluster in polygons(connected):
+                rows=[e for e,line in strokes if cluster.buffer(.1).covers(line)]
+                if len(rows)<6:continue
+                hull=MultiPoint([p[:2] for e in rows for p in source_points(e)]).convex_hull
+                if _acceptable(hull):add(hull,rows,'source_open_symbol_strokes','unknown',rows[0]['layer'])
         for item in accepted:
             p=polygon_of(item)
             spaces=[s for s in interior['spaces'] if s['storey_id']==sid and polygon_of(s).buffer(2).intersection(p).area/p.area>.9]
@@ -217,6 +234,8 @@ def template_parts(item):
         if len(parts)==1:rect(L/2-leg,W/2-leg,2*leg,2*leg,0,seat-thickness)
         if kind in ('chair','sofa'):rect(0,W-min(W*.15,80),L,min(W*.15,80),seat,H-seat)
     else:parts.append(dict(footprint_mm=item['footprint_mm'],z_mm=base,height_mm=H))
+    from .furniture_shapes import refine_parts
+    parts=refine_parts(item,parts)
     item['modeling_assumptions']=[dict(parameter='furniture_3d_template',type=kind,height_mm=H,
         verified=False,note='Height, tabletop/seat thickness, legs and back are demonstration parameters; orientation/detail are approximate, not recovered 3D CAD.')]
     return parts

@@ -14,7 +14,7 @@ def check_building_connections(components):
         actual_top=max((part['z_mm']+part['height_mm'] for part in parts),default=top)
         peers=[(p.intersection(polygon_of(other)).area/p.union(polygon_of(other)).area,other) for other in stairs if other is not stair and abs(other['z_mm']-top)<1]
         aligned=[other for overlap,other in peers if overlap>=.7]
-        surfaces=[c for c in components if c['category'] in ('slab','roof') and not c.get('mesh_vertices_mm') and abs(c['z_mm']+c['height_mm']-top)<1 and polygon_of(c).distance(p)<1]
+        surfaces=[c for c in components if c['category'] in ('slab','roof') and not c.get('mesh_vertices_mm') and not c.get('geometry_mesh_parts') and abs(c['z_mm']+c['height_mm']-top)<1 and polygon_of(c).distance(p)<1]
         conflicts=[]
         for c in components:
             if c['geometry_status']!='resolved' or c['category'] not in ('slab','roof','beam'):continue
@@ -27,7 +27,7 @@ def check_building_connections(components):
             else:
                 plane=c['z_mm']+c['height_mm']
                 if not stair['z_mm']+1<plane<=top+1:continue
-                if c.get('mesh_vertices_mm'):continue # Sloped roof intersection not claimed as validated.
+                if c.get('mesh_vertices_mm') or c.get('geometry_mesh_parts'):continue # Sloped roof intersection not claimed as validated.
                 area=p.intersection(polygon_of(c)).area
                 if area>100:
                     issue=dict(stair_id=stair['component_id'],plate_id=c['component_id'],intersection_mm2=area)

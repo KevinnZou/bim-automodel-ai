@@ -1,0 +1,236 @@
+{
+  "date": "2026-11-26",
+  "scope": "general CAD fidelity improvements, classroom route",
+  "run": "outputs/20261126_134023_ecf7a95c",
+  "case": "outputs/20261126_134023_ecf7a95c/cases/邻里中心rxd",
+  "input_sha256": "f4203bca03e0417dbc09bf6d285424850a6672b1b47be01cbdaa83bc657eeaa7",
+  "ifc_sha256": "55d65d34b61194c75792c53776e5b8501486e6634e5ece5987f394f458d47870",
+  "tests": {
+    "passed": 223,
+    "warnings": 20,
+    "duration_seconds": 88.15,
+    "new_generalization_tests": 20,
+    "log": "outputs/general-fidelity-pytest.log",
+    "covered": [
+      "distinct floor elevations and nonuniform heights",
+      "large translations",
+      "rotation and mirroring",
+      "mm/cm/m CAD units",
+      "native and ordinary polylines on one sheet",
+      "roof ridge surfaces after IFC round-trip",
+      "local lower-roof height",
+      "sanitary IFC classes and source outlines",
+      "real mesh/source overlay shifts",
+      "annotation ancestry and full-height door cutouts",
+      "conflicting datums retained as unresolved",
+      "shuffled floor sheets"
+    ]
+  },
+  "real_case": {
+    "building_count": 1157,
+    "categories": {
+      "column": 135,
+      "wall": 490,
+      "door": 140,
+      "window": 160,
+      "unknown": 6,
+      "stair": 10,
+      "railing": 21,
+      "roof": 10,
+      "slab": 5,
+      "beam": 180
+    },
+    "furniture_summary": {
+      "count": 563,
+      "types": {
+        "sanitary": 53,
+        "chair": 311,
+        "washbasin": 2,
+        "table": 63,
+        "unknown": 92,
+        "cabinet": 42
+      },
+      "unclassified_count": 92,
+      "associated_space_count": 563,
+      "unsupported_count": 0,
+      "rejected_count": 0,
+      "vertical_dimensions_verified": false,
+      "type_basis_counts": {
+        "source_name": 135,
+        "compound_layout_inference_requires_review": 102,
+        "unclassified_source_symbol": 92,
+        "contextual_layout_inference_requires_review": 42,
+        "symbol_library_inference_requires_review": 192
+      },
+      "exported_count": 563
+    },
+    "annotation_summary": {
+      "accepted_count": 3,
+      "applied_field_count": 0,
+      "conflict_count": 0,
+      "contextual_floor_count": 3,
+      "full_height_reconciliation_count": 530,
+      "changed_floor_count": 2,
+      "source_symbols_requiring_review": 11
+    },
+    "source_outline_supplement": 63,
+    "baseline_core_count": 866,
+    "baseline_core_xy_changed": [],
+    "source_height_extension_count": 530,
+    "roof_decisions": [
+      {
+        "component_id": "邻里中心rxd:extended-a7d4acc02cc3ff",
+        "flat_surface_mm": 9600.0,
+        "source_entity_ids": [
+          "20E"
+        ],
+        "closure_assumed": true
+      },
+      {
+        "component_id": "邻里中心rxd:extended-4027af6b1e343d",
+        "flat_surface_mm": 9600.0,
+        "source_entity_ids": [
+          "80A"
+        ],
+        "closure_assumed": true
+      },
+      {
+        "component_id": "邻里中心rxd:extended-858a5d8096d8db",
+        "ridge_mm": [
+          16859.0
+        ],
+        "eave_mm": 13500.0,
+        "eave_inferred": true,
+        "source_entity_ids": [
+          "80E",
+          "CA2",
+          "CAE"
+        ]
+      },
+      {
+        "component_id": "邻里中心rxd:extended-c12697b05c7157",
+        "ridge_mm": [
+          16859.0
+        ],
+        "eave_mm": 13500.0,
+        "eave_inferred": true,
+        "source_entity_ids": [
+          "80E",
+          "CA2",
+          "CAE"
+        ]
+      },
+      {
+        "component_id": "邻里中心rxd:extended-90f02b820ec633",
+        "ridge_mm": [
+          16859.0
+        ],
+        "eave_mm": 13500.0,
+        "eave_inferred": true,
+        "source_entity_ids": [
+          "80F",
+          "8C3",
+          "CA4",
+          "CA6"
+        ]
+      },
+      {
+        "component_id": "邻里中心rxd:extended-a37290a5c83483",
+        "ridge_mm": [
+          16859.0
+        ],
+        "eave_mm": 13500.0,
+        "eave_inferred": true,
+        "source_entity_ids": [
+          "80F",
+          "8C4",
+          "8C5",
+          "CA4",
+          "CA6"
+        ]
+      },
+      {
+        "component_id": "邻里中心rxd:extended-9c16aafcdc2745",
+        "ridge_mm": [
+          19175.0
+        ],
+        "eave_mm": 13500.0,
+        "eave_inferred": true,
+        "source_entity_ids": [
+          "810",
+          "8C3",
+          "8C4",
+          "8C5",
+          "CA6"
+        ]
+      },
+      {
+        "component_id": "邻里中心rxd:extended-d796ad11ec8d17",
+        "ridge_mm": [
+          19175.0
+        ],
+        "eave_mm": 13500.0,
+        "eave_inferred": true,
+        "source_entity_ids": [
+          "810",
+          "CA6"
+        ]
+      }
+    ],
+    "levels": [
+      {
+        "label": "首层平面图",
+        "elevation_mm": 0.0,
+        "height_mm": 4500.0,
+        "elevation_inferred": true,
+        "height_inferred": true,
+        "height_verified": false
+      },
+      {
+        "label": "二层平面图",
+        "elevation_mm": 4500.0,
+        "height_mm": 4500.0,
+        "elevation_inferred": true,
+        "height_inferred": true,
+        "height_verified": false
+      },
+      {
+        "label": "三层平面图",
+        "elevation_mm": 9000.0,
+        "height_mm": 4500.0,
+        "elevation_inferred": true,
+        "height_inferred": true,
+        "height_verified": false
+      }
+    ],
+    "validation": {
+      "passed": true,
+      "schema_issue_count": 0,
+      "geometry_error_count": 0,
+      "total_mesh_count": 1714,
+      "ids_applicable_components": 1151,
+      "ids_passed_components": 1151,
+      "space_count": 103
+    },
+    "fallback_events": [],
+    "export_errors": []
+  },
+  "app_smoke": {
+    "method": "Streamlit AppTest on latest real result",
+    "initial_exceptions": 0,
+    "all_three_floor_selectors_exceptions": 0,
+    "native_browser_visual_check": false,
+    "note": "Desktop browser control timed out; UI verified with AppTest, not represented as a live browser/download test."
+  },
+  "code_hash_mismatches": [],
+  "limitations": [
+    "one real project only; synthetic variants do not establish engineering accuracy",
+    "unitless elevation display units and association remain hypotheses",
+    "top floor span and roof eaves remain inferred where no explicit datum is associated",
+    "530 source nominal full-height members extended under explicit classroom assumption; original source heights and evidence retained",
+    "roof facet interpolation and open boundary closure require CAD review",
+    "furniture XY preserved but heights/details remain templates; 92 types unknown",
+    "readable-outline overlay coverage is not whole-drawing precision/recall",
+    "unreadable, encrypted, corrupt or empty drawings cannot be promised a successful BIM"
+  ]
+}

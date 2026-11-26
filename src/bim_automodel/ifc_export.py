@@ -199,13 +199,21 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
     for item in (furniture or {}).get('items',[]):
         product=None
         try:
-            product=api.run('root.create_entity',model,ifc_class='IfcFurniture',name=item['label'])
+            sanitary=item['furniture_kind'] in ('toilet','washbasin','sanitary')
+            product=api.run('root.create_entity',model,ifc_class='IfcSanitaryTerminal' if sanitary else 'IfcFurniture',name=item['label'])
             product.Tag=item['component_id'];product.ObjectType=item['furniture_kind']
-            product.PredefinedType={'chair':'CHAIR','table':'TABLE','cabinet':'USERDEFINED','sofa':'SOFA','unknown':'NOTDEFINED'}[item['furniture_kind']]
+            product.PredefinedType={'chair':'CHAIR','table':'TABLE','cabinet':'USERDEFINED','sofa':'SOFA','unknown':'NOTDEFINED',
+                'toilet':'TOILETPAN','washbasin':'WASHHANDBASIN','sanitary':'NOTDEFINED'}[item['furniture_kind']]
             solids=[]
             for part in item['geometry_parts']:
                 ring=[((p[0]-item['x_mm'])/1000,(p[1]-item['y_mm'])/1000) for p in part['footprint_mm']]
-                profile=api.run('profile.add_arbitrary_profile',model,profile=ring+[ring[0]])
+                holes=part.get('footprint_holes_mm',[])
+                if holes:
+                    def curve(points):
+                        return model.create_entity('IfcIndexedPolyCurve',Points=model.create_entity('IfcCartesianPointList2D',CoordList=points+[points[0]]),SelfIntersect=False)
+                    inner=[[((p[0]-item['x_mm'])/1000,(p[1]-item['y_mm'])/1000) for p in r] for r in holes]
+                    profile=model.create_entity('IfcArbitraryProfileDefWithVoids',ProfileType='AREA',OuterCurve=curve(ring),InnerCurves=[curve(r) for r in inner])
+                else:profile=api.run('profile.add_arbitrary_profile',model,profile=ring+[ring[0]])
                 position=model.create_entity('IfcAxis2Placement3D',Location=model.create_entity('IfcCartesianPoint',Coordinates=(0.,0.,(part['z_mm']-item['z_mm'])/1000)))
                 solids.append(model.create_entity('IfcExtrudedAreaSolid',SweptArea=profile,Position=position,
                     ExtrudedDirection=model.create_entity('IfcDirection',DirectionRatios=(0.,0.,1.)),Depth=part['height_mm']/1000))
@@ -219,6 +227,7 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
                 'ComponentId':item['component_id'],'StoreyId':item['storey_id'],'SourceFile':item['source_file'],
                 'SourceEntities':','.join(item['source_entity_ids']),'SourcePathsJSON':__import__('json').dumps(item['source_entity_paths']),
                 'FurnitureKind':item['furniture_kind'],'TypeBasis':item['type_basis'],'FootprintBasis':item['footprint_basis'],
+                'ShapeDetailBasis':item.get('shape_detail_basis','source_envelope_with_assumed_template'),
                 'SpaceId':item['space_id'] or 'UNASSOCIATED','HeightVerified':False,'HeightMM':item['height_mm'],
                 'AssumptionsJSON':__import__('json').dumps(item['modeling_assumptions'],ensure_ascii=False),
                 'WarningsJSON':__import__('json').dumps(item['warnings']),'SemanticReviewJSON':__import__('json').dumps(item.get('semantic_review'),ensure_ascii=False),

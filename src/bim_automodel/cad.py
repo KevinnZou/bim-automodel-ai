@@ -159,8 +159,11 @@ def parse_dxf(path, unit_override=None,recover_errors=False):
                 rec['closed']=True
             elif kind in ('TEXT', 'MTEXT', 'ATTRIB'):
                 rec['text'] = entity.plain_text() if kind == 'MTEXT' else entity.dxf.text
-                raw_points = [list(entity.dxf.insert)]
-                points = [list(transformed.dxf.insert)]
+                # TEXT/ATTRIB insertion is OCS; mirrored blocks and negative
+                # extrusion otherwise place floor/ridge annotations elsewhere.
+                # MTEXT insertion is defined in WCS.
+                raw_points = [list(entity.dxf.insert if kind=='MTEXT' else entity.ocs().to_wcs(entity.dxf.insert))]
+                points = [list(transformed.dxf.insert if kind=='MTEXT' else transformed.ocs().to_wcs(transformed.dxf.insert))]
             elif kind in ('ARC', 'CIRCLE'):
                 raw_points = [list(entity.ocs().to_wcs(entity.dxf.center))]
                 points = [list(transformed.ocs().to_wcs(transformed.dxf.center))]
