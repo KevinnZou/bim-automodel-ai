@@ -39,7 +39,7 @@ def _positioned_labels(drawing, metadata, sid):
     # All labels must belong to this source plan, even if floor XYs coincide.
     from .architectural import plan_regions
     regions = plan_regions(drawing)
-    region_id = level['region_id'] if level else metadata.get('selected_region', {}).get('region_id')
+    region_id = level.get('region_id') if level else metadata.get('selected_region', {}).get('region_id')
     region = next((r for r in regions if r['region_id'] == region_id), None)
     scope = Polygon(region['boundary_mm']) if region and region.get('boundary_mm') else None
     labels = []

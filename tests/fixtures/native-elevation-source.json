@@ -1,0 +1,782 @@
+{
+  "provenance": "Raw user DWG symbol regression; no independent engineering truth, units/local scope unverified",
+  "CLASSES": [
+    {
+      "number": 536,
+      "dxfname": "TCH_ELEVATION",
+      "cppname": "TDbSymbElevation",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 16,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 31,
+      "maint_version": 81
+    }
+  ],
+  "OBJECTS": [
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 607,
+      "type": 536,
+      "handle": [
+        0,
+        2,
+        612
+      ],
+      "size": 237,
+      "bitsize": 1819,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        613,
+        613
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1748,
+      "unknown_bits": "060000000000001A50200405064040C0000000000000C409070400000000808A7C3F410000000051F33541148E36637E58895000000000000408FC00700000000000000000000000000000000000000000000000000000000000000000041C1DA3626BA1B32A44A15FCD4E9D3D18540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F00459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C01013000A280EA404CAA4044AA40335"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 610,
+      "type": 536,
+      "handle": [
+        0,
+        2,
+        615
+      ],
+      "size": 245,
+      "bitsize": 1883,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        613,
+        613
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1812,
+      "unknown_bits": "060000000000001A50200405064040C0000000000000C409070400DB3697FA4E383F41DB36977A3D7734410020065D523B879000000000000408FC00700000000000000000000000000000000000000000000000000000000000000000041C1DA3626BA1B32A44A15FCD4E9D3D18540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F00459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C010534002E00330035003000B280EA404CAA4044AA40335"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 611,
+      "type": 536,
+      "handle": [
+        0,
+        2,
+        616
+      ],
+      "size": 241,
+      "bitsize": 1851,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        613,
+        613
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1780,
+      "unknown_bits": "060000000000001A50200405064040C0000000000000C40907040214804B76D1993E41EC6730503FBE3241000000000000079000000000000408FC00700000000000000000000000000000000000000000000000000000000000000000041C1DA3626BA1B32A44A15FCD4E9D3D18540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F00459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C010339002E003600AA80EA404CAA4044AA40335"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 735,
+      "type": 536,
+      "handle": [
+        0,
+        2,
+        741
+      ],
+      "size": 241,
+      "bitsize": 1851,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        613,
+        613
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1780,
+      "unknown_bits": "060000000000001A50200405064040C0000000000000C40907040061720412A5FC3E410000000048DE3241000000000000079000000000000408FC00700000000000000000000000000000000000000000000000000000000000000000041C1DA3626BA1B32A44A15FCD4E9D3D18540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F00459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C010339002E003000AA80EA404CAA4044AA40335"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 736,
+      "type": 536,
+      "handle": [
+        0,
+        2,
+        742
+      ],
+      "size": 237,
+      "bitsize": 1819,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        613,
+        613
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1748,
+      "unknown_bits": "060000000000001A50200405064040C0000000000000C409070400468FAF03D36B3F4100000000B49E354107C15782C2E3881000000000000408FC00700000000000000000000000000000000000000000000000000000000000000000041C1DA3626BA1B32A44A15FCD4E9D3D18540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F00459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C01013000A280EA404CAA4044AA40335"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 737,
+      "type": 536,
+      "handle": [
+        0,
+        2,
+        743
+      ],
+      "size": 241,
+      "bitsize": 1851,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        613,
+        613
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1780,
+      "unknown_bits": "060000000000001A50200405064040C0000000000000C409070400E60427CBC3F73E41000000802657344114AE2C54E3EA089000000000000408FC00700000000000000000000000000000000000000000000000000000000000000000041C1DA3626BA1B32A44A15FCD4E9D3D18540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F00459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C010334002E003500AA80EA404CAA4044AA40335"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 824,
+      "type": 536,
+      "handle": [
+        0,
+        2,
+        831
+      ],
+      "size": 245,
+      "bitsize": 1883,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        613,
+        613
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1812,
+      "unknown_bits": "060000000000001A50200405064040C0000000000000C409070402F241BAE9F72D3F4100000000C5CB3241000000000000079000000000000408FC00700000000000000000000000000000000000000000000000000000000000000000041C1DA3626BA1B32A44A15FCD4E9D3D18540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F00459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C010538002E00370035003000B280EA404CAA4044AA40335"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 848,
+      "type": 536,
+      "handle": [
+        0,
+        2,
+        855
+      ],
+      "size": 237,
+      "bitsize": 1819,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        613,
+        613
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1748,
+      "unknown_bits": "060000000000001A50200405064040C0000000000000C409070400A22E483A576D3F4100000080CF233441148E36637E58895000000000000408FC00700000000000000000000000000000000000000000000000000000000000000000041C1DA3626BA1B32A44A15FCD4E9D3D18540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F00459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C01013000A280EA404CAA4044AA40335"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 2108,
+      "type": 536,
+      "handle": [
+        0,
+        2,
+        2122
+      ],
+      "size": 261,
+      "bitsize": 2013,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        613,
+        613
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1940,
+      "unknown_bits": "060000000000001A50200405064040C0000000000000C409070406503133E604633F4100000080714C31413FFFFFFFFFFFCC5000000000000001C4000000000001023F001C000000000000000000000000000000000000000000000000000000000000000001070768D89AE86CCA912857F353A74F461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F00424C400D800B800E000D400E40098012D702A060A04A90132A90112A900CD"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 2129,
+      "type": 536,
+      "handle": [
+        0,
+        2,
+        2144
+      ],
+      "size": 261,
+      "bitsize": 2013,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        613,
+        613
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1940,
+      "unknown_bits": "060000000000001A50200405064040C0000000000000C409070406F0FFFF7F17113F41F1FFFFFF156931413FFFFFFFFFFFCC5000000000000001C4000000000001023F001C000000000000000000000000000000000000000000000000000000000000000001070768D89AE86CCA912857F353A74F461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F00424C400D800B800E000D400E40098012D702A060A04A90132A90112A900CD"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 2130,
+      "type": 536,
+      "handle": [
+        0,
+        2,
+        2145
+      ],
+      "size": 245,
+      "bitsize": 1883,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        613,
+        613
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1812,
+      "unknown_bits": "060000000000001A50200405064040C0000000000000C40907040000000000281A3F41000000007231314135F8CD22684148D000000000000408FC00700000000000000000000000000000000000000000000000000000000000000000041C1DA3626BA1B32A44A15FCD4E9D3D18540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F00459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C010538002E00370035003000B280EA404CAA4044AA40335"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 3097,
+      "type": 536,
+      "handle": [
+        0,
+        2,
+        3123
+      ],
+      "size": 247,
+      "bitsize": 1899,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        613,
+        613
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1828,
+      "unknown_bits": "060000000000001A50200405064040C0000000000000C409070400386355D5D6773F4100000080FC083641148E36637E58895000000000000408FC00700000000000000000000000000000000000000000000000000000000000000000041C1DA3626BA1B32A44A15FCD4E9D3D18540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F00459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C01062D0030002E00300031003500B680EA404CAA4044AA40335"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 3098,
+      "type": 536,
+      "handle": [
+        0,
+        2,
+        3124
+      ],
+      "size": 247,
+      "bitsize": 1899,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        613,
+        613
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1828,
+      "unknown_bits": "060000000000001A50200405064040C0000000000000C409070400901257B017E23E4100000000670A3641148E36637E58895000000000000408FC00700000000000000000000000000000000000000000000000000000000000000000041C1DA3626BA1B32A44A15FCD4E9D3D18540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F00459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C01062D0030002E00300031003500B680EA404CAA4044AA40335"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 3222,
+      "type": 536,
+      "handle": [
+        0,
+        2,
+        3248
+      ],
+      "size": 241,
+      "bitsize": 1851,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        613,
+        613
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1780,
+      "unknown_bits": "060000000000001A50200405064040C0000000000000C409070400AD0F3A0521983E411EC252191C4D3141000000000000079000000000000408FC00700000000000000000000000000000000000000000000000000000000000000000041C1DA3626BA1B32A44A15FCD4E9D3D18540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F00459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C010339002E003600AA80EA404CAA4044AA40335"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 3470,
+      "type": 536,
+      "handle": [
+        0,
+        2,
+        3500
+      ],
+      "size": 237,
+      "bitsize": 1819,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        613,
+        613
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1748,
+      "unknown_bits": "060000000000001A50200405064040C0000000000000C4090704001455EA7479DA3E4100000080D8F53541148E36637E58895000000000000408FC00700000000000000000000000000000000000000000000000000000000000000000041C1DA3626BA1B32A44A15FCD4E9D3D18540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F00459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C01013000A280EA404CAA4044AA40335"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 3485,
+      "type": 536,
+      "handle": [
+        0,
+        2,
+        3515
+      ],
+      "size": 261,
+      "bitsize": 2013,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        613,
+        613
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1940,
+      "unknown_bits": "060000000000001A50200405064040C0000000000000C409070406A8981933FFD23E411ED707ABA74A31413FFFFFFFFFFFCC5000000000000001C4000000000001023F001C000000000000000000000000000000000000000000000000000000000000000001070768D89AE86CCA912857F353A74F461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F00424C400E400B800C400DC00D40098012D702A060A04A90132A90112A900CD"
+    },
+    {
+      "object": "LAYER",
+      "index": 608,
+      "type": 51,
+      "handle": [
+        0,
+        2,
+        613
+      ],
+      "size": 78,
+      "bitsize": 526,
+      "eed": [
+        {
+          "size": 14,
+          "handle": [
+            5,
+            1,
+            220
+          ],
+          "code": 0,
+          "value": ""
+        },
+        {
+          "code": 0,
+          "value": "标高标注"
+        },
+        {
+          "size": 9,
+          "handle": [
+            5,
+            1,
+            17
+          ],
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        }
+      ],
+      "is_xdic_missing": 0,
+      "ownerhandle": [
+        4,
+        1,
+        30,
+        30
+      ],
+      "xdicobjhandle": [
+        3,
+        2,
+        614,
+        614
+      ],
+      "name": "A-DIM-ELEV",
+      "is_xref_resolved": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "flag0": 1008,
+      "linewt": 31,
+      "color": {
+        "index": 256,
+        "rgb": "c3000003"
+      },
+      "plotstyle": [
+        5,
+        1,
+        9,
+        9
+      ],
+      "material": [
+        5,
+        1,
+        12,
+        12
+      ],
+      "ltype": [
+        5,
+        1,
+        16,
+        16
+      ]
+    }
+  ]
+}

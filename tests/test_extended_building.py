@@ -56,6 +56,7 @@ def test_roof_void_stair_steps_and_rail_slope_are_actual_geometry(extended_run):
     _,folder,cs=extended_run;model=ifcopenshell.open(str(folder/'model.ifc'))
     stair=next(c for c in cs if c['category']=='stair');flat=next(c for c in cs if c['category']=='roof' and not c.get('mesh_vertices_mm'))
     assert polygon_of(flat).intersection(polygon_of(stair)).area<1
+    assert flat['z_mm']+flat['height_mm']==stair['z_mm']+stair['height_mm']
     assert flat['extended_metadata']['stair_void_component_ids']==[stair['component_id']]
     assert len(stair['geometry_parts'])==21 and stair['extended_metadata']['riser_count']==20
     assert max(p['z_mm']+p['height_mm'] for p in stair['geometry_parts'])==3000

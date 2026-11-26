@@ -150,14 +150,15 @@ def import_case(source,input_dir,unit_override=None,classroom=False):
     if not isinstance(spec,dict) or not spec.get('sheets'):raise DrawingError('case.yaml requires a nonempty sheets array')
     shutil.copy2(source,input_dir/source.name)
     plans=[s for s in spec['sheets'] if s.get('role','plan')=='plan']
-    if len(plans)>1 and not all(s.get('alignment_verified') is True and s.get('alignment_evidence') for s in plans):
+    unaligned=len(plans)>1 and not all(s.get('alignment_verified') is True and s.get('alignment_evidence') for s in plans)
+    if unaligned and not classroom:
         raise DrawingError('Multiple geometry sheets require explicit verified alignment and evidence for every plan; no alignment is guessed.')
     entities,warnings,sheets,assumptions=[],[],[],[]
     for i,entry in enumerate(spec['sheets']):
         rel=Path(entry['file'])
         path=(source.parent/rel).resolve()
         if not path.is_relative_to(source.parent.resolve()):raise DrawingError('Sheet path must remain inside the case directory')
-        if entry.get('role','plan') not in ('plan','schedule'):raise DrawingError('Sheet role must be plan or schedule')
+        if entry.get('role','plan') not in ('plan','schedule','elevation','section','notes'):raise DrawingError('Unsupported sheet role')
         target=input_dir/rel
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(path,target)
@@ -169,7 +170,7 @@ def import_case(source,input_dir,unit_override=None,classroom=False):
         if not all(math.isfinite(float(v)) for v in (angle,tx,ty)):raise DrawingError('Nonfinite alignment transform')
         prefix=f'sheet{i+1}'
         for r in d['entities']:
-            if entry.get('role')=='schedule' and not r.get('text'):continue
+            if entry.get('role','plan')!='plan' and not (r.get('text') or r['type']=='DIMENSION'):continue
             r['source_file']=rel.as_posix()
             r['raw_entity_id']=r['entity_id']
             r['entity_id']=f'{prefix}:{r["entity_id"]}'
@@ -180,11 +181,13 @@ def import_case(source,input_dir,unit_override=None,classroom=False):
             if r.get('curve_points_mm'):
                 r['curve_points_mm']=[[x*math.cos(angle)-y*math.sin(angle)+tx,x*math.sin(angle)+y*math.cos(angle)+ty,z] for x,y,z in r['curve_points_mm']]
             r['alignment_evidence']=entry.get('alignment_evidence')
-            r['storey_id']=spec.get('storey_id','UNASSIGNED')
+            r['storey_id']=entry.get('storey_id',f'独立图幅 {i+1}' if unaligned and entry.get('role','plan')=='plan' else spec.get('storey_id','UNASSIGNED'))
+            r['sheet_role']=entry.get('role','plan')
             entities.append(r)
         sheets.append(dict(file=rel.as_posix(),sha256=sha256(path),role=entry.get('role','plan'),dataset_kind=d['dataset_kind'],calibration=d.get('calibration'),transform_mm=transform))
         warnings.extend(d['warnings'])
-    return dict(source_file=source.name,case_id=spec.get('case_id'),entities=entities,sheets=sheets,
+    if unaligned:warnings.append('MULTIPLAN_UNALIGNED: source plans retained as independent storeys at source coordinates; no building alignment claimed.')
+    return dict(source_file=source.name,case_id=spec.get('case_id'),entities=entities,sheets=sheets,independent_plans=unaligned,
         unit_scale_to_mm=1.,source_unit_code='PER_SHEET',unit_override=unit_override,
         unit_assumptions=assumptions,
         dataset_kind='synthetic_dev' if any(s['dataset_kind']=='synthetic_dev' for s in sheets) else 'user_supplied_unverified',warnings=warnings)

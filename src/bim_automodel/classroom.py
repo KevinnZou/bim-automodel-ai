@@ -128,11 +128,15 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
             Image.new('RGB',(1000,700),'white').save(out/'plan.png')
         attempt('plan_preview',lambda:render_plan(drawing,components,out/'plan.png'),placeholder)
     demo=None
-    if options.get('enabled',True) and not has_dimension_schedule(drawing) and not drawing.get('pdf_reference'):
+    if options.get('enabled',True) and not has_dimension_schedule(drawing) and not drawing.get('pdf_reference') and not drawing.get('independent_plans'):
         demo=attempt('source_architecture',lambda:build_architectural_demo(drawing,case_id,options),None)
     if demo:components,modeling=demo;drawing['architectural_demo']=modeling
     else:components=attempt('local_recognition',lambda:recognize(drawing,case_id,mode='expanded_rules',settings=config.get('recognition')),[]);modeling=None
     complete_verticals(components,options)
+    from .vertical_annotations import apply_vertical_annotations
+    annotation_metadata=modeling if modeling is not None else {}
+    annotations=attempt('vertical_annotations',lambda:apply_vertical_annotations(components,drawing,annotation_metadata),dict(applied=[],conflicts=[],accepted=[]))
+    dump_json(out/'vertical_annotations.json',annotations)
     topology=attempt('topology',lambda:bind_topology(components),[])
     # Write a real core IFC before any cloud or optional detail processing.
     export_ifc(components,out/'model.ifc',case_id,topology=topology,unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=modeling,tolerant=True,export_errors=export_errors)
@@ -150,6 +154,9 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
             if log and log.get('status')=='success':
                 components=attempt('semantic_recognition',lambda:recognize(drawing,case_id,mode='fusion',settings=config.get('recognition')),before)
                 complete_verticals(components,options)
+                annotation_metadata={}
+                annotations=attempt('reviewed_vertical_annotations',lambda:apply_vertical_annotations(components,drawing,annotation_metadata),annotations)
+                dump_json(out/'vertical_annotations.json',annotations)
             semantic=attempt('semantic_review',lambda:enrich(components,drawing,out/'plan.png',out/'llm_log.json',allow_cloud=True,settings=settings),None)
             if semantic:llm['calls'].extend(semantic.get('calls',[]));llm['stages']['semantic_classification']=semantic['status']
         if log:llm.update(status=log['status'],model=log.get('model'));llm['calls'].extend(log.get('calls',[]));llm['stages']['drawing_understanding']=log['status']
@@ -159,7 +166,7 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
     empty_interior=dict(spaces=[],door_connections=[],storeys=[],excluded_regions=[],unassociated_labels=[],policy={},summary=dict(space_count=0,named_space_count=0))
     interior=attempt('interiors',lambda:detect_interiors(components,drawing,modeling),empty_interior)
     from .extended_building import detect_extended_components,cut_slab_stair_voids
-    extended=attempt('extended_building',lambda:detect_extended_components(components,drawing,interior,modeling,case_id,options),dict(components=[],summary={},rejected=[]))
+    extended=attempt('extended_building',lambda:detect_extended_components(components,drawing,interior,annotation_metadata,case_id,options),dict(components=[],summary={},rejected=[]))
     components.extend(extended['components'])
     extended_ids={h for c in extended['components'] for h in c['source_entity_ids']}
     def supersedes(old,new):
@@ -174,6 +181,9 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
     components[:]=[c for c in components if c not in superseded]
     components,floor_voids=attempt('slab_stair_voids',lambda:cut_slab_stair_voids(components),(components,[]))
     extended['floor_void_adjustments']=floor_voids
+    from .building_connections import check_building_connections
+    connections=attempt('building_connections',lambda:check_building_connections(components),dict(summary={}))
+    dump_json(out/'building_connections.json',connections)
     if modeling and extended['components']:
         modeling['source_model_note']=modeling['note']
         modeling['note']='Source architectural components retained; source roof/stair/railing additions and explicitly inferred floor/beam completion are separately archived in building_completion.json. Inferred structure and vertical parameters are unverified.'
@@ -228,6 +238,9 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
         categories=dict(Counter(c['category'] for c in components)),topology_edges=len(topology),unit_assumptions=drawing.get('unit_assumptions',[]),
         interior_summary=interior['summary'],furniture_summary=furniture['summary'],llm_status=llm['status'],understanding_status=llm['stages'].get('drawing_understanding','not_requested'),
         building_completion_summary=extended['summary'],
+        annotation_summary=dict(accepted_count=len(annotations['accepted']),applied_field_count=len(annotations['applied']),conflict_count=len(annotations['conflicts']),
+            changed_floor_count=len(annotations.get('level_changes',[])),source_symbols_requiring_review=sum(r.get('reason')=='NATIVE_ELEVATION_UNIT_AND_LOCAL_SCOPE_REQUIRE_REVIEW' for r in annotations.get('rejected',[]))),
+        building_connection_summary=connections['summary'],
         inferred_component_count=sum(inferred(c) and bool(c.get('ifc_guid')) for c in components),
         validation_passed=validation['passed'],ids_pass_rate=validation['ids_component_pass_rate'],geometry_numeric_evidence_ratio=evidenced/len(numeric) if numeric else None,
         warnings=drawing['warnings'],excluded_candidate_count=len(drawing.get('excluded_candidates',[])),fallback_events=events,export_errors=export_errors,

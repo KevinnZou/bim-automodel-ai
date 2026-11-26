@@ -222,7 +222,8 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
                 'SpaceId':item['space_id'] or 'UNASSOCIATED','HeightVerified':False,'HeightMM':item['height_mm'],
                 'AssumptionsJSON':__import__('json').dumps(item['modeling_assumptions'],ensure_ascii=False),
                 'WarningsJSON':__import__('json').dumps(item['warnings']),'SemanticReviewJSON':__import__('json').dumps(item.get('semantic_review'),ensure_ascii=False),
-                'LibraryEvidenceJSON':__import__('json').dumps(item.get('library_evidence'),ensure_ascii=False)})
+                'LibraryEvidenceJSON':__import__('json').dumps(item.get('library_evidence'),ensure_ascii=False),
+                'LayoutEvidenceJSON':__import__('json').dumps(item.get('layout_evidence') or item.get('compound_evidence'),ensure_ascii=False)})
             item['ifc_guid']=product.GlobalId
         except Exception as exc:discard(product,item,'furniture',exc)
     Path(path).parent.mkdir(parents=True, exist_ok=True)

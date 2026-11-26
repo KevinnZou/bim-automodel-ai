@@ -10,9 +10,9 @@ from shapely.geometry import Point, Polygon
 from .common import CATEGORIES
 from .schedules import extract_tables
 
-ALIASES = {'wall': ['WALL', '墙'], 'column': ['COLUMN', 'COL', '柱'],
-           'beam': ['BEAM', '梁'], 'slab': ['SLAB', '楼板', '板'],
-           'door': ['DOOR', '门'], 'window': ['WINDOW', '窗']}
+ALIASES = {'wall': ['WALL', 'WALLS', '墙'], 'column': ['COLUMN', 'COLUMNS', 'COL', 'COLS', '柱'],
+           'beam': ['BEAM', 'BEAMS', '梁'], 'slab': ['SLAB', 'SLABS', '楼板', '板'],
+           'door': ['DOOR', 'DOORS', '门'], 'window': ['WINDOW', 'WINDOWS', 'GLAZING', '窗']}
 NUM = r'(?:-?\d+(?:\.\d+)?|UNKNOWN)'
 SCHEDULE = re.compile(rf'^([A-Za-z][\w-]*)\s+(WALL|COLUMN|BEAM|SLAB|DOOR|WINDOW)\s+'
                       rf'L=({NUM})\s+W=({NUM})\s+H=({NUM})\s+Z=({NUM})\s*(mm|cm|m)\b(?:\s+HOST=([\w-]+))?', re.I)

@@ -42,9 +42,11 @@ def parse_dxf(path, unit_override=None,recover_errors=False):
     try:
         scale = float(units.conversion_factor(unit_code, units.MM))
     except Exception as exc:
-        raise DrawingError(f'Unsupported unit code {unit_code}') from exc
+        if not recover_errors:raise DrawingError(f'Unsupported unit code {unit_code}') from exc
+        unit_code=units.MM;scale=1.
+        assumptions=[dict(source_file=path.name,assumed_unit='mm',reason='unrecognized_declaration',original_unit_code=source_units,verified=False)]
     records, warnings = [], list(recovery_note)
-    if assumptions:warnings.append('UNIT_ASSUMED_MM: source has no declared units; processing assumes millimetres, unverified.')
+    if assumptions:warnings.append('UNIT_ASSUMED_MM: source unit declaration missing or unrecognized; processing assumes millimetres, unverified.')
 
     def walk(entity, matrix, block_path=(), inherited_layer='0', stack=()):
         kind = entity.dxftype()
@@ -53,6 +55,28 @@ def parse_dxf(path, unit_override=None,recover_errors=False):
         if layer == '0' and block_path:
             layer = inherited_layer
         uid = '/'.join((*block_path, handle))
+        if recover_errors and kind=='ACAD_PROXY_ENTITY' and getattr(entity,'proxy_graphic',None):
+            try:
+                from itertools import islice
+                import struct
+                data=entity.proxy_graphic;offset=8;record_count=0
+                if len(data)>16*1024*1024:raise ValueError('Proxy graphics budget exceeded')
+                while offset<len(data):
+                    size,_=struct.unpack_from('<2L',data,offset)
+                    if size<8 or offset+size>len(data):raise ValueError('Invalid proxy record size')
+                    offset+=size;record_count+=1
+                    if record_count>4096:raise ValueError('Proxy record budget exceeded')
+                start_index=len(records)
+                for index,child in enumerate(islice(entity.virtual_entities(),4096)):
+                    if child.dxftype()=='ACAD_PROXY_ENTITY':continue
+                    child.dxf.handle=handle
+                    walk(child,matrix,(*block_path,f'proxy{index}'),layer,stack)
+                for row in records[start_index:]:
+                    row.update(geometry_source_type='CAD_PROXY_GRAPHICS',proxy_source_handle=handle,requires_review=True)
+                if len(records)>start_index:
+                    warnings.append(f'{uid}: PROXY_GRAPHICS_RECOVERED; display geometry only, proprietary parameters remain unknown')
+                    return
+            except Exception as exc:warnings.append(f'{uid}: proxy graphics recovery failed ({type(exc).__name__})')
         if kind == 'INSERT':
             name = entity.dxf.name
             records.append(dict(uid=uid, type=kind, entity_id=handle, layer=layer,
@@ -96,7 +120,9 @@ def parse_dxf(path, unit_override=None,recover_errors=False):
                 from shapely.geometry import Polygon
                 filled=Polygon()
                 for boundary in islice(from_hatch(entity),512):
-                    samples=list(islice(boundary.transform(matrix).flattening(distance=max(.5/scale,1e-6)),8192))
+                    samples=list(islice(boundary.transform(matrix).flattening(distance=max(.5/scale,1e-6)),8193))
+                    if len(samples)>8192:
+                        warnings.append(f'{uid}: oversized hatch boundary omitted; no artificial closing edge');continue
                     poly=Polygon([(p.x*scale,p.y*scale) for p in samples])
                     if poly.is_valid and not poly.is_empty:filled=filled.symmetric_difference(poly)
                 polys=[filled] if filled.geom_type=='Polygon' else list(getattr(filled,'geoms',[]))
@@ -150,6 +176,11 @@ def parse_dxf(path, unit_override=None,recover_errors=False):
                 if hasattr(rec['measurement'], '__iter__'):
                     rec['measurement'] = list(rec['measurement'])
                 rec['override_text'] = entity.dxf.get('text', '')
+                rec['dimension_type']=int(entity.dxf.dimtype)&15
+                if rec['dimension_type'] in (0,1) and isinstance(rec['measurement'],(int,float)):
+                    rec['measurement_mm']=float(rec['measurement'])*scale
+                raw_points=[list(entity.dxf.get(name)) for name in ('defpoint2','defpoint3','defpoint') if entity.dxf.hasattr(name)]
+                points=[list(matrix.transform(p)) for p in raw_points]
             else:
                 rec['status'] = 'retained_unsupported'
             rec['raw_points'] = raw_points
@@ -159,9 +190,10 @@ def parse_dxf(path, unit_override=None,recover_errors=False):
                 from itertools import islice
                 curve=make_path(entity).transform(matrix)
                 samples=list(islice(curve.flattening(distance=max(.5/scale,1e-6)),8193))
-                if len(samples)>8192:samples=samples[:8192];warnings.append(f'{uid}: curve sampling limited to 8192 points')
+                truncated=len(samples)>8192
+                if truncated:samples=samples[:8192];warnings.append(f'{uid}: curve sampling limited to 8192 points; incomplete path remains open')
                 rec['curve_points_mm']=[[float(v)*scale for v in p] for p in samples]
-                rec['closed']=bool(curve.is_closed)
+                rec['closed']=bool(curve.is_closed) and not truncated
                 if not rec['points_mm']:rec['points_mm']=rec['curve_points_mm']
                 rec['status']='sampled_source_curve'
             if any(not math.isfinite(v) for p in rec['points_mm'] for v in p):
@@ -173,6 +205,7 @@ def parse_dxf(path, unit_override=None,recover_errors=False):
                     from itertools import islice
                     curve=make_path(entity).transform(matrix)
                     samples=list(islice(curve.flattening(distance=max(.5/scale,1e-6)),8192))
+                    if any(not math.isfinite(v) for p in samples for v in p):raise ValueError('Nonfinite curve geometry')
                     rec.update(curve_points_mm=[[float(v)*scale for v in p] for p in samples],
                         points_mm=[[float(v)*scale for v in p] for p in samples],closed=bool(curve.is_closed),
                         status='sampled_source_curve',curved=True)
@@ -190,6 +223,19 @@ def parse_dxf(path, unit_override=None,recover_errors=False):
             layout=max(alternatives,key=len);warnings.append(f'PAPERSPACE_IMPORTED: {layout.name}; modelspace was empty.')
     for entity in layout:
         walk(entity, Matrix44())
+    # Invalid source coordinates are retained as diagnostic strings, never NaN
+    # JSON or geometry. One bad entity must not prevent archiving the good ones.
+    def safe_value(value):
+        if isinstance(value,float) and not math.isfinite(value):return str(value)
+        if isinstance(value,list):return [safe_value(v) for v in value]
+        if isinstance(value,tuple):return [safe_value(v) for v in value]
+        if isinstance(value,dict):return {k:safe_value(v) for k,v in value.items()}
+        return value
+    for index,row in enumerate(records):
+        safe=safe_value(row)
+        if safe!=row:
+            safe.update(status='parse_error',error='NonfiniteSourceValue',points_mm=[],curve_points_mm=[])
+            records[index]=safe;warnings.append(f'{row["uid"]}: nonfinite source entity quarantined; usable entities retained')
     synthetic = any('SYNTHETIC' in r.get('text', '').upper() for r in records)
     outline_fixture=any('合成演示' in r.get('text','') or 'SYNTHETIC_ARCHITECTURE' in r.get('text','').upper() for r in records)
     return dict(source_file=path.name, dataset_kind='synthetic_outline_dev' if outline_fixture else ('synthetic_dev' if synthetic else 'user_supplied_unverified'),

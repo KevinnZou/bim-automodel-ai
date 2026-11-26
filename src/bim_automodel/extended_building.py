@@ -154,7 +154,12 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
     metadata=metadata or {};options=options or {};parameters={**POLICY,**options.get('building_completion',{})}
     levels,regions=_levels(drawing,components,metadata);result=[];rejected=[];alignments=[]
     entities=[e for e in drawing['entities'] if not NEGATIVE.search(e.get('layer',''))]
-    floor_height=float(metadata.get('parameters',{}).get('storey_height_mm',3000.))
+    default_floor_height=float(metadata.get('parameters',{}).get('storey_height_mm',3000.))
+    annotation_parameters=metadata.get('annotation_parameters',{})
+    def height_of(level):return float(level.get('height_mm',default_floor_height))
+    def parameters_of(level):
+        rows=annotation_parameters.get(level['label'],{})
+        return {**parameters,**{k:r['value_mm'] for k,r in rows.items() if k in parameters}}
     native_mode=metadata.get('profile')=='source_architectural'
     by_id={e['entity_id']:e for e in entities}
     def source_for(items):
@@ -164,7 +169,7 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
         if c is None:return False
         p=polygon_of(c)
         if c['category']=='roof' and not c.get('mesh_vertices_mm') and not c.get('extended_metadata',{}).get('voids_processed'):
-            stairs=[s for s in result if s['category']=='stair' and abs(s['z_mm']+s['height_mm']-c['z_mm'])<1 and polygon_of(s).intersection(p).area>1]
+            stairs=[s for s in result if s['category']=='stair' and abs(s['z_mm']+s['height_mm']-c['z_mm']-c['height_mm'])<1 and polygon_of(s).intersection(p).area>1]
             if stairs:
                 parts=polygons(p.difference(unary_union([polygon_of(s) for s in stairs])))
                 added=False
@@ -191,6 +196,8 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
     # Source stair objects, then explicit closed stair outlines. No arbitrary
     # rectangle in a furniture layer can become a stair.
     for level in levels:
+        floor_height=height_of(level);local_parameters=parameters_of(level)
+        annotation_rows=annotation_parameters.get(level['label'],{})
         tx,ty=level['alignment']['translation_mm'];base=level['elevation_mm']
         local=[e for e in entities if _in_level(e,level)]
         barriers=unary_union([polygon_of(c) for c in components if c['storey_id']==level['label'] and c['category'] in ('wall','column') and c['geometry_status']=='resolved'])
@@ -200,17 +207,20 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
             if native:
                 angle=math.radians(native['rotation_deg']);origin=np.array(native['insert_mm'][:2])+[tx,ty]
                 width=native['flight_width_mm'];landing=native['landing_mm'];tread=native['tread_mm'];target=native['riser_mm']
-                count=max(3,min(30,round(floor_height/2/target)));length=count*tread+landing;total_width=2*width+100.
+                count=int(annotation_rows['stair_riser_count']['value_mm'])//2 if 'stair_riser_count' in annotation_rows else max(3,min(30,round(floor_height/2/target)))
+                length=count*tread+landing;total_width=2*width+100.
                 u=np.array([math.cos(angle),math.sin(angle)]);v=np.array([-u[1],u[0]])
                 candidates=[]
+                previous=[s for s in result if s['category']=='stair' and abs(s['z_mm']+s['height_mm']-base)<1 and polygon_of(s).centroid.distance(Point(origin))<6000]
                 for a in (0.,-.5,-1.):
                     for b in (0.,-.5,-1.):
                         start=origin+a*length*u+b*total_width*v
                         p=Polygon([start,start+u*length,start+u*length+v*total_width,start+v*total_width])
                         penalty=p.intersection(barriers).area/p.area if not barriers.is_empty else 0.
                         if domain is not None:penalty+=(p.area-p.intersection(domain).area)/p.area
-                        candidates.append((penalty,abs(a)+abs(b),start,p))
-                candidates.sort(key=lambda x:(round(x[0],5),x[1]));penalty,_,start,poly=candidates[0]
+                        stack_error=min((1-p.intersection(polygon_of(s)).area/p.union(polygon_of(s)).area for s in previous),default=0.)
+                        candidates.append((penalty,stack_error,abs(a)+abs(b),start,p))
+                candidates.sort(key=lambda x:(round(x[0],5),round(x[1],5),x[2]));penalty,_,_,start,poly=candidates[0]
                 if penalty>.25:
                     rejected.append(dict(source_entity_id=e['entity_id'],reason='SOURCE_STAIR_ENVELOPE_CONFLICTS_WITH_BUILDING',overlap_ratio=penalty));continue
                 basis='source_stair_parameters_with_assumed_flight_layout'
@@ -220,7 +230,9 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
                     ring=frame['footprint_mm'][1:]+frame['footprint_mm'][:1];frame=rectangle([[x,y,0.] for x,y in ring])
                 length=frame['length_mm'];total_width=frame['width_mm'];width=(total_width-100)/2;landing=min(width,length*.3)
                 if width<500 or length<2000:continue
-                count=max(3,min(30,round(floor_height/2/150)));tread=(length-landing)/count
+                target=annotation_rows.get('stair_riser_mm',{}).get('value_mm',150.)
+                count=int(annotation_rows['stair_riser_count']['value_mm'])//2 if 'stair_riser_count' in annotation_rows else max(3,min(30,round(floor_height/2/target)))
+                tread=(length-landing)/count
                 if not 150<=tread<=500:continue
                 angle=math.radians(frame['rotation_deg']);u=np.array([math.cos(angle),math.sin(angle)]);v=np.array([-u[1],u[0]]);start=np.array([frame['x_mm'],frame['y_mm']]);basis='source_stair_outline_with_assumed_steps'
             else:continue
@@ -234,6 +246,10 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
                 parts.append(_box(rect((count-i-1)*tread,width+100,tread,width),base+(count+i)*rise,rise))
             parts.append(_box(rect(count*tread,0,landing,total_width),base+floor_height/2-150,150))
             c['geometry_parts']=parts;c['extended_metadata'].update(riser_count=2*count,riser_height_mm=rise,tread_length_mm=tread,flight_width_mm=width,source_parameters=native or None)
+            c['extended_metadata']['vertical_annotation_evidence']=dict(height=level.get('height_evidence',[]),parameters=annotation_rows)
+            if level.get('height_verified'):
+                refs=level.get('height_evidence',[])
+                c['dimension_evidence']=[e for e in c['dimension_evidence'] if e['field']!='height_mm']+[dict(field='height_mm',value=floor_height,source_type='DERIVED',source_file=c['source_file'],entity_ids=sorted({h for r in refs for h in r['entity_ids']}),calculation='Stair total rise from unambiguous source floor annotations; step layout remains inferred.')]
             if not append_unique(c):continue
             # Rails follow the rising flight edges, with explicit template sizes.
             for n,(a,b,z1,z2) in enumerate([(0,0,base,base+floor_height/2),(count*tread,total_width,base+floor_height/2,base+floor_height)]):
@@ -259,10 +275,11 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
                     if not any(math.dist(candidate,x['translation_mm'])<2 for x in shifts):shifts.append(dict(translation_mm=list(candidate),source_entity_pairs=[[a['entity_id'],b['entity_id']]]))
             if len(shifts)==1:
                 alignment=shifts[0];alignment.update(method='unique matching source roof outline',verified=False)
-                levels.append(dict(label=region['label'],elevation_mm=top['elevation_mm']+floor_height,region_id=region['region_id'],scope=scope,alignment=alignment,is_roof=True))
+                levels.append(dict(label=region['label'],elevation_mm=top['elevation_mm']+height_of(top),height_mm=height_of(top),region_id=region['region_id'],scope=scope,alignment=alignment,is_roof=True))
                 alignments.append(dict(region_id=region['region_id'],**alignment))
     # Explicit source roof/slab/beam outlines, and source railing paths.
     for level in levels:
+        floor_height=height_of(level);local_parameters=parameters_of(level)
         tx,ty=level['alignment']['translation_mm'];base=level['elevation_mm']
         for e in entities:
             if not _in_level(e,level):continue
@@ -281,9 +298,11 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
                 poly=LineString([p[:2] for p in path]).buffer(75,cap_style='flat')
             if not category or poly is None:continue
             if any(c['category']==category and c['storey_id']==level['label'] and e['entity_id'] in c['source_entity_ids'] for c in components):continue
-            poly=translate(poly,tx,ty);thickness=3000. if category=='curtain_wall' else parameters['beam_depth_mm'] if category=='beam' else parameters['plate_thickness_mm']
-            z=base if level.get('is_roof') or category=='curtain_wall' else base+floor_height if category=='roof' else base-thickness if category=='slab' else base+floor_height-thickness
+            poly=translate(poly,tx,ty);thickness=floor_height if category=='curtain_wall' else local_parameters['beam_depth_mm'] if category=='beam' else local_parameters['plate_thickness_mm']
+            support_plane=base if level.get('is_roof') else base+floor_height
+            z=base if category=='curtain_wall' else base-thickness if category=='slab' else support_plane-thickness
             c=make_component(poly,category,level,[e],case_id,'source_named_outline_with_assumed_thickness',z,thickness,[dict(parameter='thickness_mm',value=thickness,verified=False),dict(parameter='vertical_position_mm',value=z,verified=False)])
+            c['extended_metadata']['vertical_annotation_evidence']=annotation_parameters.get(level['label'],{})
             # A non-horizontal 3DFACE or closed polyline defines the actual top
             # plane; do not flatten its pitch into a horizontal slab.
             xyz=np.array(path,dtype=float)
@@ -314,7 +333,7 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
             if holes:outline=outline.difference(unary_union(holes))
             for poly in polygons(outline):
                 if poly.area<4e6:continue
-                sources=source_for(items);thickness=parameters['plate_thickness_mm']
+                sources=source_for(items);thickness=parameters_of(level)['plate_thickness_mm']
                 c=make_component(poly,'slab',level,sources,case_id,'inferred_floor_plate_from_source_enclosure',level['elevation_mm']-thickness,thickness,
                     [dict(parameter='floor_plate_extent',value='filled source wall enclosures, minus identified stair/atrium voids',verified=False),dict(parameter='slab_thickness_mm',value=thickness,verified=False)])
                 if append_unique(c):floor_plates.append(c)
@@ -322,19 +341,22 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
         # provides a separately labelled approximate cap for uncovered areas.
         if floor_plates and options.get('infer_roof_cap',True):
             top_base=max(c['storey_elevation_mm'] for c in floor_plates);top=[c for c in floor_plates if c['storey_elevation_mm']==top_base]
-            existing=unary_union([polygon_of(c) for c in result if c['category']=='roof' and abs(c['z_mm']-(top_base+floor_height))<1])
+            top_level=next(l for l in levels if l['label']==top[0]['storey_id']);floor_height=height_of(top_level)
+            existing=unary_union([polygon_of(c) for c in result if c['category']=='roof' and abs(c['z_mm']+c['height_mm']-(top_base+floor_height))<1])
             for plate in top:
                 rest=polygon_of(plate).difference(existing)
                 level=next(l for l in levels if l['label']==plate['storey_id'])
                 sources=source_for([plate])
                 for poly in polygons(rest):
                     if poly.area<4e6:continue
-                    append_unique(make_component(poly,'roof',level,sources,case_id,'inferred_roof_cap_from_top_enclosure',top_base+floor_height,parameters['plate_thickness_mm'],
+                    thickness=parameters_of(level)['plate_thickness_mm']
+                    append_unique(make_component(poly,'roof',level,sources,case_id,'inferred_roof_cap_from_top_enclosure',top_base+floor_height-thickness,thickness,
                         [dict(parameter='roof_extent_and_height',value='approximate flat cap from highest modeled enclosure; pitch/construction unverified',verified=False)]))
     # Beam candidates connect neighboring, collinear source columns only. They
     # remain explicitly inferred until a structural drawing supplies sections.
     if native_mode and options.get('infer_column_beams',True):
         for level in [l for l in levels if not l.get('is_roof')]:
+            floor_height=height_of(level);local_parameters=parameters_of(level)
             cols=[c for c in components if c['category']=='column' and c['storey_id']==level['label'] and c['geometry_status']=='resolved']
             if len(cols)<3 or any(c['category']=='beam' and c['storey_id']==level['label'] for c in components):continue
             centers=[polygon_of(c).centroid for c in cols]
@@ -344,9 +366,14 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
                     if not 1000<=length<=15000 or min(abs(a.x-b.x),abs(a.y-b.y))>2:continue
                     line=LineString([a,b])
                     if any(k not in (i,j) and line.distance(p)<2 and 1<line.project(p)<length-1 for k,p in enumerate(centers)):continue
-                    poly=line.buffer(parameters['beam_width_mm']/2,cap_style='flat');sources=source_for([cols[i],cols[j]])
-                    append_unique(make_component(poly,'beam',level,sources,case_id,'inferred_beam_between_source_columns',level['elevation_mm']+floor_height-parameters['beam_depth_mm'],parameters['beam_depth_mm'],
-                        [dict(parameter='beam_layout_section_and_elevation',value='neighboring column axes; assumed 250x500 section and floor soffit, not a recovered structural design',verified=False)]))
+                    poly=line.buffer(local_parameters['beam_width_mm']/2,cap_style='flat');sources=source_for([cols[i],cols[j]])
+                    crossings=[s for s in result if s['category']=='stair' and s['z_mm']<level['elevation_mm']+floor_height<=s['z_mm']+s['height_mm']+1 and polygon_of(s).buffer(50).intersection(poly).area>2500]
+                    if crossings:
+                        rejected.append(dict(reason='INFERRED_BEAM_IN_STAIR_OPENING',source_entity_ids=[cols[i]['source_entity_ids'],cols[j]['source_entity_ids']],stair_ids=[s['component_id'] for s in crossings]));continue
+                    beam=make_component(poly,'beam',level,sources,case_id,'inferred_beam_between_source_columns',level['elevation_mm']+floor_height-local_parameters['beam_depth_mm'],local_parameters['beam_depth_mm'],
+                        [dict(parameter='beam_layout_section_and_elevation',value='neighboring column axes; section from unambiguous notes when available, otherwise explicit template; not recovered structural design',verified=False)])
+                    beam['extended_metadata']['vertical_annotation_evidence']=annotation_parameters.get(level['label'],{})
+                    append_unique(beam)
     return dict(components=result,policy=parameters,source_roof_alignments=alignments,rejected=rejected,
         summary=dict(count=len(result),categories=dict(Counter(c['category'] for c in result)),inferred_count=sum(c['modeling_basis'].startswith('inferred_') or c['modeling_basis'].startswith('assumed_') for c in result),
             source_based_count=sum(c['modeling_basis'].startswith('source_') for c in result)))

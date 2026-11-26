@@ -5,6 +5,15 @@ from pathlib import Path
 from shapely.geometry import Polygon
 from .tianzheng import Bits,_finite,_decode_wall
 from .recognition import rectangle
+import re
+
+
+def decode_elevation(hex_data):
+    bits=Bits(hex_data,216);point=[bits.rd(),bits.rd(),0.]
+    text=bits.text_after('TDBXDATAMAP_BLOCK_END_')
+    if not _finite(point) or not re.fullmatch(r'[+±-]?\d+(?:\.\d+)?(?:&[^\x00-\x1f]{1,40})?',text):
+        raise ValueError('Unsupported source elevation symbol')
+    return dict(anchor_mm=point,display_text=text,field_offsets={'anchor_xy':216},layout='tch-elevation-v6@216',unit_verified=False)
 
 
 def decode_stair(hex_data):
@@ -47,14 +56,18 @@ def recover_extra_objects(payload,source_name,scale,already):
     records=[];inventory={}
     for obj in payload['OBJECTS']:
         kind=classes.get(obj.get('type'));handle=f'{obj["handle"][-1]:X}'
-        if handle in already or obj.get('entmode')!=2 or kind not in ('TCH_RECTSTAIR','TCH_WALL','TCH_CURTAIN_WALL'):continue
+        if handle in already or obj.get('entmode')!=2 or kind not in ('TCH_RECTSTAIR','TCH_WALL','TCH_CURTAIN_WALL','TCH_ELEVATION'):continue
         raw=obj.get('unknown_bits','')
         if not raw.startswith('06000000000000'):continue
         try:
             record=dict(uid=f'tch/{handle}',entity_id=handle,layer=layers.get(obj['layer'][-1],'0'),source_file=source_name,
                 block_path=[],custom_class=kind,adapter_version='tch-extended-v1',geometry_source_type='CUSTOM_OBJECT',requires_review=True,
                 status='recovered_experimental',custom_payload_sha256=hashlib.sha256(bytes.fromhex(raw)).hexdigest())
-            if kind=='TCH_RECTSTAIR':
+            if kind=='TCH_ELEVATION':
+                elevation=decode_elevation(raw);point=[v*scale for v in elevation['anchor_mm']]
+                record.update(type='TEXT',text='标高 '+elevation['display_text'].replace('&',' '),points_mm=[point],raw_points=[elevation['anchor_mm']],
+                    native_elevation=elevation,custom_layout=elevation['layout'],field_offsets=elevation['field_offsets'])
+            elif kind=='TCH_RECTSTAIR':
                 stair=decode_stair(raw)
                 stair['insert_mm']=[v*scale for v in stair['insert_mm']]
                 for key in ('riser_mm','tread_mm','flight_width_mm','landing_mm'):stair[key]*=scale

@@ -123,6 +123,15 @@ def detect_furniture(drawing,components,interior,metadata=None):
             kind=kind_from_name(e['block_name']+' '+e['layer'])
             points=[p[:2] for c in children for p in source_points(c)]
             if len(points)<3:continue
+            if kind=='unknown':
+                from .furniture_refinement import desk_chair_parts
+                pieces=desk_chair_parts(children) if len(children)<=200 else []
+                if pieces and all(_acceptable(p) and in_scope(p,rows) and (solids.is_empty or translate(p,tx,ty).intersection(solids).area/p.area<=POLICY['source_overlap_rejection']) for p,rows,_,_ in pieces):
+                    for outline,rows,piece_kind,evidence in pieces:
+                        if add(outline,[e,*rows],'source_compound_closed_outline','unknown',e['block_name']):
+                            accepted[-1].update(furniture_kind=piece_kind,type_basis='compound_layout_inference_requires_review',compound_evidence=evidence)
+                            accepted[-1]['warnings']=[w for w in accepted[-1]['warnings'] if w!='FURNITURE_TYPE_UNCERTAIN']+['FURNITURE_TYPE_INFERRED_REQUIRES_REVIEW']
+                    continue
             poly=MultiPoint(points).minimum_rotated_rectangle
             outer=[]
             for child in children:
@@ -167,6 +176,9 @@ def detect_furniture(drawing,components,interior,metadata=None):
             result['unsupported'].append(dict(source_entity_id=e['entity_id'],reason='Source curve is open or outside modeled scope; no complete furniture footprint established.'))
     from .symbol_library import apply_library
     apply_library(result)
+    from .furniture_refinement import apply_reading_layout,apply_shelf_arrays
+    apply_reading_layout(result)
+    apply_shelf_arrays(result)
     refresh_furniture(result)
     return result
 
@@ -214,9 +226,11 @@ PROMPT='''Classify existing CAD furniture symbol groups for a course demonstrati
 
 
 def furniture_groups(result):
+    from .symbol_library import fingerprint
     grouped=defaultdict(list)
     for c in result['items']:
-        dims=sorted([c['length_mm'],c['width_mm']]);key=(c['source_name'],c['footprint_basis'],c['furniture_kind'],tuple(round(v/10)*10 for v in dims))
+        dims=sorted([c['length_mm'],c['width_mm']]);context=(c.get('space_name'),fingerprint(c)) if c['furniture_kind']=='unknown' else None
+        key=(c['source_name'],c['footprint_basis'],c['furniture_kind'],tuple(round(v/10)*10 for v in dims),context)
         grouped[key].append(c)
     return grouped
 
@@ -230,6 +244,9 @@ def review_furniture(result,out,allow_cloud=False,settings=None):
         groups.append(dict(group_id=gid,source_name=key[0],footprint_basis=key[1],source_type=key[2],size_mm=key[3],
             count=len(items),evidence_entity_ids=sorted({h for c in items for h in c['source_entity_ids']}),
             example_outlines_local_mm=[[[round(p[0]-c['x_mm'],1),round(p[1]-c['y_mm'],1)] for p in c['footprint_mm']] for c in items[:1]]))
+        if key[2]=='unknown':
+            c=items[0]
+            groups[-1]['source_internal_strokes_local_mm']=[[[round(p[0]-c['x_mm'],1),round(p[1]-c['y_mm'],1)] for p in line[::max(1,math.ceil(len(line)/80))]] for line in c['symbol_lines_mm'][:30]]
     group_by_item={c['component_id']:gid for gid,items in bindings.items() for c in items}
     centers={c['component_id']:polygon_of(c).centroid.coords[0] for c in result['items']}
     for group in groups:

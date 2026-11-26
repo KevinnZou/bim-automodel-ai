@@ -16,6 +16,7 @@ def type_basis(item):
     basis=item.get('type_basis','')
     if basis=='source_name':return '原图名称'
     if basis.startswith('symbol_library'):return '符号库推断，需核对'
+    if basis.startswith(('compound_layout','contextual_layout')):return '符号与布置推断，需核对'
     if basis.startswith('llm'):return '智能推断，需核对'
     if item.get('furniture_kind')=='unknown':return '待确认'
     return '源图几何 / 关联记录'

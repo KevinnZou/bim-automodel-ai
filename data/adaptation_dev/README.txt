@@ -1,0 +1,1 @@
+Synthetic software robustness fixtures: plural layers, rotation, reflection, cm/m/inch, large coordinates, unitless and neutral layers. Neutral layers intentionally produce a traceable reference model, not recognized BIM. No engineering accuracy evidence.

@@ -175,7 +175,7 @@ def results():
     if demo:
         if native:
             st.info(f'当前范围：{demo["selected_region"]["label"]} · 墙、柱、门窗尺寸取自源对象。'+
-                (f'层间高度暂按 {demo["parameters"]["storey_height_mm"]:g} mm 演示，可在下方调整。' if demo.get('storeys') else '自定义对象适配结果仍需与原 CAD 核对。'))
+                (('楼层标高与层高优先采用已关联源标注，剩余假定保存在结果中。' if any(l.get('height_verified') or l.get('elevation_verified') for l in demo['storeys']) else f'层间高度暂按 {demo["parameters"]["storey_height_mm"]:g} mm 演示，可在下方调整。') if demo.get('storeys') else '自定义对象适配结果仍需与原 CAD 核对。'))
         else:st.info(f'当前图幅：{demo["selected_region"]["label"]} · 平面轮廓来自 CAD · 墙高 {demo["parameters"]["wall_height_mm"]:g} mm 为演示参数，尚未核实。')
         with st.expander('切换建模范围与高度' if native else '调整演示高度或切换图幅'):
             regions={r['region_id']:r['label'] for r in demo['available_regions']}
@@ -259,6 +259,11 @@ def results():
             a,b=st.columns(2);a.metric('已生成构件',case['ifc_count']);b.metric('待核对' if native else '待补充',case['unresolved_count'])
             if case.get('building_completion_summary',{}).get('count'):
                 st.caption(f'已包含屋顶、楼梯、栏杆等扩展构件。其中 {case.get("inferred_component_count",0)} 个为推导或模板补全，源图依据与假定随 IFC 保存，不能当作已核验的结构设计。')
+            annotations=case.get('annotation_summary',{})
+            if annotations.get('applied_field_count') or annotations.get('changed_floor_count'):
+                st.caption(f'已用源标注更新 {annotations.get("applied_field_count",0)} 个尺寸字段、{annotations.get("changed_floor_count",0)} 个楼层高程。')
+            if annotations.get('source_symbols_requiring_review'):
+                st.caption(f'另读到 {annotations["source_symbols_requiring_review"]} 个源标高符号，单位与局部范围尚需核对，未强行替换层高。')
             if native:
                 untyped=sum(bool(p.get('is_untyped_opening')) and bool(p.get('ifc_guid')) for p in predictions)
                 if untyped:st.caption(f'包含 {untyped} 个未定类型洞口：已开洞，未虚构门窗填充。')
