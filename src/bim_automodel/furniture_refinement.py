@@ -17,7 +17,7 @@ def desk_chair_parts(children):
         pts=source_points(e)
         if len(pts)<2:continue
         line=LineString([p[:2] for p in pts]);lines.append(set_precision(line,.5));sources.append((e,line))
-        if e.get('closed') or e['type']=='CIRCLE' or math.dist(pts[0][:2],pts[-1][:2])<.5:
+        if len(pts)>=3 and (e.get('closed') or e['type']=='CIRCLE' or math.dist(pts[0][:2],pts[-1][:2])<.5):
             p=Polygon([v[:2] for v in pts])
             if p.is_valid and _acceptable(p):outlines.append(p)
     if not lines:return []

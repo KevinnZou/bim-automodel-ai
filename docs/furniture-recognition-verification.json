@@ -1,0 +1,162 @@
+{
+  "date": "2026-11-26",
+  "scope": "generic furniture assemblies, measured closure, sanitary topology and seat/back details",
+  "run": "outputs/20261126_141337_207ab524",
+  "case": "outputs/20261126_141337_207ab524/cases/邻里中心rxd",
+  "input_sha256": "f4203bca03e0417dbc09bf6d285424850a6672b1b47be01cbdaa83bc657eeaa7",
+  "ifc_sha256": "7f5b6b49c1c8c0acbfba18d099e44d7b3b4e613fdedf10d6040db45fff6db09f",
+  "code_hashes_match_run": true,
+  "cloud_called": false,
+  "tests": {
+    "passed": 237,
+    "warnings": 20,
+    "duration_seconds": 186.39,
+    "new_independent_cases": 14,
+    "log": "outputs/furniture-recognition-pytest.log"
+  },
+  "real_case": {
+    "building_count": 1157,
+    "building_geometry_changed": [],
+    "furniture_summary": {
+      "count": 645,
+      "types": {
+        "toilet": 1,
+        "washbasin": 26,
+        "chair": 387,
+        "squat_toilet": 20,
+        "urinal": 7,
+        "table": 82,
+        "unknown": 80,
+        "cabinet": 42
+      },
+      "unclassified_count": 80,
+      "associated_space_count": 645,
+      "unsupported_count": 0,
+      "rejected_count": 1,
+      "vertical_dimensions_verified": false,
+      "type_basis_counts": {
+        "sanitary_geometry_inference_requires_review": 52,
+        "source_name": 82,
+        "compound_layout_inference_requires_review": 197,
+        "unclassified_source_symbol": 80,
+        "contextual_layout_inference_requires_review": 42,
+        "symbol_library_inference_requires_review": 192
+      },
+      "exported_count": 645
+    },
+    "floors": {
+      "首层平面图": {
+        "types": {
+          "toilet": 1,
+          "washbasin": 18,
+          "chair": 139,
+          "squat_toilet": 8,
+          "urinal": 3,
+          "table": 48,
+          "unknown": 39
+        },
+        "exported": 256,
+        "cutaway_meshes": 256
+      },
+      "二层平面图": {
+        "types": {
+          "squat_toilet": 6,
+          "washbasin": 4,
+          "urinal": 2,
+          "table": 10,
+          "chair": 40,
+          "unknown": 39,
+          "cabinet": 42
+        },
+        "exported": 143,
+        "cutaway_meshes": 143
+      },
+      "三层平面图": {
+        "types": {
+          "chair": 208,
+          "squat_toilet": 6,
+          "washbasin": 4,
+          "urinal": 2,
+          "table": 24,
+          "unknown": 2
+        },
+        "exported": 246,
+        "cutaway_meshes": 246
+      }
+    },
+    "ifc_sanitary_types": {
+      "TOILETPAN": 21,
+      "WASHHANDBASIN": 26,
+      "URINAL": 7
+    },
+    "seat_detail_completed": 180,
+    "absorbed_detail_fragments": 12,
+    "fallback_events": [],
+    "export_errors": [],
+    "elapsed_seconds": 38.769
+  },
+  "validation": {
+    "passed": true,
+    "schema_issue_count": 0,
+    "geometry_error_count": 0,
+    "furniture_mesh_count": 645,
+    "ids_applicable_components": 1151,
+    "ids_component_pass_rate": 1.0
+  },
+  "fixture": {
+    "source": "data/furniture_dev/组合桌椅与匿名洁具.dxf",
+    "run": "outputs/20261126_141407_259d839b",
+    "furniture_summary": {
+      "count": 14,
+      "types": {
+        "table": 2,
+        "chair": 8,
+        "squat_toilet": 1,
+        "washbasin": 1,
+        "toilet": 1,
+        "urinal": 1
+      },
+      "unclassified_count": 0,
+      "associated_space_count": 14,
+      "unsupported_count": 0,
+      "rejected_count": 0,
+      "vertical_dimensions_verified": false,
+      "type_basis_counts": {
+        "compound_layout_inference_requires_review": 10,
+        "sanitary_geometry_inference_requires_review": 4
+      },
+      "exported_count": 14
+    },
+    "validation_passed": true
+  },
+  "app_test": [
+    {
+      "storey": "首层平面图",
+      "exceptions": 0
+    },
+    {
+      "storey": "二层平面图",
+      "exceptions": 0
+    },
+    {
+      "storey": "三层平面图",
+      "exceptions": 0
+    }
+  ],
+  "browser_visual_check": false,
+  "browser_check_limitation": "CUA tab binding rejected by browser URL protocol policy for an existing error page; did not attempt an alternative browser surface.",
+  "visual_check": {
+    "renderer": "scripts/render_furniture_check.py; orthographic triangle depth buffer using actual exported IFC meshes",
+    "images": [
+      "seating-ifc-floor-3.png",
+      "sanitary-ifc-floor-3.png",
+      "source-ifc-floor-3.png"
+    ]
+  },
+  "limitations": [
+    "Type rules and heights are hypotheses, not an independently measured accuracy score.",
+    "80 symbols remain unclassified, including 2 on floor 3.",
+    "Some sanitary room labels remain automatic; male/female/accessibility semantics are not verified.",
+    "Only one real project; proprietary objects and complex compound families remain incompletely supported."
+  ]
+}

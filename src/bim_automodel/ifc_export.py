@@ -199,11 +199,11 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
     for item in (furniture or {}).get('items',[]):
         product=None
         try:
-            sanitary=item['furniture_kind'] in ('toilet','washbasin','sanitary')
+            sanitary=item['furniture_kind'] in ('toilet','squat_toilet','urinal','washbasin','sanitary')
             product=api.run('root.create_entity',model,ifc_class='IfcSanitaryTerminal' if sanitary else 'IfcFurniture',name=item['label'])
             product.Tag=item['component_id'];product.ObjectType=item['furniture_kind']
             product.PredefinedType={'chair':'CHAIR','table':'TABLE','cabinet':'USERDEFINED','sofa':'SOFA','unknown':'NOTDEFINED',
-                'toilet':'TOILETPAN','washbasin':'WASHHANDBASIN','sanitary':'NOTDEFINED'}[item['furniture_kind']]
+                'toilet':'TOILETPAN','squat_toilet':'TOILETPAN','urinal':'URINAL','washbasin':'WASHHANDBASIN','sanitary':'NOTDEFINED'}[item['furniture_kind']]
             solids=[]
             for part in item['geometry_parts']:
                 ring=[((p[0]-item['x_mm'])/1000,(p[1]-item['y_mm'])/1000) for p in part['footprint_mm']]
@@ -233,6 +233,8 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
                 'WarningsJSON':__import__('json').dumps(item['warnings']),'SemanticReviewJSON':__import__('json').dumps(item.get('semantic_review'),ensure_ascii=False),
                 'LibraryEvidenceJSON':__import__('json').dumps(item.get('library_evidence'),ensure_ascii=False),
                 'LayoutEvidenceJSON':__import__('json').dumps(item.get('layout_evidence') or item.get('compound_evidence'),ensure_ascii=False)})
+            if item.get('sanitary_evidence'):
+                api.run('pset.edit_pset',model,pset=pset,properties={'SanitaryEvidenceJSON':__import__('json').dumps(item['sanitary_evidence'],ensure_ascii=False)})
             item['ifc_guid']=product.GlobalId
         except Exception as exc:discard(product,item,'furniture',exc)
     Path(path).parent.mkdir(parents=True, exist_ok=True)

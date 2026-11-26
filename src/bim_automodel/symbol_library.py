@@ -13,7 +13,7 @@ from shapely import hausdorff_distance
 from shapely.geometry import LineString,Point
 from shapely.ops import unary_union
 
-LIBRARY=Path(__file__).resolve().parents[2]/'configs/furniture-symbols-v1.json'
+LIBRARY=Path(__file__).resolve().parents[2]/'configs/furniture-symbols-v2.json'
 
 
 def normalized_lines(item):

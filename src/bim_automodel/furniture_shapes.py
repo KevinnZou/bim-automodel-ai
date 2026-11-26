@@ -19,11 +19,27 @@ def refine_parts(item, parts):
         ink=unary_union([line.buffer(max(8.,min(18.,short*.025)),cap_style='flat') for line in lines]).intersection(outline)
         item['shape_detail_basis']='source_symbol_strokes_at_assumed_display_height'
         return solids(outline,0,15.)+solids(ink,max(15.,height-25),25.) if not ink.is_empty else solids(outline,0,40.)
-    if kind in ('sanitary','toilet','washbasin'):
+    if kind in ('sanitary','toilet','squat_toilet','urinal','washbasin'):
         wall=max(18.,min(40.,short*.08));inner=outline.buffer(-wall)
+        if item.get('sanitary_bowl_mm'):
+            measured=Polygon(item['sanitary_bowl_mm']).intersection(outline)
+            if measured.is_valid and measured.area>outline.area*.1:inner=measured
         rim=outline.difference(inner) if not inner.is_empty else outline
-        # Generic unnamed sanitary symbols keep their family classification;
-        # no claim that an anonymous symbol is specifically a toilet or basin.
+        if kind=='squat_toilet':
+            # Low pan at floor level, with the source rim and drain position.
+            item['shape_detail_basis']='source_squat_pan_outline_and_bowl; floor_pan_height_assumed'
+            return solids(outline,0,20.)+solids(rim,20.,height-20.)
+        if kind=='toilet':
+            tank=Polygon(item['sanitary_tank_mm']) if item.get('sanitary_tank_mm') else None
+            body=outline.difference(tank) if tank is not None else outline
+            support=body.buffer(-short*.18)
+            if support.is_empty:support=body
+            item['shape_detail_basis']='source_toilet_bowl_and_tank_partition; vertical_sizes_assumed'
+            return (solids(support,0,height-90.)+solids(rim.intersection(body),height-90.,90.)+
+                    solids(inner.intersection(body),height-110.,20.)+(solids(tank,0,760.) if tank is not None else []))
+        if kind=='urinal':
+            item['shape_detail_basis']='source_urinal_outline_and_bowl; wall_mount_height_assumed'
+            return solids(outline,500.,30.)+solids(rim,530.,height-530.)
         support=outline.buffer(-short*.2)
         if support.is_empty:support=outline
         item['shape_detail_basis']='source_sanitary_outline_with_assumed_rim_and_pedestal'
@@ -37,10 +53,13 @@ def refine_parts(item, parts):
             xy=list(line.coords)
             for a,b in zip(xy,xy[1:]):
                 edge=LineString([a,b]);mid=edge.interpolate(.5,normalized=True)
-                if .55*short<=edge.length<=1.4*max(item['length_mm'],item['width_mm']) and outline.boundary.distance(mid)<short*.12 and outline.centroid.distance(mid)>short*.25:
-                    candidates.append(edge)
+                inset=outline.boundary.distance(mid)
+                if .55*short<=edge.length<=1.4*max(item['length_mm'],item['width_mm']) and inset<short*.25 and outline.centroid.distance(mid)>short*.25:
+                    # An inset parallel back stroke is stronger evidence than
+                    # the arbitrary longest side of a rectangular seat outline.
+                    candidates.append((inset>max(12.,short*.03),edge))
         if candidates:
-            edge=max(candidates,key=lambda e:e.length)
+            edge=max(candidates,key=lambda row:(row[0],row[1].length))[1]
             back=edge.buffer(min(65.,short*.15),cap_style='flat').intersection(outline)
             if not back.is_empty:
                 parts=[part for part in parts if part['z_mm']<base+450.]
