@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-26",
+  "implementation_commit": "b8a1547f093cfa899ed74de4359c231a094f7013",
+  "run": "outputs/20261126_090643_2ab2b4d0",
+  "input_sha256": "f4203bca03e0417dbc09bf6d285424850a6672b1b47be01cbdaa83bc657eeaa7",
+  "ifc_sha256": "ee4e9210b53a266d747c14e4a38d75e175949debce66475c4123bde7b9b883ea",
+  "browser_download_matches": true,
+  "source_code_hashes_match": true,
+  "core_preserved_count": 866,
+  "core_numeric_changes": 0,
+  "ifc_count": 1087,
+  "categories": {
+    "column": 135,
+    "wall": 427,
+    "door": 140,
+    "window": 160,
+    "unknown": 6,
+    "stair": 9,
+    "railing": 19,
+    "roof": 3,
+    "slab": 4,
+    "beam": 184
+  },
+  "inferred_count": 207,
+  "furniture": {
+    "count": 508,
+    "types": {
+      "chair": 311,
+      "table": 63,
+      "unknown": 92,
+      "cabinet": 42
+    },
+    "unclassified_count": 92,
+    "associated_space_count": 508,
+    "unsupported_count": 0,
+    "rejected_count": 0,
+    "vertical_dimensions_verified": false,
+    "type_basis_counts": {
+      "source_name": 80,
+      "compound_layout_inference_requires_review": 102,
+      "unclassified_source_symbol": 92,
+      "contextual_layout_inference_requires_review": 42,
+      "symbol_library_inference_requires_review": 192
+    },
+    "exported_count": 508
+  },
+  "spaces": {
+    "space_count": 103,
+    "named_space_count": 69,
+    "source_name_count": 112,
+    "door_connection_counts": {
+      "one_side": 38,
+      "two_spaces": 102
+    },
+    "excluded_region_count": 1,
+    "unassociated_label_count": 3,
+    "exported_count": 103
+  },
+  "annotation": {
+    "accepted_count": 0,
+    "applied_field_count": 0,
+    "conflict_count": 0,
+    "changed_floor_count": 0,
+    "source_symbols_requiring_review": 16
+  },
+  "building_connections": {
+    "stair_count": 9,
+    "step_top_mismatch_count": 0,
+    "unique_stack_count": 4,
+    "plate_conflict_count": 0,
+    "source_beam_conflict_count": 0
+  },
+  "omitted_inferred_beams_for_stair_clearance": 29,
+  "native_elevation_symbols": 16,
+  "unrecovered_custom_objects": 123,
+  "schema_issues": 0,
+  "geometry_errors": 0,
+  "total_meshes": 1589,
+  "ids_applicable": 1081,
+  "ids_passed": 1081,
+  "fallback_events": [],
+  "export_errors": [],
+  "tests": {
+    "full_passed": 203,
+    "new_feature_tests": 25,
+    "synthetic_input_variants": 9
+  },
+  "cloud_used": false,
+  "limitations": [
+    "No independent engineering accuracy truth and only one real project",
+    "Six untyped openings, 92 unknown furniture symbols",
+    "16 native elevations retain unit/local-scope ambiguity; storey heights remain assumed in this real case",
+    "Furniture layout/type and inferred structure require review",
+    "Unaligned plans remain separate; neutral layers may produce reference proxies",
+    "Corrupt/encrypted/no-recoverable-geometry inputs cannot be guaranteed"
+  ]
+}
