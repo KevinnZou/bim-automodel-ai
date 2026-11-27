@@ -1,0 +1,616 @@
+{
+  "title": "社区服务中心 · 带家具完整示例",
+  "synthetic": true,
+  "unit": "mm",
+  "width_mm": 24000,
+  "depth_mm": 16000,
+  "source_room_labels": 10,
+  "source_building_counts": {
+    "wall": 17,
+    "column": 11,
+    "slab": 1,
+    "beam": 2,
+    "door": 11,
+    "window": 11
+  },
+  "source_furniture_count": 85,
+  "source_furniture": [
+    {
+      "block": "DESK_1200",
+      "x_mm": 1000,
+      "y_mm": 900,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 1350,
+      "y_mm": 1800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 1000,
+      "y_mm": 2800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 1350,
+      "y_mm": 3700,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 1000,
+      "y_mm": 4700,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 1350,
+      "y_mm": 5600,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 3300,
+      "y_mm": 900,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 3650,
+      "y_mm": 1800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 3300,
+      "y_mm": 2800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 3650,
+      "y_mm": 3700,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 3300,
+      "y_mm": 4700,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 3650,
+      "y_mm": 5600,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 5600,
+      "y_mm": 900,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 5950,
+      "y_mm": 1800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 5600,
+      "y_mm": 2800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 5950,
+      "y_mm": 3700,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 5600,
+      "y_mm": 4700,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 5950,
+      "y_mm": 5600,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 8700,
+      "y_mm": 900,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 8750,
+      "y_mm": 1800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 9350,
+      "y_mm": 1800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 8700,
+      "y_mm": 2800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 8750,
+      "y_mm": 3700,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 9350,
+      "y_mm": 3700,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 8700,
+      "y_mm": 4700,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 8750,
+      "y_mm": 5600,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 9350,
+      "y_mm": 5600,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 11000,
+      "y_mm": 900,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 11050,
+      "y_mm": 1800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 11650,
+      "y_mm": 1800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 11000,
+      "y_mm": 2800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 11050,
+      "y_mm": 3700,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 11650,
+      "y_mm": 3700,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 11000,
+      "y_mm": 4700,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 11050,
+      "y_mm": 5600,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 11650,
+      "y_mm": 5600,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 13300,
+      "y_mm": 900,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 13350,
+      "y_mm": 1800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 13950,
+      "y_mm": 1800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 13300,
+      "y_mm": 2800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 13350,
+      "y_mm": 3700,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 13950,
+      "y_mm": 3700,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 13300,
+      "y_mm": 4700,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 13350,
+      "y_mm": 5600,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 13950,
+      "y_mm": 5600,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 1000,
+      "y_mm": 10400,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 1350,
+      "y_mm": 11300,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CABINET_1500",
+      "x_mm": 1000,
+      "y_mm": 14000,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "DESK_1200",
+      "x_mm": 3400,
+      "y_mm": 10400,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 3750,
+      "y_mm": 11300,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CABINET_1500",
+      "x_mm": 3400,
+      "y_mm": 14000,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "TABLE_MEETING",
+      "x_mm": 7500,
+      "y_mm": 11000,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 7650,
+      "y_mm": 10300,
+      "rotation_deg": 180,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 7650,
+      "y_mm": 12400,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 8450,
+      "y_mm": 10300,
+      "rotation_deg": 180,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 8450,
+      "y_mm": 12400,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 9250,
+      "y_mm": 10300,
+      "rotation_deg": 180,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 9250,
+      "y_mm": 12400,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 6900,
+      "y_mm": 11300,
+      "rotation_deg": 90,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 10600,
+      "y_mm": 11800,
+      "rotation_deg": -90,
+      "mirrored": false
+    },
+    {
+      "block": "CABINET_1500",
+      "x_mm": 7000,
+      "y_mm": 14500,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CABINET_1500",
+      "x_mm": 1000,
+      "y_mm": 6200,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CABINET_1500",
+      "x_mm": 3500,
+      "y_mm": 6200,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CABINET_1500",
+      "x_mm": 6000,
+      "y_mm": 6200,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "SOFA_1800",
+      "x_mm": 17100,
+      "y_mm": 1500,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "SOFA_1800",
+      "x_mm": 23400,
+      "y_mm": 4000,
+      "rotation_deg": 0,
+      "mirrored": true
+    },
+    {
+      "block": "TABLE_COFFEE",
+      "x_mm": 19700,
+      "y_mm": 2700,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "TABLE_SERVICE",
+      "x_mm": 18600,
+      "y_mm": 4900,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 16900,
+      "y_mm": 5900,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 17750,
+      "y_mm": 5900,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 18600,
+      "y_mm": 5900,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 19450,
+      "y_mm": 5900,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 20300,
+      "y_mm": 5900,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "CHAIR_500",
+      "x_mm": 21150,
+      "y_mm": 5900,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "opaque-sleep",
+      "x_mm": 13400,
+      "y_mm": 9800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "opaque-sleep",
+      "x_mm": 15700,
+      "y_mm": 9800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "TOILET_PAN",
+      "x_mm": 18550,
+      "y_mm": 10800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "TOILET_PAN",
+      "x_mm": 18550,
+      "y_mm": 13200,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "TOILET_PAN",
+      "x_mm": 21500,
+      "y_mm": 10800,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "TOILET_PAN",
+      "x_mm": 21500,
+      "y_mm": 13200,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "WASHBASIN",
+      "x_mm": 19800,
+      "y_mm": 9600,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "WASHBASIN",
+      "x_mm": 21600,
+      "y_mm": 9600,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "WASHBASIN",
+      "x_mm": 23100,
+      "y_mm": 9600,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "URINAL",
+      "x_mm": 18400,
+      "y_mm": 14600,
+      "rotation_deg": 0,
+      "mirrored": false
+    },
+    {
+      "block": "URINAL",
+      "x_mm": 19700,
+      "y_mm": 14600,
+      "rotation_deg": 0,
+      "mirrored": false
+    }
+  ],
+  "description": "阅览、培训、会议、接待、休息及男女卫生间；含桌椅柜、床、沙发、洁具、楼梯、屋顶和栏杆。",
+  "limitations": "合成课堂输入；家具竖向尺寸与楼梯细节采用演示模板，不作为真实工程准确率依据。"
+}

@@ -210,6 +210,11 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
     log=attempt('furniture_review',lambda:review_furniture(furniture,out,allow_cloud=cloud,settings=furniture_settings),dict(calls=[],status='failed'))
     attempt('reviewed_interior_fixture_context',lambda:complete_interior_context(interior,furniture,components),None)
     llm['calls'].extend(log.get('calls',[]));llm['stages']['furniture_semantics']=log['status']
+    from .furniture import reconcile_building_candidates
+    components,furniture_candidates=attempt('furniture_candidate_reconciliation',lambda:reconcile_building_candidates(components,furniture),(components,[]))
+    extended['superseded_furniture_candidates']=furniture_candidates
+    dump_json(out/'building_completion.json',extended)
+    topology=attempt('furniture_topology',lambda:bind_topology(components),topology)
     for c in components:c.pop('ifc_guid',None)
     count=export_ifc(components,out/'model.ifc',case_id,topology=topology,unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=modeling,interior=interior,furniture=furniture,tolerant=True,export_errors=export_errors)
     validation=validate_ifc(out/'model.ifc',out,ids_path)

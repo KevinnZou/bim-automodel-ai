@@ -18,15 +18,15 @@ def test_first_visit_has_clear_upload_and_sample_path_without_old_results():
     assert ui.title[0].value=='从一张图纸，开始建模'
     assert not ui.metric and not ui.dataframe
     assert next(b for b in ui.button if b.label=='开始建模').disabled
-    assert not next(b for b in ui.button if b.label=='体验示例').disabled
+    assert not next(b for b in ui.button if b.label=='体验完整示例').disabled
     assert not any(s.label in ('图纸来源','查看运行记录') for s in ui.selectbox)
 
 
 def test_sample_runs_real_model_and_return_to_new_does_not_show_stale_results():
-    ui=app();next(b for b in ui.button if b.label=='体验示例').click().run()
+    ui=app();next(b for b in ui.button if b.label=='体验完整示例').click().run()
     assert not ui.exception
     assert ui.session_state['page']=='result'
-    assert [m.value for m in ui.metric]==['13','0']
+    assert [m.value for m in ui.metric]==['58','85']
     manifest=json.loads((__import__('pathlib').Path(ui.session_state['active_run'])/'manifest.json').read_text())
     assert manifest['mode']=='expanded_rules' and not manifest['allow_cloud']
     assert manifest['cases'][0]['validation_passed']
@@ -60,6 +60,7 @@ def test_development_baselines_evaluation_and_results_preserved(source,mode,expe
 
 def test_help_is_reachable_and_cloud_is_explicit_opt_in():
     ui=app()
+    next(r for r in ui.radio if r.label=='建模方式').set_value('智能辅助').run()
     assert not next(c for c in ui.checkbox if '发送给 DeepSeek' in c.label).value
     ui.button(key='help_nav').click().run()
     assert not ui.exception and ui.title[0].value=='用三步完成建模'
@@ -149,6 +150,6 @@ def test_classroom_optional_panels_cannot_break_core_view_or_download(tmp_path,m
     ui=AppTest.from_file(ROOT/'app/main.py',default_timeout=90)
     ui.session_state['page']='result';ui.session_state['active_run']=str(run);ui.run()
     assert not ui.exception and not ui.error
-    assert any(t.label=='整栋三维' for t in ui.tabs)
+    assert any(t.label=='三维模型' for t in ui.tabs)
     assert any(b.label=='下载 IFC 模型' and not b.disabled for b in ui.get('download_button'))
     assert any('辅助视图暂不可用' in c.value for c in ui.caption)

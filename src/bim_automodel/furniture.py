@@ -249,6 +249,35 @@ def detect_furniture(drawing,components,interior,metadata=None):
     return result
 
 
+def reconcile_building_candidates(components,furniture):
+    """A source symbol already modeled as furniture is not a missing building.
+
+    Match full insert paths, source file, floor and measured footprint. Never
+    discard classified building members or an unresolved native opening.
+    """
+    by_path=defaultdict(list)
+    for item in furniture.get('items',[]):
+        if item.get('geometry_status')!='resolved':continue
+        for path in item.get('source_entity_paths',[]):
+            by_path[(item['source_file'],item['storey_id'],path)].append(item)
+    retained=[];superseded=[]
+    for c in components:
+        paths=c.get('source_entity_paths') or [c.get('candidate_uid')]
+        matches={}
+        if c['category']=='unknown' and not c.get('is_untyped_opening') and c.get('modeling_basis')!='source_custom_object' and paths and all(paths):
+            rows=[by_path.get((c['source_file'],c['storey_id'],path),[]) for path in paths]
+            if all(rows):
+                p=polygon_of(c)
+                if p.is_valid and p.area>0:
+                    for group in rows:
+                        for item in group:
+                            if polygon_of(item).buffer(.5).covers(p):matches[item['component_id']]=item
+        if matches:
+            superseded.append(dict(component=c,furniture_component_ids=sorted(matches),reason='same_source_path_and_footprint_already_modeled_as_furniture'))
+        else:retained.append(c)
+    return retained,superseded
+
+
 def refresh_furniture(result):
     counts=Counter()
     for item in result['items']:

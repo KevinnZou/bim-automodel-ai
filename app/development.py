@@ -108,7 +108,7 @@ def development():
             if not paths:st.warning('请先选择样例或上传文件。')
             elif mode=='大模型辅助' and not cloud:st.warning('大模型方案需要勾选本次发送许可。')
             else:process(paths,mode=modes[mode],allow_cloud=cloud,unit_override=None if units=='使用 DXF 声明' else units,classroom=False)
-    runs=stored_runs()
+    runs=stored_runs(include_development=True)
     if not runs:return
     values=[str(p) for p,_ in runs];active=st.session_state.get('active_run')
     chosen=st.selectbox('查看运行记录',values,index=values.index(active) if active in values else 0,format_func=lambda value:Path(value).name)

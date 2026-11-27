@@ -5,7 +5,7 @@ import streamlit as st
 from bim_automodel.llm_config import model_config
 from bim_automodel.pipeline import ROOT,run_batch
 from bim_automodel.dwg import conversion_capabilities
-from app.ui import navigate,steps,stored_runs,case_title,sample_zip,read_json
+from app.ui import navigate,steps,stored_runs,case_title,sample_zip,read_json,DEMO_ROOT,DEMO_SOURCE,workspace_output_dir
 
 
 def uploaded_paths(uploads,prefix='cad_upload_'):
@@ -21,8 +21,11 @@ def process(paths,mode='expanded_rules',allow_cloud=False,unit_override=None,dem
         st.write('读取原图和尺寸依据，生成 IFC，并检查模型。')
         if allow_cloud:st.caption('本次会调用 DeepSeek；复杂图纸可能需要更长时间。')
         try:
-            run=run_batch(paths,mode=mode,allow_cloud=allow_cloud,unit_override=unit_override,demo_options=demo_options,classroom=classroom)
+            output=workspace_output_dir() if classroom else workspace_output_dir()/'development'
+            run=run_batch(paths,output_root=output,mode=mode,allow_cloud=allow_cloud,unit_override=unit_override,demo_options=demo_options,classroom=classroom)
             manifest=read_json(run/'manifest.json')
+            from bim_automodel.common import dump_json
+            manifest['origin']='workspace' if classroom else 'development';dump_json(run/'manifest.json',manifest)
             failed=any(c['status']=='failed' for c in manifest['cases'])
             status.update(label='部分图纸未完成，请查看结果' if failed else '处理完成',state='error' if failed else 'complete',expanded=False)
         except Exception as exc:
@@ -34,57 +37,51 @@ def process(paths,mode='expanded_rules',allow_cloud=False,unit_override=None,dem
 
 def new_model():
     st.title('从一张图纸，开始建模')
-    st.markdown('<p class="lead">上传图纸，自动识别构件并生成可查看、可下载的 IFC 模型。</p>',unsafe_allow_html=True)
+    st.markdown('<p class="lead">导入 CAD 图纸，查看建筑和内部布置，导出 IFC 模型。</p>',unsafe_allow_html=True)
     steps(1)
     left,right=st.columns([1.75,1.05],gap='large')
     with left:
-        st.subheader('上传图纸')
+        st.subheader('导入图纸')
         uploads=st.file_uploader('选择图纸文件',type=['dxf','dwg','pdf','zip'],accept_multiple_files=True,label_visibility='collapsed',key='new_uploads')
-        st.caption('单份文件最大 200MB。可直接上传 PDF，或用 ZIP 打包多份图纸。')
-        with st.container(key='sample-action'):
-            a,b=st.columns([1,2.4],vertical_alignment='center')
-            if a.button('体验示例',width='stretch'):
-                process([ROOT/'data/course_dev/course_01_lines/case.yaml'])
-            b.caption('还没有图纸？用合成示例体验完整流程，无需调用大模型。')
-            if st.button('体验内部布局示例',width='stretch'):
-                process([ROOT/'data/interior_dev/基础内部布局.dxf'])
-            if st.button('体验桌椅布置示例',width='stretch'):
-                process([ROOT/'data/furniture_dev/基础桌椅布置.dxf'])
+        st.caption('支持 DXF、DWG、PDF 和多图 ZIP，单份最大 200MB。')
     with right:
         with st.container(key='upload-guide'):
-            st.subheader('开始前，了解这三件事')
-            capabilities=conversion_capabilities()
-            dwg_copy='本机已就绪，上传后自动在本地转为 DXF；转换警告会保留。' if capabilities['available'] else '本机尚无转换器。可安装 ODA / LibreDWG，或先在 CAD 中另存为 DXF。'
-            formats=[('DXF 可以直接上传','推荐格式。保留原图单位、构件编号与尺寸信息。'),
-                ('DWG 自动转换已就绪' if capabilities['available'] else 'DWG 需要本机转换器',dwg_copy),
-                ('PDF 与多图 ZIP 可直接上传','PDF 优先读取矢量线条；扫描页按可见线条生成参考模型。无标定时采用明确的比例假定。ZIP 内多份图纸分别处理。')]
-            st.html(''.join(f'<div class="format-row"><span class="num">{i}</span><div><strong>{title}</strong><p>{copy}</p></div></div>' for i,(title,copy) in enumerate(formats,1)))
-            st.divider();st.subheader('建模方式')
-            engine=st.radio('建模方式',['智能辅助','本地快速建模'],label_visibility='collapsed',key='new_engine')
+            st.subheader('建模方式')
+            engine=st.radio('建模方式',['本地快速建模','智能辅助'],label_visibility='collapsed',key='new_engine')
+            configured=model_config().configured
             cloud=False
             if engine=='智能辅助':
                 st.caption('DeepSeek 辅助理解图纸，本地程序计算尺寸。')
-                configured=model_config().configured
-                st.caption('DeepSeek 已配置。' if configured else '可在侧栏「DeepSeek 设置」填入自己的 Key；未配置时继续本地建模。')
+                st.caption('DeepSeek 已配置。' if configured else '在侧栏「DeepSeek 设置」填写自己的 API Key。')
                 cloud=st.checkbox('允许将本次图纸发送给 DeepSeek',value=False,key='new_cloud')
                 if cloud and not configured:st.info('尚未填写 Key，本次将使用本地建模。')
-            else:
-                configured=True
-                st.caption('直接使用本地识别算法，不发送图纸。适合规范图纸和示例。')
-            with st.expander('更多设置'):
+            else:st.caption('无需 API Key，图纸在本机解析和建模。')
+            capabilities=conversion_capabilities()
+            st.caption('DWG 转换器已就绪。' if capabilities['available'] else 'DXF 可直接建模；DWG 需安装转换器。')
+            with st.expander('单位与高度设置'):
                 unit=st.selectbox('图纸单位',['自动（未声明时按毫米）','mm','cm','m'],key='new_units')
-                st.caption('优先读取图纸声明；未声明时默认按毫米，并标明假定。比例不对时可改选厘米或米重新处理。')
                 demo_enabled=st.checkbox('缺少尺寸表时生成简化演示模型',value=True)
                 demo_height=st.number_input('演示墙高（mm）',min_value=500,max_value=20000,value=3000,step=100)
-                st.caption('平面轮廓取自建筑图层，缺失的高度使用上方参数，并在结果和 IFC 中注明。图幅分别建模。')
-    enabled=bool(uploads)
-    with st.container(key='start-action'):
-        a,b=st.columns([1,2.6],vertical_alignment='center')
-        start=a.button('开始建模',type='primary',width='stretch',disabled=not enabled)
-        b.caption('请先上传一份图纸，或选择示例体验。' if not uploads else
-            ('将使用本地建模，可直接开始；勾选许可后才调用 DeepSeek。' if engine=='智能辅助' and not cloud else f'已选择 {len(uploads)} 份文件，准备开始。'))
-        if start:process(uploaded_paths(uploads),mode='fusion' if engine=='智能辅助' else 'expanded_rules',allow_cloud=cloud and configured,unit_override=None if unit.startswith('自动') else unit,
-            demo_options={'enabled':demo_enabled,'wall_height_mm':demo_height})
+                st.caption('优先使用源图尺寸；缺失单位默认毫米，缺失高度使用上方参数，并在结果中注明。')
+            start=st.button('开始建模',type='primary',width='stretch',disabled=not uploads)
+            st.caption('选择图纸后即可开始。' if not uploads else f'已选择 {len(uploads)} 份文件。')
+            if start:
+                process(uploaded_paths(uploads),mode='fusion' if engine=='智能辅助' else 'expanded_rules',allow_cloud=cloud and configured,
+                    unit_override=None if unit.startswith('自动') else unit,demo_options={'enabled':demo_enabled,'wall_height_mm':demo_height})
+    st.divider()
+    with st.container(key='sample-action'):
+        preview,copy=st.columns([1,1.55],gap='large',vertical_alignment='center')
+        with preview:st.image(str(DEMO_ROOT/'preview.png'),width='stretch')
+        with copy:
+            st.subheader('用完整示例试一遍')
+            st.write('社区服务中心 · 带家具与卫生间')
+            metadata=read_json(DEMO_ROOT/'description.json')
+            st.caption(f'24 × 16 米 · {metadata["source_room_labels"]} 个房间与交通空间 · {metadata["source_furniture_count"]} 个家具、洁具符号')
+            st.caption('包含阅览、培训、会议、休息和接待区域，以及楼梯、屋顶、栏杆。合成 CAD 输入，点击后实时建模，无需 API Key。')
+            a,b=st.columns(2)
+            if a.button('体验完整示例',width='stretch',key='try_demo'):
+                process([DEMO_SOURCE])
+            b.download_button('下载示例图纸',DEMO_SOURCE.read_bytes(),file_name=DEMO_SOURCE.name,mime='application/dxf',width='stretch',key='download_demo')
 
 
 def history():
@@ -106,23 +103,19 @@ def history():
 
 
 def help_page():
-    st.title('用三步完成建模');st.caption('建议先体验示例，熟悉结果页后再上传自己的图纸。')
+    st.title('用三步完成建模')
+    st.caption('第一次使用，建议先在首页点「体验完整示例」。')
     steps(3)
-    st.subheader('1. 上传图纸')
-    st.write('推荐上传单位明确的 DXF。平面图和尺寸表分开时，把它们和 case.yaml 清单放进同一个 ZIP。DWG 会由本机 ODA 或 LibreDWG 转换器转换；也可以先另存为 DXF。')
-    st.subheader('2. 选择建模方式')
-    st.write('智能辅助会让 DeepSeek 查看图纸预览、文字和候选图元，并调用局部检查工具；首次运行需要勾选发送许可。本地快速建模不调用模型。示例体验采用本地方式。')
+    st.subheader('1. 导入图纸')
+    st.write('上传 DXF、DWG、PDF，或用 ZIP 打包多份图纸。首页的完整示例包含房间、桌椅和卫生间，可直接体验，也可下载后自行导入。')
+    st.subheader('2. 开始建模')
+    st.write('默认使用本地快速建模，点击「开始建模」即可。需要智能辅助时，在左侧「DeepSeek 设置」填写自己的 Key，再选择智能辅助并勾选本次图纸发送许可。')
     st.subheader('3. 查看并下载')
-    st.write('拖动三维模型旋转，勾选右侧类别控制显示。下载 IFC 后可在 BIM 软件中打开。遇到待补充项，展开列表查看原因和原始尺寸依据。')
-    st.write('识别到闭合空间时，结果页会显示“内部布局”：可切换楼层、定位房间、查看平面与单层剖切。房间名称取自原图，门与空间关系、空间对象随 IFC 一起导出。')
-    st.write('家具会在“家具清单”单独列出，并叠加到平面和三维剖切中。平面位置来自 CAD；桌椅柜等使用简化三维模板，智能推断的类型会注明需核对。可在首页体验桌椅布置示例。')
-    st.write('“查模与定位”支持提问查数量、房间净面积和位置。点击查询清单中的一行，或搜索选择对象，即可联动查看原图与局部三维。原图中的绿色标记也可点击定位；“查看尺寸与来源”保留原图元和假定依据。')
-    st.download_button('下载可运行的示例 ZIP',sample_zip(),file_name='基础建筑示例.zip',mime='application/zip')
-    with st.expander('多图与 PDF 格式说明'):
+    st.write('结果页默认显示内部剖切，方便查看室内布置；可切换完整模型或查看其他楼层。「内部布局」查看房间平面，「原始图纸」核对输入，「识别清单」查看建筑和家具。最后点击「下载 IFC 模型」。')
+    st.download_button('下载完整示例 ZIP',sample_zip(),file_name='社区服务中心_带家具示例.zip',mime='application/zip')
+    with st.expander('尺寸和支持范围'):
+        st.write('支持常规墙、柱、梁、楼板、门窗，以及受支持的屋顶、楼梯、栏杆和家具符号。单位优先读原图，未声明时按毫米并注明。缺失的高度、推导结构和家具细部包含演示假定，保存在模型与识别说明中。')
+        st.write('未知家具、部分普通线图和专有对象仍可能遗漏。轮廓参考模型会单独标明；IFC 检查通过不代表整图完整还原。需要调整参数或查看来源时，打开结果页底部的「识别说明与高级设置」。')
+    with st.expander('多图和高级输入格式'):
         st.markdown((ROOT/'docs/input-format.md').read_text())
-    with st.expander('当前支持范围'):
-        st.write('支持墙、柱、梁、楼板、门、窗六类，尺寸来自几何、可解析标注表或受支持的源对象字段。已核验的天正 AC1018/v5、AC1024/v6 对象提供实验读取，并保留遗漏清单；块内构件按源变换恢复，可通过重复柱网及相邻楼层匹配对齐多个平面图，层间高度缺失时使用明确的演示参数。未标定或扫描 PDF 可输出轮廓参考模型，尚不保证建筑类别与实测尺寸；任意曲面和所有版本的自定义对象暂不支持。')
-        st.write('IFC 检查通过代表文件和基本属性可用，仍需核对识别结果及原图尺寸。')
-        st.write('普通建筑图缺少尺寸表时，可用建筑图层的直线多边形轮廓生成简化演示模型，支持 L 形及内孔；高度是可调整的演示参数。普通图幅独立建模，受支持的天正源对象可依据重复柱网对齐多层。门窗仅在有可用源轮廓和宿主墙时生成。')
-        st.write('内部空间根据墙柱围合推导，低隔断和共享开放区不会自动加墙。“上空”和室外标注区域排除。家具支持图块名称、家具图层中的闭合符号和类型复核；匿名符号可能保留待确认，复杂自定义图块仍可能遗漏。楼梯、精细装修及房间净高尚未完整识别。空间数量不是识别准确率。')
     st.button('去新建模型',type='primary',on_click=navigate,args=('new',))

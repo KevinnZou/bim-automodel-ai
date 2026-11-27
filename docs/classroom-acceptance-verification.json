@@ -1,0 +1,168 @@
+{
+  "verified_on": "2026-11-27",
+  "purpose": "Local classroom acceptance; source CAD to IFC, furnished demo and simplified UI.",
+  "tests": {
+    "passed": 294,
+    "warnings": 32,
+    "log": "outputs/cleanup-final-tests.log"
+  },
+  "demo": {
+    "run": "outputs/workspace/20261127_135431_ebfea3d8",
+    "source": "data/classroom_demo/社区服务中心_含家具.dxf",
+    "source_sha256": "8ce7ed227943817ac2c3a21f6b936475eb7f019cdb7abf058b6d59a8d1af7933",
+    "ifc_sha256": "35753ff6d8d646e6b043584f2466e617083b37adfde2f4e78fe52f585babe8f7",
+    "building_objects": 58,
+    "unresolved_building_candidates": 0,
+    "furniture": {
+      "count": 85,
+      "types": {
+        "table": 23,
+        "chair": 43,
+        "cabinet": 6,
+        "sofa": 2,
+        "toilet": 4,
+        "washbasin": 3,
+        "urinal": 2,
+        "bed": 2
+      },
+      "unclassified_count": 0,
+      "associated_space_count": 85,
+      "unsupported_count": 0,
+      "rejected_count": 0,
+      "vertical_dimensions_verified": false,
+      "candidate_budget_reached": false,
+      "candidate_budget_rejected_attempts": 0,
+      "type_basis_counts": {
+        "source_name": 83,
+        "plan_symbol_inference_requires_review": 2
+      },
+      "exported_count": 85
+    },
+    "interior": {
+      "space_count": 10,
+      "named_space_count": 10,
+      "source_name_count": 10,
+      "door_connection_counts": {
+        "two_spaces": 9,
+        "one_side": 2
+      },
+      "excluded_region_count": 0,
+      "unassociated_label_count": 0,
+      "context_named_space_count": 0,
+      "partition_compartment_count": 0,
+      "exported_count": 10
+    },
+    "schema_issue_count": 0,
+    "geometry_error_count": 0,
+    "cloud_used": false,
+    "code_hashes_match": true,
+    "ui": {
+      "example_click": true,
+      "local_only": true,
+      "view_switches": [
+        "完整模型",
+        "内部剖切"
+      ],
+      "furniture_list": true,
+      "ifc_download_available": true,
+      "ifc_unchanged_by_views": true,
+      "exception_count": 0,
+      "real_browser_download_checked": false
+    }
+  },
+  "real_regression": {
+    "run": "outputs/20261127_113634_5533fff6",
+    "cases": [
+      {
+        "case_id": "邻里中心rxd",
+        "building_objects": 1164,
+        "furniture": 645,
+        "unknown_furniture": 80,
+        "spaces": 103,
+        "unresolved": 6,
+        "schema_issue_count": 0,
+        "geometry_error_count": 0,
+        "building_geometry_preserved": 1164,
+        "furniture_geometry_preserved": 645,
+        "source_sha256": "f4203bca03e0417dbc09bf6d285424850a6672b1b47be01cbdaa83bc657eeaa7",
+        "ifc_sha256": "ebfe4a1f7a71b47cc16973eb03dc310f98c4e2ad9c806c0ecdf1cf4720494465"
+      },
+      {
+        "case_id": "南辛庄北地块_幼儿园平立剖面图0316_t8",
+        "building_objects": 1729,
+        "furniture": 964,
+        "unknown_furniture": 35,
+        "spaces": 130,
+        "unresolved": 66,
+        "schema_issue_count": 0,
+        "geometry_error_count": 0,
+        "building_geometry_preserved": 1735,
+        "furniture_geometry_preserved": 964,
+        "source_sha256": "6905d1efd2799eaab8f5d927ad19dfdc3348f5e4c1e1d9d2058d7b36a773b409",
+        "ifc_sha256": "35ae61432d1e9a69744cf678aadaf4bf6b4d0953108a7579e2da6e94f1b0c7f9"
+      },
+      {
+        "case_id": "启动区西北部社区中心2_3_4_公服楼_t8",
+        "building_objects": 1855,
+        "furniture": 275,
+        "unknown_furniture": 94,
+        "spaces": 195,
+        "unresolved": 21,
+        "schema_issue_count": 0,
+        "geometry_error_count": 0,
+        "building_geometry_preserved": 1858,
+        "furniture_geometry_preserved": 275,
+        "source_sha256": "ac32cc038c828cbb24bce9411d163e76c2b785a811a11024d5aeb04b04260cf2",
+        "ifc_sha256": "7623bc134c70d83e8222668585b8315273ffb4e893239afa8dbadb9b1d34e3b1"
+      }
+    ],
+    "ui": [
+      {
+        "case_id": "邻里中心rxd",
+        "floors": [
+          "首层平面图",
+          "二层平面图",
+          "三层平面图"
+        ],
+        "exception_count": 0
+      },
+      {
+        "case_id": "南辛庄北地块_幼儿园平立剖面图0316_t8",
+        "floors": [
+          "首层平面图",
+          "二层平面图",
+          "三层平面图"
+        ],
+        "exception_count": 0
+      },
+      {
+        "case_id": "启动区西北部社区中心2_3_4_公服楼_t8",
+        "floors": [
+          "2#、3#、4#首层平面图",
+          "2#、3#、4#二层平面图",
+          "2#、3#、4#三层平面图",
+          "2#、3#四层平面图",
+          "2#、3#五层平面图",
+          "2#、3#六层平面图"
+        ],
+        "exception_count": 0
+      }
+    ],
+    "view_checks": [
+      "primary cut at each floor",
+      "interior floor layout",
+      "source/IFC overlay at each floor",
+      "complete model",
+      "furniture list"
+    ]
+  },
+  "limitations": [
+    "Synthetic example is not independent real-drawing accuracy evidence.",
+    "Furniture heights, fine details and inferred structural dimensions retain explicit assumptions.",
+    "Previously documented unresolved real furniture/openings/custom objects remain unresolved.",
+    "AppTest does not establish actual browser layout or download completion."
+  ],
+  "test_run_notes": [
+    "An initial AppTest run timed out. Isolated rerun of initial/floor switch and the full three-case/12-floor sequence passed; no persistent page exception reproduced."
+  ]
+}

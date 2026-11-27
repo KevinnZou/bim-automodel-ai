@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIRECTORIES = {'app', 'src', 'configs', 'prompts', 'tests', '.streamlit', 'data'}
 FILES = {'README.md', 'TEAM_TRIAL.md', 'pyproject.toml', '.env.example', '.gitignore',
          'requirements.lock.txt', 'scripts/start.command', 'scripts/start.bat',
-         'scripts/doctor.py', 'scripts/build_trial.py', 'docs/current-status.md',
+         'scripts/doctor.py', 'scripts/build_trial.py', 'scripts/make_classroom_demo.py', 'docs/current-status.md',
          'docs/input-format.md', 'docs/native-format-notes.md'}
 
 

@@ -75,6 +75,7 @@ def test_browser_key_is_personal_clearable_and_used_by_page(monkeypatch):
     assert not ui.exception and not seen[-1].configured
     ui.text_input(key='personal_deepseek_key').set_value('alice-private-key').run()
     assert not ui.exception and seen[-1].api_key == 'alice-private-key'
+    ui.radio(key='new_engine').set_value('智能辅助').run()
     assert not ui.checkbox(key='new_cloud').value
     other = AppTest.from_file(ROOT / 'app/main.py').run()
     assert not other.exception and not seen[-1].configured

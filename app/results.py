@@ -143,6 +143,57 @@ def result_details(folder,predictions,case,manifest):
         with st.expander('原始调用日志'):st.json(log,expanded=False)
 
 
+def conversion_details(folder):
+    conversion=folder/'input'/'converted'/'conversion.json'
+    if conversion.is_file():
+        record=read_json(conversion)
+        recovery=record.get('custom_object_recovery',{})
+        if recovery.get('recovered_count'):
+            with st.expander('DWG 自定义对象读取情况'):
+                st.write(f'已从源 DWG 恢复 {recovery["recovered_count"]} 个对象；仍有 {recovery.get("unrecovered_count",0)} 个自定义对象未恢复，包含标注、图块及部分特殊构造。')
+                st.caption('受支持的天正对象采用实验适配。梁板可按墙围合与相邻柱轴推导补全，截面和高程等假定会单独标记。源对象 JSON、字段偏移和遗漏清单均随完整结果下载。')
+                st.json(recovery,expanded=False)
+        elif record.get('skipped_custom_classes'):st.error('DWG 转换遗漏了自定义对象且未能恢复，当前模型不完整。请查看转换日志或使用天正导出标准 DXF。')
+        elif record.get('warnings'):st.caption('DWG 转换日志已保留，可在完整结果中核对。')
+
+
+def model_options(folder,case,manifest,run,selected,demo,native):
+    if case.get('building_completion_summary',{}).get('count'):
+        st.caption(f'已包含屋顶、楼梯、栏杆等扩展构件。其中 {case.get("inferred_component_count",0)} 个为推导或模板补全，源图依据与假定随 IFC 保存，仍需核对。')
+    annotations=case.get('annotation_summary',{})
+    if annotations.get('applied_field_count') or annotations.get('changed_floor_count'):
+        st.caption(f'已用源标注更新 {annotations.get("applied_field_count",0)} 个尺寸字段、{annotations.get("changed_floor_count",0)} 个楼层高程。')
+    if annotations.get('contextual_floor_count'):
+        st.caption(f'{annotations["contextual_floor_count"]} 层高程通过跨图幅标高与空间上下文推断，显示单位和补高处理仍需核对。')
+    if annotations.get('source_symbols_requiring_review'):
+        st.caption(f'另读到 {annotations["source_symbols_requiring_review"]} 个源标高符号，单位与局部范围尚需核对，未强行替换层高。')
+    if demo:
+        if native:
+            st.info(f'当前范围：{demo["selected_region"]["label"]} · 墙、柱、门窗尺寸取自源对象。'+
+                (('楼层标高与层高优先采用已关联源标注，剩余假定保存在结果中。' if any(l.get('height_verified') or l.get('elevation_verified') for l in demo['storeys']) else f'层间高度暂按 {demo["parameters"]["storey_height_mm"]:g} mm 演示，可在下方调整。') if demo.get('storeys') else '自定义对象适配结果仍需与原 CAD 核对。'))
+        else:st.info(f'当前图幅：{demo["selected_region"]["label"]} · 平面轮廓来自 CAD · 墙高 {demo["parameters"]["wall_height_mm"]:g} mm 为演示参数，尚未核实。')
+        with st.expander('切换建模范围与高度' if native else '调整演示高度或切换图幅'):
+            regions={r['region_id']:r['label'] for r in demo['available_regions']}
+            chosen=st.selectbox('选择建模图幅',list(regions),index=list(regions).index(demo['selected_region']['region_id']),format_func=regions.get)
+            height=st.number_input('演示层间高度（mm）' if native else '演示墙高（mm）',min_value=500,max_value=20000,
+                value=int(demo['parameters'].get('storey_height_mm',demo['parameters']['wall_height_mm'])),step=100)
+            st.caption('整栋模式用重复柱网匹配图幅；水平对齐依据和未核实的楼层高程会写入 IFC。构件自身高度保留源值。' if native else '各图幅独立建模。墙体轮廓补闭合、演示高度和未建模图元均保留记录；结果不代表完整施工 BIM。')
+            if st.button('按当前范围重新建模' if native else '按当前图幅和高度重新建模',type='primary'):
+                from app.workspace import process
+                process([folder/'input'/case['source_file']],mode=manifest['mode'],allow_cloud=manifest['allow_cloud'],unit_override=manifest.get('unit_override'),
+                    demo_options={**manifest.get('architectural_demo_options',{}),'region_id':chosen,('storey_height_mm' if native else 'wall_height_mm'):height})
+        with st.expander('演示假定与未建模图元'):
+            st.json(demo,expanded=False)
+    if case.get('unit_assumptions'):
+        with st.expander('调整图纸单位'):
+            st.caption('重新处理会生成一条新记录，保留本次结果。')
+            unit=st.selectbox('改用图纸单位',['自动（未声明时按毫米）','mm','cm','m'],key=f'rescale_{run.name}_{selected}')
+            original=folder/'input'/case['source_file']
+            if st.button('按所选单位重新处理',disabled=not original.is_file()):
+                from app.workspace import process
+                process([original],mode=manifest['mode'],allow_cloud=manifest['allow_cloud'],unit_override=None if unit.startswith('自动') else unit,demo_options={**manifest.get('architectural_demo_options',{}),**({'region_id':demo['selected_region']['region_id']} if demo else {})})
+
+
 def results():
     run=Path(st.session_state.get('active_run',''))
     if not (run/'manifest.json').is_file():
@@ -168,39 +219,14 @@ def results():
     steps(1 if case['status']=='failed' else (3 if case['ifc_count'] else 2))
     if case.get('reference_only'):
         st.warning('已按图纸的实际线条生成可导出的轮廓参考模型。建筑类别和高度尚未可靠识别，这份结果不能视为完整建筑 BIM。')
+    if case['status']=='validation_failed':
+        st.warning('模型已生成，但部分文件或几何检查未通过；可在下方“识别说明与高级设置”查看报告。')
     if case.get('fallback_events') or case.get('export_errors'):
         with st.expander('本次简化与局部遗漏'):
             st.json({'处理记录':case.get('fallback_events',[]),'未导出的对象':case.get('export_errors',[])},expanded=False)
     demo=case.get('architectural_demo')
-    if demo:
-        if native:
-            st.info(f'当前范围：{demo["selected_region"]["label"]} · 墙、柱、门窗尺寸取自源对象。'+
-                (('楼层标高与层高优先采用已关联源标注，剩余假定保存在结果中。' if any(l.get('height_verified') or l.get('elevation_verified') for l in demo['storeys']) else f'层间高度暂按 {demo["parameters"]["storey_height_mm"]:g} mm 演示，可在下方调整。') if demo.get('storeys') else '自定义对象适配结果仍需与原 CAD 核对。'))
-        else:st.info(f'当前图幅：{demo["selected_region"]["label"]} · 平面轮廓来自 CAD · 墙高 {demo["parameters"]["wall_height_mm"]:g} mm 为演示参数，尚未核实。')
-        with st.expander('切换建模范围与高度' if native else '调整演示高度或切换图幅'):
-            regions={r['region_id']:r['label'] for r in demo['available_regions']}
-            chosen=st.selectbox('选择建模图幅',list(regions),index=list(regions).index(demo['selected_region']['region_id']),format_func=regions.get)
-            height=st.number_input('演示层间高度（mm）' if native else '演示墙高（mm）',min_value=500,max_value=20000,
-                value=int(demo['parameters'].get('storey_height_mm',demo['parameters']['wall_height_mm'])),step=100)
-            st.caption('整栋模式用重复柱网匹配图幅；水平对齐依据和未核实的楼层高程会写入 IFC。构件自身高度保留源值。' if native else '各图幅独立建模。墙体轮廓补闭合、演示高度和未建模图元均保留记录；结果不代表完整施工 BIM。')
-            if st.button('按当前范围重新建模' if native else '按当前图幅和高度重新建模',type='primary'):
-                from app.workspace import process
-                process([folder/'input'/case['source_file']],mode=manifest['mode'],allow_cloud=manifest['allow_cloud'],unit_override=manifest.get('unit_override'),
-                    demo_options={**manifest.get('architectural_demo_options',{}),'region_id':chosen,('storey_height_mm' if native else 'wall_height_mm'):height})
-        with st.expander('演示假定与未建模图元'):
-            st.json(demo,expanded=False)
     if case.get('unit_assumptions'):
         st.warning('PDF 比例未标定：优先采用唯一的印刷比例，否则暂按 1:100；尺寸尚未核实。' if any('mm_per_pt' in a for a in case['unit_assumptions']) else '原图未声明单位，已默认按毫米继续处理（尚未核实）。如尺寸比例不对，可调整单位后重新处理。')
-        with st.expander('调整图纸单位'):
-            st.caption('重新处理会生成一条新记录，保留本次结果。')
-            unit=st.selectbox('改用图纸单位',['自动（未声明时按毫米）','mm','cm','m'],key=f'rescale_{run.name}_{selected}')
-            original=folder/'input'/case['source_file']
-            if st.button('按所选单位重新处理',disabled=not original.is_file()):
-                from app.workspace import process
-                process([original],mode=manifest['mode'],allow_cloud=manifest['allow_cloud'],unit_override=None if unit.startswith('自动') else unit,demo_options={**manifest.get('architectural_demo_options',{}),**({'region_id':demo['selected_region']['region_id']} if demo else {})})
-    if len(cases)>1:
-        st.caption(f'本批次共 {len(cases)} 份图纸，已生成 {sum(c["ifc_count"] for c in cases)} 个构件。下方显示当前图纸。')
-        st.download_button('下载整批模型与结果',zipped_folder(str(run),(run/'manifest.json').stat().st_mtime_ns),file_name=f'{run.name}_整批结果.zip',mime='application/zip')
     if case['status']=='failed':
         error=case.get('error') or '';code=case.get('error_code')
         # Older archived batches predate structured error codes.
@@ -237,17 +263,6 @@ def results():
         with st.expander('查看详细原因'):st.code(error,language=None)
         st.button('查看格式帮助',on_click=navigate,args=('help',));return
     predictions=read_json(folder/'predictions.json');meshes=read_json(folder/'meshes.json')
-    conversion=folder/'input'/'converted'/'conversion.json'
-    if conversion.is_file():
-        record=read_json(conversion)
-        recovery=record.get('custom_object_recovery',{})
-        if recovery.get('recovered_count'):
-            with st.expander('DWG 自定义对象读取情况'):
-                st.write(f'已从源 DWG 恢复 {recovery["recovered_count"]} 个对象；仍有 {recovery.get("unrecovered_count",0)} 个自定义对象未恢复，包含标注、图块及部分特殊构造。')
-                st.caption('目前为天正 AC1024/v6 实验适配。梁板可按墙围合与相邻柱轴推导补全，截面和高程等假定会单独标记。源对象 JSON、字段偏移和遗漏清单均随完整结果下载。')
-                st.json(recovery,expanded=False)
-        elif record.get('skipped_custom_classes'):st.error('DWG 转换遗漏了自定义对象且未能恢复，当前模型不完整。请查看转换日志或使用天正导出标准 DXF。')
-        elif record.get('warnings'):st.caption('DWG 转换日志已保留，可在完整结果中核对。')
     layout=read_json(folder/'interior.json') if (folder/'interior.json').is_file() else None
     has_interior=bool(layout and layout['spaces'])
     furniture=read_json(folder/'furniture.json') if (folder/'furniture.json').is_file() else {'items':[]}
@@ -256,27 +271,23 @@ def results():
     with right:
         with st.container(key='result-summary'):
             st.subheader('建模结果')
-            a,b=st.columns(2);a.metric('已生成构件',case['ifc_count']);b.metric('待核对' if native else '待补充',case['unresolved_count'])
-            if case.get('building_completion_summary',{}).get('count'):
-                st.caption(f'已包含屋顶、楼梯、栏杆等扩展构件。其中 {case.get("inferred_component_count",0)} 个为推导或模板补全，源图依据与假定随 IFC 保存，不能当作已核验的结构设计。')
-            annotations=case.get('annotation_summary',{})
-            if annotations.get('applied_field_count') or annotations.get('changed_floor_count'):
-                st.caption(f'已用源标注更新 {annotations.get("applied_field_count",0)} 个尺寸字段、{annotations.get("changed_floor_count",0)} 个楼层高程。')
-            if annotations.get('contextual_floor_count'):
-                st.caption(f'{annotations["contextual_floor_count"]} 层高程通过跨图幅标高与空间上下文推断，显示单位和补高处理仍需核对。')
-            if annotations.get('source_symbols_requiring_review'):
-                st.caption(f'另读到 {annotations["source_symbols_requiring_review"]} 个源标高符号，单位与局部范围尚需核对，未强行替换层高。')
-            if native:
-                untyped=sum(bool(p.get('is_untyped_opening')) and bool(p.get('ifc_guid')) for p in predictions)
-                if untyped:st.caption(f'包含 {untyped} 个未定类型洞口：已开洞，未虚构门窗填充。')
-            if has_interior:st.caption(f'另含 {layout["summary"].get("exported_count",layout["summary"]["space_count"])} 个空间对象，已写入 IFC，可在左侧按楼层查看内部布局。')
-            if has_furniture:st.caption(f'另含 {furniture["summary"].get("exported_count",len(furniture["items"]))} 个简化家具对象，已写入 IFC；{furniture["summary"]["unclassified_count"]} 个类型待确认，高度与造型为演示模板。')
-            st.caption('可旋转查看模型，并下载到 BIM 软件中核对。' if case['ifc_count'] or has_furniture else '已完成图元解析和候选识别，当前没有满足完整尺寸要求的构件。')
+            a,b=st.columns(2)
+            a.metric('建筑构件',case['ifc_count'])
+            b.metric('家具与洁具',furniture['summary'].get('exported_count',len(furniture['items']))) if has_furniture else b.metric('待补充',case['unresolved_count'])
+            if has_interior:st.caption(f'{len(layout["storeys"])} 个楼层 · {layout["summary"]["space_count"]} 个空间')
+            if case['unresolved_count']:st.caption(f'{case["unresolved_count"]} 个建筑候选待核对，详见下方识别说明。')
+            if has_furniture:
+                unknown=furniture['summary']['unclassified_count']
+                st.caption(f'{unknown} 个家具类型待确认。高度与细部使用简化模板。' if unknown else '家具平面位置来自 CAD，高度与细部使用简化模板。')
             st.download_button('下载 IFC 模型',(folder/'model.ifc').read_bytes(),file_name=f'{selected}.ifc',mime='application/x-step',type='primary',width='stretch',disabled=not (case['ifc_count'] or has_furniture))
-            st.download_button('下载完整结果',zipped_folder(str(folder),max(p.stat().st_mtime_ns for p in folder.rglob('*') if p.is_file())),file_name=f'{selected}_结果.zip',mime='application/zip',width='stretch')
-            st.divider();st.subheader('显示构件')
-            counts=Counter(m['category'] for m in meshes)
-            visible=[category for category in LABELS if counts[category] and st.checkbox(f'{LABELS[category]}  ·  {counts[category]}',value=True,key=f'visibility_{run.name}_{selected}_{category}')]
+            with st.expander('更多下载'):
+                st.download_button('下载完整结果',zipped_folder(str(folder),max(p.stat().st_mtime_ns for p in folder.rglob('*') if p.is_file())),file_name=f'{selected}_结果.zip',mime='application/zip',width='stretch')
+                if len(cases)>1:st.download_button('下载整批模型与结果',zipped_folder(str(run),(run/'manifest.json').stat().st_mtime_ns),file_name=f'{run.name}_整批结果.zip',mime='application/zip')
+            with st.expander('显示与更多工具'):
+                counts=Counter(m['category'] for m in meshes)
+                visible=[category for category in LABELS if counts[category] and st.checkbox(f'{LABELS[category]}  ·  {counts[category]}',value=True,key=f'visibility_{run.name}_{selected}_{category}')]
+                classroom=manifest.get('classroom',False)
+                advanced=not classroom or st.checkbox('显示查模与定位工具',value=False,key=f'advanced_{run.name}_{selected}')
             st.caption('拖动旋转 · 工具栏缩放与复位')
     with left:
         classroom=manifest.get('classroom',False)
@@ -285,31 +296,43 @@ def results():
             except Exception:
                 if not classroom:raise
                 st.caption('此辅助视图暂不可用；三维主体和 IFC 下载保留，原始清单可在完整结果中查看。')
-        advanced=not classroom or st.checkbox('显示查模与定位工具',value=False,key=f'advanced_{run.name}_{selected}')
-        labels=((['整栋三维','内部布局','原始图纸','构件清单'] if classroom else ['内部布局','整栋三维','原始图纸','构件清单']) if has_interior else ['三维模型','原始图纸','构件清单'])+(['查模与定位'] if advanced else [])+(['家具清单'] if has_furniture else [])
-        tabs=st.tabs(labels)
+        labels=['三维模型']+(['内部布局'] if has_interior else [])+['原始图纸','识别清单']+(['查模与定位'] if advanced else [])
+        tabs=dict(zip(labels,st.tabs(labels)))
+        view,plan,table=tabs['三维模型'],tabs['原始图纸'],tabs['识别清单']
         if has_interior:
-            if classroom:view,inside,plan,table=tabs[:4]
-            else:inside,view,plan,table=tabs[:4]
-            with inside:supplemental_panel(lambda:interior_view(folder,predictions,meshes,layout,visible,furniture))
-        else:view,plan,table=tabs[:3]
-        if has_furniture:
-            with tabs[-1]:supplemental_panel(lambda:furniture_view(folder,furniture))
+            with tabs['内部布局']:supplemental_panel(lambda:interior_view(folder,predictions,meshes,layout,visible,furniture))
         if advanced:
-            with tabs[labels.index('查模与定位')]:
+            with tabs['查模与定位']:
                 from app.model_workbench import workbench
                 supplemental_panel(lambda:workbench(folder,predictions,meshes,layout,furniture,manifest.get('allow_cloud',False)))
         with view:
             if meshes:
-                fig=mesh_figure(meshes,visible)
+                shown=meshes
+                mode='完整模型';floor=None
+                if has_interior:
+                    a,b=st.columns([1.5,1])
+                    mode=a.radio('查看方式',['内部剖切','完整模型'],horizontal=True,label_visibility='collapsed',key=f'model_view_{run.name}_{selected}')
+                    levels=[s['storey_id'] for s in layout['storeys'] if s['space_count']]
+                    if mode=='内部剖切':
+                        floor=b.selectbox('当前楼层',levels,label_visibility='collapsed',key=f'model_floor_{run.name}_{selected}') if len(levels)>1 else levels[0]
+                        from bim_automodel.interior import clip_storey_meshes
+                        shown=clip_storey_meshes(meshes,[*predictions,*furniture['items']],floor,1400)
+                fig=mesh_figure(shown,visible)
                 for trace in fig.data:
                     category=trace.name
                     trace.name=LABELS.get(category,category)
                     trace.color={'wall':'#6fa9a3','column':'#4385b7','beam':'#d99b55','slab':'#dbe3e9','door':'#219b83','window':'#77bdd6'}.get(category,trace.color)
                     if category=='wall':trace.opacity=.65
                 eye=dict(x=2.8,y=-3.2,z=2.5) if demo and not native else dict(x=1.7,y=-1.9,z=1.5)
-                fig.update_layout(height=460,showlegend=False,margin=dict(l=0,r=0,t=0,b=0),scene_camera=dict(eye=eye))
+                fig.update_layout(height=520,showlegend=False,margin=dict(l=0,r=0,t=0,b=0),scene_camera=dict(eye=eye),uirevision=f'{mode}-{floor}')
+                if mode=='内部剖切':
+                    vertices=[v for mesh in shown for v in mesh['vertices_m']]
+                    spans=[max(v[j] for v in vertices)-min(v[j] for v in vertices) for j in range(3)] if vertices else [1,1,1]
+                    extent=max(max(spans),.001)
+                    fig.update_layout(scene=dict(aspectmode='manual',aspectratio=dict(zip(('x','y','z'),[max(2.7*v/extent,.001) for v in spans])),
+                        camera=dict(eye=dict(x=.9,y=-1.2,z=1.4),projection=dict(type='orthographic'))))
                 st.plotly_chart(fig,width='stretch',key=f'viewer_{run.name}_{selected}',config={'displaylogo':False,'scrollZoom':False})
+                if mode=='内部剖切':st.caption('当前按 1.4 米剖切查看内部布置；导出的 IFC 保留完整高度。')
                 if not visible:st.caption('所有类别已隐藏。勾选右侧类别重新显示模型。')
             else:st.info('当前没有可显示的完整几何，请展开“待补充信息”查看原因。')
         with plan:
@@ -329,7 +352,13 @@ def results():
                     st.image(str(preview),caption='原始 CAD 线条预览；建模尺寸按当前单位设置换算。',width='stretch')
             else:st.image(str(folder/'plan.png'),caption='由实际解析图元生成的预览',width='stretch')
         with table:
-            st.dataframe(pd.DataFrame([{'编号':p['label'],'类别':LABELS.get(p['category'],'待确认'),'状态':'已生成' if p.get('ifc_guid') else '待补充','长度 (mm)':p.get('length_mm'),'宽度 (mm)':p.get('width_mm'),'高度 (mm)':p.get('height_mm')} for p in predictions]),hide_index=True,width='stretch')
-            st.download_button('下载构件清单 CSV',(folder/'predictions.csv').read_bytes(),file_name=f'{selected}_构件.csv',mime='text/csv')
-    result_details(folder,predictions,case,manifest)
+            listing=st.radio('清单内容',['建筑构件','家具与洁具'] if has_furniture else ['建筑构件'],horizontal=True,key=f'listing_{folder}')
+            if listing=='家具与洁具':supplemental_panel(lambda:furniture_view(folder,furniture))
+            else:
+                st.dataframe(pd.DataFrame([{'编号':p['label'],'类别':LABELS.get(p['category'],'待确认'),'状态':'已生成' if p.get('ifc_guid') else '待补充','长度 (mm)':p.get('length_mm'),'宽度 (mm)':p.get('width_mm'),'高度 (mm)':p.get('height_mm')} for p in predictions]),hide_index=True,width='stretch')
+                st.download_button('下载构件清单 CSV',(folder/'predictions.csv').read_bytes(),file_name=f'{selected}_构件.csv',mime='text/csv')
+    with st.expander('识别说明与高级设置',expanded=False):
+        conversion_details(folder)
+        model_options(folder,case,manifest,run,selected,demo,native)
+        result_details(folder,predictions,case,manifest)
     if case['dataset_kind'].startswith('synthetic'):st.caption('合成示例仅用于演示；真实图纸请核对建模结果。')

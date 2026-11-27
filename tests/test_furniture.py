@@ -126,8 +126,10 @@ def test_ui_and_floor_cutaway_include_furniture_and_can_hide_it(batch):
     assert sum(m['category']=='furniture' for m in clipped)==24
     ui=AppTest.from_file(ROOT/'app/main.py',default_timeout=90)
     ui.session_state['page']='result';ui.session_state['active_run']=str(batch);ui.run()
-    assert not ui.exception and any(t.label=='家具清单' for t in ui.tabs)
-    assert any('24 个简化家具' in c.value for c in ui.caption)
+    assert not ui.exception and any(t.label=='识别清单' for t in ui.tabs)
+    assert next(m for m in ui.metric if m.label=='家具与洁具').value=='24'
+    next(r for r in ui.radio if r.label=='清单内容').set_value('家具与洁具').run()
+    assert not ui.exception and any(b.label=='下载家具清单 CSV' for b in ui.get('download_button'))
     checkbox=next(c for c in ui.checkbox if c.label.startswith('家具'))
     checkbox.uncheck().run()
     assert not ui.exception
