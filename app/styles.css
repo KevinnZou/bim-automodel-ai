@@ -5,8 +5,9 @@ html,body,[data-testid="stApp"]{font-family:-apple-system,BlinkMacSystemFont,"Pi
 .brand{display:flex;align-items:center;gap:12px;white-space:nowrap}.brand svg{width:38px;height:38px;color:var(--teal)}.brand strong{font-size:28px;letter-spacing:1px}.brand span{font-size:21px;font-weight:500;color:var(--muted);border-left:1px solid #ccd5dc;padding-left:22px;margin-left:8px}
 .st-key-header-help{position:fixed;z-index:1001;top:16px;right:28px;width:104px!important}.st-key-header-help button{border:0!important;background:white!important;color:var(--teal)!important;font-weight:600}
 [data-testid="stSidebar"]{top:76px!important;width:240px!important;min-width:240px!important;height:calc(100% - 76px);background:var(--surface);border-right:1px solid var(--line)}
-[data-testid="stSidebarContent"]{padding:32px 12px!important}[data-testid="stSidebar"] button{justify-content:flex-start;min-height:52px;border:none;border-radius:6px;background:transparent;color:var(--ink);font-weight:600;padding-left:17px;font-size:16px}
-[data-testid="stSidebar"] button[kind="primary"]{background:#e2f2f0;color:#00776f;border-left:3px solid var(--teal)}
+[data-testid="stSidebarContent"]{padding:44px 12px!important;height:100%!important}
+[data-testid="stSidebar"] :is(.st-key-nav_new,.st-key-nav_history) button{justify-content:flex-start;min-height:52px;border:none;border-radius:6px;background:transparent;color:var(--ink);font-weight:600;padding-left:17px;font-size:16px}
+[data-testid="stSidebar"] :is(.st-key-nav_new,.st-key-nav_history) button[kind="primary"]{background:#e2f2f0;color:#00776f;border-left:3px solid var(--teal)}
 [data-testid="stMainBlockContainer"]{max-width:1300px;padding:110px 36px 40px}
 h1{font-size:36px!important;line-height:1.35!important;font-weight:700!important;letter-spacing:-.7px;padding:0 0 8px!important;color:var(--ink)}h2{font-size:25px!important;line-height:1.4!important}h3{font-size:21px!important;line-height:1.4!important;padding:0 0 12px!important}
 p,li{font-size:15px;line-height:1.6}button p{font-size:15px!important;font-weight:500}button{min-height:42px;border-radius:7px!important}button:focus-visible{outline:3px solid #80c9c3!important;outline-offset:2px}
@@ -22,8 +23,13 @@ p,li{font-size:15px;line-height:1.6}button p{font-size:15px!important;font-weigh
 .st-key-sample-action{margin-top:10px}.st-key-sample-action [data-testid="stHorizontalBlock"]{align-items:center}.st-key-start-action{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
 [data-testid="stRadio"] label p,[data-testid="stCheckbox"] label p{font-size:14px!important}
 [data-testid="stMetricValue"]{font-size:30px;font-weight:650;color:var(--ink)}[data-testid="stMetricLabel"] p{color:var(--muted);font-size:13px!important}
-[data-testid="stExpander"]{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:white}
-[data-testid="stExpander"] summary{padding:13px 3px!important}[data-testid="stExpander"] summary p{font-size:15px!important;font-weight:500}
+/* The inner details owns the frame; an outer border creates a duplicate line. */
+[data-testid="stExpander"]{border:0!important;background:transparent;margin:0}
+[data-testid="stExpander"]>details{border:1px solid var(--line);border-radius:8px;background:white}
+[data-testid="stExpander"]>details>summary{padding:12px 14px!important;min-height:48px}
+[data-testid="stExpander"]>details>summary p{font-size:15px!important;font-weight:500}
+[data-testid="stExpander"]>details>[data-testid="stExpanderDetails"]{padding:16px;border-top:1px solid var(--line)}
+[data-testid="stExpander"]>details>[data-testid="stExpanderDetails"]>[data-testid="stVerticalBlock"]{gap:16px}
 [data-testid="stTabs"] [data-baseweb="tab-list"]{gap:26px;border-bottom:1px solid var(--line)}[data-testid="stTabs"] [data-baseweb="tab"]{font-size:16px;padding:9px 0;height:auto}[data-testid="stTabs"] [data-baseweb="tab"] p{font-weight:600}
 [data-testid="stPlotlyChart"]{border:1px solid #e3e9ee;border-radius:8px;overflow:hidden}
 .st-key-mobile-nav{display:none}.st-key-result-actions{margin:8px 0 20px}.st-key-page-back{margin-top:4px}
@@ -55,7 +61,6 @@ p,li{font-size:15px;line-height:1.6}button p{font-size:15px!important;font-weigh
 [data-testid="stLayoutWrapper"]:has(>.st-key-header-help){display:contents}
 [data-testid="stSidebarHeader"]{display:none!important}
 [data-testid="stSidebarUserContent"]{padding:0!important}
-[data-testid="stSidebarContent"]{padding:44px 12px!important;height:100%!important}
 .st-key-upload-guide [data-testid="stVerticalBlock"]{gap:10px}
 .st-key-upload-guide hr{margin:12px 0!important}
 .st-key-upload-guide .format-row{margin-bottom:16px}
@@ -69,5 +74,6 @@ p,li{font-size:15px;line-height:1.6}button p{font-size:15px!important;font-weigh
 
 /* The sample is a source drawing, kept secondary to the upload action. */
 .st-key-sample-action{padding:4px 0 10px}.st-key-sample-action img{border:1px solid var(--line);border-radius:6px}.st-key-sample-action h3{font-size:23px!important}.st-key-sample-action [data-testid="stCaptionContainer"] p{line-height:1.7}
-[data-testid="stSidebar"] [data-testid="stExpander"]{background:transparent!important;margin-top:14px}[data-testid="stSidebar"] [data-testid="stExpander"] summary p{font-size:14px!important}
+[data-testid="stSidebar"] [data-testid="stExpander"]>details{background:var(--surface)}
+[data-testid="stSidebar"] [data-testid="stExpander"]>details>summary p{font-size:14px!important}
 @media(max-width:900px){[data-testid="stSidebarHeader"]{display:flex!important}.st-key-sample-action [data-testid="stHorizontalBlock"]{flex-wrap:wrap}.st-key-sample-action [data-testid="stColumn"]{min-width:240px}}
