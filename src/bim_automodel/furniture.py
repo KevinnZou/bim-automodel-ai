@@ -3,10 +3,10 @@
 Furniture is a separate optional result, never a seventh building accuracy class.
 Names/types may be reviewed by an LLM; its output cannot change any coordinates.
 """
+from .llm_config import model_config
 from collections import Counter,defaultdict
 import hashlib
 import math
-import os
 from pathlib import Path
 import re
 import time
@@ -327,7 +327,7 @@ def review_furniture(result,out,allow_cloud=False,settings=None):
             neighbors=[c for c in result['items'] if c['storey_id']==item['storey_id'] and c['component_id']!=item['component_id']
                 and math.dist((cx,cy),centers[c['component_id']])<=radius]
             group['nearby_arrangement_examples'].append(dict(radius_mm=round(radius),nearby_group_counts=dict(Counter(group_by_item[c['component_id']] for c in neighbors)),known_type_counts=dict(Counter(c['furniture_kind'] for c in neighbors if c['furniture_kind']!='unknown'))))
-    log=dict(stage='furniture_semantics',status='not_run',model=os.getenv('LLM_MODEL'),calls=[],geometry_from_llm=False,
+    log=dict(stage='furniture_semantics',status='not_run',model=model_config().model,calls=[],geometry_from_llm=False,
              prompt_version='furniture-v3',prompt_sha256=hashlib.sha256(PROMPT.encode()).hexdigest(),group_count=len(groups),
              inferred_type_min_confidence=POLICY['inferred_type_min_confidence'],confidence_is_calibrated=False)
     (out/'furniture-prompt.txt').write_text(PROMPT,encoding='utf-8')
@@ -338,7 +338,7 @@ def review_furniture(result,out,allow_cloud=False,settings=None):
     log['review_group_count']=len(groups);log['retained_known_group_count']=log['group_count']-len(groups)
     if not allow_cloud:log['reason']='Cloud transmission not enabled.'
     elif not groups:log['reason']='No source furniture candidates.'
-    elif not os.getenv('LLM_API_KEY') or not os.getenv('LLM_MODEL'):log['reason']='Model credentials missing.'
+    elif not model_config().api_key or not model_config().model:log['reason']='Model credentials missing.'
     else:
         schema={'type':'object','additionalProperties':False,'required':['groups'],'properties':{'groups':{'type':'array','items':{
             'type':'object','additionalProperties':False,'required':['group_id','kind','confidence','evidence_entity_ids','reason'],'properties':{

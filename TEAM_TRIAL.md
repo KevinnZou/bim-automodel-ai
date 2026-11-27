@@ -1,0 +1,58 @@
+# 组员试用版
+
+本版适合组内试用和课堂流程演示。先试「体验示例」，再上传自己的图纸，下载 IFC 后用 BIM 查看器核对。暂不制作 Word / PPT。
+
+## 第一次运行
+
+解压后在 `bim-automodel-ai` 目录打开终端，需要 Python 3.12：
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -e '.[dev]'
+.venv/bin/python scripts/doctor.py
+.venv/bin/python -m streamlit run app/main.py --server.address 127.0.0.1
+```
+
+Windows 创建环境使用 `py -3.12 -m venv .venv`，后续把 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`。安装完成后也可双击 `scripts/start.command`（macOS）或 `scripts/start.bat`（Windows）。依赖安装需要联网。
+
+网页地址为 http://127.0.0.1:8501 。示例、DXF、PDF 可直接试用，不需要 API Key。
+
+## DWG 依赖
+
+DWG 需要在运行后端的电脑安装 GNU LibreDWG 或 ODA File Converter，它们是独立转换程序，不是浏览器插件。无需安装 AutoCAD / Revit / 天正插件。
+
+macOS 已实测 GNU LibreDWG 0.14，可安装：
+
+```sh
+brew install libredwg
+dwg2dxf --version
+dwgread --version
+```
+
+天正源对象恢复还需要同一目录下的 `dwgread`。仅安装 ODA 不代表拥有本机实测的天正恢复能力。其他系统需要自行安装对应的可执行程序；可用 `LIBREDWG_CONVERTER` 指定 `dwg2dxf` 完整路径，或用 `ODA_CONVERTER` 指定 ODA 路径。Windows / Linux 的完整 DWG 安装流程尚未在本项目实机验收，先用 DXF 验证界面和导出。
+
+## 每人填写自己的 DeepSeek Key
+
+在左侧「DeepSeek 设置」填写官方 API Key，模型固定为支持看图的 `deepseek-flash`。再选「智能辅助」并勾选「允许将本次图纸发送给 DeepSeek」，开始建模。
+
+Key 仅保留在该网页会话的服务端内存，不写入项目配置、模型结果或下载包；可点「清除 Key」。刷新重连、会话结束或重启服务后可能需要重填。部署到他人服务器时，Key 会提交给该服务器代为请求 DeepSeek，应在可信服务器上使用。
+
+默认不会自动使用主机 `.env` 的 Key。CLI 仍支持 `.env`；可信单机如需在网页选择本机配置，可在 `.env` 中显式设置 `BIM_ALLOW_SERVER_KEY=1`。组内共享服务保持为 `0`。
+
+未填 Key、未勾许可或 API 不可用时保留本地建模路径；这不代表已完成大模型识别。费用由实际使用的 Key 所属账号承担。
+
+## 怎样共享
+
+- **先发源码 ZIP**：每人安装依赖后本机试用。包内只含源码、合成样例和说明，没有作者 `.env`、真实工程图、运行结果或虚拟环境。
+- **一台电脑提供后端**：在可信局域网的主机安装依赖，运行 `python -m streamlit run app/main.py --server.address 0.0.0.0`。组员访问主机 IP 的 8501 端口，只需浏览器，主机运行期间才能访问。
+- **外网网址**：需有能常驻运行 Python / Streamlit 和 DWG 转换器的后端服务器。GitHub 可以保存代码；GitHub Pages 只支持静态站点，不能执行当前转换程序。不要把 API Key 写入前端代码。
+
+当前试用版没有登录或用户文件权限隔离，建模记录由同一后端共享；每人的 API Key 则按会话隔离。适合可信小组试用，尚不应直接当作公开多人服务。若要在外网提供给组员，先落实 HTTPS、访问限制和持久化目录，再部署；本包没有替你发布到公网。
+
+## 目前能做到什么
+
+三份真实 DWG 已验证本地导入、IFC 导出和实际网格检查。支持源墙柱、门窗、楼梯、栏杆、屋顶，以及梁板推导、围合空间和源位置家具；未知家具可保留原平面轮廓的简化实体。
+
+测试通过不等于整图完整还原。匿名家具仍有未知类型；普通线图建筑、部分自定义对象、门窗宿主和精细装修仍可能遗漏。未声明单位默认毫米；缺失的层高、构件高度及家具三维外观包含明确假定。尚无独立人工真值，不能给出真实工程准确率百分比。损坏、加密或无可恢复几何的输入仍可能失败。
+
+试用时优先反馈：是否成功下载 IFC、原图中哪些构件漏掉或位置不对、模型是否出现错误比例。保留原文件和对应运行目录便于复现。

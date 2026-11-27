@@ -4,9 +4,9 @@ Grouping avoids sending thousands of duplicate furniture and glyph proposals.
 Model output can associate source classes/families with categories; it has no
 coordinate, dimensional or arbitrary-code channel. Actual tools/cost are logged.
 """
+from .llm_config import model_config
 from collections import defaultdict
 import hashlib
-import os
 import re
 from pathlib import Path
 from jsonschema import validate
@@ -30,12 +30,12 @@ SCHEMA={'type':'object','additionalProperties':False,'required':['groups','issue
 
 def review_architecture(components,drawing,out,allow_cloud=False,settings=None):
     out=Path(out);settings=settings or {}
-    log=dict(status='not_run',stage='architectural_source_understanding',model=os.getenv('LLM_MODEL'),
+    log=dict(status='not_run',stage='architectural_source_understanding',model=model_config().model,
         calls=[],prompt_version='architectural-source-v1',prompt_sha256=hashlib.sha256(PROMPT.encode()).hexdigest(),
         geometry_from_llm=False,cache_used=False,tool_call_count=0)
     (out/'architectural-source-prompt.txt').write_text(PROMPT,encoding='utf-8')
     if not allow_cloud:log['reason']='Cloud transmission not enabled.'
-    elif not os.getenv('LLM_API_KEY') or not os.getenv('LLM_MODEL'):log['reason']='Model credentials missing.'
+    elif not model_config().api_key or not model_config().model:log['reason']='Model credentials missing.'
     else:
         lookup={e['entity_id']:e for e in drawing['entities']};grouped=defaultdict(list)
         for c in components:

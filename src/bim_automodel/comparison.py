@@ -1,5 +1,6 @@
 """Run deterministic ablations; never label unrun LLM results as an experiment."""
 from __future__ import annotations
+from .llm_config import model_config
 import json
 from pathlib import Path
 from datetime import datetime
@@ -12,7 +13,6 @@ from .common import dump_json,write_csv
 
 def compare(paths,references,output_root=None,allow_cloud=False):
     from dotenv import load_dotenv
-    import os
     load_dotenv(ROOT/'.env',override=False)
     paths,references=list(paths),list(references)
     output_root=Path(output_root or ROOT/'outputs')
@@ -20,7 +20,7 @@ def compare(paths,references,output_root=None,allow_cloud=False):
     out.mkdir(parents=True)
     experiments=[];rows=[]
     for mode in ('layer_baseline','rules','expanded_rules','fusion'):
-        if mode=='fusion' and (not allow_cloud or not os.getenv('LLM_API_KEY') or not os.getenv('LLM_MODEL')):
+        if mode=='fusion' and (not allow_cloud or not model_config().api_key or not model_config().model):
             experiments.append(dict(mode=mode,status='not_run',reason='Needs explicit cloud opt-in, LLM_API_KEY and LLM_MODEL.',run_id=None))
             rows.append(dict(mode=mode,status='not_run',f1=None,geometry_resolved=None,elapsed_seconds=None))
             continue

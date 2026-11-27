@@ -6,7 +6,6 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
-import os
 import time
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -15,6 +14,7 @@ from dotenv import load_dotenv
 from jsonschema import validate,ValidationError
 from .common import CATEGORIES, dump_json
 from .recognition import update_status
+from .llm_config import model_config
 
 ROOT = Path(__file__).resolve().parents[2]
 PROMPT = ROOT / 'prompts' / 'semantic-v2.txt'
@@ -35,8 +35,11 @@ def request_json(prompt,context,image_path,settings,accept,stage,source_tools=No
 
     Caller must check opt-in and credentials first. `accept` validates before mutation.
     """
-    key,model=os.getenv('LLM_API_KEY'),os.getenv('LLM_MODEL')
-    endpoint=os.getenv('LLM_BASE_URL','https://api.openai.com/v1').rstrip('/')+'/chat/completions'
+    config=model_config()
+    key,model=config.api_key,config.model
+    if not config.configured:
+        return [dict(stage=stage,status='not_run',reason='Model credentials missing.')]
+    endpoint=config.base_url.rstrip('/')+'/chat/completions'
     content=[{'type':'text','text':json.dumps(context,ensure_ascii=False)}]
     if image_path is not None:
         encoded=base64.b64encode(Path(image_path).read_bytes()).decode()
@@ -96,7 +99,7 @@ def request_json(prompt,context,image_path,settings,accept,stage,source_tools=No
                         *[{'type':'image_url','image_url':{'url':'data:image/png;base64,'+base64.b64encode(Path(p).read_bytes()).decode()}} for p in images]]})
                 call.update(status='tool_calls',tool_round=tool_rounds,tool_events=events)
             else:
-                payload=json.loads(message['content'])
+                payload=json.loads(message['content'].replace(key,'[redacted]'))
                 accept(payload)
                 call.update(status='success',response=payload)
         except Exception as exc:
@@ -153,7 +156,8 @@ def apply_semantics(components, payload, known_ids):
 def enrich(components, drawing, image_path, log_path, allow_cloud=False, settings=None):
     load_dotenv(ROOT / '.env', override=False)
     settings = settings or {}
-    key, model = os.getenv('LLM_API_KEY'), os.getenv('LLM_MODEL')
+    config=model_config()
+    key, model = config.api_key, config.model
     prompt = PROMPT.read_text(encoding='utf-8')
     log = dict(status='not_run', prompt_version='semantic-v2', prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
                model=model, calls=[], cache_used=False, geometry_from_llm=False)

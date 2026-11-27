@@ -2,11 +2,11 @@
 
 No free-form model answer is used as a count, area, dimension or location.
 """
+from .llm_config import model_config
 from collections import Counter
 from datetime import datetime
 import hashlib
 import json
-import os
 from pathlib import Path
 import re
 import uuid
@@ -179,10 +179,10 @@ def ask_model(question,catalog,layout,out,allow_cloud=False,previous=None,settin
             spaces=[dict(space_id=c['component_id'],name=c['label'],source_names=c.get('source_names',[]),storey_id=c['storey_id']) for c in catalog.values() if c['category']=='space'],
             explicitly_matched_objects=[dict(object_id=key,label=catalog[key]['label']) for key in baseline['object_ids']],local_parse=baseline)
         dump_json(out/'context.json',context);(out/'prompt.txt').write_text(prompt,encoding='utf-8')
-        if allow_cloud and os.getenv('LLM_API_KEY') and os.getenv('LLM_MODEL'):
+        if allow_cloud and model_config().api_key and model_config().model:
             calls=request_json(prompt,context,None,settings or dict(max_attempts=2,timeout_seconds=30),
                 lambda payload:validate_plan(payload,catalog,question,baseline),'model_query')
-            log.update(calls=calls,model=os.getenv('LLM_MODEL'))
+            log.update(calls=calls,model=model_config().model)
             if calls and calls[-1]['status']=='success':plan=calls[-1]['response'];log['mode']='deepseek_intent_local_calculation'
             else:fallback='智能理解未完成，已使用本地查询规则。'
         elif allow_cloud:fallback='未配置模型，已使用本地查询规则。'

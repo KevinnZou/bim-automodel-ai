@@ -3,10 +3,11 @@
 No reference data, generated coordinates or model-supplied dimensions are accepted.
 """
 from __future__ import annotations
+from .llm_config import model_config
 from collections import Counter
 from copy import deepcopy
 from pathlib import Path
-import hashlib,math,os,re
+import hashlib,math,re
 from dotenv import load_dotenv
 from jsonschema import validate
 from .common import CATEGORIES,dump_json
@@ -88,11 +89,11 @@ def understand(drawing,out,allow_cloud=False,settings=None):
     out=Path(out);settings=settings or {}
     load_dotenv(ROOT/'.env',override=False)
     prompt=PROMPT.read_text(encoding='utf-8')
-    log=dict(status='not_run',stage='drawing_understanding',model=os.getenv('LLM_MODEL'),calls=[],
+    log=dict(status='not_run',stage='drawing_understanding',model=model_config().model,calls=[],
         prompt_version='drawing-understanding-v2',prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
         geometry_from_llm=False,cache_used=False)
     if not allow_cloud:log['reason']='Cloud transmission not enabled.'
-    elif not os.getenv('LLM_API_KEY') or not os.getenv('LLM_MODEL'):log['reason']='Model credentials missing.'
+    elif not model_config().api_key or not model_config().model:log['reason']='Model credentials missing.'
     else:
         pool=candidate_pool(drawing)
         texts=[{k:e.get(k) for k in ('entity_id','text','points_mm','source_file','layer')} for e in drawing['entities'] if e.get('text')]

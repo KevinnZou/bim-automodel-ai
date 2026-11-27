@@ -4,6 +4,8 @@
 
 实际工程样本的输出数量、准确率边界、未支持内容及 Git 里程碑见 [当前技术状态](docs/current-status.md)。
 
+组员试用、DWG 依赖和部署方式见 [组员试用说明](TEAM_TRIAL.md)。网页侧栏「DeepSeek 设置」支持每人填写自己的 Key，按会话隔离，默认不使用主机密钥；不填也可本地建模。当前程序需要 Python 后端，不能直接部署到 GitHub Pages。
+
 ## 启动
 
 本机已配置 Python 3.12 环境，双击 `scripts/start.command`，或在项目目录运行：

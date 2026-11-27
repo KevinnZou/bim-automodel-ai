@@ -1,8 +1,8 @@
 from pathlib import Path
-import os,tempfile
+import tempfile
 import pandas as pd
 import streamlit as st
-from dotenv import load_dotenv
+from bim_automodel.llm_config import model_config
 from bim_automodel.pipeline import ROOT,run_batch
 from bim_automodel.dwg import conversion_capabilities
 from app.ui import navigate,steps,stored_runs,case_title,sample_zip,read_json
@@ -64,10 +64,10 @@ def new_model():
             cloud=False
             if engine=='智能辅助':
                 st.caption('DeepSeek 辅助理解图纸，本地程序计算尺寸。')
-                load_dotenv(ROOT/'.env',override=False)
-                configured=bool(os.getenv('LLM_API_KEY') and os.getenv('LLM_MODEL'))
-                st.caption('已读取本机 DeepSeek 配置。' if configured else '尚未配置模型，可先使用本地快速建模。')
+                configured=model_config().configured
+                st.caption('DeepSeek 已配置。' if configured else '可在侧栏「DeepSeek 设置」填入自己的 Key；未配置时继续本地建模。')
                 cloud=st.checkbox('允许将本次图纸发送给 DeepSeek',value=False,key='new_cloud')
+                if cloud and not configured:st.info('尚未填写 Key，本次将使用本地建模。')
             else:
                 configured=True
                 st.caption('直接使用本地识别算法，不发送图纸。适合规范图纸和示例。')
