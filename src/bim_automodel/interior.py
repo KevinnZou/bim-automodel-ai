@@ -237,7 +237,7 @@ def plan_figure(layout, components, sid, show_names=True, selected_space=None):
         polys=[polygon_of(c) for c in items if c['category']==category and c['z_mm']<base+3000]
         fill(polys,color,category,.7 if category=='door' else 1)
     furniture=[c for c in items if c['category']=='furniture']
-    for kind in ('table','chair','cabinet','sofa','unknown','toilet','squat_toilet','urinal','washbasin','sanitary'):
+    for kind in ('table','chair','cabinet','sofa','bed','equipment','unknown','toilet','squat_toilet','urinal','washbasin','sanitary'):
         fill([polygon_of(c) for c in furniture if c['furniture_kind']==kind],
             '#d4ae7d' if kind!='unknown' else '#d5d7d8','furniture',.85)
     if furniture:

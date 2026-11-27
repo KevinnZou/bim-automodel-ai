@@ -66,6 +66,9 @@ def compare_source_ifc(drawing,components,furniture,meshes,metadata,out):
                 excluded_family_count+=1;continue
             if category not in ('wall','column','door','window'):continue
             if not (e.get('closed') or math.dist(xy[0],xy[-1])<1):continue
+            # Closed two-point/zero-length CAD entities are linework, not
+            # polygon evidence. They must not abort the entire floor report.
+            if len({tuple(p) for p in xy})<3:continue
             poly=Polygon(xy,e.get('footprint_holes_mm',[]))
             if poly.is_valid and poly.area>1:
                 native=e.get('native_component',{})

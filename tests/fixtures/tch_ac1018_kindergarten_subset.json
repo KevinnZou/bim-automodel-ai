@@ -1,0 +1,761 @@
+{
+  "provenance": {
+    "kind": "user_supplied_unverified_regression_subset",
+    "source_payload_sha256": "cf1ed2dc0ed5f3c1ccfdc39042e5f0dd23555d82397ccad5aa7f007f2abd4772",
+    "not_accuracy_truth": true
+  },
+  "CLASSES": [
+    {
+      "number": 523,
+      "dxfname": "TCH_TEXT",
+      "cppname": "TDbText",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 2,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 545,
+      "dxfname": "TCH_WALL",
+      "cppname": "TDbWall",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 1163,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 546,
+      "dxfname": "TCH_OPENING",
+      "cppname": "TDbOpening",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 349,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 548,
+      "dxfname": "TCH_COLUMN",
+      "cppname": "TDbColumn",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 288,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 555,
+      "dxfname": "TCH_DRAWINGNAME",
+      "cppname": "TDbDrawingName",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 9,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 554,
+      "dxfname": "TCH_RECTSTAIR",
+      "cppname": "TDbRectStair",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 20,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    }
+  ],
+  "OBJECTS": [
+    {
+      "object": "LAYER",
+      "index": 38,
+      "type": 51,
+      "handle": [
+        0,
+        1,
+        40
+      ],
+      "size": 71,
+      "bitsize": 487,
+      "eed": [
+        {
+          "size": 14,
+          "handle": [
+            5,
+            1,
+            26
+          ],
+          "code": 0,
+          "value": ""
+        },
+        {
+          "code": 0,
+          "value": "填充墙"
+        },
+        {
+          "size": 9,
+          "handle": [
+            5,
+            1,
+            19
+          ],
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        }
+      ],
+      "is_xdic_missing": 0,
+      "ownerhandle": [
+        10,
+        2,
+        59555,
+        59595
+      ],
+      "xdicobjhandle": [
+        3,
+        1,
+        41,
+        41
+      ],
+      "name": "A-WALL-填充墙",
+      "is_xref_ref": 1,
+      "is_xref_resolved": 0,
+      "is_xref_dep": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "flag0": 1008,
+      "linewt": 31,
+      "color": {
+        "index": 256,
+        "rgb": "c3000029"
+      },
+      "plotstyle": [
+        5,
+        1,
+        9,
+        9
+      ],
+      "ltype": [
+        5,
+        1,
+        16,
+        16
+      ]
+    },
+    {
+      "object": "LAYER",
+      "index": 55,
+      "type": 51,
+      "handle": [
+        0,
+        1,
+        57
+      ],
+      "size": 56,
+      "bitsize": 365,
+      "eed": [
+        {
+          "size": 16,
+          "handle": [
+            5,
+            1,
+            26
+          ],
+          "code": 0,
+          "value": ""
+        },
+        {
+          "code": 0,
+          "value": "修订云线"
+        }
+      ],
+      "is_xdic_missing": 0,
+      "ownerhandle": [
+        10,
+        2,
+        59538,
+        59595
+      ],
+      "xdicobjhandle": [
+        3,
+        1,
+        58,
+        58
+      ],
+      "name": "DIM_MODI",
+      "is_xref_ref": 1,
+      "is_xref_resolved": 0,
+      "is_xref_dep": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "flag0": 992,
+      "linewt": 31,
+      "color": {
+        "index": 256,
+        "rgb": "c3000006"
+      },
+      "plotstyle": [
+        5,
+        1,
+        9,
+        9
+      ],
+      "ltype": [
+        5,
+        1,
+        16,
+        16
+      ]
+    },
+    {
+      "object": "LAYER",
+      "index": 331,
+      "type": 51,
+      "handle": [
+        0,
+        2,
+        335
+      ],
+      "size": 58,
+      "bitsize": 373,
+      "eed": [
+        {
+          "size": 16,
+          "handle": [
+            5,
+            1,
+            26
+          ],
+          "code": 0,
+          "value": ""
+        },
+        {
+          "code": 0,
+          "value": "图名标注"
+        }
+      ],
+      "is_xdic_missing": 0,
+      "ownerhandle": [
+        10,
+        2,
+        59260,
+        59595
+      ],
+      "xdicobjhandle": [
+        3,
+        2,
+        336,
+        336
+      ],
+      "name": "DIM_SYMB",
+      "is_xref_ref": 1,
+      "is_xref_resolved": 0,
+      "is_xref_dep": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "flag0": 1008,
+      "linewt": 31,
+      "color": {
+        "index": 256,
+        "rgb": "c3000003"
+      },
+      "plotstyle": [
+        5,
+        1,
+        9,
+        9
+      ],
+      "ltype": [
+        5,
+        1,
+        16,
+        16
+      ]
+    },
+    {
+      "object": "LAYER",
+      "index": 715,
+      "type": 51,
+      "handle": [
+        0,
+        2,
+        726
+      ],
+      "size": 64,
+      "bitsize": 421,
+      "eed": [
+        {
+          "size": 24,
+          "handle": [
+            5,
+            1,
+            26
+          ],
+          "code": 0,
+          "value": ""
+        },
+        {
+          "code": 0,
+          "value": "存放插入的门图块"
+        }
+      ],
+      "is_xdic_missing": 0,
+      "ownerhandle": [
+        10,
+        2,
+        58869,
+        59595
+      ],
+      "xdicobjhandle": [
+        3,
+        2,
+        727,
+        727
+      ],
+      "name": "WINDOW",
+      "is_xref_ref": 1,
+      "is_xref_resolved": 0,
+      "is_xref_dep": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "flag0": 1008,
+      "linewt": 31,
+      "color": {
+        "index": 256,
+        "rgb": "c3000004"
+      },
+      "plotstyle": [
+        5,
+        1,
+        9,
+        9
+      ],
+      "ltype": [
+        5,
+        1,
+        16,
+        16
+      ]
+    },
+    {
+      "object": "LAYER",
+      "index": 3897,
+      "type": 51,
+      "handle": [
+        0,
+        2,
+        3926
+      ],
+      "size": 74,
+      "bitsize": 501,
+      "eed": [
+        {
+          "size": 34,
+          "handle": [
+            5,
+            1,
+            26
+          ],
+          "code": 0,
+          "value": ""
+        },
+        {
+          "code": 0,
+          "value": "存放各种材质构成的柱子对象"
+        }
+      ],
+      "is_xdic_missing": 0,
+      "ownerhandle": [
+        10,
+        2,
+        55669,
+        59595
+      ],
+      "xdicobjhandle": [
+        3,
+        2,
+        3927,
+        3927
+      ],
+      "name": "COLUMN",
+      "is_xref_ref": 1,
+      "is_xref_resolved": 0,
+      "is_xref_dep": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "flag0": 1008,
+      "linewt": 31,
+      "color": {
+        "index": 256,
+        "rgb": "c3000009"
+      },
+      "plotstyle": [
+        5,
+        1,
+        9,
+        9
+      ],
+      "ltype": [
+        5,
+        1,
+        16,
+        16
+      ]
+    },
+    {
+      "object": "BLOCK_HEADER",
+      "handle": [
+        0,
+        2,
+        58403
+      ],
+      "name": "A$C245D4FE4",
+      "base_pt": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 37,
+      "type": 545,
+      "handle": [
+        0,
+        1,
+        39
+      ],
+      "size": 178,
+      "bitsize": 1291,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        1,
+        40,
+        40
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "invisible": 1,
+      "linewt": 29,
+      "num_unknown_bits": 1228,
+      "unknown_bits": "050000000000001650203000081EAA984F125B719FEAF8FB20D5052F0EAAFAAAAAAAAAAAAAAAA99E27F2F031DB2AFB3296784DFFCAAAFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2AAEAAAAAAAAAAAAAAA8FEBAAAAAAAAAAAA8FEBAAAAAAAAAAAB742B802280019BF94AE078155100DC72BB5C15DE4CC086287C25C15DE4C4007BE6101642999500014A250808080808080A0A0A254A25A80810F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 3896,
+      "type": 548,
+      "handle": [
+        0,
+        2,
+        3925
+      ],
+      "size": 156,
+      "bitsize": 1144,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        3926,
+        3926
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1052,
+      "unknown_bits": "050000000000001A502030000818C11D6B9CE36F1E41208B54F365F240B06014107FC2B54DEDB07904D0420F7243480B064BD75F4CB8721E41540039A855D302C198D2CA3952DCC790745288EFA7B000B06396476EC0E6D1E41B15A6DF2D9BF02C18000000000070A74001023C8000000000000005440520F56420F85420F7F512A5120B"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 60558,
+      "type": 523,
+      "handle": [
+        0,
+        2,
+        60791
+      ],
+      "size": 100,
+      "bitsize": 758,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        1,
+        57,
+        57
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 7,
+        "rgb": "000000"
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 596,
+      "unknown_bits": "050000000000001A5008EAA6AA4F7E218400080915CAD2CDE2C2A5CCDDC1BDC3D7B2BBC4DCBFAAB4B00033DD46CBCBC945104888E389EBC2ED2C0800000000000014408140144E54B8A4"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 343,
+      "type": 555,
+      "handle": [
+        0,
+        2,
+        347
+      ],
+      "size": 125,
+      "bitsize": 939,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        335,
+        335
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 804,
+      "unknown_bits": "050000000000001A5008EAA6AA4F7E2184000903A90BCAD7B2E3C6BDC3E6CDBC00418C4E8C8C0C002000000000000071000000000000001440199999999999B98FC333333333333E33FA02838619A7A8857B222826D183541DBA876604A4029EA228A229"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 714,
+      "type": 546,
+      "handle": [
+        0,
+        2,
+        725
+      ],
+      "size": 216,
+      "bitsize": 1509,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        726,
+        726
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1532,
+      "unknown_bits": "050000000000001A5008EAA6AA4F7E2184003000040509C3C5B4B0D3C3CDBE0059507C6D5CDA8B4B0000431EA03A74A9544904A09E8FDEEA81A140000000000008231000000000000C0A24000000000000016500000000000030914018EADAA93DF88610000068E07B9282CA5512413E9C86FBDD24E990280000000000000C40000000000000165000000000000004440000000000000111029075540000000000002CA029016B29016CA9017121016A290189A9018A290179290172A9018B0F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 1144,
+      "type": 546,
+      "handle": [
+        0,
+        2,
+        1158
+      ],
+      "size": 184,
+      "bitsize": 1287,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        726,
+        726
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 1276,
+      "unknown_bits": "05000000000000165008EAA6AA4F7E21840030000810A2F9FF04EE3E10412D88DF1315ADF37020000000000302C9000000000000005940000000000000165007AF153884E8210400102A25934A2A31114410475AF5FBB5148CEC0910000000000000031000000000000005940000000000000111000000000000004440A41D550000000000000B280A405ACA0A0840C02A40626A40628A405E4A405CAA40620F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 58539,
+      "type": 548,
+      "handle": [
+        0,
+        2,
+        58646
+      ],
+      "size": 136,
+      "bitsize": 1012,
+      "preview_exists": 1,
+      "ownerhandle": [
+        12,
+        1,
+        243,
+        58403
+      ],
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        3926,
+        3926
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 0,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 892,
+      "unknown_bits": "050000000000001A5020300008180830ECF7B483DE4007D5D103AE4CB61020140860C3B3DED33B79009D5D103AE4CB6100182D4454FB210940F82FECF7B438DE400B57440EB932D840060B51153EC842500000000000070A74002003C8000000000000005440C1F3520F56512A512D0F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 59691,
+      "type": 554,
+      "handle": [
+        0,
+        2,
+        59924
+      ],
+      "size": 336,
+      "bitsize": 2522,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        335,
+        335
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 2492,
+      "unknown_bits": "0500000000000016502010040D0DC9CFC2A5BCFDCDB7CEC4D7D60059503C9CF004373F0B0A96F3F736DF3B135F58016540F3F08010DCCEEB3E4D5E6B2CAD1D5C9AB0041C090000C3020410C3BDF3D4DE8450420B178E423FBA1C0002619D62B12FF4F4A8839C8248D40C40385E852B91F457D00000000000040704000000000001C25D000000000000C09240111000000000000E2A1000000000000C08240000000000000000000139020141808000000000000006940000000000000179000000000000005E4038FC46896A185E1004D9149919C9A87400000000000000012500000000000000494007E17AD46E396050041B4FB8748D30C40000000000000031000000000000909A40000000000024269000000000000C092400000000000302490148053D01480FE14141480E414449480549480FEF0F"
+    }
+  ]
+}

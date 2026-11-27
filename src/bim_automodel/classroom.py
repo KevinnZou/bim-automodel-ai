@@ -142,6 +142,9 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
     additional=attempt('mixed_source_outlines',lambda:complete_mixed_outlines(components,drawing,annotation_metadata,case_id),[])
     components.extend(additional)
     annotations['additional_source_outline_count']=len(additional)
+    from .opening_schedule import apply_opening_schedules
+    opening_dimensions=attempt('opening_schedules',lambda:apply_opening_schedules(components,drawing,annotation_metadata),dict(rows=[],applied=[],conflicts=[]))
+    dump_json(out/'opening_dimensions.json',opening_dimensions)
     dump_json(out/'vertical_annotations.json',annotations)
     topology=attempt('topology',lambda:bind_topology(components),[])
     # Write a real core IFC before any cloud or optional detail processing.
@@ -168,6 +171,8 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
         if log:llm.update(status=log['status'],model=log.get('model'));llm['calls'].extend(log.get('calls',[]));llm['stages']['drawing_understanding']=log['status']
         else:llm['status']='failed_or_partial'
         complete_verticals(components,options)
+        opening_dimensions=attempt('reviewed_opening_schedules',lambda:apply_opening_schedules(components,drawing,annotation_metadata),opening_dimensions)
+        dump_json(out/'opening_dimensions.json',opening_dimensions)
         topology=attempt('reviewed_topology',lambda:bind_topology(components),topology)
     empty_interior=dict(spaces=[],door_connections=[],storeys=[],excluded_regions=[],unassociated_labels=[],policy={},summary=dict(space_count=0,named_space_count=0))
     interior=attempt('interiors',lambda:detect_interiors(components,drawing,modeling),empty_interior)
@@ -198,7 +203,12 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
     dump_json(out/'building_completion.json',extended)
     empty_furniture=dict(items=[],rejected=[],unsupported=[],policy={},summary=dict(count=0,types={},unclassified_count=0),symbol_library=dict(version='unavailable',decisions=[]))
     furniture=attempt('furniture',lambda:detect_furniture(drawing,components,interior,modeling),empty_furniture)
-    log=attempt('furniture_review',lambda:review_furniture(furniture,out,allow_cloud=cloud,settings=settings),dict(calls=[],status='failed'))
+    from .interior_context import complete_interior_context
+    attempt('interior_fixture_context',lambda:complete_interior_context(interior,furniture,components),None)
+    furniture_settings={**settings,'_deadline':time.monotonic()+25,'furniture_unknown_only':True,
+                        'furniture_text_only':True,'furniture_require_detail':True,'furniture_groups_per_request':8,'timeout_seconds':12}
+    log=attempt('furniture_review',lambda:review_furniture(furniture,out,allow_cloud=cloud,settings=furniture_settings),dict(calls=[],status='failed'))
+    attempt('reviewed_interior_fixture_context',lambda:complete_interior_context(interior,furniture,components),None)
     llm['calls'].extend(log.get('calls',[]));llm['stages']['furniture_semantics']=log['status']
     for c in components:c.pop('ifc_guid',None)
     count=export_ifc(components,out/'model.ifc',case_id,topology=topology,unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=modeling,interior=interior,furniture=furniture,tolerant=True,export_errors=export_errors)

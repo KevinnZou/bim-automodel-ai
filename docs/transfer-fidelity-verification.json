@@ -1,0 +1,296 @@
+{
+  "verified_on": "2026-11-27",
+  "run": "outputs/20261127_085702_e2a96c56",
+  "allow_cloud": false,
+  "elapsed_seconds": 147.518,
+  "tests": {
+    "passed": 265,
+    "warnings": 20,
+    "log": "outputs/transfer-final-tests.log"
+  },
+  "code_hashes_match": true,
+  "cases": [
+    {
+      "case_id": "邻里中心rxd",
+      "source_file": "邻里中心rxd.dwg",
+      "source_sha256": "f4203bca03e0417dbc09bf6d285424850a6672b1b47be01cbdaa83bc657eeaa7",
+      "ifc_sha256": "e18c6120a1ec1c86d31810354e667e70bb9c3d4524570c90588aef3e46431b15",
+      "ifc_count": 1164,
+      "resolved_category_counts": {
+        "column": 135,
+        "wall": 497,
+        "door": 140,
+        "window": 160,
+        "stair": 10,
+        "railing": 21,
+        "roof": 10,
+        "slab": 5,
+        "beam": 180
+      },
+      "furniture": {
+        "count": 645,
+        "types": {
+          "toilet": 1,
+          "washbasin": 26,
+          "chair": 387,
+          "squat_toilet": 20,
+          "urinal": 7,
+          "table": 82,
+          "unknown": 80,
+          "cabinet": 42
+        },
+        "unclassified_count": 80,
+        "associated_space_count": 645,
+        "unsupported_count": 0,
+        "rejected_count": 1,
+        "vertical_dimensions_verified": false,
+        "type_basis_counts": {
+          "sanitary_geometry_inference_requires_review": 52,
+          "source_name": 82,
+          "compound_layout_inference_requires_review": 197,
+          "unclassified_source_symbol": 80,
+          "contextual_layout_inference_requires_review": 42,
+          "symbol_library_inference_requires_review": 192
+        },
+        "exported_count": 645
+      },
+      "interior": {
+        "space_count": 103,
+        "named_space_count": 69,
+        "source_name_count": 112,
+        "door_connection_counts": {
+          "one_side": 38,
+          "two_spaces": 102
+        },
+        "excluded_region_count": 1,
+        "unassociated_label_count": 3,
+        "context_named_space_count": 13,
+        "partition_compartment_count": 18,
+        "exported_count": 103
+      },
+      "floor_count": 3,
+      "source_overlay_count": 3,
+      "unresolved_status_counts": {
+        "unknown:unclassified_opening": 6
+      },
+      "export_error_count": 0,
+      "fallback_event_count": 0,
+      "schema_issue_count": 0,
+      "geometry_error_count": 0,
+      "ids_passed": 1158,
+      "ids_applicable": 1158,
+      "opening_schedule_applied_count": 0,
+      "not_independent_accuracy": true
+    },
+    {
+      "case_id": "南辛庄北地块_幼儿园平立剖面图0316_t8",
+      "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+      "source_sha256": "6905d1efd2799eaab8f5d927ad19dfdc3348f5e4c1e1d9d2058d7b36a773b409",
+      "ifc_sha256": "63c1cc3a3b7598a5168c450b2309d46580bbb394128f52f51bff48a8468b73be",
+      "ifc_count": 1717,
+      "resolved_category_counts": {
+        "wall": 1064,
+        "window": 162,
+        "door": 106,
+        "curtain_wall": 6,
+        "column": 180,
+        "stair": 9,
+        "railing": 121,
+        "slab": 6,
+        "roof": 2,
+        "beam": 1
+      },
+      "furniture": {
+        "count": 964,
+        "types": {
+          "toilet": 80,
+          "squat_toilet": 6,
+          "washbasin": 3,
+          "unknown": 775,
+          "sanitary": 100
+        },
+        "unclassified_count": 775,
+        "associated_space_count": 867,
+        "unsupported_count": 0,
+        "rejected_count": 4,
+        "vertical_dimensions_verified": false,
+        "type_basis_counts": {
+          "source_name": 175,
+          "sanitary_geometry_inference_requires_review": 14,
+          "unclassified_source_symbol": 775
+        },
+        "exported_count": 964
+      },
+      "interior": {
+        "space_count": 130,
+        "named_space_count": 15,
+        "source_name_count": 15,
+        "door_connection_counts": {
+          "unresolved": 12,
+          "one_side": 53,
+          "two_spaces": 41
+        },
+        "excluded_region_count": 2,
+        "unassociated_label_count": 8,
+        "context_named_space_count": 34,
+        "partition_compartment_count": 0,
+        "exported_count": 130
+      },
+      "floor_count": 3,
+      "source_overlay_count": 3,
+      "unresolved_status_counts": {
+        "unknown:unclassified_opening": 60,
+        "door:unresolved": 3,
+        "window:unresolved": 3
+      },
+      "export_error_count": 0,
+      "fallback_event_count": 0,
+      "schema_issue_count": 0,
+      "geometry_error_count": 0,
+      "ids_passed": 1657,
+      "ids_applicable": 1657,
+      "opening_schedule_applied_count": 0,
+      "not_independent_accuracy": true
+    },
+    {
+      "case_id": "启动区西北部社区中心2_3_4_公服楼_t8",
+      "source_file": "启动区西北部社区中心2、3、4#公服楼_t8.dwg",
+      "source_sha256": "ac32cc038c828cbb24bce9411d163e76c2b785a811a11024d5aeb04b04260cf2",
+      "ifc_sha256": "a5528490135f2fab95fee04c34575b65829ba764023dcea03a15ba925656fca2",
+      "ifc_count": 1855,
+      "resolved_category_counts": {
+        "wall": 806,
+        "door": 200,
+        "column": 199,
+        "window": 258,
+        "stair": 29,
+        "railing": 59,
+        "slab": 7,
+        "roof": 1,
+        "beam": 278
+      },
+      "furniture": {
+        "count": 65,
+        "types": {
+          "chair": 2,
+          "sanitary": 10,
+          "washbasin": 10,
+          "toilet": 10,
+          "unknown": 33
+        },
+        "unclassified_count": 33,
+        "associated_space_count": 65,
+        "unsupported_count": 0,
+        "rejected_count": 10,
+        "vertical_dimensions_verified": false,
+        "type_basis_counts": {
+          "source_name": 12,
+          "sanitary_geometry_inference_requires_review": 20,
+          "unclassified_source_symbol": 33
+        },
+        "exported_count": 65
+      },
+      "interior": {
+        "space_count": 195,
+        "named_space_count": 36,
+        "source_name_count": 37,
+        "door_connection_counts": {
+          "one_side": 47,
+          "two_spaces": 153
+        },
+        "excluded_region_count": 0,
+        "unassociated_label_count": 2,
+        "context_named_space_count": 10,
+        "partition_compartment_count": 0,
+        "exported_count": 195
+      },
+      "floor_count": 6,
+      "source_overlay_count": 6,
+      "unresolved_status_counts": {
+        "unknown:unclassified_opening": 18,
+        "door:unresolved": 2,
+        "window:unresolved": 1
+      },
+      "export_error_count": 0,
+      "fallback_event_count": 0,
+      "schema_issue_count": 0,
+      "geometry_error_count": 0,
+      "ids_passed": 1837,
+      "ids_applicable": 1837,
+      "opening_schedule_applied_count": 0,
+      "not_independent_accuracy": true
+    }
+  ],
+  "not_accuracy_truth": true,
+  "original_case_regression": {
+    "prior_source_components_unchanged": 866,
+    "prior_furniture_geometry_unchanged": 645,
+    "context_named_spaces": 13,
+    "partial_partition_compartments": 18,
+    "unclassified_furniture": 80
+  },
+  "live_furniture_semantic_check": {
+    "model": "deepseek-flash",
+    "status": "failed_or_partial",
+    "requested_groups": 36,
+    "completed_groups": 28,
+    "request_count": 5,
+    "unclassified_count_reduced": false,
+    "limitation": "The reviewed symbols remained unknown; no claimed type-recognition gain."
+  },
+  "limitations": [
+    "Three real inputs demonstrate workflow, not arbitrary-input reliability or independently measured accuracy.",
+    "Kindergarten retains 775 unclassified furniture symbols; service-center retains 33.",
+    "Kindergarten has three doors and three windows without a resolved host; service-center has two doors and one window.",
+    "Service-center includes native object subsets across six named floors; other ordinary line drawings, annexes and machine-room details are not fully reconstructed.",
+    "Native vertical dimensions and explicit schedules take precedence; missing storey heights, furniture heights and inferred structural sections remain assumptions.",
+    "AppTest does not verify real-browser download clicks."
+  ],
+  "software_tests": {
+    "passed": 265,
+    "warnings": 20,
+    "log": "outputs/transfer-final-tests.log"
+  },
+  "ui_verification": {
+    "method": "Streamlit AppTest",
+    "cases": [
+      {
+        "case_id": "邻里中心rxd",
+        "floors": [
+          "首层平面图",
+          "二层平面图",
+          "三层平面图"
+        ],
+        "exception_count": 0
+      },
+      {
+        "case_id": "南辛庄北地块_幼儿园平立剖面图0316_t8",
+        "floors": [
+          "首层平面图",
+          "二层平面图",
+          "三层平面图"
+        ],
+        "exception_count": 0
+      },
+      {
+        "case_id": "启动区西北部社区中心2_3_4_公服楼_t8",
+        "floors": [
+          "2#、3#、4#首层平面图",
+          "2#、3#、4#二层平面图",
+          "2#、3#、4#三层平面图",
+          "2#、3#四层平面图",
+          "2#、3#五层平面图",
+          "2#、3#六层平面图"
+        ],
+        "exception_count": 0
+      }
+    ],
+    "floor_switch_count": 12,
+    "real_browser_download_verified": false
+  },
+  "visual_checks": [
+    "幼儿园首层实际 IFC 网格剖切",
+    "幼儿园首层源图/IFC 投影",
+    "公服楼首层源图/IFC 投影（确认仅部分建筑已还原）"
+  ]
+}

@@ -13,6 +13,15 @@ def refine_parts(item, parts):
             footprint_holes_mm=[[list(p) for p in ring.coords[:-1]] for ring in poly.interiors],z_mm=base+z,height_mm=h)
             for poly in polygons(shape) if poly.is_valid and poly.area>4 and h>0]
     lines=[LineString(line) for line in item.get('symbol_lines_mm',[]) if len(line)>1]
+    if kind=='bed':
+        mattress=solids(outline,350.,100.)
+        edge=LineString(item['footprint_mm'][:2]).buffer(35,cap_style='flat').intersection(outline)
+        item['shape_detail_basis']='source_bed_envelope; mattress_and_headboard_heights_assumed'
+        return solids(outline.buffer(-short*.15),0,350.)+mattress+solids(edge,450.,200.)
+    if kind=='equipment':
+        ink=unary_union([line.buffer(15.,cap_style='flat') for line in lines]).intersection(outline)
+        item['shape_detail_basis']='source_equipment_strokes; generic_display_height_not_recovered_machine'
+        return solids(outline,0,40.)+solids(ink,40.,height-40.)
     if kind=='unknown':
         # Unknown symbols retain their drawn internal detail without turning
         # an arbitrary enclosing box into a tall, opaque piece of furniture.

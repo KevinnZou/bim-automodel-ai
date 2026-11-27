@@ -17,7 +17,30 @@ def decode_elevation(hex_data):
 
 
 def decode_stair(hex_data):
-    bits=Bits(hex_data,182);fields={};values=[]
+    v5=hex_data.startswith('05')
+    bits=Bits(hex_data,0 if v5 else 182);fields={};values=[]
+    if v5:
+        bits.integer(8);scale=bits.bd();rotation=bits.bd()
+        if not 0<scale<=10000 or not math.isfinite(rotation) or bits.integer(8)!=1 or bits.integer(8) not in (0,1):
+            raise ValueError('Unsupported v5 stair property header')
+        count=bits.bs()
+        if not 0<=count<=32:raise ValueError('Oversized stair property map')
+        for _ in range(count):
+            length=bits.bs()
+            if not 0<length<=4096:raise ValueError('Invalid stair property name')
+            bits.raw(length).decode('gbk');kind=bits.bs()
+            if kind==101:
+                length=bits.bs()
+                if not 0<length<=4096:raise ValueError('Invalid stair property string')
+                bits.raw(length).decode('gbk')
+            elif kind==7:
+                flag=bits.integer(2)
+                if flag==0:bits.raw(4)
+                elif flag==1:bits.raw(1)
+                elif flag!=2:raise ValueError('Invalid stair integer property')
+            else:raise ValueError('Unsupported stair property type')
+        if bits.integer(16)!=0x204:raise ValueError('Unsupported v5 stair body header')
+    start=bits.offset
     for name in ('x','y','z','angle','riser_mm','tread_mm','flight_width_mm','landing_mm'):
         fields[name]=bits.offset;values.append(bits.bd())
     x,y,z,angle,riser,tread,width,landing=values
@@ -25,7 +48,7 @@ def decode_stair(hex_data):
         raise ValueError('Unsupported source stair layout')
     return dict(insert_mm=[x,y,z],rotation_deg=math.degrees(angle),riser_mm=riser,tread_mm=tread,
         flight_width_mm=width,landing_mm=landing,
-        field_offsets=fields,layout='tch-v6-double-flight-stair@182',verified=False)
+        field_offsets=fields,layout=f'tch-v{5 if v5 else 6}-double-flight-stair@{start}',verified=False)
 
 
 def _dd(bits,default):
@@ -58,7 +81,7 @@ def recover_extra_objects(payload,source_name,scale,already):
         kind=classes.get(obj.get('type'));handle=f'{obj["handle"][-1]:X}'
         if handle in already or obj.get('entmode')!=2 or kind not in ('TCH_RECTSTAIR','TCH_WALL','TCH_CURTAIN_WALL','TCH_ELEVATION'):continue
         raw=obj.get('unknown_bits','')
-        if not raw.startswith('06000000000000'):continue
+        if not raw.startswith(('050000000000','06000000000000')):continue
         try:
             record=dict(uid=f'tch/{handle}',entity_id=handle,layer=layers.get(obj['layer'][-1],'0'),source_file=source_name,
                 block_path=[],custom_class=kind,adapter_version='tch-extended-v1',geometry_source_type='CUSTOM_OBJECT',requires_review=True,
@@ -86,6 +109,56 @@ def recover_extra_objects(payload,source_name,scale,already):
             records.append(record);inventory[handle]=dict(status='recovered_experimental',reason=None,layout=record['custom_layout'])
         except (ValueError,KeyError,IndexError,struct.error):continue
     return records,inventory
+
+
+def recover_nested_native(payload,drawing,source_name):
+    """Decode supported local fields, then apply actual CAD INSERT matrices.
+
+    A definition is never emitted at the origin merely because it exists.
+    Only reachable, bounded block instances from the converted CAD are used.
+    """
+    from copy import deepcopy
+    from ezdxf.math import Matrix44,Vec3
+    from .tianzheng import recover_objects
+    classes={c['number']:c['dxfname'] for c in payload.get('CLASSES',[])}
+    nested=[o for o in payload['OBJECTS'] if o.get('entity')=='UNKNOWN_ENT' and o.get('entmode')==0
+        and classes.get(o.get('type')) in ('TCH_WALL','TCH_COLUMN','TCH_OPENING','TCH_TEXT')]
+    by_id={f'{o["handle"][-1]:X}':o for o in nested}
+    nested_handles={o['handle'][-1] for o in nested}
+    local_payload={**payload,'OBJECTS':[{**o,'entmode':2} if o.get('handle',[None])[-1] in nested_handles else o for o in payload['OBJECTS']]}
+    decoded,_=recover_objects(local_payload,source_name)
+    heads={o['handle'][-1]:o for o in payload['OBJECTS'] if o.get('object')=='BLOCK_HEADER'}
+    inserts={}
+    for row in drawing['entities']:
+        if row['type']=='INSERT':inserts.setdefault(row['block_name'],[]).append(row)
+    result=[];skipped=[];scale=drawing['unit_scale_to_mm']
+    for rec in decoded:
+        obj=by_id.get(rec['entity_id'])
+        if not obj:continue
+        owner=heads.get(obj.get('ownerhandle',[None])[-1]);instances=inserts.get(owner['name'],[]) if owner else []
+        if not instances:skipped.append(dict(entity_id=rec['entity_id'],reason='No reachable source block instance'));continue
+        for row in instances[:4096]:
+            try:
+                matrix=Matrix44(row['insert_matrix']) @ Matrix44(row['matrix'])
+                # Inclined axes would need a full solid transform, not extrusion.
+                axis=matrix.transform_direction(Vec3(0,0,1))
+                if abs(axis.x)+abs(axis.y)>1e-8 or axis.z<=0:raise ValueError('Unsupported inclined/inverted block extrusion')
+                points=[[v*scale for v in matrix.transform(p)] for p in rec['raw_points']]
+                item=deepcopy(rec);item.update(uid=row['uid']+'/'+rec['entity_id'],block_path=[*row['block_path'],row['entity_id']],
+                    points_mm=points,source_block_name=owner['name'],source_block_transform=list(matrix))
+                if item['layer']=='0':item['layer']=row['layer']
+                if rec.get('native_component'):
+                    geometry=rectangle(points)
+                    if not geometry and rec.get('custom_layout','').startswith('circular-two-source-arcs'):
+                        p=Polygon([v[:2] for v in points]);a,b,c,d=p.bounds
+                        geometry=dict(footprint_kind='polygon',footprint_mm=[list(v) for v in p.exterior.coords[:-1]],
+                            x_mm=a,y_mm=b,length_mm=c-a,width_mm=d-b,rotation_deg=0.)
+                    if not geometry:raise ValueError('Unsupported transformed native profile')
+                    item['native_component']={**rec['native_component'],**geometry,'z_mm':points[0][2],
+                        'height_mm':rec['native_component']['height_mm']*scale*axis.z}
+                result.append(item)
+            except (ValueError,KeyError,IndexError) as exc:skipped.append(dict(entity_id=rec['entity_id'],reason=str(exc)))
+    return result,dict(instance_count=len(result),definition_count=len({r['entity_id'] for r in result}),skipped=skipped)
 
 
 def restore_block_inserts(payload,drawing,folder,source_name):

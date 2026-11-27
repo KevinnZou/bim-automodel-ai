@@ -118,6 +118,9 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
                     llm['status']='failed_or_partial'
                     llm['reason']='Drawing interpretation did not complete; see stage logs. Available rule/semantic results are retained.'
                 dump_json(out/'llm_log.json',llm)
+                from .opening_schedule import apply_opening_schedules
+                opening_dimensions=apply_opening_schedules(components,drawing,drawing.get('architectural_demo'))
+                dump_json(out/'opening_dimensions.json',opening_dimensions)
                 topology = bind_topology(components)
                 if demo:
                     modeling['component_counts']=dict(Counter(c['category'] for c in components))
@@ -130,7 +133,12 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
                 from .symbol_library import LIBRARY
                 shutil.copy2(LIBRARY,out/'furniture-symbol-library.json')
                 dump_json(out/'symbol_library_log.json',furniture['symbol_library'])
-                furniture_log=review_furniture(furniture,out,allow_cloud=allow_cloud and mode=='fusion',settings=config.get('llm'))
+                from .interior_context import complete_interior_context
+                complete_interior_context(interior,furniture,components)
+                furniture_settings={**config.get('llm',{}),'furniture_unknown_only':True,'furniture_text_only':True,
+                    'furniture_require_detail':True,'furniture_groups_per_request':8,'_deadline':time.monotonic()+25}
+                furniture_log=review_furniture(furniture,out,allow_cloud=allow_cloud and mode=='fusion',settings=furniture_settings)
+                complete_interior_context(interior,furniture,components)
                 llm['calls'].extend(furniture_log['calls']);llm['stages']['furniture_semantics']=furniture_log['status']
                 dump_json(out/'llm_log.json',llm)
                 count = export_ifc(components, out / 'model.ifc', case_id, topology=topology,

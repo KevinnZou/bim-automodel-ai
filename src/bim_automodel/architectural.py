@@ -76,24 +76,31 @@ def complete_mixed_outlines(components,drawing,metadata,case_id):
 
 def plan_regions(drawing):
     frames=[]
+    texts=[e for e in drawing['entities'] if e.get('text') and e.get('points_mm')]
+    plan_titles=[e for e in texts if re.search(r'平面图|floor\s*plan|roof\s*plan',e['text'],re.I)]
     for e in drawing['entities']:
-        if not re.search(r'TTLB|SHEET|BORDER|图框',e['layer'],re.I):continue
+        named_frame=bool(re.search(r'TTLB|SHEET|BORDER|TITLE|图框',e['layer'],re.I))
+        if not named_frame and not (e['type'] in ('LWPOLYLINE','POLYLINE') and e.get('closed')):continue
         geometry=rectangle(e.get('points_mm',[]))
         if geometry and min(geometry['length_mm'],geometry['width_mm'])>20000:
             polygon=Polygon(geometry['footprint_mm'])
+            if not named_frame and not any(polygon.covers(Point(t['points_mm'][0][:2])) for t in plan_titles):continue
+            if not named_frame and re.search(r'面积|AREA|DEFPOINT',e['layer'],re.I):continue
             if any(f['polygon'].buffer(.5).covers(polygon) for f in frames):continue
             frames=[f for f in frames if not polygon.buffer(.5).covers(f['polygon'])]
             frames.append({'polygon':polygon,'source_entity_ids':[e['entity_id']]})
     frames.sort(key=lambda f:(-f['polygon'].centroid.y,f['polygon'].centroid.x))
-    texts=[e for e in drawing['entities'] if e.get('text') and e.get('points_mm')]
     result=[]
     for i,frame in enumerate(frames):
-        titles=[e for e in texts if re.search(r'平面图|floor\s*plan|roof\s*plan',e['text'],re.I)
+        titles=[e for e in texts if re.search(r'平面图|立面图|剖面图|floor\s*plan|roof\s*plan',e['text'],re.I)
             and frame['polygon'].covers(Point(e['points_mm'][0][:2]))]
-        title=titles[0]['text'].strip() if len(titles)==1 else f'图幅 {i+1}'
+        # A sheet can contain a detail title or a lower annex roof in addition
+        # to its main floor plan. Keep the main floor rather than dropping it.
+        primary=sorted(titles,key=lambda t:(bool(re.search('屋顶|roof',t['text'],re.I)),-len(t['text']),t['entity_id']))
+        title=primary[0]['text'].strip() if primary else f'图幅 {i+1}'
         result.append(dict(region_id=f'plan_{i+1}',label=title,bounds=list(frame['polygon'].bounds),
             boundary_mm=[list(p) for p in frame['polygon'].exterior.coords],
-            title_entity_id=titles[0]['entity_id'] if len(titles)==1 else None,
+            title_entity_id=primary[0]['entity_id'] if primary else None,
             frame_entity_ids=frame['source_entity_ids']))
     return result or [dict(region_id='modelspace',label='模型空间',bounds=None,title_entity_id=None,frame_entity_ids=[])]
 
@@ -137,7 +144,9 @@ def build_architectural_demo(drawing,case_id,options=None):
     for region in regions:
         scope=Polygon(region['boundary_mm']) if region['bounds'] else None
         region['architectural_entity_count']=sum(scope is None or all(scope.buffer(.5).covers(Point(p[:2])) for p in e['points_mm']) for e in eligible)
-    available=[r for r in regions if r['architectural_entity_count'] and not re.search('屋顶|roof',r['label'],re.I)]
+    available=[r for r in regions if r['architectural_entity_count'] and not re.search('屋顶|roof|立面图|剖面图',r['label'],re.I)]
+    if any(re.search(r'平面图|floor\s*plan',r['label'],re.I) for r in available):
+        available=[r for r in available if re.search(r'平面图|floor\s*plan',r['label'],re.I)]
     if not available:return None
     region_id=options.get('region_id') or available[0]['region_id']
     region=next((r for r in available if r['region_id']==region_id),None)
@@ -209,7 +218,9 @@ def _build_native_plan(drawing,case_id,options,parameters):
         boundary=Polygon(region['boundary_mm']) if region['bounds'] else None
         region['architectural_entity_count']=sum(boundary is None or
             boundary.buffer(.5).covers(Polygon(e['native_component']['footprint_mm'])) for e in entities)
-    available=[r for r in regions if r['architectural_entity_count'] and not re.search('屋顶|roof',r['label'],re.I)]
+    available=[r for r in regions if r['architectural_entity_count'] and not re.search('屋顶|roof|立面图|剖面图',r['label'],re.I)]
+    if any(re.search(r'平面图|floor\s*plan',r['label'],re.I) for r in available):
+        available=[r for r in available if re.search(r'平面图|floor\s*plan',r['label'],re.I)]
     if not available:return None
     selected=options.get('region_id') or available[0]['region_id']
     region=next((r for r in available if r['region_id']==selected),None)
@@ -219,8 +230,9 @@ def _build_native_plan(drawing,case_id,options,parameters):
     for entity in entities:
         native=entity['native_component']
         if boundary is not None and not boundary.buffer(.5).covers(Polygon(native['footprint_mm'])):continue
-        category=native['category'];ids=[entity['entity_id']]
-        component=dict(**native,component_id=f'{case_id}:tch-{entity["entity_id"]}',candidate_uid=entity['uid'],
+        category=native['category'];ids=[*entity.get('block_path',[]),entity['entity_id']]
+        suffix='-'+hashlib.sha256(entity['uid'].encode()).hexdigest()[:10] if entity.get('block_path') else ''
+        component=dict(**native,component_id=f'{case_id}:tch-{entity["entity_id"]}{suffix}',candidate_uid=entity['uid'],
             case_id=case_id,storey_id=region['label'],label=f'{entity.get("source_family") or entity["custom_class"]} {entity["entity_id"]}',
             source_file=entity['source_file'],source_entity_ids=ids,source_entity_paths=[entity['uid']],
             layer=entity['layer'],geometry_status='resolved',is_untyped_opening=category=='unknown' and entity['custom_class']=='TCH_OPENING',
@@ -290,12 +302,29 @@ def build_native_architecture(drawing,case_id,options,parameters):
     first=_build_native_plan(drawing,case_id,{**options,'region_id':None},parameters)
     if first is None:return None
     plans=first[1]['available_regions']
+    from .vertical_annotations import floor_key
+    keys=[floor_key(p['label']) for p in plans]
+    if all(isinstance(k,int) for k in keys) and len(set(keys))==len(keys):
+        plans=sorted(plans,key=lambda p:floor_key(p['label']))
     if len(plans)==1:return _build_native_plan(drawing,case_id,options,parameters)
     # Elevations between independent plans are explicit adjustable assumptions;
     # horizontal transforms are independently supported by repeated source columns.
     plan_results=[_build_native_plan(drawing,case_id,{**options,'region_id':p['region_id']},parameters) for p in plans]
     reference=plan_results[0][0];alignments=[dict(translation_mm=[0.,0.],matched_columns=0,reference_plan=True)]
-    alignments.extend(column_translation(reference,result[0]) for result in plan_results[1:])
+    for index,result in enumerate(plan_results[1:],1):
+        alignment=column_translation(reference,result[0])
+        if alignment is None:
+            alternatives=[]
+            for j in range(1,index):
+                if alignments[j] is None:continue
+                relative=column_translation(plan_results[j][0],result[0])
+                if relative is None:continue
+                relative['translation_mm']=[a+b for a,b in zip(alignments[j]['translation_mm'],relative['translation_mm'])]
+                relative.update(reference_plan_region_id=plans[j]['region_id'],chained_alignment=True)
+                alternatives.append(relative)
+            if alternatives and all(math.dist(a['translation_mm'],alternatives[0]['translation_mm'])<=2 for a in alternatives):
+                alignment=max(alternatives,key=lambda a:a['matched_columns'])
+        alignments.append(alignment)
     aligned=all(a is not None for a in alignments)
     building=dict(region_id='building',label='整栋建筑（按柱网对齐）',bounds=None,
         frame_entity_ids=[h for p in plans for h in p['frame_entity_ids']],title_entity_id=None,

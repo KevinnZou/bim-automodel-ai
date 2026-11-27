@@ -153,7 +153,8 @@ def cut_slab_stair_voids(components):
 def detect_extended_components(components,drawing,interior,metadata,case_id,options=None):
     metadata=metadata or {};options=options or {};parameters={**POLICY,**options.get('building_completion',{})}
     levels,regions=_levels(drawing,components,metadata);result=[];rejected=[];alignments=[]
-    entities=[e for e in drawing['entities'] if not NEGATIVE.search(e.get('layer',''))]
+    entities=[e for e in drawing['entities'] if not NEGATIVE.search(e.get('layer','')) or
+        (e.get('native_stair') and not re.search(r'ANNO|TTLB|图框|标注|图例|文字',e.get('layer',''),re.I))]
     default_floor_height=float(metadata.get('parameters',{}).get('storey_height_mm',3000.))
     annotation_parameters=metadata.get('annotation_parameters',{})
     def height_of(level):return float(level.get('height_mm',default_floor_height))
@@ -335,6 +336,10 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
             for void in interior.get('excluded_regions',[]):
                 if void.get('storey_id')==level['label'] and void.get('footprint_mm'):holes.append(polygon_of(void))
             if holes:outline=outline.difference(unary_union(holes))
+            # Snapping can separate a numerically touching column island from
+            # a floor shell. Split that result before building IFC profiles;
+            # falling back to the unsnapped ring creates invalid solids.
+            outline=set_precision(outline.simplify(.1,preserve_topology=True),.01)
             for poly in polygons(outline):
                 if poly.area<4e6:continue
                 sources=source_for(items);thickness=parameters_of(level)['plate_thickness_mm']

@@ -183,6 +183,9 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
                 'BoundaryHeightEvidenceJSON':__import__('json').dumps(space['boundary_height_evidence'],ensure_ascii=False),
                 'WarningsJSON':__import__('json').dumps(space['warnings']),
                 'DetectionPolicyJSON':__import__('json').dumps(interior['policy']),
+                'FixtureContextJSON':__import__('json').dumps(space.get('name_evidence'),ensure_ascii=False),
+                'InternalPartitionIdsJSON':__import__('json').dumps(space.get('internal_partition_component_ids',[])),
+                'PartitionCompartmentsJSON':__import__('json').dumps([c for c in interior.get('fixture_context',{}).get('compartments',[]) if c['parent_space_id']==space['space_id']],ensure_ascii=False),
                 'NetPlanAreaM2':float(space['area_m2'])})
             qto=api.run('pset.add_qto',model,product=product,name='Qto_SpaceBaseQuantities')
             api.run('pset.edit_qto',model,qto=qto,properties={'NetFloorArea':float(space['area_m2'])})
@@ -202,7 +205,7 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
             sanitary=item['furniture_kind'] in ('toilet','squat_toilet','urinal','washbasin','sanitary')
             product=api.run('root.create_entity',model,ifc_class='IfcSanitaryTerminal' if sanitary else 'IfcFurniture',name=item['label'])
             product.Tag=item['component_id'];product.ObjectType=item['furniture_kind']
-            product.PredefinedType={'chair':'CHAIR','table':'TABLE','cabinet':'USERDEFINED','sofa':'SOFA','unknown':'NOTDEFINED',
+            product.PredefinedType={'chair':'CHAIR','table':'TABLE','cabinet':'USERDEFINED','sofa':'SOFA','bed':'BED','equipment':'USERDEFINED','unknown':'NOTDEFINED',
                 'toilet':'TOILETPAN','squat_toilet':'TOILETPAN','urinal':'URINAL','washbasin':'WASHHANDBASIN','sanitary':'NOTDEFINED'}[item['furniture_kind']]
             solids=[]
             for part in item['geometry_parts']:
