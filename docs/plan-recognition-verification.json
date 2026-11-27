@@ -1,0 +1,301 @@
+{
+  "verified_on": "2026-11-27",
+  "run": "outputs/20261127_110444_f0e3eb9e",
+  "allow_cloud": false,
+  "elapsed_seconds": 190.112,
+  "tests": {
+    "passed": 289,
+    "warnings": 32,
+    "added": 21,
+    "log": "outputs/plan-recognition-final-tests.log"
+  },
+  "code_hashes_match": true,
+  "cases": [
+    {
+      "case_id": "邻里中心rxd",
+      "ifc_count": 1164,
+      "ifc_sha256": "357afed681dafe657972f93531463433d81ec4e472bfecb9642ccd9634e025d5",
+      "input_sha256": "f4203bca03e0417dbc09bf6d285424850a6672b1b47be01cbdaa83bc657eeaa7",
+      "schema_issue_count": 0,
+      "geometry_error_count": 0,
+      "export_error_count": 0,
+      "fallback_event_count": 0,
+      "source_custom_components_geometry_unchanged": 873,
+      "prior_furniture_xy_unchanged": 645,
+      "added_components_by_basis": {},
+      "furniture": {
+        "count": 645,
+        "types": {
+          "toilet": 1,
+          "washbasin": 26,
+          "chair": 387,
+          "squat_toilet": 20,
+          "urinal": 7,
+          "table": 82,
+          "unknown": 80,
+          "cabinet": 42
+        },
+        "unclassified_count": 80,
+        "associated_space_count": 645,
+        "unsupported_count": 0,
+        "rejected_count": 1,
+        "vertical_dimensions_verified": false,
+        "candidate_budget_reached": false,
+        "candidate_budget_rejected_attempts": 0,
+        "type_basis_counts": {
+          "sanitary_geometry_inference_requires_review": 52,
+          "source_name": 82,
+          "compound_layout_inference_requires_review": 197,
+          "unclassified_source_symbol": 80,
+          "contextual_layout_inference_requires_review": 42,
+          "symbol_library_inference_requires_review": 192
+        },
+        "exported_count": 645
+      },
+      "plan_symbol_inferences": {},
+      "furniture_added": 0,
+      "floor_furniture_types": {
+        "首层平面图": {
+          "toilet": 1,
+          "washbasin": 18,
+          "chair": 139,
+          "squat_toilet": 8,
+          "urinal": 3,
+          "table": 48,
+          "unknown": 39
+        },
+        "二层平面图": {
+          "squat_toilet": 6,
+          "washbasin": 4,
+          "urinal": 2,
+          "table": 10,
+          "chair": 40,
+          "unknown": 39,
+          "cabinet": 42
+        },
+        "三层平面图": {
+          "chair": 208,
+          "squat_toilet": 6,
+          "washbasin": 4,
+          "urinal": 2,
+          "table": 24,
+          "unknown": 2
+        }
+      },
+      "interior": {
+        "space_count": 103,
+        "named_space_count": 69,
+        "source_name_count": 112,
+        "door_connection_counts": {
+          "one_side": 38,
+          "two_spaces": 102
+        },
+        "excluded_region_count": 1,
+        "unassociated_label_count": 3,
+        "context_named_space_count": 13,
+        "partition_compartment_count": 18,
+        "exported_count": 103
+      },
+      "floor_count": 3,
+      "budget_reached": false
+    },
+    {
+      "case_id": "南辛庄北地块_幼儿园平立剖面图0316_t8",
+      "ifc_count": 1729,
+      "ifc_sha256": "a190c8e472de69014efcc2b376faaf1f2d07a47b1e14ff4f9e3694f5c44f1cf6",
+      "input_sha256": "6905d1efd2799eaab8f5d927ad19dfdc3348f5e4c1e1d9d2058d7b36a773b409",
+      "schema_issue_count": 0,
+      "geometry_error_count": 0,
+      "export_error_count": 0,
+      "fallback_event_count": 0,
+      "source_custom_components_geometry_unchanged": 1584,
+      "prior_furniture_xy_unchanged": 964,
+      "added_components_by_basis": {
+        "source_sampled_circular_column": 12,
+        "inferred_floor_plate_from_source_enclosure": 2
+      },
+      "furniture": {
+        "count": 964,
+        "types": {
+          "toilet": 80,
+          "squat_toilet": 6,
+          "washbasin": 19,
+          "unknown": 35,
+          "bed": 360,
+          "sanitary": 100,
+          "chair": 364
+        },
+        "unclassified_count": 35,
+        "associated_space_count": 867,
+        "unsupported_count": 0,
+        "rejected_count": 4,
+        "vertical_dimensions_verified": false,
+        "candidate_budget_reached": false,
+        "candidate_budget_rejected_attempts": 0,
+        "type_basis_counts": {
+          "source_name": 175,
+          "sanitary_geometry_inference_requires_review": 30,
+          "unclassified_source_symbol": 35,
+          "plan_symbol_inference_requires_review": 724
+        },
+        "exported_count": 964
+      },
+      "plan_symbol_inferences": {
+        "bed": 360,
+        "chair": 364
+      },
+      "furniture_added": 0,
+      "floor_furniture_types": {
+        "首层平面图": {
+          "toilet": 32,
+          "squat_toilet": 3,
+          "washbasin": 15,
+          "unknown": 25,
+          "bed": 120,
+          "sanitary": 34,
+          "chair": 140
+        },
+        "二层平面图": {
+          "squat_toilet": 3,
+          "toilet": 24,
+          "unknown": 6,
+          "washbasin": 4,
+          "bed": 120,
+          "sanitary": 33,
+          "chair": 112
+        },
+        "三层平面图": {
+          "toilet": 24,
+          "unknown": 4,
+          "bed": 120,
+          "sanitary": 33,
+          "chair": 112
+        }
+      },
+      "interior": {
+        "space_count": 130,
+        "named_space_count": 15,
+        "source_name_count": 15,
+        "door_connection_counts": {
+          "unresolved": 12,
+          "one_side": 53,
+          "two_spaces": 41
+        },
+        "excluded_region_count": 2,
+        "unassociated_label_count": 8,
+        "context_named_space_count": 36,
+        "partition_compartment_count": 0,
+        "exported_count": 130
+      },
+      "floor_count": 3,
+      "budget_reached": false
+    },
+    {
+      "case_id": "启动区西北部社区中心2_3_4_公服楼_t8",
+      "ifc_count": 1855,
+      "ifc_sha256": "f3e44e5da712f10839bc0edad9cb53e52e427cefb6fd5e9268744697ac301088",
+      "input_sha256": "ac32cc038c828cbb24bce9411d163e76c2b785a811a11024d5aeb04b04260cf2",
+      "schema_issue_count": 0,
+      "geometry_error_count": 0,
+      "export_error_count": 0,
+      "fallback_event_count": 0,
+      "source_custom_components_geometry_unchanged": 1482,
+      "prior_furniture_xy_unchanged": 65,
+      "added_components_by_basis": {},
+      "furniture": {
+        "count": 275,
+        "types": {
+          "washbasin": 70,
+          "sanitary": 89,
+          "toilet": 20,
+          "unknown": 94,
+          "chair": 2
+        },
+        "unclassified_count": 94,
+        "associated_space_count": 275,
+        "unsupported_count": 0,
+        "rejected_count": 18,
+        "vertical_dimensions_verified": false,
+        "candidate_budget_reached": false,
+        "candidate_budget_rejected_attempts": 0,
+        "type_basis_counts": {
+          "sanitary_geometry_inference_requires_review": 90,
+          "source_name": 90,
+          "unclassified_source_symbol": 94,
+          "symbol_library_inference_requires_review": 1
+        },
+        "exported_count": 275
+      },
+      "plan_symbol_inferences": {},
+      "furniture_added": 210,
+      "floor_furniture_types": {
+        "2#、3#、4#首层平面图": {
+          "washbasin": 28,
+          "sanitary": 23,
+          "toilet": 3,
+          "unknown": 1
+        },
+        "2#、3#、4#二层平面图": {
+          "chair": 2,
+          "unknown": 93,
+          "sanitary": 22,
+          "washbasin": 14,
+          "toilet": 13
+        },
+        "2#、3#、4#三层平面图": {
+          "toilet": 1,
+          "washbasin": 7,
+          "sanitary": 11
+        },
+        "2#、3#四层平面图": {
+          "toilet": 1,
+          "washbasin": 7,
+          "sanitary": 11
+        },
+        "2#、3#五层平面图": {
+          "toilet": 1,
+          "washbasin": 7,
+          "sanitary": 11
+        },
+        "2#、3#六层平面图": {
+          "toilet": 1,
+          "washbasin": 7,
+          "sanitary": 11
+        }
+      },
+      "interior": {
+        "space_count": 195,
+        "named_space_count": 36,
+        "source_name_count": 37,
+        "door_connection_counts": {
+          "one_side": 47,
+          "two_spaces": 153
+        },
+        "excluded_region_count": 0,
+        "unassociated_label_count": 2,
+        "context_named_space_count": 31,
+        "partition_compartment_count": 0,
+        "exported_count": 195
+      },
+      "floor_count": 6,
+      "budget_reached": false
+    }
+  ],
+  "not_independent_accuracy": true,
+  "ui": {
+    "method": "Streamlit AppTest",
+    "cases": 3,
+    "floors": 12,
+    "source_overlays": true,
+    "exceptions": 0,
+    "real_browser_download_verified": false
+  },
+  "limitations": [
+    "Plan symbols are inferred categories, not independent engineering ground truth; all furniture vertical parts remain assumed.",
+    "Kindergarten still retains 35 unknown symbols, service-center 94, original neighborhood 80. Newly found unknown symbols are retained.",
+    "Ordinary wall reconstruction requires known wall layers and closed linework or unambiguous equal-end parallel pairs; broad rooms, gaps and ambiguous partners are rejected.",
+    "Source circle columns are sampled plan outlines with assumed heights; mixed native members are unchanged.",
+    "Service-center remains a subset of source objects across six floors; ordinary-line annexes and machine room are not fully recovered.",
+    "Furniture budget retains partial results and reports omissions; damaged/encrypted/unrecoverable inputs still have limits."
+  ]
+}

@@ -20,7 +20,7 @@ NAMES={'wall':'示意墙','column':'示意柱','beam':'示意梁','slab':'示意
 
 
 def architectural_category(layer):
-    if re.search(r'ANNO|TTLB|TEXT|DIM|HATCH|图框|标注|文字|家具',layer,re.I):return None
+    if re.search(r'ANNO|TTLB|TEXT|DIM|HATCH|图框|标注|文字|家具|FURN|LEGEND|图例',layer,re.I):return None
     category=category_from_layer(layer)
     return category if category!='unknown' else None
 
@@ -44,10 +44,15 @@ def complete_mixed_outlines(components,drawing,metadata,case_id):
     inserts={tuple([*e.get('block_path',[]),e['entity_id']]):e for e in drawing['entities'] if e['type']=='INSERT'}
     regions={r['region_id']:Polygon(r['boundary_mm']) for r in metadata.get('available_regions',[]) if r.get('boundary_mm')}
     result=[]
-    for level in metadata.get('storeys',[]):
+    from .plan_outlines import source_plan_outlines
+    candidates=[*drawing['entities'],*source_plan_outlines(drawing)]
+    levels=metadata.get('storeys') or [dict(label=sid,elevation_mm=next(c.get('storey_elevation_mm',0.) for c in components if c['storey_id']==sid),
+        height_mm=metadata.get('parameters',{}).get('wall_height_mm',3000.),region_id=metadata.get('selected_region',{}).get('region_id'),
+        alignment={'translation_mm':[0.,0.]}) for sid in dict.fromkeys(c['storey_id'] for c in components)]
+    for level in levels:
         scope=regions.get(level.get('region_id'));tx,ty=level['alignment']['translation_mm']
         occupied={cat:unary_union([polygon_of(c) for c in components if c['storey_id']==level['label'] and c['category']==cat and c['geometry_status']=='resolved']) for cat in ('wall','column')}
-        for e in drawing['entities']:
+        for e in candidates:
             if e.get('native_component') or e.get('status')=='parse_error':continue
             category=architectural_category(e['layer'])
             if category not in occupied or e['type'] not in ('LWPOLYLINE','POLYLINE'):continue
@@ -66,8 +71,10 @@ def complete_mixed_outlines(components,drawing,metadata,case_id):
             if additional.area<max(2500,p.area*.02):continue
             for part in polygons(additional):
                 if part.area<2500:continue
-                c=make_component(part,category,level,[e],case_id,'source_additional_closed_outline_with_assumed_height',level['elevation_mm'],level.get('height_mm',3000.),
-                    [dict(parameter='additional_outline_height_mm',value=level.get('height_mm',3000.),verified=False)])
+                basis=e.get('outline_basis','source_additional_closed_outline_with_assumed_height')
+                assumptions=[dict(parameter='additional_outline_height_mm',value=level.get('height_mm',3000.),verified=False)]
+                if 'derived_end_caps' in basis:assumptions.append(dict(parameter='wall_end_caps',value='measured aligned LINE endpoints; caps derived',verified=False))
+                c=make_component(part,category,level,e.get('source_entities',[e]),case_id,basis,level['elevation_mm'],level.get('height_mm',3000.),assumptions)
                 c['label']=('补充源墙' if category=='wall' else '补充源柱')+' '+c['candidate_uid'][-5:]
                 result.append(c)
             occupied[category]=unary_union([occupied[category],p])
@@ -109,7 +116,7 @@ def outline_polygon(entity):
     points=entity.get('points_mm',[])
     if entity['type'] not in ('LWPOLYLINE','POLYLINE') or len(points)<3 or entity.get('curved'):return None,'unsupported_outline'
     if max(p[2] for p in points)-min(p[2] for p in points)>.5:return None,'non_planar'
-    points=[[round(p[0],2),round(p[1],2)] for p in points]
+    points=[[p[0],p[1]] if entity.get('source_entities') else [round(p[0],2),round(p[1],2)] for p in points]
     gap=math.dist(points[0],points[-1])
     implicit=not entity.get('closed') and gap>.5
     basis='derived_closure' if implicit else 'source_closed_outline'
@@ -139,7 +146,12 @@ def build_architectural_demo(drawing,case_id,options=None):
         raise ValueError('Demonstration dimensions must be finite and between 50 and 20000 mm.')
     if any(e.get('native_component') for e in drawing['entities']):
         return build_native_architecture(drawing,case_id,options,parameters)
-    eligible=[e for e in drawing['entities'] if architectural_category(e['layer']) and e.get('points_mm')]
+    from .plan_outlines import source_plan_outlines
+    inserts={tuple([*e.get('block_path',[]),e['entity_id']]):e for e in drawing['entities'] if e['type']=='INSERT'}
+    def eligible_source(e):
+        parents=[inserts.get(tuple(e.get('block_path',[])[:i])) for i in range(1,len(e.get('block_path',[]))+1)]
+        return bool(architectural_category(e['layer']) and e.get('points_mm') and not any(p and re.search(r'ANNO|TTLB|DIM|图框|标注|家具|FURN|LEGEND|图例',p['layer']+' '+p.get('block_name',''),re.I) for p in parents))
+    eligible=[e for e in [*drawing['entities'],*source_plan_outlines(drawing)] if eligible_source(e)]
     regions=plan_regions(drawing)
     for region in regions:
         scope=Polygon(region['boundary_mm']) if region['bounds'] else None
@@ -170,6 +182,8 @@ def build_architectural_demo(drawing,case_id,options=None):
         for polygon in sorted(polygons,key=lambda p:p.bounds):
             if polygon.geom_type!='Polygon' or polygon.area<2500:continue
             contributors=[(e,basis) for p,e,basis in sources if p.intersection(polygon).area>1]
+            derivations=sorted({e['outline_basis'] for e,_ in contributors if e.get('outline_basis')})
+            contributors=[(row,basis) for e,basis in contributors for row in e.get('source_entities',[e])]
             ids=sorted({h for e,_ in contributors for h in [*e.get('block_path',[]),e['entity_id']]})
             paths=sorted(e['uid'] for e,_ in contributors)
             key='arch-'+hashlib.sha256((source+'|'+category+'|'+polygon.wkt).encode()).hexdigest()[:14]
@@ -188,6 +202,10 @@ def build_architectural_demo(drawing,case_id,options=None):
             if any(basis.startswith('derived_') for _,basis in contributors):
                 c['warnings'].append('DEMO_OPEN_OUTLINE_CLOSED')
                 c['modeling_assumptions'].append(dict(parameter='outline_closure',value='straight or uniquely valid narrow orthogonal connection of source endpoints',verified=False,source_entity_paths=[e['uid'] for e,basis in contributors if basis.startswith('derived_')]))
+            if derivations:
+                c['geometry_derivation']+=' Source reconstruction: '+', '.join(derivations)+'.'
+                if any('derived_end_caps' in basis for basis in derivations):
+                    c['modeling_assumptions'].append(dict(parameter='wall_end_caps',value='measured aligned LINE endpoints; caps derived',verified=False))
             for field in ('x_mm','y_mm','length_mm','width_mm','rotation_deg'):
                 c['dimension_evidence'].append(dict(field=field,value=c[field],source_type='DERIVED',source_file=source,entity_ids=ids,
                     calculation='Source polygon union and axis-aligned bounds; inferred closures explicitly recorded.'))
@@ -199,7 +217,7 @@ def build_architectural_demo(drawing,case_id,options=None):
     if not components:return None
     metadata=dict(profile='architectural_demo',parameters=parameters,selected_region=region,available_regions=available,
         ignored_regions=[r for r in regions if r not in available],rejected_source_entities=rejected,
-        ignored_nonarchitectural_entities=len(drawing['entities'])-len(eligible),
+        ignored_nonarchitectural_entities=sum(not architectural_category(e['layer']) for e in drawing['entities']),
         component_counts=dict(Counter(c['category'] for c in components)),
         verified=False,note='Simplified source-outline model with explicit vertical parameters. Plans are independent, not aligned storeys; review against CAD.')
     return components,metadata

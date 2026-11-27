@@ -51,9 +51,13 @@ def symbol_features(item):
 def refine_sanitary(result):
     decisions=[]
     for item in result['items']:
-        if item['furniture_kind'] not in KINDS:continue
+        was_unknown=item['furniture_kind']=='unknown'
+        if item['furniture_kind'] not in (*KINDS,'unknown'):continue
+        # Neutral furniture layers also contain real sanitary fixtures, but
+        # detailed keyboards/pianos must not be mistaken for nested bowls.
+        if was_unknown and len(item.get('symbol_lines_mm',[]))>60:continue
         f=symbol_features(item);short,long=f['short'],f['long'];kind=None;rule=None
-        if item['furniture_kind']=='sanitary':
+        if item['furniture_kind'] in ('sanitary','unknown'):
             opposed_rests=any(a*b<0 and abs(a-b)>short*.45 for a in f['footrests'] for b in f['footrests'])
             separate_drains=any(a.centroid.distance(b.centroid)>long*.25 for a in f['drains'] for b in f['drains'])
             if 220<=short<=450 and 450<=long<=850 and long/short>=1.55 and f['fill']>.8 and opposed_rests and f['drains']:
@@ -64,12 +68,16 @@ def refine_sanitary(result):
                 kind='toilet';rule='bowl_loop_and_end_tank_partition'
             elif 300<=short<=850 and 350<=long<=1100 and long/short<2.2 and f['drains'] and (f['bowls'] or (f['convexity']>.98 and len(f['drains'])>=3)) and len(f['lines'])>=4:
                 kind='washbasin';rule='nested_basin_bowl_with_drain_and_tap_details'
+            if was_unknown:
+                rounded_bowls=[p for p in f['bowls'] if p.area/p.minimum_rotated_rectangle.area<.92]
+                if kind not in ('toilet','washbasin') or not rounded_bowls:kind=None
             if kind:
                 evidence=dict(rule=rule,measured_short_mm=round(short,2),measured_long_mm=round(long,2),
                     outline_fill_ratio=round(f['fill'],4),closed_loop_count=len(f['loops']),drain_count=len(f['drains']),
-                    source_entity_ids=item['source_entity_ids'],verified=False)
+                    source_entity_ids=item['source_entity_ids'],neutral_layer_symbol=was_unknown,verified=False)
                 item.update(furniture_kind=kind,type_basis='sanitary_geometry_inference_requires_review',sanitary_evidence=evidence)
                 item['warnings'].append('FURNITURE_TYPE_INFERRED_REQUIRES_REVIEW')
+                item['warnings']=[w for w in item['warnings'] if w!='FURNITURE_TYPE_UNCERTAIN']
                 decisions.append(dict(component_id=item['component_id'],kind=kind,**evidence))
         if f['bowls']:
             bowl=max(f['bowls'],key=lambda p:p.area)

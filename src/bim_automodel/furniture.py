@@ -22,7 +22,7 @@ from .recognition import rectangle
 
 NAMES={'table':'桌','chair':'椅','cabinet':'柜','sofa':'沙发','bed':'床','equipment':'健身器材','unknown':'待确认家具','toilet':'坐便器','squat_toilet':'蹲便器','urinal':'小便器','washbasin':'洗手盆','sanitary':'洁具'}
 HEIGHTS={'table':750.,'chair':850.,'cabinet':1800.,'sofa':850.,'bed':650.,'equipment':1100.,'unknown':750.,'toilet':420.,'squat_toilet':80.,'urinal':1050.,'washbasin':800.,'sanitary':600.}
-POSITIVE=re.compile(r'家具|FURN|座椅|CHAIR|SEAT|DESK|TABLE|CABINET|SOFA|BED|EXERCISE|TREADMILL|桌|椅|柜|沙发|床|健身器|SANITARY|LVTRY|BASIN|TOILET|URINAL|洁具|便器|洗手盆',re.I)
+POSITIVE=re.compile(r'家具|FURN|(?:^|[^A-Z])FUR(?:$|[^A-Z])|座椅|CHAIR|SEAT|DESK|TABLE|CABINET|SOFA|BED|EXERCISE|TREADMILL|桌|椅|柜|沙发|床|健身器|SANITARY|LVTRY|BASIN|TOILET|TOLIET|URINAL|洁具|便器|洗手盆',re.I)
 NEGATIVE=re.compile(r'TTLB|图框|标注|DIM|ANNO|STAIR|楼梯|图例|LEGEND',re.I)
 TERMS={'chair':r'椅|CHAIR|SEAT','table':r'桌|DESK|TABLE','cabinet':r'柜|CABINET|SHELF','sofa':r'沙发|SOFA',
     'toilet':r'坐便|马桶|便器|TOILET|WATER.?CLOSET','washbasin':r'洗手盆|洗脸盆|BASIN|LAVATORY'}
@@ -38,7 +38,7 @@ def kind_from_name(name):
     if re.search(r'小便器|URINAL',name,re.I):return 'urinal'
     matches=[kind for kind,pattern in TERMS.items() if re.search(pattern,name,re.I)]
     if len(matches)>1 and 'sanitary' in matches:matches.remove('sanitary')
-    if not matches and re.search(r'洁具|LVTRY|SANITARY',name,re.I):return 'sanitary'
+    if not matches and re.search(r'洁具|LVTRY|SANITARY|TOLIET',name,re.I):return 'sanitary'
     return matches[0] if len(matches)==1 else 'unknown'
 
 
@@ -89,7 +89,6 @@ def detect_furniture(drawing,components,interior,metadata=None):
             translated=translate(poly,tx,ty)
             return (scope is None or scope.buffer(1).covers(poly)) and (domain is None or domain.covers(translated))
         def add(poly,sources,basis,kind='unknown',source_name='',claim=True):
-            if len(result['items'])+len(accepted)>=POLICY['max_candidates']:raise ValueError('Furniture candidate budget exceeded; split this drawing.')
             if poly.is_valid and poly.minimum_clearance<.01:
                 repaired=set_precision(poly.simplify(.01,preserve_topology=True),.01)
                 if repaired.geom_type=='Polygon' and not repaired.is_empty:poly=repaired
@@ -112,6 +111,10 @@ def detect_furniture(drawing,components,interior,metadata=None):
                         old.setdefault('symbol_lines_mm',[]).extend([[[p[0]+tx,p[1]+ty] for p in source_points(e)] for e in new if len(source_points(e))>1])
                         claimed.update(e['uid'] for e in new)
                     return False
+            if len(result['items'])+len(accepted)>=POLICY['max_candidates']:
+                budget=result.setdefault('candidate_budget',dict(limit=POLICY['max_candidates'],rejected_attempts=0,retained_partial_result=True))
+                budget['rejected_attempts']+=1
+                return False
             rect=rectangle([[x,y,0.] for x,y in shifted.minimum_rotated_rectangle.exterior.coords][:-1])
             paths=sorted({e['uid'] for e in sources});key=hashlib.sha256((sid+'|'+basis+'|'+','.join(paths)).encode()).hexdigest()[:14]
             accepted.append(dict(component_id=f'furniture:{key}',candidate_uid=key,category='furniture',furniture_kind=kind,
@@ -235,8 +238,10 @@ def detect_furniture(drawing,components,interior,metadata=None):
     apply_reading_layout(result)
     apply_shelf_arrays(result)
     from .furniture_assemblies import apply_seating_layout
+    from .plan_symbols import apply_plan_symbols
     from .sanitary import refine_sanitary
     apply_seating_layout(result)
+    apply_plan_symbols(result)
     refine_sanitary(result)
     from .furniture_details import complete_seat_details
     complete_seat_details(result,[e for e in geometry if eligible(e)])
@@ -259,6 +264,8 @@ def refresh_furniture(result):
     result['summary']=dict(count=len(result['items']),types=dict(counts),unclassified_count=counts['unknown'],
         associated_space_count=sum(bool(i['space_id']) for i in result['items']),unsupported_count=len(result['unsupported']),
         rejected_count=len(result['rejected']),vertical_dimensions_verified=False,
+        candidate_budget_reached=bool(result.get('candidate_budget')),
+        candidate_budget_rejected_attempts=result.get('candidate_budget',{}).get('rejected_attempts',0),
         type_basis_counts=dict(Counter(i['type_basis'] for i in result['items'])))
 
 

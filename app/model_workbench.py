@@ -18,6 +18,7 @@ def type_basis(item):
     if basis.startswith('symbol_library'):return '符号库推断，需核对'
     if basis.startswith(('compound_layout','contextual_layout')):return '符号与布置推断，需核对'
     if basis.startswith('sanitary_geometry'):return '洁具轮廓特征推断，需核对'
+    if basis.startswith('plan_symbol'):return '平面符号特征推断，需核对'
     if basis.startswith('llm'):return '智能推断，需核对'
     if item.get('furniture_kind')=='unknown':return '待确认'
     return '源图几何 / 关联记录'

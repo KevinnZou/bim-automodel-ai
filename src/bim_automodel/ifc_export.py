@@ -231,6 +231,7 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
                 'SourceEntities':','.join(item['source_entity_ids']),'SourcePathsJSON':__import__('json').dumps(item['source_entity_paths']),
                 'FurnitureKind':item['furniture_kind'],'TypeBasis':item['type_basis'],'FootprintBasis':item['footprint_basis'],
                 'ShapeDetailBasis':item.get('shape_detail_basis','source_envelope_with_assumed_template'),
+                'PlanSymbolEvidenceJSON':__import__('json').dumps(item.get('plan_symbol_evidence'),ensure_ascii=False),
                 'SpaceId':item['space_id'] or 'UNASSOCIATED','HeightVerified':False,'HeightMM':item['height_mm'],
                 'AssumptionsJSON':__import__('json').dumps(item['modeling_assumptions'],ensure_ascii=False),
                 'WarningsJSON':__import__('json').dumps(item['warnings']),'SemanticReviewJSON':__import__('json').dumps(item.get('semantic_review'),ensure_ascii=False),

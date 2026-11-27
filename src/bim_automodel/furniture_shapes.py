@@ -15,9 +15,11 @@ def refine_parts(item, parts):
     lines=[LineString(line) for line in item.get('symbol_lines_mm',[]) if len(line)>1]
     if kind=='bed':
         mattress=solids(outline,350.,100.)
-        edge=LineString(item['footprint_mm'][:2]).buffer(35,cap_style='flat').intersection(outline)
-        item['shape_detail_basis']='source_bed_envelope; mattress_and_headboard_heights_assumed'
-        return solids(outline.buffer(-short*.15),0,350.)+mattress+solids(edge,450.,200.)
+        evidence=item.get('plan_symbol_evidence',{})
+        edge=LineString(evidence.get('head_edge_mm') or item['footprint_mm'][:2]).buffer(35,cap_style='flat').intersection(outline)
+        pillow=Polygon(evidence['pillow_outline_mm']).buffer(-min(25.,short*.04)).intersection(outline) if evidence.get('pillow_outline_mm') else None
+        item['shape_detail_basis']='source_bed_envelope_and_measured_pillow_band; vertical_sizes_assumed' if pillow is not None else 'source_bed_envelope; mattress_and_headboard_heights_assumed'
+        return solids(outline.buffer(-short*.15),0,350.)+mattress+solids(edge,450.,200.)+(solids(pillow,450.,70.) if pillow is not None else [])
     if kind=='equipment':
         ink=unary_union([line.buffer(15.,cap_style='flat') for line in lines]).intersection(outline)
         item['shape_detail_basis']='source_equipment_strokes; generic_display_height_not_recovered_machine'
