@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import pandas as pd
 import streamlit as st
+from app.model_view import model_chart
 
 from bim_automodel.inspection import LABELS,object_catalog,source_figure,model_focus_figure
 from bim_automodel.model_query import ask_model
@@ -106,8 +107,8 @@ def workbench(folder,components,meshes,layout,furniture,allow_cloud=False):
     view,source=st.tabs(['三维定位','原图定位'])
     with view:
         fig=model_focus_figure(meshes,catalog,item)
-        st.plotly_chart(fig,width='stretch',key=prefix+'_model',config={'displaylogo':False,'scrollZoom':True})
-        st.caption('橙色为选中对象或空间边界，周边构件透明显示。此处为 1400 mm 局部剖切，IFC 保留完整几何。')
+        model_chart(fig,key=prefix+'_model')
+        st.caption('左键拖动旋转 · 右键或 Ctrl＋左键拖动平移 · 滚轮缩放 · 工具栏复位。橙色为选中对象，周边构件透明显示；局部剖切不改变 IFC。')
     with source:
         path=folder/'entities.json'
         if path.is_file():

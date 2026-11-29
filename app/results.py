@@ -2,6 +2,7 @@ from collections import Counter
 from pathlib import Path
 import pandas as pd
 import streamlit as st
+from app.model_view import model_chart
 from bim_automodel.validation import mesh_figure
 from app.ui import LABELS,navigate,steps,case_title,read_json,zipped_folder
 
@@ -44,8 +45,8 @@ def interior_view(folder,predictions,meshes,layout,visible,furniture=None):
             if category in ('door','window'):trace.opacity=.35
         fig.update_layout(height=460,showlegend=False,uirevision=f'interior-cut-{sid}',
             scene=dict(xaxis=dict(visible=False),yaxis=dict(visible=False),zaxis=dict(visible=False)))
-        st.plotly_chart(fig,width='stretch',key=f'interior_cut_view_{folder}_{sid}',config={'displaylogo':False,'scrollZoom':True})
-        st.caption('仅改变查看高度，下载的 IFC 保留构件原有完整高度。房间体量也写入 IFC，默认隐藏以便查看墙和门。')
+        model_chart(fig,key=f'interior_cut_view_{folder}_{sid}')
+        st.caption('左键拖动旋转 · 右键或 Ctrl＋左键拖动平移 · 滚轮缩放 · 工具栏复位。剖切仅影响显示，IFC 保留完整高度。')
     if selected!='all':
         space=next(s for s in spaces if s['space_id']==selected)
         st.write(f'**{space["name"]}** · 净平面面积 {space["area_m2"]:.1f} m² · 关联门 {len(space["door_ids"])} 樘')
@@ -303,7 +304,7 @@ def results():
                 visible=[category for category in LABELS if counts[category] and st.checkbox(f'{LABELS[category]}  ·  {counts[category]}',value=True,key=f'visibility_{run.name}_{selected}_{category}')]
                 classroom=manifest.get('classroom',False)
                 advanced=not classroom or st.checkbox('显示查模与定位工具',value=False,key=f'advanced_{run.name}_{selected}')
-            st.caption('滚轮或触控板双指缩放 · 拖动旋转 · 工具栏复位')
+            st.caption('左键拖动旋转 · 右键或 Ctrl＋左键拖动平移 · 滚轮缩放 · 工具栏复位')
     with left:
         classroom=manifest.get('classroom',False)
         def supplemental_panel(render):
@@ -338,8 +339,8 @@ def results():
                     trace.name=LABELS.get(category,category)
                     trace.color={'wall':'#6fa9a3','column':'#4385b7','beam':'#d99b55','slab':'#dbe3e9','door':'#219b83','window':'#77bdd6'}.get(category,trace.color)
                     if category=='wall':trace.opacity=.65
-                fig.update_layout(height=520,showlegend=False,margin=dict(l=0,r=0,t=0,b=0),uirevision=f'{mode}-{floor}')
-                st.plotly_chart(fig,width='stretch',key=f'viewer_{run.name}_{selected}',config={'displaylogo':False,'scrollZoom':True})
+                fig.update_layout(height=520,showlegend=False,margin=dict(l=0,r=0,t=0,b=0),uirevision=f'viewer-{run.name}-{selected}')
+                model_chart(fig,key=f'viewer_{run.name}_{selected}')
                 if mode=='内部剖切':st.caption('当前按 1.4 米剖切查看内部布置；导出的 IFC 保留完整高度。')
                 if not visible:st.caption('所有类别已隐藏。勾选右侧类别重新显示模型。')
             else:st.info('当前没有可显示的完整几何，请展开“待补充信息”查看原因。')

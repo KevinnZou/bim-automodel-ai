@@ -128,7 +128,11 @@ def mesh_figure(meshes, selected=None):
             name=category, legendgroup=category, color=COLORS.get(category,'#bd965f'), opacity=.25 if category in ('slab','roof') else .88,
             customdata=hover,hovertemplate='%{customdata[0]}<br>%{customdata[1]}<extra></extra>',showlegend=True))
     fig.update_layout(height=600, margin=dict(l=0, r=0, t=0, b=0), paper_bgcolor='white',
-        scene=dict(aspectmode='manual',aspectratio=fitted_mesh_aspect(meshes), xaxis_title='X (m)', yaxis_title='Y (m)', zaxis_title='Z (m)',
+        scene=dict(dragmode='orbit',aspectmode='manual',aspectratio=fitted_mesh_aspect(meshes), xaxis_title='X (m)', yaxis_title='Y (m)', zaxis_title='Z (m)',
                    camera=dict(eye=dict(x=1.,y=-1.35,z=1.55),projection=dict(type='perspective'))),
+        # Orbit already combines left-drag rotation, right/Ctrl-drag panning,
+        # middle/Alt-drag zoom and the wheel. Mode switching is unnecessary and
+        # may reapply a stale layout camera after a drag in embedded Plotly.
+        modebar=dict(remove=['zoom3d','pan3d','orbitRotation','tableRotation','resetCameraLastSave3d']),
         legend=dict(orientation='h',y=0), uirevision='ifc-model-v2')
     return fig
