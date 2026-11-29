@@ -48,7 +48,9 @@ def request_json(prompt,context,image_path,settings,accept,stage,source_tools=No
         {'role':'system','content':prompt},
         {'role':'user','content':content}])
     if urlsplit(endpoint).hostname=='api.deepseek.com':
-        body.update(thinking={'type':'disabled'},max_tokens=8192 if stage=='drawing_understanding' else 6144)
+        thinking=bool(settings.get('thinking_enabled',False))
+        body.update(thinking={'type':'enabled' if thinking else 'disabled'},max_tokens=16384 if thinking else (8192 if stage=='drawing_understanding' else 6144))
+        if thinking:body['reasoning_effort']='high'
     calls=[];failures=0;tool_rounds=0;tool_count=0
     max_attempts=min(max(int(settings.get('max_attempts',2)),1),3)
     max_rounds=min(max(int(settings.get('max_tool_rounds',4)),0),6)
@@ -78,7 +80,11 @@ def request_json(prompt,context,image_path,settings,accept,stage,source_tools=No
             if message.get('tool_calls'):
                 if not tools_enabled:raise ValueError('Model requested tools after budget was exhausted')
                 requested=message['tool_calls']
-                body['messages'].append({'role':'assistant','content':message.get('content'), 'tool_calls':requested})
+                assistant={'role':'assistant','content':message.get('content'), 'tool_calls':requested}
+                # DeepSeek requires this field on subsequent thinking+tool turns.
+                # Keep it in request memory only; never write private reasoning to logs.
+                if message.get('reasoning_content') is not None:assistant['reasoning_content']=message['reasoning_content']
+                body['messages'].append(assistant)
                 tool_rounds+=1;events=[];images=[]
                 for tool in requested:
                     name=tool['function']['name'];args=None

@@ -45,7 +45,7 @@ def font(size=18):
 def render_plan(drawing, components, path, focus=None, bounds_mm=None, show_source_text=False):
     points = [p for c in components for p in c.get('footprint_mm', [])]
     if not points:
-        points = [p[:2] for e in drawing['entities'] for p in e.get('points_mm', [])]
+        points = [p[:2] for e in drawing['entities'] for p in (e.get('curve_points_mm') or e.get('points_mm', []))]
     if not points:
         points = [(0, 0), (1, 1)]
     if focus and focus.get('footprint_mm'):
@@ -67,8 +67,8 @@ def render_plan(drawing, components, path, focus=None, bounds_mm=None, show_sour
     pen.text((30, 20), f'Parsed DXF / {drawing["source_file"]} / {drawing["dataset_kind"]}', fill='#253848', font=font(23))
     pen.text((30, 53), 'Coordinates and outlines from input entities; labels show current predictions.', fill='#627480', font=font(17))
     for e in drawing['entities']:
-        if e.get('type') in ('LINE', 'LWPOLYLINE', 'POLYLINE'):
-            pts = [xy(p) for p in e.get('points_mm', [])]
+        if e.get('type') in ('LINE', 'LWPOLYLINE', 'POLYLINE', 'ARC', 'CIRCLE', 'ELLIPSE', 'SPLINE'):
+            pts = [xy(p) for p in (e.get('curve_points_mm') or e.get('points_mm', []))]
             if len(pts) >= 2:
                 if e.get('closed'):
                     pts.append(pts[0])

@@ -10,6 +10,7 @@ WARNINGS.update(DEMO_VERTICAL_DIMENSIONS='高度与底标高使用演示参数',
 WARNINGS.update(CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW='天正对象通过实验适配器读取，需与原 CAD 核对',
     CUSTOM_OPENING_FAMILY_UNKNOWN='原门窗对象没有可识别的类型名称',STOREY_ELEVATION_ASSUMED='楼层间高程使用演示层高',
     SEMANTIC_REVIEW_UNCERTAIN='智能复核建议进一步核对源图')
+WARNINGS['AI_SOURCE_ROLE_REQUIRES_REVIEW']='源图分类由 AI 推断，需核对'
 
 
 def warning_text(values):
@@ -41,17 +42,9 @@ def interior_view(folder,predictions,meshes,layout,visible,furniture=None):
         for trace in fig.data:
             category=trace.name;trace.name=LABELS.get(category,category)
             if category in ('door','window'):trace.opacity=.35
-        vertices=[v for mesh in clipped for v in mesh['vertices_m']]
-        spans=[max(v[i] for v in vertices)-min(v[i] for v in vertices) for i in range(3)] if vertices else [1,1,1]
-        extent=max(max(spans),.001)
-        # Plotly's aspectmode=data scales a very flat floor around its geometric
-        # mean, putting the default camera inside long buildings. Keep true
-        # proportions while normalizing the largest extent for a fitted view.
         fig.update_layout(height=460,showlegend=False,uirevision=f'interior-cut-{sid}',
-            scene=dict(aspectmode='manual',aspectratio=dict(zip(('x','y','z'),[max(2.7*v/extent,.001) for v in spans])),
-                xaxis=dict(visible=False),yaxis=dict(visible=False),zaxis=dict(visible=False)),
-            scene_camera=dict(eye=dict(x=.9,y=-1.2,z=1.4),projection=dict(type='orthographic')))
-        st.plotly_chart(fig,width='stretch',key=f'interior_cut_view_{folder}_{sid}',config={'displaylogo':False,'scrollZoom':False})
+            scene=dict(xaxis=dict(visible=False),yaxis=dict(visible=False),zaxis=dict(visible=False)))
+        st.plotly_chart(fig,width='stretch',key=f'interior_cut_view_{folder}_{sid}',config={'displaylogo':False,'scrollZoom':True})
         st.caption('仅改变查看高度，下载的 IFC 保留构件原有完整高度。房间体量也写入 IFC，默认隐藏以便查看墙和门。')
     if selected!='all':
         space=next(s for s in spaces if s['space_id']==selected)
@@ -125,6 +118,14 @@ def result_details(folder,predictions,case,manifest):
         else:
             st.write(f'模型：{log.get("model","未记录")} · 实际 API 请求：{len(log.get("calls",[]))} 次')
             if log['status']!='success':st.warning('部分智能处理未完成，已保留可用的规则结果。')
+            if (folder/'intake_log.json').exists():
+                intake=read_json(folder/'intake_log.json')
+                st.write('建模前图纸分析：'+('已完成' if intake['status']=='success' else '未完成，使用本地解析'))
+                if intake.get('summary'):st.write(intake['summary'])
+                st.caption(f'采用 {len(intake.get("applied",[]))} 组源图分类 · 主动查看源图 {intake.get("tool_call_count",0)} 次；采用分类仍需通过本地几何检查。')
+                for concern in intake.get('concerns',[]):st.caption(concern)
+                if intake.get('applied'):
+                    with st.expander('查看采用的源图分类'):st.json(intake['applied'],expanded=False)
             if (folder/'understanding_log.json').exists():
                 understanding=read_json(folder/'understanding_log.json')
                 st.write(f'主动工具调用：{understanding.get("tool_call_count",0)} 次')
@@ -302,7 +303,7 @@ def results():
                 visible=[category for category in LABELS if counts[category] and st.checkbox(f'{LABELS[category]}  ·  {counts[category]}',value=True,key=f'visibility_{run.name}_{selected}_{category}')]
                 classroom=manifest.get('classroom',False)
                 advanced=not classroom or st.checkbox('显示查模与定位工具',value=False,key=f'advanced_{run.name}_{selected}')
-            st.caption('拖动旋转 · 工具栏缩放与复位')
+            st.caption('滚轮或触控板双指缩放 · 拖动旋转 · 工具栏复位')
     with left:
         classroom=manifest.get('classroom',False)
         def supplemental_panel(render):
@@ -337,15 +338,8 @@ def results():
                     trace.name=LABELS.get(category,category)
                     trace.color={'wall':'#6fa9a3','column':'#4385b7','beam':'#d99b55','slab':'#dbe3e9','door':'#219b83','window':'#77bdd6'}.get(category,trace.color)
                     if category=='wall':trace.opacity=.65
-                eye=dict(x=2.8,y=-3.2,z=2.5) if demo and not native else dict(x=1.7,y=-1.9,z=1.5)
-                fig.update_layout(height=520,showlegend=False,margin=dict(l=0,r=0,t=0,b=0),scene_camera=dict(eye=eye),uirevision=f'{mode}-{floor}')
-                if mode=='内部剖切':
-                    vertices=[v for mesh in shown for v in mesh['vertices_m']]
-                    spans=[max(v[j] for v in vertices)-min(v[j] for v in vertices) for j in range(3)] if vertices else [1,1,1]
-                    extent=max(max(spans),.001)
-                    fig.update_layout(scene=dict(aspectmode='manual',aspectratio=dict(zip(('x','y','z'),[max(2.7*v/extent,.001) for v in spans])),
-                        camera=dict(eye=dict(x=.9,y=-1.2,z=1.4),projection=dict(type='orthographic'))))
-                st.plotly_chart(fig,width='stretch',key=f'viewer_{run.name}_{selected}',config={'displaylogo':False,'scrollZoom':False})
+                fig.update_layout(height=520,showlegend=False,margin=dict(l=0,r=0,t=0,b=0),uirevision=f'{mode}-{floor}')
+                st.plotly_chart(fig,width='stretch',key=f'viewer_{run.name}_{selected}',config={'displaylogo':False,'scrollZoom':True})
                 if mode=='内部剖切':st.caption('当前按 1.4 米剖切查看内部布置；导出的 IFC 保留完整高度。')
                 if not visible:st.caption('所有类别已隐藏。勾选右侧类别重新显示模型。')
             else:st.info('当前没有可显示的完整几何，请展开“待补充信息”查看原因。')

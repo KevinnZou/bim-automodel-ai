@@ -129,6 +129,11 @@ def recognize(drawing, case_id, mode='rules', settings=None):
                 shifted=points[1:]+points[:1]
                 geometry=rectangle(shifted)
         category = category_from_layer(r['layer'])
+        intake_hint=r.get('intake_hint',{})
+        intake_used=bool(category=='unknown' and not schedule and mode!='layer_baseline'
+            and intake_hint.get('basis')=='llm_source_group_inference_requires_review'
+            and intake_hint.get('role') in CATEGORIES)
+        if intake_used:category=intake_hint['role']
         warnings = []
         if confident and interpretation['decision']=='include':
             if category!='unknown' and category!=interpretation['category']:warnings.append('LAYER_CATEGORY_OVERRIDDEN_BY_SOURCE_ASSOCIATION')
@@ -160,6 +165,9 @@ def recognize(drawing, case_id, mode='rules', settings=None):
         if r.get('storey_id'):
             comp['storey_id'] = r['storey_id']
         comp['semantic_confidence'] = 0.95 if schedule else (0.75 if category != 'unknown' else None)
+        if intake_used:
+            comp.update(source_entity_paths=[r['uid']],semantic_confidence=intake_hint['confidence'],
+                        confidence_basis='llm_self_report_not_calibrated')
         for field in ('x_mm', 'y_mm', 'length_mm', 'width_mm', 'rotation_deg'):
             if comp[field] is not None:
                 comp['dimension_evidence'].append(dict(field=field, value=comp[field], source_type='DERIVED' if r.get('status')=='derived' else r.get('geometry_source_type','CAD_GEOMETRY'),

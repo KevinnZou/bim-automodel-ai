@@ -161,7 +161,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
                     'length_mm','width_mm','height_mm','rotation_deg','semantic_confidence','confidence_basis','host_id',
                     'source_file','source_entity_ids','dimension_evidence','warnings','ifc_guid','footprint_mm'])
                 meshes = json.loads((out / 'meshes.json').read_text())
-                mesh_figure(meshes).write_html(str(out / 'viewer.html'), include_plotlyjs=True)
+                mesh_figure(meshes).write_html(str(out / 'viewer.html'), include_plotlyjs=True,config={'scrollZoom':True,'displaylogo':False})
                 numeric = [(c, k) for c in components if c.get('ifc_guid') for k in ('x_mm','y_mm','z_mm','length_mm','width_mm','height_mm','rotation_deg')]
                 evidenced = sum(any(e['field'] == k and e['value'] == c[k] and e['entity_ids'] for e in c['dimension_evidence']) for c, k in numeric)
                 summary.update(status='completed' if validation['passed'] else 'validation_failed',

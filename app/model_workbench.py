@@ -106,7 +106,7 @@ def workbench(folder,components,meshes,layout,furniture,allow_cloud=False):
     view,source=st.tabs(['三维定位','原图定位'])
     with view:
         fig=model_focus_figure(meshes,catalog,item)
-        st.plotly_chart(fig,width='stretch',key=prefix+'_model',config={'displaylogo':False,'scrollZoom':False})
+        st.plotly_chart(fig,width='stretch',key=prefix+'_model',config={'displaylogo':False,'scrollZoom':True})
         st.caption('橙色为选中对象或空间边界，周边构件透明显示。此处为 1400 mm 局部剖切，IFC 保留完整几何。')
     with source:
         path=folder/'entities.json'

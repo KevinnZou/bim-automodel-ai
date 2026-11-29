@@ -121,6 +121,18 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
             events.append(dict(stage=stage,error_type=type(exc).__name__,action='retained_available_source_model'))
             return fallback() if callable(fallback) else fallback
     drawing=import_case(source,out/'input',unit_override,classroom=True)
+    llm=dict(status='not_requested',calls=[],stages={})
+    cloud=allow_cloud and mode=='fusion' and not drawing.get('pdf_reference')
+    if allow_cloud and mode=='fusion':
+        from .drawing_intake import analyze_drawing
+        intake_settings={**config.get('llm',{}),'max_attempts':2,'timeout_seconds':35,
+                         'max_tool_rounds':2,'max_tool_calls':6,'thinking_enabled':True,
+                         '_deadline':time.monotonic()+75}
+        intake=attempt('drawing_intake',lambda:analyze_drawing(drawing,out,allow_cloud=True,settings=intake_settings),None)
+        if intake:
+            llm.update(status=intake['status'],model=intake.get('model'))
+            llm['calls'].extend(intake.get('calls',[]));llm['stages']['drawing_intake']=intake['status']
+        else:llm['stages']['drawing_intake']='failed_or_partial'
     dump_json(out/'entities.json',drawing)
     def preview(components):
         def placeholder():
@@ -147,12 +159,10 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
     dump_json(out/'opening_dimensions.json',opening_dimensions)
     dump_json(out/'vertical_annotations.json',annotations)
     topology=attempt('topology',lambda:bind_topology(components),[])
-    # Write a real core IFC before any cloud or optional detail processing.
+    # After bounded intake, write the core IFC before optional review/details.
     export_ifc(components,out/'model.ifc',case_id,topology=topology,unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=modeling,tolerant=True,export_errors=export_errors)
     preview(components)
-    llm=dict(status='not_requested',calls=[],stages={})
     settings={**config.get('llm',{}),'max_attempts':1,'timeout_seconds':15,'max_tool_rounds':1,'max_tool_calls':3,'repair_associations':False,'_deadline':time.monotonic()+35}
-    cloud=allow_cloud and mode=='fusion' and not drawing.get('pdf_reference')
     if cloud:
         before=deepcopy(components)
         if demo:
@@ -210,8 +220,11 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
     log=attempt('furniture_review',lambda:review_furniture(furniture,out,allow_cloud=cloud,settings=furniture_settings),dict(calls=[],status='failed'))
     attempt('reviewed_interior_fixture_context',lambda:complete_interior_context(interior,furniture,components),None)
     llm['calls'].extend(log.get('calls',[]));llm['stages']['furniture_semantics']=log['status']
+    if llm['stages'].get('drawing_intake')=='failed_or_partial':llm['status']='failed_or_partial'
     from .furniture import reconcile_building_candidates
     components,furniture_candidates=attempt('furniture_candidate_reconciliation',lambda:reconcile_building_candidates(components,furniture),(components,[]))
+    from .drawing_intake import attach_intake_evidence
+    attach_intake_evidence([*components,*furniture['items']],drawing)
     extended['superseded_furniture_candidates']=furniture_candidates
     dump_json(out/'building_completion.json',extended)
     topology=attempt('furniture_topology',lambda:bind_topology(components),topology)
@@ -251,7 +264,7 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
     meshes=json.loads((out/'meshes.json').read_text())
     from .source_comparison import compare_source_ifc
     comparison=attempt('source_ifc_comparison',lambda:compare_source_ifc(drawing,components,furniture,meshes,annotation_metadata,out),dict(floors=[]))
-    attempt('html_viewer',lambda:mesh_figure(meshes).write_html(str(out/'viewer.html'),include_plotlyjs=True),None)
+    attempt('html_viewer',lambda:mesh_figure(meshes).write_html(str(out/'viewer.html'),include_plotlyjs=True,config={'scrollZoom':True,'displaylogo':False}),None)
     dump_json(out/'fallback_log.json',dict(events=events,export_errors=export_errors))
     inferred=lambda c:c.get('modeling_basis','').startswith(('inferred_','assumed_'))
     numeric=[(c,k) for c in components if c.get('ifc_guid') and c['category'] in CATEGORIES and not inferred(c) for k in ('x_mm','y_mm','z_mm','length_mm','width_mm','height_mm','rotation_deg')]
@@ -263,7 +276,8 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
         recognition_quality=recognition_quality,dataset_kind=drawing['dataset_kind'],
         entity_count=len(drawing['entities']),predicted_count=len(components),ifc_count=count,unresolved_count=sum(c['geometry_status']!='resolved' for c in components),
         categories=dict(Counter(c['category'] for c in components)),topology_edges=len(topology),unit_assumptions=drawing.get('unit_assumptions',[]),
-        interior_summary=interior['summary'],furniture_summary=furniture['summary'],llm_status=llm['status'],understanding_status=llm['stages'].get('drawing_understanding','not_requested'),
+        interior_summary=interior['summary'],furniture_summary=furniture['summary'],llm_status=llm['status'],
+        intake_status=llm['stages'].get('drawing_intake','not_requested'),understanding_status=llm['stages'].get('drawing_understanding','not_requested'),
         building_completion_summary=extended['summary'],
         annotation_summary=dict(accepted_count=len(annotations['accepted']),applied_field_count=len(annotations['applied']),conflict_count=len(annotations['conflicts']),
             contextual_floor_count=len(annotations.get('contextual_elevations',{}).get('accepted',[])),full_height_reconciliation_count=len(annotations.get('full_height_reconciliation',[])),

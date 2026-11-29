@@ -96,6 +96,18 @@ def validate_ifc(path, out, ids_path):
     return summary
 
 
+def fitted_mesh_aspect(meshes):
+    """Uniform scale inside a radius .75 sphere, including flat/long cut views.
+
+    Fits both our perspective camera and Plotly's built-in reset camera. Scaling
+    by the geometric mean (aspectmode=data) can magnify a very flat floor.
+    """
+    points=np.array([v for m in meshes for v in m['vertices_m']])
+    spans=np.ptp(points,axis=0) if points.size else np.ones(3)
+    diagonal=max(float(np.linalg.norm(spans)),.001)
+    return dict(zip(('x','y','z'),[max(1.5*float(v)/diagonal,.001) for v in spans]))
+
+
 def mesh_figure(meshes, selected=None):
     import plotly.graph_objects as go
     fig = go.Figure()
@@ -116,7 +128,7 @@ def mesh_figure(meshes, selected=None):
             name=category, legendgroup=category, color=COLORS.get(category,'#bd965f'), opacity=.25 if category in ('slab','roof') else .88,
             customdata=hover,hovertemplate='%{customdata[0]}<br>%{customdata[1]}<extra></extra>',showlegend=True))
     fig.update_layout(height=600, margin=dict(l=0, r=0, t=0, b=0), paper_bgcolor='white',
-        scene=dict(aspectmode='data', xaxis_title='X (m)', yaxis_title='Y (m)', zaxis_title='Z (m)',
-                   camera=dict(eye=dict(x=.9,y=-1.1,z=.8))),
+        scene=dict(aspectmode='manual',aspectratio=fitted_mesh_aspect(meshes), xaxis_title='X (m)', yaxis_title='Y (m)', zaxis_title='Z (m)',
+                   camera=dict(eye=dict(x=1.,y=-1.35,z=1.55),projection=dict(type='perspective'))),
         legend=dict(orientation='h',y=0), uirevision='ifc-model-v2')
     return fig

@@ -118,6 +118,8 @@ def test_optional_failures_keep_valid_core_model(stage,tmp_path,monkeypatch):
     if stage=='interiors':monkeypatch.setattr(interior,'detect_interiors',fail)
     if stage=='furniture':monkeypatch.setattr(furniture,'detect_furniture',fail)
     if stage=='cloud':
+        from bim_automodel import drawing_intake
+        monkeypatch.setattr(drawing_intake,'analyze_drawing',fail)
         monkeypatch.setattr(understanding,'understand',fail)
         from bim_automodel import llm
         monkeypatch.setattr(llm,'enrich',fail);monkeypatch.setattr(furniture,'review_furniture',fail)

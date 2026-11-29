@@ -88,11 +88,8 @@ def model_focus_figure(meshes,catalog,item,cut_height_mm=1400):
         p=polygon_of(item);z=item['z_mm']/1000+.02
         fig.add_trace(go.Scatter3d(x=[x/1000 for x,y in p.exterior.coords],y=[y/1000 for x,y in p.exterior.coords],z=[z]*len(p.exterior.coords),
             mode='lines',line=dict(color='#d68225',width=7),name='当前空间边界'))
-    vertices=[v for m in clipped for v in m['vertices_m']]
-    spans=[max(v[j] for v in vertices)-min(v[j] for v in vertices) for j in range(3)] if vertices else [bounds[2]-bounds[0],bounds[3]-bounds[1],1400]
-    extent=max(max(spans),.001)
+    from .validation import fitted_mesh_aspect
     fig.update_layout(height=460,showlegend=False,uirevision='focus-'+item['component_id'],
-        scene=dict(aspectmode='manual',aspectratio=dict(zip(('x','y','z'),[max(1.9*s/extent,.001) for s in spans])),
-            xaxis=dict(visible=False),yaxis=dict(visible=False),zaxis=dict(visible=False)),
-        scene_camera=dict(eye=dict(x=.9,y=-1.2,z=1.4),projection=dict(type='orthographic')))
+        scene=dict(aspectmode='manual',aspectratio=fitted_mesh_aspect(clipped),
+            xaxis=dict(visible=False),yaxis=dict(visible=False),zaxis=dict(visible=False)))
     return fig

@@ -72,7 +72,9 @@ def detect_furniture(drawing,components,interior,metadata=None):
         ancestry=[inserts.get(tuple(e.get('block_path',[])[:i])) for i in range(1,len(e.get('block_path',[]))+1)]
         if any(parent and NEGATIVE.search(parent['layer']+' '+parent.get('block_name','')) for parent in ancestry):return False
         name=e.get('block_name','')
-        return not NEGATIVE.search(e['layer']+' '+name) and bool(POSITIVE.search(e['layer']+' '+name))
+        hint=e.get('intake_hint',{})
+        ai_eligible=hint.get('basis')=='llm_source_group_inference_requires_review' and hint.get('role') in ('furniture','sanitary')
+        return not NEGATIVE.search(e['layer']+' '+name) and bool(POSITIVE.search(e['layer']+' '+name) or ai_eligible)
     for level in levels:
         sid=level['label'];tx,ty=level['alignment']['translation_mm'];base=level['elevation_mm']
         region=regions.get(level.get('region_id'));scope=Polygon(region['boundary_mm']) if region else None

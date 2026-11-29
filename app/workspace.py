@@ -19,7 +19,7 @@ def uploaded_paths(uploads,prefix='cad_upload_'):
 def process(paths,mode='expanded_rules',allow_cloud=False,unit_override=None,demo_options=None,classroom=True):
     with st.status('正在识别与建模，请稍候…',expanded=True) as status:
         st.write('读取原图和尺寸依据，生成 IFC，并检查模型。')
-        if allow_cloud:st.caption('本次会调用 DeepSeek；复杂图纸可能需要更长时间。')
+        if allow_cloud:st.caption('先由 DeepSeek 查看原图、分析图层与符号，再由本地程序建模和导出；复杂图纸可能需要更长时间。')
         try:
             output=workspace_output_dir() if classroom else workspace_output_dir()/'development'
             run=run_batch(paths,output_root=output,mode=mode,allow_cloud=allow_cloud,unit_override=unit_override,demo_options=demo_options,classroom=classroom)
@@ -52,7 +52,7 @@ def new_model():
             configured=model_config().configured
             cloud=False
             if engine=='智能辅助':
-                st.caption('DeepSeek 辅助理解图纸，本地程序计算尺寸。')
+                st.caption('DeepSeek 先看原图并分析图层、家具符号，再参与建模和复核；尺寸由本地程序计算。')
                 st.caption('DeepSeek 已配置。' if configured else '在侧栏「DeepSeek 设置」填写自己的 API Key。')
                 cloud=st.checkbox('允许将本次图纸发送给 DeepSeek',value=False,key='new_cloud')
                 if cloud and not configured:st.info('尚未填写 Key，本次将使用本地建模。')

@@ -14,7 +14,7 @@ from shapely.ops import polygonize, unary_union
 
 
 def source_plan_outlines(drawing):
-    from .architectural import architectural_category
+    from .architectural import entity_architectural_category
     from .candidates import parallel_wall_pairs
     entities = drawing['entities']
     inserts = {tuple([*e.get('block_path', []), e['entity_id']]): e for e in entities if e['type'] == 'INSERT'}
@@ -22,7 +22,7 @@ def source_plan_outlines(drawing):
     result = []
 
     def emit(poly, sources, basis):
-        category = architectural_category(sources[0]['layer'])
+        category = entity_architectural_category(sources[0])
         paths = sorted({e['uid'] for e in sources})
         key = 'outline-' + hashlib.sha256((basis + '|'.join(paths) + poly.wkt).encode()).hexdigest()[:16]
         result.append(dict(uid=key, entity_id=key, type='LWPOLYLINE', closed=True, curved=False,
@@ -31,10 +31,11 @@ def source_plan_outlines(drawing):
             points_mm=[[*p, 0.] for p in poly.exterior.coords[:-1]],
             footprint_holes_mm=[[list(p) for p in ring.coords[:-1]] for ring in poly.interiors],
             source_entities=sources, outline_basis=basis, source_category=category,
+            **({'intake_hint': sources[0]['intake_hint']} if sources[0].get('intake_hint') else {}),
             **({'storey_id': sources[0]['storey_id']} if sources[0].get('storey_id') else {})))
 
     for e in entities:
-        category = architectural_category(e['layer'])
+        category = entity_architectural_category(e)
         if category not in ('wall', 'column') or e.get('native_component') or e.get('status') == 'parse_error':
             continue
         parents = [inserts.get(tuple(e.get('block_path', [])[:i])) for i in range(1, len(e.get('block_path', [])) + 1)]
@@ -51,7 +52,7 @@ def source_plan_outlines(drawing):
         if e['type'] not in ('LINE', 'LWPOLYLINE', 'POLYLINE') or e.get('curved') or e.get('closed'):
             continue
         key = (e.get('source_file', drawing['source_file']), e['layer'], tuple(e.get('block_path', [])),
-               e.get('storey_id'), round(points[0][2], 2))
+               e.get('storey_id'), round(points[0][2], 2), category)
         groups[key].append(e)
     for rows in groups.values():
         # A bounded supplement must not turn a dense hatch into an unbounded
@@ -63,7 +64,7 @@ def source_plan_outlines(drawing):
         for p in polygonize(unary_union(lines)):
             if p.area < 2500:
                 continue
-            category = architectural_category(rows[0]['layer'])
+            category = entity_architectural_category(rows[0])
             if category == 'wall' and maximum_inscribed_circle(p, tolerance=1.).length * 2 > 650:
                 continue  # Closed room outlines are not solid walls.
             if category == 'column':
@@ -76,7 +77,7 @@ def source_plan_outlines(drawing):
                 emit(p, sources, 'source_closed_architectural_line_network')
                 used.update(e['uid'] for e in sources)
         remaining = [e for e in rows if e['type'] == 'LINE' and e['uid'] not in used]
-        if architectural_category(rows[0]['layer']) != 'wall' or len(remaining) > 500:
+        if entity_architectural_category(rows[0]) != 'wall' or len(remaining) > 500:
             continue
         lookup = {e['entity_id']: e for e in remaining}
         for pair in parallel_wall_pairs(dict(source_file=drawing['source_file'], entities=remaining)):

@@ -25,6 +25,15 @@ def architectural_category(layer):
     return category if category!='unknown' else None
 
 
+def entity_architectural_category(entity):
+    category = architectural_category(entity['layer'])
+    if category:return category
+    hint = entity.get('intake_hint', {})
+    if hint.get('role') in NAMES and hint.get('basis') == 'llm_source_group_inference_requires_review':
+        return hint['role']
+    return None
+
+
 def has_dimension_schedule(drawing):
     from .recognition import SCHEDULE
     return any(SCHEDULE.match(e.get('text','').strip()) for e in drawing['entities']) or bool(extract_tables(drawing['entities']))
@@ -54,7 +63,7 @@ def complete_mixed_outlines(components,drawing,metadata,case_id):
         occupied={cat:unary_union([polygon_of(c) for c in components if c['storey_id']==level['label'] and c['category']==cat and c['geometry_status']=='resolved']) for cat in ('wall','column')}
         for e in candidates:
             if e.get('native_component') or e.get('status')=='parse_error':continue
-            category=architectural_category(e['layer'])
+            category=entity_architectural_category(e)
             if category not in occupied or e['type'] not in ('LWPOLYLINE','POLYLINE'):continue
             ancestors=[inserts.get(tuple(e.get('block_path',[])[:i])) for i in range(1,len(e.get('block_path',[]))+1)]
             if any(a and re.search(r'TTLB|ANNO|DIM|图框|标注|图例|家具|FURN',a['layer'],re.I) for a in ancestors):continue
@@ -194,7 +203,7 @@ def build_architectural_demo(drawing,case_id,options=None):
     inserts={tuple([*e.get('block_path',[]),e['entity_id']]):e for e in drawing['entities'] if e['type']=='INSERT'}
     def eligible_source(e):
         parents=[inserts.get(tuple(e.get('block_path',[])[:i])) for i in range(1,len(e.get('block_path',[]))+1)]
-        return bool(architectural_category(e['layer']) and e.get('points_mm') and not any(p and re.search(r'ANNO|TTLB|DIM|图框|标注|家具|FURN|LEGEND|图例',p['layer']+' '+p.get('block_name',''),re.I) for p in parents))
+        return bool(entity_architectural_category(e) and e.get('points_mm') and not any(p and re.search(r'ANNO|TTLB|DIM|图框|标注|家具|FURN|LEGEND|图例',p['layer']+' '+p.get('block_name',''),re.I) for p in parents))
     eligible=[e for e in [*drawing['entities'],*source_plan_outlines(drawing)] if eligible_source(e)]
     regions=plan_regions(drawing)
     for region in regions:
@@ -214,7 +223,7 @@ def build_architectural_demo(drawing,case_id,options=None):
         polygon,basis=outline_polygon(e)
         if polygon is None:
             rejected.append(dict(source_entity_path=e['uid'],reason=basis));continue
-        category=architectural_category(e['layer'])
+        category=entity_architectural_category(e)
         # A broad filled region on a wall layer may be a room or annotation.
         if category=='wall' and 2*polygon.area/polygon.length>1000:
             rejected.append(dict(source_entity_path=e['uid'],reason='wall_outline_too_wide'));continue
@@ -261,7 +270,7 @@ def build_architectural_demo(drawing,case_id,options=None):
     if not components:return None
     metadata=dict(profile='architectural_demo',parameters=parameters,selected_region=region,available_regions=available,
         ignored_regions=[r for r in regions if r not in available],rejected_source_entities=rejected,
-        ignored_nonarchitectural_entities=sum(not architectural_category(e['layer']) for e in drawing['entities']),
+        ignored_nonarchitectural_entities=sum(not entity_architectural_category(e) for e in drawing['entities']),
         component_counts=dict(Counter(c['category'] for c in components)),
         verified=False,note='Simplified source-outline model with explicit vertical parameters. Plans are independent, not aligned storeys; review against CAD.')
     return components,metadata
