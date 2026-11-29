@@ -36,7 +36,7 @@ def render_source_preview(source, output_dir):
 
 
 def font(size=18):
-    for p in ['/Library/Fonts/Arial Unicode.ttf','/System/Library/Fonts/Supplemental/Arial.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf']:
+    for p in ['C:/Windows/Fonts/msyh.ttc', 'C:/Windows/Fonts/arial.ttf', '/Library/Fonts/Arial Unicode.ttf','/System/Library/Fonts/Supplemental/Arial.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf']:
         if Path(p).exists():
             return ImageFont.truetype(p, size)
     return ImageFont.load_default()

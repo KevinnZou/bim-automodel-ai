@@ -10,7 +10,7 @@ from bim_automodel.model_query import ask_model
 
 
 @st.cache_data(show_spinner=False,max_entries=3)
-def source_data(path,stamp):return json.loads(Path(path).read_text())
+def source_data(path,stamp):return json.loads(Path(path).read_text(encoding='utf-8'))
 
 
 def type_basis(item):
@@ -33,7 +33,7 @@ def workbench(folder,components,meshes,layout,furniture,allow_cloud=False):
         records=[]
         for path in sorted((folder/'queries').glob('*/query.json'))[-8:]:
             try:
-                record=json.loads(path.read_text())
+                record=json.loads(path.read_text(encoding='utf-8'))
                 if 'result' in record and 'mode' in record:records.append(record)
             except (OSError,ValueError):continue
         st.session_state[history_key]=records

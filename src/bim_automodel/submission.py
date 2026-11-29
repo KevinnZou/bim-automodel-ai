@@ -11,7 +11,7 @@ from .common import dump_json,write_csv,sha256
 
 def assemble(run,comparison=None,stress=None,output_root=None):
     run=Path(run).resolve()
-    manifest=json.loads((run/'manifest.json').read_text())
+    manifest=json.loads((run/'manifest.json').read_text(encoding='utf-8'))
     out=Path(output_root or ROOT/'outputs')/f'submission_{datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y%m%d_%H%M%S")}_{uuid4().hex[:6]}'
     out.mkdir(parents=True)
     shutil.copytree(run,out/'runs/main')
@@ -28,7 +28,7 @@ def assemble(run,comparison=None,stress=None,output_root=None):
     if stress:
         stress=Path(stress)
         shutil.copytree(stress,out/'failure_catalog')
-        stress_summary=json.loads((stress/'catalog.json').read_text())
+        stress_summary=json.loads((stress/'catalog.json').read_text(encoding='utf-8'))
     # Export tracked and newly created project files, never .git/.venv/.env/output artifacts.
     names=subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard'],cwd=ROOT,text=True).splitlines()
     for name in names:
@@ -36,7 +36,7 @@ def assemble(run,comparison=None,stress=None,output_root=None):
         if not path.is_file() or '.git' in path.parts or '.venv' in path.parts or (path.name.startswith('.env') and path.name!='.env.example') or path.is_relative_to(ROOT/'outputs'):continue
         target=out/'source'/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(path,target)
     source_hashes={str(p.relative_to(out/'source')):sha256(p) for p in (out/'source').rglob('*') if p.is_file()}
-    validations={c['case_id']:json.loads((run/'cases'/c['case_id']/'validation.json').read_text()) for c in manifest['cases'] if (run/'cases'/c['case_id']/'validation.json').exists()}
+    validations={c['case_id']:json.loads((run/'cases'/c['case_id']/'validation.json').read_text(encoding='utf-8')) for c in manifest['cases'] if (run/'cases'/c['case_id']/'validation.json').exists()}
     requirements=[
         dict(requirement='3至4套房屋建筑工程施工图',status='pending',evidence='当前为合成开发图，正式工程案例尚未核实'),
         dict(requirement='不少于5类构件识别与IFC',status='prototype_complete',evidence='主批次支持6类，见 runs/main'),

@@ -97,7 +97,7 @@ def convert_dwg(source,destination,resilient=False):
         if original.code in ('DWG_INVALID','DWG_CONVERTER_MISSING'):raise
         log_path=destination.parent/'conversion.json'
         import json
-        log=json.loads(log_path.read_text()) if log_path.exists() else {}
+        log=json.loads(log_path.read_text(encoding='utf-8')) if log_path.exists() else {}
         attempts=[dict(backend=log.get('backend'),error_code=original.code,returncode=log.get('returncode'))]
         executable=libredwg_executable()
         commands=[]

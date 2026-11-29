@@ -1,2 +1,8 @@
 *.pdf binary
 *.zip binary
+*.dxf binary
+*.dwg binary
+*.ifc binary
+*.bat text eol=crlf
+*.command text eol=lf
+samples/handoff/**/viewer.html binary

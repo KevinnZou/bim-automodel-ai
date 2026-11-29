@@ -27,7 +27,7 @@ def steps(current=1):
 
 def shell():
     st.set_page_config(page_title='图筑 · CAD 自动建模',page_icon=':material/view_in_ar:',layout='wide',initial_sidebar_state='auto')
-    st.markdown('<style>'+Path(__file__).with_name('styles.css').read_text()+'</style>',unsafe_allow_html=True)
+    st.markdown('<style>'+Path(__file__).with_name('styles.css').read_text(encoding='utf-8')+'</style>',unsafe_allow_html=True)
     # The mark is a simple native vector icon, not a raster product illustration.
     logo='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 34h34M7 34V17l9-4v21M16 34V7l8-3v30M24 10l9 4v20"/></svg>'
     st.markdown(f'<header class="brandbar"><div class="brand">{logo}<strong>图筑</strong><span>CAD 自动建模</span></div></header>',unsafe_allow_html=True)

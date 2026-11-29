@@ -28,7 +28,7 @@ SCENARIOS=[
 
 
 def main():
-    source=json.loads((BASE/'reference.json').read_text())
+    source=json.loads((BASE/'reference.json').read_text(encoding='utf-8'))
     scenarios=[]
     for index,(name,change,family,improvement) in enumerate(SCENARIOS,1):
         folder=OUT/name;folder.mkdir(parents=True,exist_ok=True)

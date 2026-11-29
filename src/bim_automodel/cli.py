@@ -31,7 +31,7 @@ def main():
     if not files:parser.error('Supply files or --cases directory')
     result=run_batch(files,args.output_root,args.mode,args.allow_cloud,args.units,args.config,classroom=args.classroom)
     print(result)
-    manifest=json.loads((result/'manifest.json').read_text())
+    manifest=json.loads((result/'manifest.json').read_text(encoding='utf-8'))
     for c in manifest['cases']:
         print(f'{c["case_id"]}: {c["status"]}, IFC={c["ifc_count"]}, unresolved={c["unresolved_count"]}, LLM={c["llm_status"]}')
     if any(c['status']!='completed' for c in manifest['cases']):raise SystemExit(1)

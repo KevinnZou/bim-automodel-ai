@@ -7,13 +7,13 @@ from .common import dump_json,write_csv,sha256
 def build_catalog(run,evaluation,scenarios,out=None):
     run,evaluation,scenarios=map(Path,(run,evaluation,scenarios))
     out=Path(out or run/'failure_catalog');out.mkdir(parents=True,exist_ok=False)
-    failures=json.loads((evaluation/'failures.json').read_text())
+    failures=json.loads((evaluation/'failures.json').read_text(encoding='utf-8'))
     records=[]
     priority={'host_relation_error':0,'category_confusion':1,'false_negative':2,'false_positive':3,'unresolved_geometry':4,'dimension_error':0}
     for case_id in sorted({f['case_id'] for f in failures}):
         metadata=scenarios/case_id/'scenario.json'
         if not metadata.exists():continue
-        meta=json.loads(metadata.read_text())
+        meta=json.loads(metadata.read_text(encoding='utf-8'))
         options=[f for f in failures if f['case_id']==case_id]
         chosen=min(options,key=lambda f:priority.get(f['failure_type'],9))
         folder=out/case_id;folder.mkdir()
@@ -37,5 +37,5 @@ def build_catalog(run,evaluation,scenarios,out=None):
     for r in records:
         lines.extend([f'## {r["scenario_id"]}',r['root_cause'],f'实际观察：{r["observed_failure_type"]}，相关问题记录 {r["observed_problem_records"]} 条。',
                       f'改进：{r["improvement"]}',f'![实际问题截图]({r["screenshot_path"]})',''])
-    (out/'catalog.md').write_text('\n'.join(lines))
+    (out/'catalog.md').write_text('\n'.join(lines),encoding='utf-8')
     return out

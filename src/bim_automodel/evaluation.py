@@ -122,8 +122,8 @@ def load_reference(path):
 
 def evaluate_run(run, references):
     run=Path(run)
-    manifest=json.loads((run/'manifest.json').read_text())
-    cfg=yaml.safe_load((run/'evaluation.yaml').read_text())
+    manifest=json.loads((run/'manifest.json').read_text(encoding='utf-8'))
+    cfg=yaml.safe_load((run/'evaluation.yaml').read_text(encoding='utf-8'))
     out=run/'evaluation'
     if out.exists():
         # Preserve repeated evaluations rather than overwrite previous reports.
@@ -140,7 +140,7 @@ def evaluate_run(run, references):
     for case in manifest['cases']:
         p=run/'cases'/case['case_id']/'predictions.json'
         if case['case_id'] in supplied and p.exists():
-            all_pred.extend(json.loads(p.read_text()))
+            all_pred.extend(json.loads(p.read_text(encoding='utf-8')))
     run_cases={c['case_id'] for c in manifest['cases']}
     if supplied-run_cases:
         raise ValueError(f'Reference cases not in run: {supplied-run_cases}')
@@ -154,7 +154,7 @@ def evaluate_run(run, references):
             improvement='依据原始图纸核验后填写；不可修改原预测冒充自动结果。',screenshot_path='')
         case_dir=run/'cases'/case_id
         if (case_dir/'entities.json').exists():
-            drawing=json.loads((case_dir/'entities.json').read_text())
+            drawing=json.loads((case_dir/'entities.json').read_text(encoding='utf-8'))
             image=out/f'{item["failure_id"]}.png'
             render_plan(drawing,[p for p in all_pred if p['case_id']==case_id],image,focus=c)
             item['screenshot_path']=str(image.relative_to(run))
@@ -194,7 +194,7 @@ def evaluate_run(run, references):
     for case in manifest['cases']:
         if case['case_id'] not in supplied:continue
         validation=run/'cases'/case['case_id']/'validation.json'
-        if validation.exists() and not json.loads(validation.read_text())['passed']:
+        if validation.exists() and not json.loads(validation.read_text(encoding='utf-8'))['passed']:
             # Validation report is separate, never manufactured as component failures.
             pass
     for row in rows: row['run_id']=manifest['run_id']

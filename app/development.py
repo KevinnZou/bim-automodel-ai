@@ -70,7 +70,7 @@ def evaluation(run,manifest):
     if not ev:return
     ev=Path(ev)
     st.dataframe(pd.read_csv(ev/'metrics.csv'),hide_index=True,width='stretch')
-    with st.expander('完整评测报告'):st.markdown((ev/'report.md').read_text())
+    with st.expander('完整评测报告'):st.markdown((ev/'report.md').read_text(encoding='utf-8'))
     st.download_button('下载评测 CSV',(ev/'metrics.csv').read_bytes(),file_name='evaluation_metrics.csv')
     if (ev/'component_comparison.csv').is_file():st.download_button('下载预测与真值对照 CSV',(ev/'component_comparison.csv').read_bytes(),file_name='component_comparison.csv')
     st.download_button('下载失败记录 CSV',(ev/'failures.csv').read_bytes(),file_name='failures.csv')

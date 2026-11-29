@@ -1,0 +1,81 @@
+{
+  "status": "completed",
+  "validation_passed": true,
+  "ifc_count": 1729,
+  "categories": {
+    "wall": 1064,
+    "window": 165,
+    "door": 109,
+    "unknown": 60,
+    "curtain_wall": 6,
+    "column": 192,
+    "stair": 9,
+    "railing": 121,
+    "slab": 6,
+    "roof": 2,
+    "beam": 1
+  },
+  "furniture_summary": {
+    "count": 964,
+    "types": {
+      "toilet": 80,
+      "squat_toilet": 6,
+      "washbasin": 19,
+      "unknown": 35,
+      "bed": 360,
+      "sanitary": 100,
+      "chair": 364
+    },
+    "unclassified_count": 35,
+    "associated_space_count": 867,
+    "unsupported_count": 0,
+    "rejected_count": 4,
+    "vertical_dimensions_verified": false,
+    "candidate_budget_reached": false,
+    "candidate_budget_rejected_attempts": 0,
+    "type_basis_counts": {
+      "source_name": 175,
+      "sanitary_geometry_inference_requires_review": 30,
+      "unclassified_source_symbol": 35,
+      "plan_symbol_inference_requires_review": 724
+    },
+    "exported_count": 964
+  },
+  "interior_summary": {
+    "space_count": 130,
+    "named_space_count": 15,
+    "source_name_count": 15,
+    "door_connection_counts": {
+      "unresolved": 12,
+      "one_side": 53,
+      "two_spaces": 41
+    },
+    "excluded_region_count": 2,
+    "unassociated_label_count": 8,
+    "context_named_space_count": 36,
+    "partition_compartment_count": 0,
+    "exported_count": 130
+  },
+  "inferred_component_count": 27,
+  "unit_assumptions": [
+    {
+      "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+      "assumed_unit": "mm",
+      "reason": "missing_declaration",
+      "verified": false
+    }
+  ],
+  "annotation_summary": {
+    "accepted_count": 0,
+    "applied_field_count": 0,
+    "conflict_count": 0,
+    "contextual_floor_count": 0,
+    "full_height_reconciliation_count": 0,
+    "changed_floor_count": 0,
+    "source_symbols_requiring_review": 0
+  },
+  "limitation": "Source-derived classroom model. Missing vertical dimensions are explicit assumptions; neutral reference proxies do not certify architectural recognition.",
+  "drawing_sha256": "5c26f80118c7520bcd5b7e3693d125318f3cddc040cb3ac492bdc374d6a7b65a",
+  "ifc_sha256": "1521c33e4a2c8ca019dd2d66424590dafa637f0baa57e60cf856ec82906c9126",
+  "api_used": false
+}

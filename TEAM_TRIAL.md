@@ -1,4 +1,6 @@
-# 组员试用版
+# 组员交接版
+
+本次交接以 [六套固定案例](samples/handoff/README.md) 为准；新电脑请先读 [Windows](docs/WINDOWS.md) / [macOS](docs/MACOS.md) 安装和调试指南。GitHub 私有仓库包含六套 DXF、配对 IFC、离线预览和原 DWG。旧的 source-only ZIP 仅供历史参考。
 
 本版适合组内试用和课堂流程演示。先试「体验完整示例」，再上传自己的图纸，下载 IFC 后用 BIM 查看器核对。暂不制作 Word / PPT。
 
@@ -47,7 +49,7 @@ Key 仅保留在该网页会话的服务端内存，不写入项目配置、模�
 
 ## 怎样共享
 
-- **先发源码 ZIP**：每人安装依赖后本机试用。包内只含源码、合成样例和说明，没有作者 `.env`、真实工程图、运行结果或虚拟环境。
+- **本次交接**：每人 clone 私有仓库或解压本次完整源码 ZIP，按系统指南安装依赖。包含六套真实案例和对应模型，不含作者 `.env` 或虚拟环境。
 - **一台电脑提供后端**：在可信局域网的主机安装依赖，运行 `python -m streamlit run app/main.py --server.address 0.0.0.0`。组员访问主机 IP 的 8501 端口，只需浏览器，主机运行期间才能访问。
 - **外网网址**：需有能常驻运行 Python / Streamlit 和 DWG 转换器的后端服务器。GitHub 可以保存代码；GitHub Pages 只支持静态站点，不能执行当前转换程序。不要把 API Key 写入前端代码。
 

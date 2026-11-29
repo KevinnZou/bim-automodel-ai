@@ -118,5 +118,5 @@ def help_page():
         st.write('支持常规墙、柱、梁、楼板、门窗，以及受支持的屋顶、楼梯、栏杆和家具符号。单位优先读原图，未声明时按毫米并注明。缺失的高度、推导结构和家具细部包含演示假定，保存在模型与识别说明中。')
         st.write('未知家具、部分普通线图和专有对象仍可能遗漏。轮廓参考模型会单独标明；IFC 检查通过不代表整图完整还原。需要调整参数或查看来源时，打开结果页底部的「识别说明与高级设置」。')
     with st.expander('多图和高级输入格式'):
-        st.markdown((ROOT/'docs/input-format.md').read_text())
+        st.markdown((ROOT/'docs/input-format.md').read_text(encoding='utf-8'))
     st.button('去新建模型',type='primary',on_click=navigate,args=('new',))

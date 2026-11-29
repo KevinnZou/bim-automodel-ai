@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-29",
+  "api_used": false,
+  "source_count": 6,
+  "original_dwg_count": 4,
+  "local_full_regression": {
+    "passed": 337,
+    "warnings": 32,
+    "seconds": 222.48
+  },
+  "portable_targeted_tests": {
+    "passed": 5
+  },
+  "villa_ifc_storeys": [
+    2,
+    2,
+    2
+  ],
+  "all_cases_completed": true,
+  "validation_passed": true,
+  "fallback_events": 0,
+  "export_errors": 0,
+  "source_fidelity_comparison": {
+    "case": "03_社区公服楼",
+    "direct_current_source_components": 1501,
+    "portable_components": 1501,
+    "geometry_identical": true
+  },
+  "browser": {
+    "viewer": "01_邻里中心",
+    "floor_switch": true,
+    "scroll_zoom": true,
+    "scene_domain_x": [
+      0,
+      1
+    ],
+    "inline_plotly": true,
+    "external_script_urls": [],
+    "note": "Tested via loopback HTTP because browser automation blocks file protocol; HTML is self-contained."
+  },
+  "platform_verification": "Local macOS; Windows/macOS GitHub Actions portable workflow runs on push. Raw Windows DWG chain remains unverified.",
+  "limitation": "No independent real-project accuracy ground truth. Missing heights, inferred structure and furniture detail include assumptions."
+}

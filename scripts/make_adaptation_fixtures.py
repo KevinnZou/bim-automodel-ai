@@ -21,7 +21,7 @@ VARIANTS={
 def make_case(destination,**options):
     destination=Path(destination);destination.parent.mkdir(parents=True,exist_ok=True)
     doc=ezdxf.new('R2013');doc.units=options.get('unit',4);m=doc.modelspace()
-    rows=json.loads((ROOT/'data/synthetic_dev/demo_01_basic/reference.json').read_text())
+    rows=json.loads((ROOT/'data/synthetic_dev/demo_01_basic/reference.json').read_text(encoding='utf-8'))
     angle=math.radians(options.get('rotation',0));factor=options.get('factor',1.);tx,ty=options.get('translation',(0,0))
     def point(x,y):
         if options.get('mirror'):x=-x

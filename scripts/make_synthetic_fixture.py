@@ -170,7 +170,7 @@ def validate(manifest):
         audit = doc.audit()
         assert not audit.errors and not audit.fixes, (case["case_id"], audit.errors, audit.fixes)
         assert doc.units == units.MM
-        rows = json.loads((folder / "reference.json").read_text())
+        rows = json.loads((folder / "reference.json").read_text(encoding='utf-8'))
         assert len(rows) == 13 and len({r["category"] for r in rows}) == 6
         for row in rows:
             entity = doc.entitydb[row["source_entity_id"]]

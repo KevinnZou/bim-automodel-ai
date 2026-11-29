@@ -36,7 +36,7 @@ def main():
     if not a.allow_cloud:
         print('样例实测需要 --allow-cloud；未发送图纸。');return 2
     run=run_batch([ROOT/'data/course_dev/course_01_lines/case.yaml'],mode='fusion',allow_cloud=True)
-    manifest=json.loads((run/'manifest.json').read_text())
+    manifest=json.loads((run/'manifest.json').read_text(encoding='utf-8'))
     case=manifest['cases'][0]
     print('实际样例运行结果：'+str(run))
     print(json.dumps({k:case.get(k) for k in ('case_id','status','ifc_count','llm_status')},ensure_ascii=False))

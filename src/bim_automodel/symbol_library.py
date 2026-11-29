@@ -54,7 +54,7 @@ def detailed(item):
 
 def apply_library(result,path=LIBRARY):
     from .interior import polygon_of
-    library=json.loads(Path(path).read_text());items=result['items'];decisions=[]
+    library=json.loads(Path(path).read_text(encoding='utf-8'));items=result['items'];decisions=[]
     log=dict(version=library['version'],sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(),
         policy=library['policy'],profiles=library['profiles'],decisions=decisions,confidence_is_calibrated=False)
     def infer(item,kind,rule,evidence):

@@ -263,7 +263,7 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
     write_csv(out/'layers.csv',[dict(layer=k,entity_count=v) for k,v in Counter(e['layer'] for e in drawing['entities']).items()])
     for name,data in [('predictions',components),('topology',topology),('interior',interior),('furniture',furniture),('llm_log',llm),('fallback_log',dict(events=events,export_errors=export_errors))]:dump_json(out/f'{name}.json',data)
     for name,rows in [('predictions',components),('spaces',interior['spaces']),('door_spaces',interior['door_connections']),('furniture',furniture['items'])]:write_csv(out/f'{name}.csv',rows)
-    meshes=json.loads((out/'meshes.json').read_text())
+    meshes=json.loads((out/'meshes.json').read_text(encoding='utf-8'))
     from .source_comparison import compare_source_ifc
     comparison=attempt('source_ifc_comparison',lambda:compare_source_ifc(drawing,components,furniture,meshes,annotation_metadata,out),dict(floors=[]))
     attempt('html_viewer',lambda:mesh_figure(meshes).write_html(str(out/'viewer.html'),include_plotlyjs=True,config={'scrollZoom':True,'displaylogo':False}),None)

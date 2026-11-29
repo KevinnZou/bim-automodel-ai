@@ -168,7 +168,7 @@ def execute_plan(plan,catalog,layout=None):
 def ask_model(question,catalog,layout,out,allow_cloud=False,previous=None,settings=None):
     from .llm import request_json
     load_dotenv(ROOT/'.env',override=False);query_id=datetime.now().strftime('%Y%m%d_%H%M%S_')+uuid.uuid4().hex[:8]
-    out=Path(out)/'queries'/query_id;out.mkdir(parents=True);prompt=PROMPT.read_text();calls=[];fallback=None
+    out=Path(out)/'queries'/query_id;out.mkdir(parents=True);prompt=PROMPT.read_text(encoding='utf-8');calls=[];fallback=None
     log=dict(query_id=query_id,question=question,mode='local',model=None,calls=calls,read_only=True,
         prompt_version='model-query-v1',prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),cache_used=False,
         implementation_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),

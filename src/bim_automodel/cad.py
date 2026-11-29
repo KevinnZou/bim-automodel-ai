@@ -31,6 +31,10 @@ def parse_dxf(path, unit_override=None,recover_errors=False):
             recovery_note=[f'DXF_RECOVERED: fixes={len(auditor.fixes)}, remaining_errors={len(auditor.errors)}; source file preserved.']
     except Exception as exc:
         raise DrawingError(f'Invalid DXF: {type(exc).__name__}') from exc
+    from .portable_cad import read_source_archive
+    snapshot,note=read_source_archive(doc,path,unit_override)
+    if snapshot is not None:return snapshot
+    if note:recovery_note.append(note)
     source_units = int(doc.units)
     if unit_override is not None and unit_override not in ('mm','cm','m'):
         raise DrawingError(f'Unsupported unit override {unit_override}')

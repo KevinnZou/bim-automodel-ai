@@ -273,7 +273,7 @@ def recover_dwg(source,drawing,folder,executable,extended=False):
     (folder/'object-reader.log').write_text(result.stdout+'\n'+result.stderr,encoding='utf-8')
     if result.returncode or not path.is_file() or path.stat().st_size>100*1024*1024:
         raise ValueError('Custom object reader failed or exceeded size budget')
-    payload=json.loads(path.read_text())
+    payload=json.loads(path.read_text(encoding='utf-8'))
     recovered,report=recover_objects(payload,source.name,drawing['unit_scale_to_mm'])
     if extended:
         from .tianzheng_extra import recover_extra_objects,restore_block_inserts,recover_nested_native

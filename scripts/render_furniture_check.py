@@ -55,7 +55,7 @@ def render(meshes,items,path,title):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('case',type=Path);parser.add_argument('--storey');args=parser.parse_args()
-    items=json.loads((args.case/'furniture.json').read_text())['items'];meshes=json.loads((args.case/'meshes.json').read_text())
+    items=json.loads((args.case/'furniture.json').read_text(encoding='utf-8'))['items'];meshes=json.loads((args.case/'meshes.json').read_text(encoding='utf-8'))
     storeys=list(dict.fromkeys(i['storey_id'] for i in items))
     for n,sid in enumerate(storeys,1):
         if args.storey and sid!=args.storey:continue

@@ -21,7 +21,7 @@ def main():
     for name,length,width,angle,neutral in [('course_01_lines',6000,4500,0,False),('course_02_tables',8000,5000,30,True),('course_03_pdf',6000,4500,0,True)]:
         base.generate(name,length,width,angle=angle,neutral_layers=neutral)
         folder=OUT/name
-        reference=json.loads((folder/'reference.json').read_text())
+        reference=json.loads((folder/'reference.json').read_text(encoding='utf-8'))
         doc=ezdxf.readfile(folder/'plan.dxf');msp=doc.modelspace()
         for e in list(msp):
             if e.dxftype()=='TEXT' and ' L=' in e.dxf.text:msp.delete_entity(e)

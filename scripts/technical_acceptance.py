@@ -11,7 +11,7 @@ from bim_automodel.failure_catalog import build_catalog
 from bim_automodel.common import dump_json
 
 
-def read(path):return json.loads(Path(path).read_text())
+def read(path):return json.loads(Path(path).read_text(encoding='utf-8'))
 def overall(path):
     with Path(path).open(encoding='utf-8-sig') as stream:return next(r for r in csv.DictReader(stream) if r['category']=='overall')
 

@@ -4,7 +4,7 @@ from pathlib import Path
 import streamlit as st
 from streamlit.components.v2 import component
 
-_camera_memory = component('bim_camera_memory',js=Path(__file__).with_name('view_camera.js').read_text(),isolate_styles=False)
+_camera_memory = component('bim_camera_memory',js=Path(__file__).with_name('view_camera.js').read_text(encoding='utf-8'),isolate_styles=False)
 
 
 def model_chart(fig, key):

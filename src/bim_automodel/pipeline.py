@@ -35,7 +35,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
     if mode not in ('rules', 'expanded_rules', 'fusion', 'layer_baseline'):
         raise ValueError('mode must be rules, expanded_rules, layer_baseline or fusion')
     config_path = Path(config_path or DEFAULT_CONFIG)
-    config = yaml.safe_load(config_path.read_text())
+    config = yaml.safe_load(config_path.read_text(encoding='utf-8'))
     architecture_options={**config.get('architectural_demo',{}),**(demo_options or {})}
     stamp = datetime.now(ZoneInfo('Asia/Shanghai')).strftime('%Y%m%d_%H%M%S')
     run_id = f'{stamp}_{uuid.uuid4().hex[:8]}'
@@ -160,7 +160,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
                     'component_id','case_id','storey_id','label','category','geometry_status','x_mm','y_mm','z_mm',
                     'length_mm','width_mm','height_mm','rotation_deg','semantic_confidence','confidence_basis','host_id',
                     'source_file','source_entity_ids','dimension_evidence','warnings','ifc_guid','footprint_mm'])
-                meshes = json.loads((out / 'meshes.json').read_text())
+                meshes = json.loads((out / 'meshes.json').read_text(encoding='utf-8'))
                 mesh_figure(meshes).write_html(str(out / 'viewer.html'), include_plotlyjs=True,config={'scrollZoom':True,'displaylogo':False})
                 numeric = [(c, k) for c in components if c.get('ifc_guid') for k in ('x_mm','y_mm','z_mm','length_mm','width_mm','height_mm','rotation_deg')]
                 evidenced = sum(any(e['field'] == k and e['value'] == c[k] and e['entity_ids'] for e in c['dimension_evidence']) for c, k in numeric)
@@ -193,7 +193,7 @@ def run_batch(paths, output_root=None, mode='rules', allow_cloud=False, unit_ove
     costs = []
     for case in manifest['cases']:
         log_path = run / 'cases' / case['case_id'] / 'llm_log.json'
-        calls = json.loads(log_path.read_text()).get('calls', []) if log_path.exists() else []
+        calls = json.loads(log_path.read_text(encoding='utf-8')).get('calls', []) if log_path.exists() else []
         usage = [c.get('usage') for c in calls]
         estimates = [c.get('estimated_usd') for c in calls]
         lower=[c.get('estimated_usd_low',c.get('estimated_usd')) for c in calls]

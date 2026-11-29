@@ -30,7 +30,7 @@ def compare(paths,references,output_root=None,allow_cloud=False):
         with (ev/'metrics.csv').open(encoding='utf-8-sig') as f:
             metrics=list(csv.DictReader(f))
         all_=next(r for r in metrics if r['category']=='overall')
-        manifest=json.loads((run/'manifest.json').read_text())
+        manifest=json.loads((run/'manifest.json').read_text(encoding='utf-8'))
         status='completed' if all(c['status']!='failed' for c in manifest['cases']) else 'partial'
         if mode=='fusion' and any(c['llm_status']!='success' for c in manifest['cases']):status='incomplete_llm'
         experiments.append(dict(mode=mode,status=status,run_id=manifest['run_id'],run_path=str(run.resolve()),evaluation_path=str(ev.resolve())))

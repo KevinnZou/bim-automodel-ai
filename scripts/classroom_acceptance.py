@@ -30,9 +30,9 @@ with zipfile.ZipFile(root/'多图_无清单.zip','w') as archive:
     for file in root.glob('*.dxf'):archive.write(file,file.name)
 inputs=[ROOT/'data/course_dev/course_01_lines/case.yaml',*sorted(root.glob('*.dxf')),*sorted(root.glob('*.pdf')),root/'多图_无清单.zip',*[Path(p) for p in sys.argv[1:]]]
 run=run_batch(inputs,output_root=ROOT/'outputs/classroom_acceptance',classroom=True)
-manifest=json.loads((run/'manifest.json').read_text());rows=[]
+manifest=json.loads((run/'manifest.json').read_text(encoding='utf-8'));rows=[]
 for case in manifest['cases']:
-    folder=run/'cases'/case['case_id'];validation=json.loads((folder/'validation.json').read_text()) if (folder/'validation.json').exists() else {}
+    folder=run/'cases'/case['case_id'];validation=json.loads((folder/'validation.json').read_text(encoding='utf-8')) if (folder/'validation.json').exists() else {}
     rows.append({k:case.get(k) for k in ('case_id','source_file','status','ifc_count','reference_only','validation_passed','error')})
     assert case['status']=='completed' and validation.get('passed') and validation.get('total_mesh_count',0)>0,case
 (ROOT/'outputs/classroom-latest-acceptance.txt').write_text(str(run))

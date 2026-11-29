@@ -1,0 +1,39 @@
+{
+  "status": "no_critical_class_loss_detected",
+  "missing_source_classes": [],
+  "source_class_counts": {
+    "TCH_WALL": 295,
+    "TCH_OPENING": 146,
+    "TCH_BLOCK_INSERT": 116,
+    "TCH_TEXT": 42,
+    "TCH_AXIS_LABEL": 12,
+    "TCH_DIMENSION2": 48,
+    "TCH_DRAWINGNAME": 6,
+    "TCH_ELEVATION": 6,
+    "TCH_ARROW": 1,
+    "TCH_RECTSTAIR": 2,
+    "TCH_COLUMN": 57
+  },
+  "recovered_class_counts": {
+    "TCH_WALL": 241,
+    "TCH_OPENING": 123,
+    "TCH_TEXT": 38,
+    "TCH_DRAWINGNAME": 6,
+    "TCH_COLUMN": 57,
+    "TCH_RECTSTAIR": 2,
+    "TCH_BLOCK_INSERT": 116
+  },
+  "modeled_categories": {
+    "wall": 189,
+    "window": 34,
+    "door": 25,
+    "unknown": 29,
+    "column": 20,
+    "railing": 4,
+    "slab": 2,
+    "roof": 1,
+    "beam": 27
+  },
+  "unrecovered_custom_object_count": 0,
+  "note": "Class-loss diagnostic only. Valid IFC geometry and recovered object counts do not measure recognition accuracy or completeness."
+}

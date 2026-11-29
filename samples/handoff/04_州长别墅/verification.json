@@ -1,0 +1,71 @@
+{
+  "status": "completed",
+  "validation_passed": true,
+  "ifc_count": 331,
+  "categories": {
+    "wall": 189,
+    "window": 36,
+    "door": 25,
+    "unknown": 32,
+    "column": 20,
+    "railing": 4,
+    "slab": 2,
+    "roof": 1,
+    "beam": 27
+  },
+  "furniture_summary": {
+    "count": 165,
+    "types": {
+      "unknown": 154,
+      "toilet": 11
+    },
+    "unclassified_count": 154,
+    "associated_space_count": 160,
+    "unsupported_count": 4,
+    "rejected_count": 2,
+    "vertical_dimensions_verified": false,
+    "candidate_budget_reached": false,
+    "candidate_budget_rejected_attempts": 0,
+    "type_basis_counts": {
+      "unclassified_source_symbol": 154,
+      "sanitary_geometry_inference_requires_review": 11
+    },
+    "exported_count": 165
+  },
+  "interior_summary": {
+    "space_count": 56,
+    "named_space_count": 10,
+    "source_name_count": 10,
+    "door_connection_counts": {
+      "one_side": 5,
+      "two_spaces": 20
+    },
+    "excluded_region_count": 0,
+    "unassociated_label_count": 1,
+    "context_named_space_count": 11,
+    "partition_compartment_count": 0,
+    "exported_count": 56
+  },
+  "inferred_component_count": 30,
+  "unit_assumptions": [
+    {
+      "source_file": "20190820别墅平面2.dwg",
+      "assumed_unit": "mm",
+      "reason": "missing_declaration",
+      "verified": false
+    }
+  ],
+  "annotation_summary": {
+    "accepted_count": 0,
+    "applied_field_count": 0,
+    "conflict_count": 0,
+    "contextual_floor_count": 0,
+    "full_height_reconciliation_count": 0,
+    "changed_floor_count": 0,
+    "source_symbols_requiring_review": 0
+  },
+  "limitation": "Source-derived classroom model. Missing vertical dimensions are explicit assumptions; neutral reference proxies do not certify architectural recognition.",
+  "drawing_sha256": "e36b0a09dab05f94800db34048df133e3c47dfddeb3f430ba75a1740baa1469e",
+  "ifc_sha256": "4523d84050eafa8405e67851f187e76ca31170817266fc9bbc6a7484a3522bba",
+  "api_used": false
+}

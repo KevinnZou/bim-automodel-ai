@@ -1,0 +1,182 @@
+{
+  "version": "source-ifc-overlay-v1",
+  "floors": [
+    {
+      "storey_id": "客房别墅 · 1层",
+      "elevation_mm": 0.0,
+      "height_mm": 4200.0,
+      "elevation_inferred": false,
+      "image": "source-ifc-floor-1.png",
+      "source_line_count": 220,
+      "exported_mesh_count": 53,
+      "outline_checks": [
+        {
+          "category": "wall",
+          "source_entity_paths": [
+            "tch/D61B",
+            "tch/D63F",
+            "tch/D645",
+            "tch/D64A",
+            "tch/D65E",
+            "tch/D79B",
+            "tch/D79C",
+            "tch/D7A2",
+            "tch/D7A4",
+            "tch/D7A5",
+            "tch/D9CB",
+            "tch/D9CC",
+            "tch/D9D0",
+            "tch/D9D1",
+            "tch/D9D3",
+            "tch/D9D4",
+            "tch/D9D5",
+            "tch/D9D8",
+            "tch/D9DA",
+            "tch/D9DC",
+            "tch/D9DD",
+            "tch/DAF4"
+          ],
+          "readable_source_area_m2": 19.929999999999772,
+          "uncovered_readable_source_area_m2": 0.0,
+          "readable_outline_coverage": 1.0,
+          "tolerance_mm": 2.0,
+          "not_recognition_accuracy": true
+        },
+        {
+          "category": "door",
+          "source_entity_paths": [
+            "tch/D646",
+            "tch/D9CE",
+            "tch/D9D2",
+            "tch/D9DB"
+          ],
+          "readable_source_area_m2": 1.04,
+          "uncovered_readable_source_area_m2": 0.0,
+          "readable_outline_coverage": 1.0,
+          "tolerance_mm": 2.0,
+          "not_recognition_accuracy": true
+        },
+        {
+          "category": "window",
+          "source_entity_paths": [
+            "tch/D64B",
+            "tch/D65A",
+            "tch/D79D"
+          ],
+          "readable_source_area_m2": 4.5500000000010274,
+          "uncovered_readable_source_area_m2": 0.0,
+          "readable_outline_coverage": 1.0,
+          "tolerance_mm": 2.0,
+          "not_recognition_accuracy": true
+        },
+        {
+          "category": "column",
+          "source_entity_paths": [
+            "tch/DAE8",
+            "tch/DAE9",
+            "tch/DAEA",
+            "tch/DAEB",
+            "tch/DAEC",
+            "tch/DAED",
+            "tch/DAEE",
+            "tch/DAF0",
+            "tch/DAF3"
+          ],
+          "readable_source_area_m2": 3.24,
+          "uncovered_readable_source_area_m2": 0.0,
+          "readable_outline_coverage": 1.0,
+          "tolerance_mm": 2.0,
+          "not_recognition_accuracy": true
+        }
+      ],
+      "source_full_height_cutout_count": 0,
+      "excluded_nonbuilding_family_count": 0
+    },
+    {
+      "storey_id": "客房别墅 · 2层",
+      "elevation_mm": 4200.0,
+      "height_mm": 4200.0,
+      "elevation_inferred": false,
+      "image": "source-ifc-floor-2.png",
+      "source_line_count": 34,
+      "exported_mesh_count": 44,
+      "outline_checks": [
+        {
+          "category": "window",
+          "source_entity_paths": [
+            "tch/D7FD",
+            "tch/D865",
+            "tch/D921",
+            "tch/D928",
+            "tch/D929",
+            "tch/DABF"
+          ],
+          "readable_source_area_m2": 7.24000000000043,
+          "uncovered_readable_source_area_m2": 0.0,
+          "readable_outline_coverage": 1.0,
+          "tolerance_mm": 2.0,
+          "not_recognition_accuracy": true
+        },
+        {
+          "category": "wall",
+          "source_entity_paths": [
+            "tch/D830",
+            "tch/D854",
+            "tch/D860",
+            "tch/D864",
+            "tch/D91D",
+            "tch/D920",
+            "tch/D923",
+            "tch/D925",
+            "tch/D926",
+            "tch/D944",
+            "tch/D945",
+            "tch/DABE",
+            "tch/DAC1",
+            "tch/DAC2"
+          ],
+          "readable_source_area_m2": 18.429999999999225,
+          "uncovered_readable_source_area_m2": 0.0,
+          "readable_outline_coverage": 1.0,
+          "tolerance_mm": 2.0,
+          "not_recognition_accuracy": true
+        },
+        {
+          "category": "door",
+          "source_entity_paths": [
+            "tch/D924",
+            "tch/D927"
+          ],
+          "readable_source_area_m2": 0.72,
+          "uncovered_readable_source_area_m2": 0.0,
+          "readable_outline_coverage": 1.0,
+          "tolerance_mm": 2.0,
+          "not_recognition_accuracy": true
+        },
+        {
+          "category": "column",
+          "source_entity_paths": [
+            "tch/DAE2",
+            "tch/DAE3",
+            "tch/DAE4",
+            "tch/DAE5",
+            "tch/DAE6",
+            "tch/DAE7",
+            "tch/DAEF",
+            "tch/DAF1",
+            "tch/DAF2"
+          ],
+          "readable_source_area_m2": 3.24,
+          "uncovered_readable_source_area_m2": 0.0,
+          "readable_outline_coverage": 1.0,
+          "tolerance_mm": 2.0,
+          "not_recognition_accuracy": true
+        }
+      ],
+      "source_full_height_cutout_count": 0,
+      "excluded_nonbuilding_family_count": 0
+    }
+  ],
+  "note": "Readable CAD outlines compared with actual exported IFC mesh projections. Not an independent accuracy score; unreadable CAD objects and unknown semantics are outside coverage.",
+  "source_recovery_unresolved": null
+}

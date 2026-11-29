@@ -35,9 +35,9 @@ def main():
             msp.add_lwpolyline(list(polygons[0].exterior.coords)[:-1],close=True,dxfattribs={'layer':'COLUMN'})
             for e in edges:msp.delete_entity(e)
         doc.saveas(out/'plan.dxf');shutil.copy2(source/'schedule.dxf',out/'schedule.dxf')
-        spec=yaml.safe_load((source/'case.yaml').read_text());spec['case_id']=name
+        spec=yaml.safe_load((source/'case.yaml').read_text(encoding='utf-8'));spec['case_id']=name
         (out/'case.yaml').write_text(yaml.safe_dump(spec,allow_unicode=True,sort_keys=False),encoding='utf-8')
-        truth=json.loads((source/'reference.json').read_text())
+        truth=json.loads((source/'reference.json').read_text(encoding='utf-8'))
         for row in truth:row['case_id']=name
         (out/'reference.json').write_text(json.dumps(truth,indent=2),encoding='utf-8')
         (out/'scenario.json').write_text(json.dumps(dict(dataset_kind='synthetic_dev',real_engineering_case=False,

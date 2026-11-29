@@ -21,12 +21,12 @@ if a.action=='start':
  print(sid)
 elif a.action=='stop':
  if not a.session or not a.session.isalnum():p.error('stop requires a valid --session')
- path=a.directory/f'{a.session}.json';row=json.loads(path.read_text())
+ path=a.directory/f'{a.session}.json';row=json.loads(path.read_text(encoding='utf-8'))
  if row['end_time']:p.error('session has already stopped')
  row['end_time']=now.isoformat();row['elapsed_minutes']=(now-datetime.fromisoformat(row['start_time'])).total_seconds()/60
  rate=row['hourly_rate_cny_assumption'];row['estimated_labor_cost_cny']=row['elapsed_minutes']/60*rate if rate is not None else None
  dump_json(path,row);print(json.dumps(row,ensure_ascii=False))
 else:
- rows=[json.loads(f.read_text()) for f in a.directory.glob('*.json')]
+ rows=[json.loads(f.read_text(encoding='utf-8')) for f in a.directory.glob('*.json')]
  write_csv(a.directory/'human_time_cost.csv',rows,fields=['session_id','case_id','operator','start_time','end_time','elapsed_minutes','hourly_rate_cny_assumption','estimated_labor_cost_cny'])
  print(a.directory/'human_time_cost.csv')

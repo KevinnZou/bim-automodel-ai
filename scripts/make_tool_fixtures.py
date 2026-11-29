@@ -27,9 +27,9 @@ def main():
             for e in list(msp):msp.move_to_layout(e,block)
             msp.add_blockref('ROTATED_PLAN',(12000,-3000),dxfattribs={'rotation':angle})
         doc.saveas(out/'plan.dxf');shutil.copy2(source/'schedule.dxf',out/'schedule.dxf')
-        spec=yaml.safe_load((source/'case.yaml').read_text());spec['case_id']=name
+        spec=yaml.safe_load((source/'case.yaml').read_text(encoding='utf-8'));spec['case_id']=name
         (out/'case.yaml').write_text(yaml.safe_dump(spec,allow_unicode=True,sort_keys=False),encoding='utf-8')
-        truth=json.loads((source/'reference.json').read_text())
+        truth=json.loads((source/'reference.json').read_text(encoding='utf-8'))
         for row in truth:
             row['case_id']=name
             if angle:

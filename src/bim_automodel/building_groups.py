@@ -57,7 +57,8 @@ def group_buildings(components,metadata,drawing,options):
         title=entities[regions[level['region_id']]['title_entity_id']]
         if not rows or abs(title['points_mm'][0][1]-rows[-1][0][1]['points_mm'][0][1])>5000:rows.append([])
         rows[-1].append((level,title))
-    if len(rows)<2 or any(len(r)<2 or len(r)>8 for r in rows):return
+    minimum_rows=1 if drawing.get('portable_source',{}).get('building_group') else 2
+    if len(rows)<minimum_rows or any(len(r)<2 or len(r)>8 for r in rows):return
     anchors=[e for e in drawing['entities'] if e.get('points_mm') and
              re.fullmatch(r'.{0,30}(?:别墅|住宅楼|办公楼|教学楼|宿舍楼|公寓楼|号楼|栋)',e.get('text','').strip())]
     assigned=defaultdict(list)

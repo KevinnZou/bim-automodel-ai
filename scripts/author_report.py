@@ -7,7 +7,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.enum.table import WD_TABLE_ALIGNMENT,WD_CELL_VERTICAL_ALIGNMENT
 
-out=Path(sys.argv[1]);d=json.loads((out/'report_data.json').read_text())
+out=Path(sys.argv[1]);d=json.loads((out/'report_data.json').read_text(encoding='utf-8'))
 doc=Document();sec=doc.sections[0]
 sec.top_margin=Inches(.75);sec.bottom_margin=Inches(.7);sec.left_margin=Inches(.8);sec.right_margin=Inches(.8)
 sec.page_width=Inches(8.27);sec.page_height=Inches(11.69)

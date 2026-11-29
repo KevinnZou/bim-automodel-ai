@@ -1,0 +1,82 @@
+{
+  "status": "completed",
+  "validation_passed": true,
+  "ifc_count": 1164,
+  "categories": {
+    "column": 135,
+    "wall": 497,
+    "door": 140,
+    "window": 160,
+    "unknown": 6,
+    "stair": 10,
+    "railing": 21,
+    "roof": 10,
+    "slab": 5,
+    "beam": 180
+  },
+  "furniture_summary": {
+    "count": 645,
+    "types": {
+      "toilet": 1,
+      "washbasin": 26,
+      "chair": 387,
+      "squat_toilet": 20,
+      "urinal": 7,
+      "table": 82,
+      "unknown": 80,
+      "cabinet": 42
+    },
+    "unclassified_count": 80,
+    "associated_space_count": 645,
+    "unsupported_count": 0,
+    "rejected_count": 1,
+    "vertical_dimensions_verified": false,
+    "candidate_budget_reached": false,
+    "candidate_budget_rejected_attempts": 0,
+    "type_basis_counts": {
+      "sanitary_geometry_inference_requires_review": 52,
+      "source_name": 82,
+      "compound_layout_inference_requires_review": 197,
+      "unclassified_source_symbol": 80,
+      "contextual_layout_inference_requires_review": 42,
+      "symbol_library_inference_requires_review": 192
+    },
+    "exported_count": 645
+  },
+  "interior_summary": {
+    "space_count": 103,
+    "named_space_count": 69,
+    "source_name_count": 112,
+    "door_connection_counts": {
+      "one_side": 38,
+      "two_spaces": 102
+    },
+    "excluded_region_count": 1,
+    "unassociated_label_count": 3,
+    "context_named_space_count": 13,
+    "partition_compartment_count": 18,
+    "exported_count": 103
+  },
+  "inferred_component_count": 205,
+  "unit_assumptions": [
+    {
+      "source_file": "邻里中心rxd.dwg",
+      "assumed_unit": "mm",
+      "reason": "missing_declaration",
+      "verified": false
+    }
+  ],
+  "annotation_summary": {
+    "accepted_count": 3,
+    "applied_field_count": 0,
+    "conflict_count": 0,
+    "contextual_floor_count": 3,
+    "full_height_reconciliation_count": 530,
+    "changed_floor_count": 2,
+    "source_symbols_requiring_review": 11
+  },
+  "limitation": "Source-derived classroom model. Missing vertical dimensions are explicit assumptions; neutral reference proxies do not certify architectural recognition.",
+  "drawing_sha256": "441f770a54e733768fe140957f2f2f240d797a597d0573da7946a5dfdc18bc54",
+  "ifc_sha256": "d6fab7390116209b7fbd0ded5c6443dd4830b19cb027a6015dd8b247355c92c7",
+  "api_used": false
+}

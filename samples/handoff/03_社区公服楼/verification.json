@@ -1,0 +1,77 @@
+{
+  "status": "completed",
+  "validation_passed": true,
+  "ifc_count": 1853,
+  "categories": {
+    "column": 199,
+    "wall": 803,
+    "window": 258,
+    "door": 200,
+    "unknown": 18,
+    "stair": 29,
+    "railing": 59,
+    "slab": 8,
+    "roof": 8,
+    "beam": 274
+  },
+  "furniture_summary": {
+    "count": 275,
+    "types": {
+      "toilet": 20,
+      "washbasin": 70,
+      "sanitary": 89,
+      "chair": 2,
+      "unknown": 94
+    },
+    "unclassified_count": 94,
+    "associated_space_count": 275,
+    "unsupported_count": 0,
+    "rejected_count": 18,
+    "vertical_dimensions_verified": false,
+    "candidate_budget_reached": false,
+    "candidate_budget_rejected_attempts": 0,
+    "type_basis_counts": {
+      "sanitary_geometry_inference_requires_review": 90,
+      "source_name": 90,
+      "unclassified_source_symbol": 94,
+      "symbol_library_inference_requires_review": 1
+    },
+    "exported_count": 275
+  },
+  "interior_summary": {
+    "space_count": 193,
+    "named_space_count": 34,
+    "source_name_count": 35,
+    "door_connection_counts": {
+      "two_spaces": 128,
+      "one_side": 70
+    },
+    "excluded_region_count": 0,
+    "unassociated_label_count": 4,
+    "context_named_space_count": 31,
+    "partition_compartment_count": 0,
+    "exported_count": 193
+  },
+  "inferred_component_count": 348,
+  "unit_assumptions": [
+    {
+      "source_file": "启动区西北部社区中心2、3、4#公服楼_t8.dwg",
+      "assumed_unit": "mm",
+      "reason": "missing_declaration",
+      "verified": false
+    }
+  ],
+  "annotation_summary": {
+    "accepted_count": 0,
+    "applied_field_count": 0,
+    "conflict_count": 0,
+    "contextual_floor_count": 0,
+    "full_height_reconciliation_count": 0,
+    "changed_floor_count": 0,
+    "source_symbols_requiring_review": 0
+  },
+  "limitation": "Source-derived classroom model. Missing vertical dimensions are explicit assumptions; neutral reference proxies do not certify architectural recognition.",
+  "drawing_sha256": "eae4e5153a54a0019239d04e37a8df47d8ddfa08df199d6f73a9c298748dd8c2",
+  "ifc_sha256": "eb5084bac8a3d578f48bd2955ce54ae059a068f6212495d32e90f4e9d9d3515d",
+  "api_used": false
+}

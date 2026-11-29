@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name":"调试图筑平台","type":"debugpy","request":"launch","module":"streamlit","args":["run","app/main.py","--server.address","127.0.0.1","--server.port","8501","--server.fileWatcherType","none"],"cwd":"${workspaceFolder}","env":{"PYTHONUTF8":"1"},"console":"integratedTerminal","justMyCode":true},
+    {"name":"调试六案例中的小别墅","type":"debugpy","request":"launch","program":"${workspaceFolder}/scripts/reproduce_handoff.py","args":["--case","06_客房别墅B"],"cwd":"${workspaceFolder}","env":{"PYTHONUTF8":"1"},"console":"integratedTerminal","justMyCode":true}
+  ]
+}

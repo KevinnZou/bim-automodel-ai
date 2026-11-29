@@ -1,0 +1,569 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "case_id": "01_邻里中心",
+      "label": "邻里中心",
+      "drawing": "01_邻里中心/01_邻里中心.dxf",
+      "model": "01_邻里中心/model.ifc",
+      "original": "originals/邻里中心rxd.dwg",
+      "original_sha256": "f4203bca03e0417dbc09bf6d285424850a6672b1b47be01cbdaa83bc657eeaa7",
+      "source_region_ids": [],
+      "source_group": null,
+      "portable_export": {
+        "source_entities": 29091,
+        "visible_entities": 28264,
+        "omitted_visible_entities": [],
+        "source_sha256": "f4203bca03e0417dbc09bf6d285424850a6672b1b47be01cbdaa83bc657eeaa7",
+        "dxf_bytes": 17515163
+      },
+      "verification": {
+        "status": "completed",
+        "validation_passed": true,
+        "ifc_count": 1164,
+        "categories": {
+          "column": 135,
+          "wall": 497,
+          "door": 140,
+          "window": 160,
+          "unknown": 6,
+          "stair": 10,
+          "railing": 21,
+          "roof": 10,
+          "slab": 5,
+          "beam": 180
+        },
+        "furniture_summary": {
+          "count": 645,
+          "types": {
+            "toilet": 1,
+            "washbasin": 26,
+            "chair": 387,
+            "squat_toilet": 20,
+            "urinal": 7,
+            "table": 82,
+            "unknown": 80,
+            "cabinet": 42
+          },
+          "unclassified_count": 80,
+          "associated_space_count": 645,
+          "unsupported_count": 0,
+          "rejected_count": 1,
+          "vertical_dimensions_verified": false,
+          "candidate_budget_reached": false,
+          "candidate_budget_rejected_attempts": 0,
+          "type_basis_counts": {
+            "sanitary_geometry_inference_requires_review": 52,
+            "source_name": 82,
+            "compound_layout_inference_requires_review": 197,
+            "unclassified_source_symbol": 80,
+            "contextual_layout_inference_requires_review": 42,
+            "symbol_library_inference_requires_review": 192
+          },
+          "exported_count": 645
+        },
+        "interior_summary": {
+          "space_count": 103,
+          "named_space_count": 69,
+          "source_name_count": 112,
+          "door_connection_counts": {
+            "one_side": 38,
+            "two_spaces": 102
+          },
+          "excluded_region_count": 1,
+          "unassociated_label_count": 3,
+          "context_named_space_count": 13,
+          "partition_compartment_count": 18,
+          "exported_count": 103
+        },
+        "inferred_component_count": 205,
+        "unit_assumptions": [
+          {
+            "source_file": "邻里中心rxd.dwg",
+            "assumed_unit": "mm",
+            "reason": "missing_declaration",
+            "verified": false
+          }
+        ],
+        "annotation_summary": {
+          "accepted_count": 3,
+          "applied_field_count": 0,
+          "conflict_count": 0,
+          "contextual_floor_count": 3,
+          "full_height_reconciliation_count": 530,
+          "changed_floor_count": 2,
+          "source_symbols_requiring_review": 11
+        },
+        "limitation": "Source-derived classroom model. Missing vertical dimensions are explicit assumptions; neutral reference proxies do not certify architectural recognition.",
+        "drawing_sha256": "441f770a54e733768fe140957f2f2f240d797a597d0573da7946a5dfdc18bc54",
+        "ifc_sha256": "d6fab7390116209b7fbd0ded5c6443dd4830b19cb027a6015dd8b247355c92c7",
+        "api_used": false
+      }
+    },
+    {
+      "case_id": "02_幼儿园",
+      "label": "幼儿园",
+      "drawing": "02_幼儿园/02_幼儿园.dxf",
+      "model": "02_幼儿园/model.ifc",
+      "original": "originals/南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+      "original_sha256": "6905d1efd2799eaab8f5d927ad19dfdc3348f5e4c1e1d9d2058d7b36a773b409",
+      "source_region_ids": [],
+      "source_group": null,
+      "portable_export": {
+        "source_entities": 31680,
+        "visible_entities": 30629,
+        "omitted_visible_entities": [],
+        "source_sha256": "6905d1efd2799eaab8f5d927ad19dfdc3348f5e4c1e1d9d2058d7b36a773b409",
+        "dxf_bytes": 14613118
+      },
+      "verification": {
+        "status": "completed",
+        "validation_passed": true,
+        "ifc_count": 1729,
+        "categories": {
+          "wall": 1064,
+          "window": 165,
+          "door": 109,
+          "unknown": 60,
+          "curtain_wall": 6,
+          "column": 192,
+          "stair": 9,
+          "railing": 121,
+          "slab": 6,
+          "roof": 2,
+          "beam": 1
+        },
+        "furniture_summary": {
+          "count": 964,
+          "types": {
+            "toilet": 80,
+            "squat_toilet": 6,
+            "washbasin": 19,
+            "unknown": 35,
+            "bed": 360,
+            "sanitary": 100,
+            "chair": 364
+          },
+          "unclassified_count": 35,
+          "associated_space_count": 867,
+          "unsupported_count": 0,
+          "rejected_count": 4,
+          "vertical_dimensions_verified": false,
+          "candidate_budget_reached": false,
+          "candidate_budget_rejected_attempts": 0,
+          "type_basis_counts": {
+            "source_name": 175,
+            "sanitary_geometry_inference_requires_review": 30,
+            "unclassified_source_symbol": 35,
+            "plan_symbol_inference_requires_review": 724
+          },
+          "exported_count": 964
+        },
+        "interior_summary": {
+          "space_count": 130,
+          "named_space_count": 15,
+          "source_name_count": 15,
+          "door_connection_counts": {
+            "unresolved": 12,
+            "one_side": 53,
+            "two_spaces": 41
+          },
+          "excluded_region_count": 2,
+          "unassociated_label_count": 8,
+          "context_named_space_count": 36,
+          "partition_compartment_count": 0,
+          "exported_count": 130
+        },
+        "inferred_component_count": 27,
+        "unit_assumptions": [
+          {
+            "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+            "assumed_unit": "mm",
+            "reason": "missing_declaration",
+            "verified": false
+          }
+        ],
+        "annotation_summary": {
+          "accepted_count": 0,
+          "applied_field_count": 0,
+          "conflict_count": 0,
+          "contextual_floor_count": 0,
+          "full_height_reconciliation_count": 0,
+          "changed_floor_count": 0,
+          "source_symbols_requiring_review": 0
+        },
+        "limitation": "Source-derived classroom model. Missing vertical dimensions are explicit assumptions; neutral reference proxies do not certify architectural recognition.",
+        "drawing_sha256": "5c26f80118c7520bcd5b7e3693d125318f3cddc040cb3ac492bdc374d6a7b65a",
+        "ifc_sha256": "1521c33e4a2c8ca019dd2d66424590dafa637f0baa57e60cf856ec82906c9126",
+        "api_used": false
+      }
+    },
+    {
+      "case_id": "03_社区公服楼",
+      "label": "社区公服楼",
+      "drawing": "03_社区公服楼/03_社区公服楼.dxf",
+      "model": "03_社区公服楼/model.ifc",
+      "original": "originals/启动区西北部社区中心2、3、4#公服楼_t8.dwg",
+      "original_sha256": "ac32cc038c828cbb24bce9411d163e76c2b785a811a11024d5aeb04b04260cf2",
+      "source_region_ids": [],
+      "source_group": null,
+      "portable_export": {
+        "source_entities": 9188,
+        "visible_entities": 8755,
+        "omitted_visible_entities": [],
+        "source_sha256": "ac32cc038c828cbb24bce9411d163e76c2b785a811a11024d5aeb04b04260cf2",
+        "dxf_bytes": 6820868
+      },
+      "verification": {
+        "status": "completed",
+        "validation_passed": true,
+        "ifc_count": 1853,
+        "categories": {
+          "column": 199,
+          "wall": 803,
+          "window": 258,
+          "door": 200,
+          "unknown": 18,
+          "stair": 29,
+          "railing": 59,
+          "slab": 8,
+          "roof": 8,
+          "beam": 274
+        },
+        "furniture_summary": {
+          "count": 275,
+          "types": {
+            "toilet": 20,
+            "washbasin": 70,
+            "sanitary": 89,
+            "chair": 2,
+            "unknown": 94
+          },
+          "unclassified_count": 94,
+          "associated_space_count": 275,
+          "unsupported_count": 0,
+          "rejected_count": 18,
+          "vertical_dimensions_verified": false,
+          "candidate_budget_reached": false,
+          "candidate_budget_rejected_attempts": 0,
+          "type_basis_counts": {
+            "sanitary_geometry_inference_requires_review": 90,
+            "source_name": 90,
+            "unclassified_source_symbol": 94,
+            "symbol_library_inference_requires_review": 1
+          },
+          "exported_count": 275
+        },
+        "interior_summary": {
+          "space_count": 193,
+          "named_space_count": 34,
+          "source_name_count": 35,
+          "door_connection_counts": {
+            "two_spaces": 128,
+            "one_side": 70
+          },
+          "excluded_region_count": 0,
+          "unassociated_label_count": 4,
+          "context_named_space_count": 31,
+          "partition_compartment_count": 0,
+          "exported_count": 193
+        },
+        "inferred_component_count": 348,
+        "unit_assumptions": [
+          {
+            "source_file": "启动区西北部社区中心2、3、4#公服楼_t8.dwg",
+            "assumed_unit": "mm",
+            "reason": "missing_declaration",
+            "verified": false
+          }
+        ],
+        "annotation_summary": {
+          "accepted_count": 0,
+          "applied_field_count": 0,
+          "conflict_count": 0,
+          "contextual_floor_count": 0,
+          "full_height_reconciliation_count": 0,
+          "changed_floor_count": 0,
+          "source_symbols_requiring_review": 0
+        },
+        "limitation": "Source-derived classroom model. Missing vertical dimensions are explicit assumptions; neutral reference proxies do not certify architectural recognition.",
+        "drawing_sha256": "eae4e5153a54a0019239d04e37a8df47d8ddfa08df199d6f73a9c298748dd8c2",
+        "ifc_sha256": "eb5084bac8a3d578f48bd2955ce54ae059a068f6212495d32e90f4e9d9d3515d",
+        "api_used": false
+      }
+    },
+    {
+      "case_id": "04_州长别墅",
+      "label": "州长别墅",
+      "drawing": "04_州长别墅/04_州长别墅.dxf",
+      "model": "04_州长别墅/model.ifc",
+      "original": "originals/20190820别墅平面2.dwg",
+      "original_sha256": "7baf838b9225a99af1cba6ea77501a8b5a111012552a6353bcdeb39e5c155496",
+      "source_region_ids": [
+        "title_plan_1",
+        "title_plan_2"
+      ],
+      "source_group": "州长别墅",
+      "portable_export": {
+        "source_entities": 5788,
+        "visible_entities": 5702,
+        "omitted_visible_entities": [],
+        "source_sha256": "7baf838b9225a99af1cba6ea77501a8b5a111012552a6353bcdeb39e5c155496",
+        "dxf_bytes": 3660050
+      },
+      "verification": {
+        "status": "completed",
+        "validation_passed": true,
+        "ifc_count": 331,
+        "categories": {
+          "wall": 189,
+          "window": 36,
+          "door": 25,
+          "unknown": 32,
+          "column": 20,
+          "railing": 4,
+          "slab": 2,
+          "roof": 1,
+          "beam": 27
+        },
+        "furniture_summary": {
+          "count": 165,
+          "types": {
+            "unknown": 154,
+            "toilet": 11
+          },
+          "unclassified_count": 154,
+          "associated_space_count": 160,
+          "unsupported_count": 4,
+          "rejected_count": 2,
+          "vertical_dimensions_verified": false,
+          "candidate_budget_reached": false,
+          "candidate_budget_rejected_attempts": 0,
+          "type_basis_counts": {
+            "unclassified_source_symbol": 154,
+            "sanitary_geometry_inference_requires_review": 11
+          },
+          "exported_count": 165
+        },
+        "interior_summary": {
+          "space_count": 56,
+          "named_space_count": 10,
+          "source_name_count": 10,
+          "door_connection_counts": {
+            "one_side": 5,
+            "two_spaces": 20
+          },
+          "excluded_region_count": 0,
+          "unassociated_label_count": 1,
+          "context_named_space_count": 11,
+          "partition_compartment_count": 0,
+          "exported_count": 56
+        },
+        "inferred_component_count": 30,
+        "unit_assumptions": [
+          {
+            "source_file": "20190820别墅平面2.dwg",
+            "assumed_unit": "mm",
+            "reason": "missing_declaration",
+            "verified": false
+          }
+        ],
+        "annotation_summary": {
+          "accepted_count": 0,
+          "applied_field_count": 0,
+          "conflict_count": 0,
+          "contextual_floor_count": 0,
+          "full_height_reconciliation_count": 0,
+          "changed_floor_count": 0,
+          "source_symbols_requiring_review": 0
+        },
+        "limitation": "Source-derived classroom model. Missing vertical dimensions are explicit assumptions; neutral reference proxies do not certify architectural recognition.",
+        "drawing_sha256": "e36b0a09dab05f94800db34048df133e3c47dfddeb3f430ba75a1740baa1469e",
+        "ifc_sha256": "4523d84050eafa8405e67851f187e76ca31170817266fc9bbc6a7484a3522bba",
+        "api_used": false
+      }
+    },
+    {
+      "case_id": "05_客房别墅A",
+      "label": "客房别墅A",
+      "drawing": "05_客房别墅A/05_客房别墅A.dxf",
+      "model": "05_客房别墅A/model.ifc",
+      "original": "originals/20190820别墅平面2.dwg",
+      "original_sha256": "7baf838b9225a99af1cba6ea77501a8b5a111012552a6353bcdeb39e5c155496",
+      "source_region_ids": [
+        "title_plan_3",
+        "title_plan_4"
+      ],
+      "source_group": "客房别墅（组 2）",
+      "portable_export": {
+        "source_entities": 2329,
+        "visible_entities": 2302,
+        "omitted_visible_entities": [],
+        "source_sha256": "7baf838b9225a99af1cba6ea77501a8b5a111012552a6353bcdeb39e5c155496",
+        "dxf_bytes": 1688870
+      },
+      "verification": {
+        "status": "completed",
+        "validation_passed": true,
+        "ifc_count": 152,
+        "categories": {
+          "window": 18,
+          "wall": 69,
+          "door": 14,
+          "unknown": 5,
+          "column": 19,
+          "slab": 2,
+          "roof": 1,
+          "beam": 24
+        },
+        "furniture_summary": {
+          "count": 40,
+          "types": {
+            "unknown": 36,
+            "toilet": 4
+          },
+          "unclassified_count": 36,
+          "associated_space_count": 40,
+          "unsupported_count": 0,
+          "rejected_count": 0,
+          "vertical_dimensions_verified": false,
+          "candidate_budget_reached": false,
+          "candidate_budget_rejected_attempts": 0,
+          "type_basis_counts": {
+            "unclassified_source_symbol": 36,
+            "sanitary_geometry_inference_requires_review": 4
+          },
+          "exported_count": 40
+        },
+        "interior_summary": {
+          "space_count": 19,
+          "named_space_count": 6,
+          "source_name_count": 6,
+          "door_connection_counts": {
+            "two_spaces": 12,
+            "one_side": 2
+          },
+          "excluded_region_count": 0,
+          "unassociated_label_count": 1,
+          "context_named_space_count": 4,
+          "partition_compartment_count": 0,
+          "exported_count": 19
+        },
+        "inferred_component_count": 27,
+        "unit_assumptions": [
+          {
+            "source_file": "20190820别墅平面2.dwg",
+            "assumed_unit": "mm",
+            "reason": "missing_declaration",
+            "verified": false
+          }
+        ],
+        "annotation_summary": {
+          "accepted_count": 0,
+          "applied_field_count": 0,
+          "conflict_count": 0,
+          "contextual_floor_count": 0,
+          "full_height_reconciliation_count": 0,
+          "changed_floor_count": 0,
+          "source_symbols_requiring_review": 0
+        },
+        "limitation": "Source-derived classroom model. Missing vertical dimensions are explicit assumptions; neutral reference proxies do not certify architectural recognition.",
+        "drawing_sha256": "dd08a9d7ed5ad0c76e071c320e75b78a1f3245510370702cb207517f8e912752",
+        "ifc_sha256": "307711580a96d26055244185256bf2889a9824c51cce221d8ea68da3f3b75dcc",
+        "api_used": false
+      }
+    },
+    {
+      "case_id": "06_客房别墅B",
+      "label": "客房别墅B",
+      "drawing": "06_客房别墅B/06_客房别墅B.dxf",
+      "model": "06_客房别墅B/model.ifc",
+      "original": "originals/20190820别墅平面2.dwg",
+      "original_sha256": "7baf838b9225a99af1cba6ea77501a8b5a111012552a6353bcdeb39e5c155496",
+      "source_region_ids": [
+        "title_plan_5",
+        "title_plan_6"
+      ],
+      "source_group": "客房别墅（组 3）",
+      "portable_export": {
+        "source_entities": 273,
+        "visible_entities": 268,
+        "omitted_visible_entities": [],
+        "source_sha256": "7baf838b9225a99af1cba6ea77501a8b5a111012552a6353bcdeb39e5c155496",
+        "dxf_bytes": 145410
+      },
+      "verification": {
+        "status": "completed",
+        "validation_passed": true,
+        "ifc_count": 94,
+        "categories": {
+          "wall": 36,
+          "door": 6,
+          "window": 9,
+          "column": 18,
+          "stair": 2,
+          "railing": 4,
+          "slab": 2,
+          "roof": 1,
+          "beam": 16
+        },
+        "furniture_summary": {
+          "count": 3,
+          "types": {
+            "unknown": 1,
+            "toilet": 2
+          },
+          "unclassified_count": 1,
+          "associated_space_count": 3,
+          "unsupported_count": 0,
+          "rejected_count": 0,
+          "vertical_dimensions_verified": false,
+          "candidate_budget_reached": false,
+          "candidate_budget_rejected_attempts": 0,
+          "type_basis_counts": {
+            "unclassified_source_symbol": 1,
+            "sanitary_geometry_inference_requires_review": 2
+          },
+          "exported_count": 3
+        },
+        "interior_summary": {
+          "space_count": 9,
+          "named_space_count": 5,
+          "source_name_count": 5,
+          "door_connection_counts": {
+            "two_spaces": 5,
+            "one_side": 1
+          },
+          "excluded_region_count": 0,
+          "unassociated_label_count": 0,
+          "context_named_space_count": 2,
+          "partition_compartment_count": 0,
+          "exported_count": 9
+        },
+        "inferred_component_count": 23,
+        "unit_assumptions": [
+          {
+            "source_file": "20190820别墅平面2.dwg",
+            "assumed_unit": "mm",
+            "reason": "missing_declaration",
+            "verified": false
+          }
+        ],
+        "annotation_summary": {
+          "accepted_count": 0,
+          "applied_field_count": 0,
+          "conflict_count": 0,
+          "contextual_floor_count": 0,
+          "full_height_reconciliation_count": 0,
+          "changed_floor_count": 0,
+          "source_symbols_requiring_review": 0
+        },
+        "limitation": "Source-derived classroom model. Missing vertical dimensions are explicit assumptions; neutral reference proxies do not certify architectural recognition.",
+        "drawing_sha256": "64e218e7c2a60ea3fb5a342a5ef32d76bd14bc75458492e13996a7db758483b0",
+        "ifc_sha256": "810e29a14417de2bf07c240b46b4579191dadd8ad1825d8749940a931cfde625",
+        "api_used": false
+      }
+    }
+  ],
+  "note": "Six modeling scopes from four original DWG files. Last three are separate two-storey villa groups, not verified independent projects. Portable DXF contains parsed source vectors/attributes, not model answers."
+}

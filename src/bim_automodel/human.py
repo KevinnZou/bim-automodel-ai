@@ -24,7 +24,7 @@ def start_session(directory,case_id,operator,scope='',hourly_rate_cny=None,input
 
 def stop_session(directory,session_id,correct=None,incorrect=None):
     if not session_id.isalnum():raise ValueError('Invalid session')
-    path=Path(directory)/f'{session_id}.json';row=json.loads(path.read_text())
+    path=Path(directory)/f'{session_id}.json';row=json.loads(path.read_text(encoding='utf-8'))
     if row.get('end_time'):raise ValueError('Session already stopped')
     for v in (correct,incorrect):
         if v is not None and (isinstance(v,bool) or not isinstance(v,int) or v<0):raise ValueError('Counts must be nonnegative integers or unknown')
@@ -38,4 +38,4 @@ def stop_session(directory,session_id,correct=None,incorrect=None):
 
 
 def sessions(directory):
-    return [json.loads(p.read_text()) for p in sorted(Path(directory).glob('*.json'))]
+    return [json.loads(p.read_text(encoding='utf-8')) for p in sorted(Path(directory).glob('*.json'))]
