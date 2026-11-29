@@ -168,15 +168,24 @@ def model_options(folder,case,manifest,run,selected,demo,native):
     if annotations.get('source_symbols_requiring_review'):
         st.caption(f'另读到 {annotations["source_symbols_requiring_review"]} 个源标高符号，单位与局部范围尚需核对，未强行替换层高。')
     if demo:
+        completion_spans=demo.get('completion_spans',{})
+        if not completion_spans and (folder/'building_completion.json').is_file():
+            completion_spans=read_json(folder/'building_completion.json').get('completion_spans',{})
+        completion_height=next((v['height_mm'] for v in completion_spans.values()),None)
         if native:
             st.info(f'当前范围：{demo["selected_region"]["label"]} · 墙、柱、门窗尺寸取自源对象。'+
-                (('楼层标高与层高优先采用已关联源标注，剩余假定保存在结果中。' if any(l.get('height_verified') or l.get('elevation_verified') for l in demo['storeys']) else f'层间高度暂按 {demo["parameters"]["storey_height_mm"]:g} mm 演示，可在下方调整。') if demo.get('storeys') else '自定义对象适配结果仍需与原 CAD 核对。'))
+                (f'梁与屋顶补全高度参考源墙高 {completion_height:g} mm，尚未核实为层高。' if completion_height is not None else
+                 (('楼层标高与层高优先采用已关联源标注，剩余假定保存在结果中。' if any(l.get('height_verified') or l.get('elevation_verified') for l in demo['storeys']) else f'层间高度暂按 {demo["parameters"].get("storey_height_mm",demo["parameters"]["wall_height_mm"]):g} mm 演示，可在下方调整。') if demo.get('storeys') else '自定义对象适配结果仍需与原 CAD 核对。')))
+            if demo.get('independent_plans'):
+                st.info(f'原文件包含 {len(demo["available_regions"])} 张独立图幅，部分楼层标题重复。当前仅生成所选图幅；可在“切换建模范围与高度”中选择其他图幅，尚未自动合并为整栋建筑。')
+            if completion_height is not None:
+                st.caption(f'自动补全的梁和屋顶参考源墙高 {completion_height:g} mm 放置，尚未核实为建筑层高；源构件自身高度保留。')
         else:st.info(f'当前图幅：{demo["selected_region"]["label"]} · 平面轮廓来自 CAD · 墙高 {demo["parameters"]["wall_height_mm"]:g} mm 为演示参数，尚未核实。')
         with st.expander('切换建模范围与高度' if native else '调整演示高度或切换图幅'):
             regions={r['region_id']:r['label'] for r in demo['available_regions']}
             chosen=st.selectbox('选择建模图幅',list(regions),index=list(regions).index(demo['selected_region']['region_id']),format_func=regions.get)
             height=st.number_input('演示层间高度（mm）' if native else '演示墙高（mm）',min_value=500,max_value=20000,
-                value=int(demo['parameters'].get('storey_height_mm',demo['parameters']['wall_height_mm'])),step=100)
+                value=int(completion_height or demo['parameters'].get('storey_height_mm',demo['parameters']['wall_height_mm'])),step=100)
             st.caption('整栋模式用重复柱网匹配图幅；水平对齐依据和未核实的楼层高程会写入 IFC。构件自身高度保留源值。' if native else '各图幅独立建模。墙体轮廓补闭合、演示高度和未建模图元均保留记录；结果不代表完整施工 BIM。')
             if st.button('按当前范围重新建模' if native else '按当前图幅和高度重新建模',type='primary'):
                 from app.workspace import process
@@ -211,6 +220,7 @@ def results():
     heading='建筑模型已生成，部分信息待核对' if native and case['ifc_count'] else ('简化演示模型已生成' if case.get('architectural_demo') and case['ifc_count'] else ('图纸可继续处理' if needs_units else ('模型已生成' if case['ifc_count'] and not case['unresolved_count'] else ('部分构件需要补充' if case['ifc_count'] else '图纸需要进一步处理'))))
     if not case['ifc_count'] and case.get('furniture_summary',{}).get('count'):heading='室内布置已生成'
     if case.get('reference_only'):heading='轮廓参考模型已生成'
+    if case.get('recognition_quality',{}).get('missing_source_classes'):heading='模型已导出，部分建筑对象未读取'
     a.title(heading)
     b.button('新建模型',width='stretch',on_click=navigate,args=('new',),key='result_new')
     st.caption(f'{case_title(case)} · '+('合成示例' if case['dataset_kind'].startswith('synthetic') else '上传图纸')+' · '+
@@ -221,6 +231,10 @@ def results():
         st.warning('已按图纸的实际线条生成可导出的轮廓参考模型。建筑类别和高度尚未可靠识别，这份结果不能视为完整建筑 BIM。')
     if case['status']=='validation_failed':
         st.warning('模型已生成，但部分文件或几何检查未通过；可在下方“识别说明与高级设置”查看报告。')
+    if case.get('recognition_quality',{}).get('missing_source_classes'):
+        names={'TCH_WALL':'墙体','TCH_COLUMN':'柱','TCH_OPENING':'门窗'}
+        missing='、'.join(names.get(c,c) for c in case['recognition_quality']['missing_source_classes'])
+        st.warning(f'原图含有{missing}自定义对象，但本次未能读取。当前 IFC 只包含已恢复的内容，文件可打开不代表建筑已完整转换。')
     if case.get('fallback_events') or case.get('export_errors'):
         with st.expander('本次简化与局部遗漏'):
             st.json({'处理记录':case.get('fallback_events',[]),'未导出的对象':case.get('export_errors',[])},expanded=False)

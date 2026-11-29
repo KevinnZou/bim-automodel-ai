@@ -27,7 +27,8 @@ def process(paths,mode='expanded_rules',allow_cloud=False,unit_override=None,dem
             from bim_automodel.common import dump_json
             manifest['origin']='workspace' if classroom else 'development';dump_json(run/'manifest.json',manifest)
             failed=any(c['status']=='failed' for c in manifest['cases'])
-            status.update(label='部分图纸未完成，请查看结果' if failed else '处理完成',state='error' if failed else 'complete',expanded=False)
+            partial=any(c['status']=='partial' for c in manifest['cases'])
+            status.update(label='部分图纸未完成，请查看结果' if failed else ('已生成可用模型，部分建筑对象未读取' if partial else '处理完成'),state='error' if failed else 'complete',expanded=False)
         except Exception as exc:
             status.update(label='处理未完成',state='error')
             st.error(f'图纸处理失败：{type(exc).__name__}: {exc}')

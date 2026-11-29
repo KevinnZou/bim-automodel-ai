@@ -6,7 +6,7 @@ from __future__ import annotations
 import math
 import re
 import numpy as np
-from shapely.geometry import Point, Polygon
+from shapely.geometry import LineString, Point, Polygon
 from .common import CATEGORIES
 from .schedules import extract_tables
 
@@ -219,7 +219,19 @@ def bind_topology(components):
                 if c.get('requested_host_label') and c['requested_host_label'] != w['label']:
                     continue
                 coverage = p.intersection(footprint(w)).area / p.area
-                if coverage > .99 and c['z_mm'] >= w['z_mm'] - .1 and c['z_mm'] + c['height_mm'] <= w['z_mm'] + w['height_mm'] + .1:
+                contained=coverage>.99
+                if not contained and c.get('modeling_basis')=='source_custom_object' and not w.get('footprint_kind'):
+                    # A source frame can be deeper than its partition. Require
+                    # its complete centre line inside a parallel host; area
+                    # containment alone would discard valid 200mm frames in
+                    # 100mm walls. Perpendicular or overhanging openings fail.
+                    angle=math.radians(c['rotation_deg']);wall_angle=math.radians(w['rotation_deg'])
+                    if abs(math.sin(angle-wall_angle))<1e-5:
+                        ux,uy=math.cos(angle),math.sin(angle);center=p.centroid
+                        half=c['length_mm']/2
+                        axis=LineString([(center.x-ux*half,center.y-uy*half),(center.x+ux*half,center.y+uy*half)])
+                        contained=footprint(w).buffer(.1).covers(axis)
+                if contained and c['z_mm'] >= w['z_mm'] - .1 and c['z_mm'] + c['height_mm'] <= w['z_mm'] + w['height_mm'] + .1:
                     possible.append(w)
         if len(possible) == 1:
             host=possible[0]

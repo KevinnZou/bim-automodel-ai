@@ -1,0 +1,343 @@
+{
+  "source_file": "20190820别墅平面2.dwg",
+  "input_sha256": "7baf838b9225a99af1cba6ea77501a8b5a111012552a6353bcdeb39e5c155496",
+  "before_run": "outputs/workspace/20261129_094239_00a1d9e5",
+  "after_run": "outputs/workspace/20261129_100910_151b05ff",
+  "before": {
+    "scope": "whole file, no architectural objects recovered",
+    "categories": {
+      "slab": 2,
+      "railing": 4
+    },
+    "furniture": {
+      "count": 212,
+      "types": {
+        "unknown": 195,
+        "toilet": 17
+      },
+      "unclassified_count": 195,
+      "associated_space_count": 0,
+      "unsupported_count": 4,
+      "rejected_count": 0,
+      "vertical_dimensions_verified": false,
+      "candidate_budget_reached": false,
+      "candidate_budget_rejected_attempts": 0,
+      "type_basis_counts": {
+        "unclassified_source_symbol": 195,
+        "sanitary_geometry_inference_requires_review": 17
+      },
+      "exported_count": 212
+    },
+    "spaces": {
+      "space_count": 0,
+      "named_space_count": 0,
+      "source_name_count": 0,
+      "door_connection_counts": {},
+      "excluded_region_count": 0,
+      "unassociated_label_count": 0,
+      "context_named_space_count": 0,
+      "partition_compartment_count": 0,
+      "exported_count": 0
+    }
+  },
+  "after": {
+    "scope": {
+      "region_id": "title_plan_1",
+      "label": "首层平面图（图幅 1）",
+      "original_title": "首层平面图",
+      "bounds": [
+        42301.70519428931,
+        -6205.88647678218,
+        110691.8453828984,
+        98643.18554997956
+      ],
+      "boundary_mm": [
+        [
+          110691.8453828984,
+          -6205.88647678218
+        ],
+        [
+          110691.8453828984,
+          98643.18554997956
+        ],
+        [
+          42301.70519428931,
+          98643.18554997956
+        ],
+        [
+          42301.70519428931,
+          -6205.88647678218
+        ],
+        [
+          110691.8453828984,
+          -6205.88647678218
+        ]
+      ],
+      "title_entity_id": "1D16",
+      "frame_entity_ids": [],
+      "partition_basis": "positioned_titles_without_frames",
+      "architectural_entity_count": 215
+    },
+    "categories": {
+      "wall": 129,
+      "window": 22,
+      "door": 18,
+      "unknown": 26,
+      "column": 20,
+      "slab": 1,
+      "roof": 1,
+      "beam": 27
+    },
+    "exported_categories": {
+      "wall": 129,
+      "window": 21,
+      "door": 18,
+      "unknown": 23,
+      "column": 20,
+      "slab": 1,
+      "roof": 1,
+      "beam": 27
+    },
+    "furniture": {
+      "count": 133,
+      "types": {
+        "unknown": 125,
+        "toilet": 8
+      },
+      "unclassified_count": 125,
+      "associated_space_count": 128,
+      "unsupported_count": 4,
+      "rejected_count": 2,
+      "vertical_dimensions_verified": false,
+      "candidate_budget_reached": false,
+      "candidate_budget_rejected_attempts": 0,
+      "type_basis_counts": {
+        "unclassified_source_symbol": 125,
+        "sanitary_geometry_inference_requires_review": 8
+      },
+      "exported_count": 133
+    },
+    "spaces": {
+      "space_count": 38,
+      "named_space_count": 7,
+      "source_name_count": 7,
+      "door_connection_counts": {
+        "one_side": 4,
+        "two_spaces": 14
+      },
+      "excluded_region_count": 0,
+      "unassociated_label_count": 0,
+      "context_named_space_count": 8,
+      "partition_compartment_count": 0,
+      "exported_count": 38
+    },
+    "validation_passed": true,
+    "schema_issue_count": 0,
+    "geometry_error_count": 0,
+    "fallback_events": [],
+    "export_errors": [],
+    "completion_spans": {
+      "首层平面图（图幅 1）": {
+        "height_mm": 4200.0,
+        "default_height_mm": 3000.0,
+        "source_component_ids": [
+          "20190820别墅平面2:tch-61",
+          "20190820别墅平面2:tch-40D",
+          "20190820别墅平面2:tch-43A",
+          "20190820别墅平面2:tch-44F",
+          "20190820别墅平面2:tch-496",
+          "20190820别墅平面2:tch-A6B",
+          "20190820别墅平面2:tch-A71",
+          "20190820别墅平面2:tch-A74",
+          "20190820别墅平面2:tch-A99",
+          "20190820别墅平面2:tch-A9B",
+          "20190820别墅平面2:tch-A9C",
+          "20190820别墅平面2:tch-BFA",
+          "20190820别墅平面2:tch-BFB",
+          "20190820别墅平面2:tch-BFC",
+          "20190820别墅平面2:tch-BFE",
+          "20190820别墅平面2:tch-C00",
+          "20190820别墅平面2:tch-C01",
+          "20190820别墅平面2:tch-C04",
+          "20190820别墅平面2:tch-C05",
+          "20190820别墅平面2:tch-C06",
+          "20190820别墅平面2:tch-C07",
+          "20190820别墅平面2:tch-C0C",
+          "20190820别墅平面2:tch-C0E",
+          "20190820别墅平面2:tch-C0F",
+          "20190820别墅平面2:tch-C10",
+          "20190820别墅平面2:tch-C21",
+          "20190820别墅平面2:tch-C22",
+          "20190820别墅平面2:tch-C29",
+          "20190820别墅平面2:tch-C2A",
+          "20190820别墅平面2:tch-C2C",
+          "20190820别墅平面2:tch-C2F",
+          "20190820别墅平面2:tch-C30",
+          "20190820别墅平面2:tch-CC9",
+          "20190820别墅平面2:tch-1028",
+          "20190820别墅平面2:tch-102A",
+          "20190820别墅平面2:tch-1108",
+          "20190820别墅平面2:tch-1182",
+          "20190820别墅平面2:tch-3247",
+          "20190820别墅平面2:tch-327E",
+          "20190820别墅平面2:tch-3281",
+          "20190820别墅平面2:tch-32E1",
+          "20190820别墅平面2:tch-3889",
+          "20190820别墅平面2:tch-388B",
+          "20190820别墅平面2:tch-3A0C",
+          "20190820别墅平面2:tch-3C80",
+          "20190820别墅平面2:tch-3C81",
+          "20190820别墅平面2:tch-40C9",
+          "20190820别墅平面2:tch-40D7",
+          "20190820别墅平面2:tch-40DD",
+          "20190820别墅平面2:tch-628F",
+          "20190820别墅平面2:tch-6293",
+          "20190820别墅平面2:tch-6294",
+          "20190820别墅平面2:tch-62EB",
+          "20190820别墅平面2:tch-62F0",
+          "20190820别墅平面2:tch-62F1",
+          "20190820别墅平面2:tch-62F3",
+          "20190820别墅平面2:tch-62F7",
+          "20190820别墅平面2:tch-62FB",
+          "20190820别墅平面2:tch-62FC",
+          "20190820别墅平面2:tch-62FD",
+          "20190820别墅平面2:tch-62FF",
+          "20190820别墅平面2:tch-6314",
+          "20190820别墅平面2:tch-6315",
+          "20190820别墅平面2:tch-6316",
+          "20190820别墅平面2:tch-6319",
+          "20190820别墅平面2:tch-631B",
+          "20190820别墅平面2:tch-631C",
+          "20190820别墅平面2:tch-631D",
+          "20190820别墅平面2:tch-6376",
+          "20190820别墅平面2:tch-6378",
+          "20190820别墅平面2:tch-6426",
+          "20190820别墅平面2:tch-6427",
+          "20190820别墅平面2:tch-6428",
+          "20190820别墅平面2:tch-6429",
+          "20190820别墅平面2:tch-672A",
+          "20190820别墅平面2:tch-6795",
+          "20190820别墅平面2:tch-9D9-17b8f41c69",
+          "20190820别墅平面2:tch-9DA-0b505f73a8",
+          "20190820别墅平面2:tch-9DB-f320955e69",
+          "20190820别墅平面2:tch-9DD-4e521f64be",
+          "20190820别墅平面2:tch-9DE-a2f5a4b3a7",
+          "20190820别墅平面2:tch-9DF-595038e677",
+          "20190820别墅平面2:tch-9E0-df4d49985b",
+          "20190820别墅平面2:tch-9E2-8839e04cf7",
+          "20190820别墅平面2:tch-9E5-061ef09191",
+          "20190820别墅平面2:tch-9E6-e5212bb5c2",
+          "20190820别墅平面2:tch-9E9-5e3b7b02b3",
+          "20190820别墅平面2:tch-9EA-52a78ca2e7",
+          "20190820别墅平面2:tch-9EC-6ec43a87d6",
+          "20190820别墅平面2:tch-9EF-e2a1948c0f",
+          "20190820别墅平面2:tch-9F1-e36de4eaf2",
+          "20190820别墅平面2:tch-9F2-2cf1393f4b",
+          "20190820别墅平面2:tch-9F4-840234611c",
+          "20190820别墅平面2:tch-9F5-787edddfd1",
+          "20190820别墅平面2:tch-9F6-d01e1b8910",
+          "20190820别墅平面2:tch-9F8-19b1f69600",
+          "20190820别墅平面2:tch-9FA-dd01baee3a",
+          "20190820别墅平面2:tch-9FD-7e26f2c5df",
+          "20190820别墅平面2:tch-9FF-40f6e8bda2",
+          "20190820别墅平面2:tch-A02-30870facc3",
+          "20190820别墅平面2:tch-A03-c899c775c2",
+          "20190820别墅平面2:tch-A0B-2ce1f4cb9f",
+          "20190820别墅平面2:tch-A0C-43848e8c79",
+          "20190820别墅平面2:tch-A0D-ed3b6ca573",
+          "20190820别墅平面2:tch-A0F-fc8384aeac",
+          "20190820别墅平面2:tch-A1B-6d85a35674",
+          "20190820别墅平面2:tch-A1D-f448e86eba",
+          "20190820别墅平面2:tch-A1E-4c59d0ec1d",
+          "20190820别墅平面2:tch-A20-2704057593",
+          "20190820别墅平面2:tch-A28-dafb9fe189",
+          "20190820别墅平面2:tch-A2A-7076288e39",
+          "20190820别墅平面2:tch-A2C-0b15644e5f",
+          "20190820别墅平面2:tch-A2E-aee7c24fbb",
+          "20190820别墅平面2:tch-A2F-3f9dbdae57",
+          "20190820别墅平面2:tch-A33-7febe262ba",
+          "20190820别墅平面2:tch-A34-f106c23a42",
+          "20190820别墅平面2:tch-A39-505bb2b581",
+          "20190820别墅平面2:tch-A3A-93cf3be77d",
+          "20190820别墅平面2:tch-A42-7a641aa578",
+          "20190820别墅平面2:tch-A47-65dd10ecae",
+          "20190820别墅平面2:tch-A48-b5ff9a931f",
+          "20190820别墅平面2:tch-A49-565f2441b6",
+          "20190820别墅平面2:tch-A4A-e974eb6185",
+          "20190820别墅平面2:tch-A4C-ddef5034f6",
+          "20190820别墅平面2:tch-A54-3125675acb",
+          "20190820别墅平面2:tch-A55-281557caca",
+          "20190820别墅平面2:tch-A56-7d9d801df1",
+          "20190820别墅平面2:tch-A57-921871f00f",
+          "20190820别墅平面2:tch-A58-ed7d7f2d31"
+        ],
+        "basis": "dominant_source_wall_span_for_independent_plan_completion",
+        "verified": false
+      }
+    },
+    "beam_top_mm": [
+      4200.0
+    ],
+    "roof_top_mm": [
+      4200.0
+    ]
+  },
+  "recognition_quality": {
+    "status": "no_critical_class_loss_detected",
+    "missing_source_classes": [],
+    "source_class_counts": {
+      "TCH_WALL": 295,
+      "TCH_OPENING": 146,
+      "TCH_BLOCK_INSERT": 116,
+      "TCH_TEXT": 42,
+      "TCH_AXIS_LABEL": 12,
+      "TCH_DIMENSION2": 48,
+      "TCH_DRAWINGNAME": 6,
+      "TCH_ELEVATION": 6,
+      "TCH_ARROW": 1,
+      "TCH_RECTSTAIR": 2,
+      "TCH_COLUMN": 57
+    },
+    "recovered_class_counts": {
+      "TCH_WALL": 294,
+      "TCH_OPENING": 146,
+      "TCH_TEXT": 42,
+      "TCH_DRAWINGNAME": 6,
+      "TCH_COLUMN": 57,
+      "TCH_RECTSTAIR": 2
+    },
+    "modeled_categories": {
+      "wall": 129,
+      "window": 21,
+      "door": 18,
+      "unknown": 23,
+      "column": 20,
+      "slab": 1,
+      "roof": 1,
+      "beam": 27
+    },
+    "unrecovered_custom_object_count": 68,
+    "note": "Class-loss diagnostic only. Valid IFC geometry and recovered object counts do not measure recognition accuracy or completeness."
+  },
+  "tests": {
+    "full_suite_before_host_refinement": "304 passed, 32 dependency warnings; 197.48 seconds",
+    "targeted_after_host_refinement": "91 passed, 7 dependency warnings",
+    "final_cipher_quality_tests": "12 passed",
+    "vertical_refinement": "74 passed, 7 dependency warnings",
+    "final_full_suite": "306 passed, 32 dependency deprecation warnings; 200.67 seconds"
+  },
+  "note": "Parser regression and IFC integrity verification; no independently measured recognition accuracy.",
+  "browser_validation": {
+    "url": "http://127.0.0.1:8501/",
+    "result_opened": true,
+    "displayed_ifc_count": 240,
+    "displayed_furniture_count": 133,
+    "ifc_download_matches_export": true,
+    "plan_options_expected": 6,
+    "console_errors_on_final_page": 0,
+    "verified_run_before_height_refinement": "outputs/workspace/20261129_100311_ece8aa8d",
+    "final_result_app_test": "no Streamlit exception; completion height defaults to 4200 mm",
+    "verified_run": "outputs/workspace/20261129_100910_151b05ff",
+    "ifc_download_bytes": 4583312
+  }
+}

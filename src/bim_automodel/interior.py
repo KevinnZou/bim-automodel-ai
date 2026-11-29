@@ -17,10 +17,13 @@ from shapely.ops import unary_union
 POLICY = dict(version='interior-v1', precision_mm=.1, min_area_m2=.5,
               enclosure_wall_min_height_mm=2200., enclosure_wall_max_base_mm=100.,
               label_boundary_tolerance_mm=2., door_side_clearance_mm=120.)
-VOID = re.compile(r'上空|中空|屋面|室外|露台|天井')
+VOID = re.compile(r'上空|中空|屋面|室外|露台|天井|\b(?:COURTYARD|TERRACE|BALCONY|OUTDOOR|VOID)\b',re.I)
 ANNOTATION = re.compile(r'面积|㎡|m[²2]|提升型配建|文化活动站|社区综合服务|养老服务设施|导视|台阶|说明|^\(')
-CIRCULATION = re.compile(r'大厅|走廊|走道|门厅|宣传廊|通道|休息厅')
-UTILITY = re.compile(r'^[水暖弱电强]$|管井|设备|机房')
+CIRCULATION = re.compile(r'大厅|走廊|走道|门厅|宣传廊|通道|休息厅|\b(?:LOBBY|CORRIDOR|HALLWAY|ENTRANCE)\b',re.I)
+UTILITY = re.compile(r'^[水暖弱电强]$|管井|设备|机房|\b(?:UTILITY|EQUIPMENT|PLANT ROOM)\b',re.I)
+ENGLISH_ROOM = re.compile(r'\b(?:BEDROOM|LIVING\s*ROOM|DINING\s*ROOM|MEETING(?:\s*ROOM)?|STUDY|KITCHEN|'
+    r'BATHROOM|TOILET|WC|OFFICE|LOBBY|CORRIDOR|HALLWAY|ENTRANCE|GARAGE|GYM|STUDIO|YOGA|BAR|'
+    r'VIDEO\s*ROOM|STAFF\s*ROOM|LOGISTICS|STORAGE|ACTIVITY|COURTYARD|TERRACE|BALCONY)\b',re.I)
 
 
 def polygon_of(c):
@@ -44,14 +47,15 @@ def _positioned_labels(drawing, metadata, sid):
     scope = Polygon(region['boundary_mm']) if region and region.get('boundary_mm') else None
     labels = []
     for e in drawing['entities']:
-        text = re.sub(r'\s+', '', e.get('text', '')).strip()
+        raw=e.get('text','')
+        text = re.sub(r'\s+', ' ' if re.search('[A-Za-z]',raw) else '', raw).strip()
         if not text or len(text) > 32 or not e.get('points_mm'):
             continue
         layer = e.get('layer', '')
         # Accept dedicated room layers; general text needs a source room noun.
         if not re.search(r'房间|ROOM|SPACE', layer, re.I) and not (
             re.search(r'PUB.*TEXT|文字|TEXT', layer, re.I)
-            and re.search(r'室|厅|廊|走道|处置|后台|舞台|开水|上空|屋面|平台|服务|配建|场所|商业|中心|站|物业|办公', text)):
+            and (re.search(r'室|厅|廊|走道|处置|后台|舞台|开水|上空|屋面|平台|服务|配建|场所|商业|中心|站|物业|办公', text) or ENGLISH_ROOM.search(text))):
             continue
         if e.get('storey_id') and e['storey_id'] != sid:
             continue

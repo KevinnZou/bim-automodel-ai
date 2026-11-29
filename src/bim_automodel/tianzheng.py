@@ -17,7 +17,7 @@ from shapely.geometry import Polygon
 from .common import dump_json, sha256
 from .recognition import rectangle
 
-ADAPTER_VERSION='tch-v5-v6-experimental-2'
+ADAPTER_VERSION='tch-v5-v6-v10-experimental-3'
 
 
 class Bits:
@@ -61,6 +61,10 @@ def _finite(values):return all(math.isfinite(v) and abs(v)<1e9 for v in values)
 
 
 def _decode_wall(hex_data,allow_curves=False,curtain=False):
+    hex_data=hex_data.upper()
+    if hex_data.startswith('0A11'):
+        from .tianzheng_cipher import decode_wall
+        return decode_wall(hex_data)
     v5=hex_data.startswith('05')
     for offset in ((118,) if v5 else (444,118)):
         bits=Bits(hex_data,offset)
@@ -102,6 +106,10 @@ def _decode_wall(hex_data,allow_curves=False,curtain=False):
 
 
 def _decode_column(hex_data):
+    hex_data=hex_data.upper()
+    if hex_data.startswith('0A11'):
+        from .tianzheng_cipher import decode_column
+        return decode_column(hex_data)
     offset=110 if hex_data.startswith('05') else 272
     bits=Bits(hex_data,offset)
     center=[bits.bd() for _ in range(3)]
@@ -130,6 +138,10 @@ def _decode_column(hex_data):
 
 
 def _decode_opening(hex_data):
+    hex_data=hex_data.upper()
+    if hex_data.startswith('0A11'):
+        from .tianzheng_cipher import decode_opening
+        return decode_opening(hex_data)
     source=Bits(hex_data)
     terms={'普通窗':'window','平开窗':'window','推拉窗':'window','凸窗':'window',
         '普通门':'door','防火门':'door','隔断门':'door','电梯门':'door','推拉门':'door'}
@@ -183,14 +195,19 @@ def recover_objects(payload, source_name, scale=1.):
         inventory.append(item)
         try:
             if obj.get('entmode')!=2:raise ValueError('Nested/paperspace custom entity requires an object enabler')
-            hex_data=obj.get('unknown_bits','')
-            if not hex_data.startswith(('050000000000','06000000000000')):raise ValueError('Unsupported custom object version')
+            hex_data=obj.get('unknown_bits','').upper()
+            if not hex_data.startswith(('050000000000','06000000000000','0A11')):raise ValueError('Unsupported custom object version')
             bits=Bits(hex_data)
             rec=dict(uid=f'tch/{handle}',entity_id=handle,layer=layers.get(obj['layer'][-1],'0'),
                 source_file=source_name,block_path=[],custom_class=name,adapter_version=ADAPTER_VERSION,
                 geometry_source_type='CUSTOM_OBJECT',custom_payload_sha256=__import__('hashlib').sha256(bytes.fromhex(hex_data)).hexdigest(),
                 requires_review=True,status='recovered_experimental')
-            if name=='TCH_TEXT':
+            if name in ('TCH_TEXT','TCH_DRAWINGNAME') and hex_data.startswith('0A11'):
+                from .tianzheng_cipher import decode_text
+                decoded=decode_text(hex_data,title=name=='TCH_DRAWINGNAME');point=decoded['point']
+                rec.update(type='TEXT',text=decoded['text'],subtitle=decoded['subtitle'],raw_points=[point],
+                    points_mm=[[v*scale for v in point]],custom_layout=decoded['layout'],field_offsets=decoded['field_offsets'])
+            elif name=='TCH_TEXT':
                 if hex_data.startswith('05'):
                     bits.integer(8);drawing_scale=bits.bd();rotation=bits.bd()
                     if not 0<drawing_scale<=10000 or not math.isfinite(rotation) or bits.integer(18)!=0x202:
@@ -241,7 +258,7 @@ def recover_objects(payload, source_name, scale=1.):
         source_class_counts=dict(Counter(i['class_name'] for i in inventory)),
         recovered_class_counts=dict(Counter(r['custom_class'] for r in recovered)),
         unrecovered_count=sum(i['status']=='unsupported' for i in inventory),objects=inventory,
-        limitation='Observed Tianzheng v5/v6 wall, rectangular column, typed opening and text layouts only. '
+        limitation='Observed Tianzheng v5/v6/v10 wall, rectangular column, typed opening and text layouts only. '
         'Source object fields recovered experimentally; verify in Tianzheng/AutoCAD before engineering use. '
         'Unsupported classes/layouts and nested objects are retained in the raw JSON inventory.')
 

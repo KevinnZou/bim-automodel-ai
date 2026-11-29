@@ -17,6 +17,10 @@ def decode_elevation(hex_data):
 
 
 def decode_stair(hex_data):
+    hex_data=hex_data.upper()
+    if hex_data.startswith('0A11'):
+        from .tianzheng_cipher import decode_stair as decode_cipher_stair
+        return decode_cipher_stair(hex_data)
     v5=hex_data.startswith('05')
     bits=Bits(hex_data,0 if v5 else 182);fields={};values=[]
     if v5:
@@ -80,8 +84,8 @@ def recover_extra_objects(payload,source_name,scale,already):
     for obj in payload['OBJECTS']:
         kind=classes.get(obj.get('type'));handle=f'{obj["handle"][-1]:X}'
         if handle in already or obj.get('entmode')!=2 or kind not in ('TCH_RECTSTAIR','TCH_WALL','TCH_CURTAIN_WALL','TCH_ELEVATION'):continue
-        raw=obj.get('unknown_bits','')
-        if not raw.startswith(('050000000000','06000000000000')):continue
+        raw=obj.get('unknown_bits','').upper()
+        if not raw.startswith(('050000000000','06000000000000','0A11')):continue
         try:
             record=dict(uid=f'tch/{handle}',entity_id=handle,layer=layers.get(obj['layer'][-1],'0'),source_file=source_name,
                 block_path=[],custom_class=kind,adapter_version='tch-extended-v1',geometry_source_type='CUSTOM_OBJECT',requires_review=True,

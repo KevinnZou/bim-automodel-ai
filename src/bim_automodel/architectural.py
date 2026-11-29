@@ -109,7 +109,47 @@ def plan_regions(drawing):
             boundary_mm=[list(p) for p in frame['polygon'].exterior.coords],
             title_entity_id=primary[0]['entity_id'] if primary else None,
             frame_entity_ids=frame['source_entity_ids']))
+    if not result:
+        result=title_plan_regions(drawing,plan_titles)
     return result or [dict(region_id='modelspace',label='模型空间',bounds=None,title_entity_id=None,frame_entity_ids=[])]
+
+
+def title_plan_regions(drawing,titles):
+    """Partition an unframed multi-plan sheet by positioned drawing titles.
+
+    Only native drawing titles and substantial native architectural geometry
+    enable this fallback. Cells follow the title grid, not guessed building
+    footprints; every admitted object must remain wholly inside its cell.
+    """
+    titles=[t for t in titles if t.get('custom_class')=='TCH_DRAWINGNAME']
+    native=[e for e in drawing['entities'] if e.get('native_component')]
+    if len(titles)<2 or len(native)<4:return []
+    points=[p for e in native for p in e['native_component']['footprint_mm']]
+    points.extend(t['points_mm'][0][:2] for t in titles)
+    xmin,ymin=min(p[0] for p in points)-1000,min(p[1] for p in points)-1000
+    xmax,ymax=max(p[0] for p in points)+1000,max(p[1] for p in points)+1000
+    rows=[]
+    for title in sorted(titles,key=lambda t:-t['points_mm'][0][1]):
+        if not rows or abs(title['points_mm'][0][1]-rows[-1][0]['points_mm'][0][1])>5000:rows.append([])
+        rows[-1].append(title)
+    row_y=[sum(t['points_mm'][0][1] for t in row)/len(row) for row in rows]
+    result=[];counts=Counter(t['text'].strip() for t in titles)
+    for i,row in enumerate(rows):
+        top=ymax if i==0 else (row_y[i-1]+row_y[i])/2
+        bottom=ymin if i==len(rows)-1 else (row_y[i]+row_y[i+1])/2
+        row=sorted(row,key=lambda t:t['points_mm'][0][0])
+        for j,title in enumerate(row):
+            x=title['points_mm'][0][0]
+            left=xmin if j==0 else (row[j-1]['points_mm'][0][0]+x)/2
+            right=xmax if j==len(row)-1 else (x+row[j+1]['points_mm'][0][0])/2
+            if right<=left or top<=bottom:continue
+            polygon=__import__('shapely').geometry.box(left,bottom,right,top)
+            if not any(polygon.covers(Polygon(e['native_component']['footprint_mm'])) for e in native):continue
+            number=len(result)+1;label=title['text'].strip()
+            result.append(dict(region_id=f'title_plan_{number}',label=f'{label}（图幅 {number}）' if counts[label]>1 else label,
+                original_title=label,bounds=list(polygon.bounds),boundary_mm=[list(p) for p in polygon.exterior.coords],
+                title_entity_id=title['entity_id'],frame_entity_ids=[],partition_basis='positioned_titles_without_frames'))
+    return result
 
 
 def outline_polygon(entity):
@@ -144,6 +184,10 @@ def build_architectural_demo(drawing,case_id,options=None):
     parameters={key:float(options.get(key,value)) for key,value in DEFAULTS.items()}
     if any(not math.isfinite(v) or not 50<=v<=20000 for v in parameters.values()):
         raise ValueError('Demonstration dimensions must be finite and between 50 and 20000 mm.')
+    if 'storey_height_mm' in options:
+        height=float(options['storey_height_mm'])
+        if not math.isfinite(height) or not 500<=height<=20000:raise ValueError('Invalid storey height')
+        parameters['storey_height_mm']=height
     if any(e.get('native_component') for e in drawing['entities']):
         return build_native_architecture(drawing,case_id,options,parameters)
     from .plan_outlines import source_plan_outlines
@@ -325,6 +369,13 @@ def build_native_architecture(drawing,case_id,options,parameters):
     if all(isinstance(k,int) for k in keys) and len(set(keys))==len(keys):
         plans=sorted(plans,key=lambda p:floor_key(p['label']))
     if len(plans)==1:return _build_native_plan(drawing,case_id,options,parameters)
+    # Duplicate floor titles indicate alternatives / multiple buildings. Keep
+    # them individually selectable, never silently turn them into six storeys.
+    if any(p.get('partition_basis')=='positioned_titles_without_frames' for p in plans) and len(set(keys))!=len(keys):
+        result=_build_native_plan(drawing,case_id,options,parameters)
+        result[1]['independent_plans']=True
+        result[1]['note']+=' Multiple unframed plans have repeated floor titles; select a plan independently. They are not automatically stacked.'
+        return result
     # Elevations between independent plans are explicit adjustable assumptions;
     # horizontal transforms are independently supported by repeated source columns.
     plan_results=[_build_native_plan(drawing,case_id,{**options,'region_id':p['region_id']},parameters) for p in plans]

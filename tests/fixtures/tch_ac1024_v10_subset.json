@@ -1,0 +1,1541 @@
+{
+  "provenance": "Selected serialized objects from user-provided villa DWG; parser regression fixture, not independent ground truth.",
+  "CLASSES": [
+    {
+      "number": 500,
+      "dxfname": "ACDBDICTIONARYWDFLT",
+      "cppname": "AcDbDictionaryWithDefault",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 0,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 22,
+      "maint_version": 42
+    },
+    {
+      "number": 501,
+      "dxfname": "ACDBPLACEHOLDER",
+      "cppname": "AcDbPlaceHolder",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 0,
+      "num_instances": 2,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 22,
+      "maint_version": 42
+    },
+    {
+      "number": 502,
+      "dxfname": "LAYOUT",
+      "cppname": "AcDbLayout",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 0,
+      "num_instances": 3,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 22,
+      "maint_version": 42
+    },
+    {
+      "number": 503,
+      "dxfname": "DICTIONARYVAR",
+      "cppname": "AcDbDictionaryVar",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 0,
+      "num_instances": 26,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 20,
+      "maint_version": 0
+    },
+    {
+      "number": 504,
+      "dxfname": "TABLESTYLE",
+      "cppname": "AcDbTableStyle",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 4095,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 25,
+      "maint_version": 20
+    },
+    {
+      "number": 505,
+      "dxfname": "MATERIAL",
+      "cppname": "AcDbMaterial",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 3,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 23,
+      "maint_version": 14
+    },
+    {
+      "number": 506,
+      "dxfname": "VISUALSTYLE",
+      "cppname": "AcDbVisualStyle",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 4095,
+      "num_instances": 25,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 26,
+      "maint_version": 0
+    },
+    {
+      "number": 507,
+      "dxfname": "GROUND_PLANE_BACKGROUND",
+      "cppname": "AcDbGroundPlaneBackground",
+      "appname": "SCENEOE",
+      "proxyflag": 4095,
+      "num_instances": 0,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 25,
+      "maint_version": 0
+    },
+    {
+      "number": 508,
+      "dxfname": "NPOCOLLECTION",
+      "cppname": "AcDbImpNonPersistentObjectsCollection",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 26,
+      "maint_version": 0
+    },
+    {
+      "number": 509,
+      "dxfname": "ACSH_CONE_CLASS",
+      "cppname": "AcDbShCone",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 26,
+      "maint_version": 0
+    },
+    {
+      "number": 510,
+      "dxfname": "ACAD_EVALUATION_GRAPH",
+      "cppname": "AcDbEvalGraph",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 25,
+      "maint_version": 55
+    },
+    {
+      "number": 511,
+      "dxfname": "ACSH_HISTORY_CLASS",
+      "cppname": "AcDbShHistory",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 26,
+      "maint_version": 0
+    },
+    {
+      "number": 512,
+      "dxfname": "SOLID_BACKGROUND",
+      "cppname": "AcDbSolidBackground",
+      "appname": "SCENEOE",
+      "proxyflag": 4095,
+      "num_instances": 0,
+      "is_zombie": 1,
+      "item_class_id": 499,
+      "dwg_version": 25,
+      "maint_version": 0
+    },
+    {
+      "number": 513,
+      "dxfname": "ACSH_BOX_CLASS",
+      "cppname": "AcDbShBox",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 26,
+      "maint_version": 0
+    },
+    {
+      "number": 514,
+      "dxfname": "SCALE",
+      "cppname": "AcDbScale",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1153,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 27,
+      "maint_version": 1
+    },
+    {
+      "number": 515,
+      "dxfname": "MLEADERSTYLE",
+      "cppname": "AcDbMLeaderStyle",
+      "appname": "ACDB_MLEADERSTYLE_CLASS",
+      "proxyflag": 4095,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 33,
+      "maint_version": 155
+    },
+    {
+      "number": 516,
+      "dxfname": "WIPEOUTVARIABLES",
+      "cppname": "AcDbWipeoutVariables",
+      "appname": "\"WipeOut|Product Desc:     WipeOut Dbx Application|Company:          Autodesk, Inc.|WEB Address:      www.autodesk.com\"",
+      "proxyflag": 0,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 25,
+      "maint_version": 0
+    },
+    {
+      "number": 517,
+      "dxfname": "CELLSTYLEMAP",
+      "cppname": "AcDbCellStyleMap",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1152,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 27,
+      "maint_version": 1
+    },
+    {
+      "number": 518,
+      "dxfname": "ACDBSECTIONVIEWSTYLE",
+      "cppname": "AcDbSectionViewStyle",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1025,
+      "num_instances": 2,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 33,
+      "maint_version": 155
+    },
+    {
+      "number": 519,
+      "dxfname": "ACDBDETAILVIEWSTYLE",
+      "cppname": "AcDbDetailViewStyle",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1025,
+      "num_instances": 2,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 33,
+      "maint_version": 155
+    },
+    {
+      "number": 520,
+      "dxfname": "TCH_DBCONFIG",
+      "cppname": "TDbConfig",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 255,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 521,
+      "dxfname": "TCH_WALL",
+      "cppname": "TDbWall",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 1845,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 522,
+      "dxfname": "SORTENTSTABLE",
+      "cppname": "AcDbSortentsTable",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 0,
+      "num_instances": 2,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 20,
+      "maint_version": 0
+    },
+    {
+      "number": 523,
+      "dxfname": "TCH_TEXT",
+      "cppname": "TDbText",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 207,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 524,
+      "dxfname": "TCH_OPENING",
+      "cppname": "TDbOpening",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 1027,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 525,
+      "dxfname": "TCH_BLOCK_INSERT",
+      "cppname": "TDbBlockInsert",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 839,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 526,
+      "dxfname": "TCH_OPENING",
+      "cppname": "TDbGroupOpening",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 527,
+      "dxfname": "TCH_DIMENSION2",
+      "cppname": "TDbDimension2",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 118,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 528,
+      "dxfname": "TCH_CURTAIN_WALL",
+      "cppname": "TDbCurtainWall",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 529,
+      "dxfname": "TCH_ERRORMSG",
+      "cppname": "TDbPromptMark",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 530,
+      "dxfname": "TCH_RECTSTAIR",
+      "cppname": "TDbRectStair",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 13,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 531,
+      "dxfname": "TCH_AXIS_LABEL",
+      "cppname": "TDbAxisLabelSet",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 36,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 532,
+      "dxfname": "TCH_DRAWINGNAME",
+      "cppname": "TDbDrawingName",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 8,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 533,
+      "dxfname": "TCH_ARCSTAIR",
+      "cppname": "TDbArcStair",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 534,
+      "dxfname": "ACARRAYJIGENTITY",
+      "cppname": "AcArrayJigEntity",
+      "appname": "ACAD_ARRAY",
+      "proxyflag": 129,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 0,
+      "maint_version": 0
+    },
+    {
+      "number": 535,
+      "dxfname": "ACDBASSOCNETWORK",
+      "cppname": "AcDbAssocNetwork",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1025,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 27,
+      "maint_version": 45
+    },
+    {
+      "number": 536,
+      "dxfname": "ACDBASSOCACTION",
+      "cppname": "AcDbAssocAction",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1025,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 27,
+      "maint_version": 45
+    },
+    {
+      "number": 537,
+      "dxfname": "ACDBASSOCARRAYACTIONBODY",
+      "cppname": "AcDbAssocArrayActionBody",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1025,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 29,
+      "maint_version": 55
+    },
+    {
+      "number": 538,
+      "dxfname": "ACDBASSOCVERTEXACTIONPARAM",
+      "cppname": "AcDbAssocVertexActionParam",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1025,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 27,
+      "maint_version": 155
+    },
+    {
+      "number": 539,
+      "dxfname": "ACDBASSOCDEPENDENCY",
+      "cppname": "AcDbAssocDependency",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1025,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 27,
+      "maint_version": 155
+    },
+    {
+      "number": 540,
+      "dxfname": "ACDBASSOCARRAYPOLARPARAMETERS",
+      "cppname": "AcDbAssocArrayPolarParameters",
+      "appname": "ObjectDBX Classes",
+      "proxyflag": 1025,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 29,
+      "maint_version": 55
+    },
+    {
+      "number": 541,
+      "dxfname": "TCH_COLUMN",
+      "cppname": "TDbColumn",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 68,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 542,
+      "dxfname": "TCH_ELEVATION",
+      "cppname": "TDbSymbElevation",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 45,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 543,
+      "dxfname": "TCH_ARROW",
+      "cppname": "TDbSymbArrow",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 3,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 544,
+      "dxfname": "TCH_MODI",
+      "cppname": "TDbSymbModi",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 545,
+      "dxfname": "TCH_CORNER_WINDOW",
+      "cppname": "TDbCornerWin",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 6,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 546,
+      "dxfname": "TCH_LINESTAIR",
+      "cppname": "TDbLineStair",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 547,
+      "dxfname": "TCH_HANDRAIL",
+      "cppname": "TDbHandRail",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 548,
+      "dxfname": "TCH_SLAB",
+      "cppname": "TDbSlab",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 0,
+      "is_zombie": 0,
+      "item_class_id": 498,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 549,
+      "dxfname": "EXACXREFPANELOBJECT",
+      "cppname": "ExAcXREFPanelObject",
+      "appname": "EXAC_ESW",
+      "proxyflag": 1025,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 33,
+      "maint_version": 155
+    },
+    {
+      "number": 550,
+      "dxfname": "TCH_DBBUILDMANAGER",
+      "cppname": "TDbBuildingManager",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 33,
+      "maint_version": 55
+    },
+    {
+      "number": 551,
+      "dxfname": "TCH_DBDETAILMANAGER",
+      "cppname": "TDbOpeningDetailManager",
+      "appname": "\"TCH_KERNAL|缺乏解释器天正图形看不见, 请下载天正插件|网址: www.tangent.com.cn\"",
+      "proxyflag": 1,
+      "num_instances": 1,
+      "is_zombie": 0,
+      "item_class_id": 499,
+      "dwg_version": 33,
+      "maint_version": 55
+    }
+  ],
+  "OBJECTS": [
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 85,
+      "type": 521,
+      "handle": [
+        0,
+        1,
+        97
+      ],
+      "size": 1549,
+      "bitsize": 12133,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        1,
+        23,
+        23
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 12252,
+      "unknown_bits": "0A1183044634103F87291F5408F134FA50B9ECF34018D040FE1CA47D5023C4D3E940E6EBC501267B00420035003700300039003100410036002D0046003000370031002D0034003000410031002D0039003000420035002D004300460030003500420030003900430034003300310041007D004B384039803840398038403A40384039003840390038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900128E100E400E100E400E100E900E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E40041B8403A003840394038403900106E100E400E100E700E100E50041B84039803840394038403980118540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F00459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C01267B00460042003400340030003400410037002D0032003300310037002D0034004300360030002D0039003000450037002D004400450045003900330039003800370045003600460036007D0041B8003D803840390038403A00128E100E800E100E400E100E800E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E40041B84039403840390038403A0012CE100E700E100E300E100E700E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004B38003D80384038C0384038C0384039003840390038003B003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390012EE000F600E100E800E100E700E100E600E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E40041B84039C03840390038403980106E100E400E100E300E000F50042384039803840394038403A4038403900106E100E300E100E400E100E7004AB84038C038003D8038003D403840390038003B003840390038003D80384039003840390038403900384039003840390038403900384038C03840390038403900384039003840390038403900384038C038003D4012CE100E600E100E500E000F600E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E300E100E300E100EA00E100E800E100E300E100E700E100E5004B38403A003840398038003D8038003D4038003D4038003B0038003D4038003D4038003D4038003D4038003D4038003D4038003D4038003D4038003D4038003D8038003D8038403940384039C038003D8038403A0038403A4012CE100E900E100E500E100E700E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E300E100E800E100E700E100E700E100E300E000F500E100E6004B38003D80384039803840390038003D4038003D4038003B0038003D4038003D4038003D4038003D4038003D4038003D4038003D4038003D4038003D4038003D8038403A8038003D4038403900384039403840398038003D80106E100E300E100E400E000F50041B84038C03840390038003D8024A38403A40384039003840398038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E100E400E100E400E100E3009A2DA88BA16D8AA16D8B21317FA133CAA1321421318E2119372828288C28202020200E"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 86,
+      "type": 524,
+      "handle": [
+        0,
+        1,
+        100
+      ],
+      "size": 1855,
+      "bitsize": 14683,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        1,
+        26,
+        26
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 14700,
+      "unknown_bits": "0A114056506111A1040FE3C8B7DD023F4D3E943662FCD00B796584D5844F7408FC34FA50D98BF340499EC010800D400DC00C000E400C4010400D800B4011800C000DC00C400B400D000C0010400C400B400E400C0010800D400B4010C011800C000D4010800C000E4010C00D000CC00C4010401F4012CE100E900E100E600E100E700E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A384039403840390038403A8038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E100E700E100E500E100E50041B8403A40384039C038003D40106E100E300E100E500E000F600413A2565DE8A1D45241036E661A90977A461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F00499EC0118010800D000D000C000D0010400DC00B400C800CC00C400DC00B400D0010C00D800C000B400E400C0011400DC00B401100114011400E400CC00E400E000DC011400D8011800D801F40106E100E500E100E400E100E4004BB840390038403980384038C038003D8038003D4038003D4038003B0038003D4038003D4038003D4038003D4038003D4038003D4038003D4038003D4038003D4038403A403840390038003D8038003D4038403A80384038C038403A4012CE100E800E100E300E100E700E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004BB8403980384039403840398038403940384039003840390038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900128E000F500E100E500E100E700E000EC00E100E300E100E800E100E300E100E700E000F500E100E600E100EA00E100E700E100E500E100E700E000F600E000F500E100E900E000F500E100E500E100E30041B84039C0384038C038403A40106E100EA00E100E300E100E6004A384039C038403900384039C038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900241B8003D8038403900384039C0128E000F500E100E500E000F600E000EC00E100E700E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004B384038C0384038C0384039C0384039003840390038003B003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390012AE000F600E100E800E100E500E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004AB84038C038403A0038003D403840390038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E100E500E100E400E000F50041B8403A403840390038003D80106E100E700E100E900E100E60041B84039C03840390038403A0024A384038C03840390038403A8038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900128E100E300E100E400E100EA00E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A384039803840390038003D4038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900128E000F500E100E400E100E800E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004B38003D80384038C038003D80384039003840390038003B00384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039001F8DEA234A236A24A84648EA2ACA2AEA26AA250A22F0F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 1200,
+      "type": 523,
+      "handle": [
+        0,
+        2,
+        1256
+      ],
+      "size": 697,
+      "bitsize": 5519,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        1,
+        108,
+        108
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 5428,
+      "unknown_bits": "0A1181044100D6429EF07F7408009F0B783E1CED40499EC010800D400DC00C000E400C4010400D800B4011800C000DC00C400B400D000C0010400C400B400E400C0010800D400B4010C011800C000D4010800C000E4010C00D000CC00C4010401F4012CE100E700E100E600E100E500E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A38403A4038403900384039C038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E100EA00E100E400E100E900461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F00499EC0118010800D000D000C000D0010400DC00B400C800CC00C400DC00B400D0010C00D800C000B400E400C0011400DC00B401100114011400E400CC00E400E000DC011400D8011800D801F40106E100E900E100E400E100E6004194C015001540110016400800128E100E400E100E500E100E300E000EC00E100E700E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A384039C038403A8038403A4038003B003840398038003D8038403940384038C038003D80384039C0384039403840390038403A40384038C038403A4038003D40384039C038003D8038403A8038403980106E100E600E100E900E100E80041B8403A003840390038403A0010852A2D8A50EA8808"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 3208,
+      "type": 532,
+      "handle": [
+        0,
+        2,
+        7446
+      ],
+      "size": 965,
+      "bitsize": 7657,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        2485,
+        2485
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 7572,
+      "unknown_bits": "0A1190411A8F0A7ACB79FC8EE4086C1152D56FB5F040499EC010800D400DC00C000E400C4010400D800B4011800C000DC00C400B400D000C0010400C400B400E400C0010800D400B4010C011800C000D4010800C000E4010C00D000CC00C4010401F4012CE100E600E100E600E100EA00E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A384039403840390038403A0038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E100E400E100E400E100EA00461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F00499EC0118010800D000D000C000D0010400DC00B400C800CC00C400DC00B400D0010C00D800C000B400E400C0011400DC00B401100114011400E400CC00E400E000DC011400D8011800D801F40106E100E300E100E400E100E6004165A650971CD798A5FF9590531003A003100300030004A384039003840390038003D4038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900128E100E900E100E900E100E600E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A38003D40384039C03840398038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900128E100E700E100E400E100EA00E000EC00E100E900E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A384039803840390038403A4038003B0038403A80384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E100E400E100E300E000F50041B8403900384038C0384038C0106E100E800E100E900E000F600941CA904DAA8B6A8B6F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 5589,
+      "type": 523,
+      "handle": [
+        0,
+        2,
+        54672
+      ],
+      "size": 697,
+      "bitsize": 5519,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        1,
+        108,
+        108
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 5428,
+      "unknown_bits": "0A11810443D0F51F7001501C18F03FD53570A2D6C0499EC010800D400DC00C000E400C4010400D800B4011800C000DC00C400B400D000C0010400C400B400E400C0010800D400B4010C011800C000D4010800C000E4010C00D000CC00C4010401F4012CE100E900E100E600E100E900E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A38403A40384039003840394038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E100E900E100E400E100E900461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F00499EC0118010800D000D000C000D0010400DC00B400C800CC00C400DC00B400D0010C00D800C000B400E400C0011400DC00B401100114011400E400CC00E400E000DC011400D8011800D801F40106E000F500E100E400E100E600412896CFD88AD4A15612AE100EA00E100E500E100EA00E100E700E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A384038C0384039003840390038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E100EA00E100E900E100E30041B8403A403840390038003D4010852A2D8A50EA8808"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 5595,
+      "type": 521,
+      "handle": [
+        0,
+        2,
+        54811
+      ],
+      "size": 1547,
+      "bitsize": 12141,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        1,
+        23,
+        23
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 12228,
+      "unknown_bits": "0A1183044CC15A86DC3DD01C18E069F4A1F200E74033056A1B70F740706381A7D287CB73B101267B00420035003700300039003100410036002D0046003000370031002D0034003000410031002D0039003000420035002D004300460030003500420030003900430034003300310041007D004B384039403840398038003D80384039003840390038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900128E100E900E100E400E000F600E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E40041B8403A403840394038403980106E100E500E100E700E100E80041B8403A003840394038003D40118540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F00459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C01267B00460042003400340030003400410037002D0032003300310037002D0034004300360030002D0039003000450037002D004400450045003900330039003800370045003600460036007D0041B8403A803840390038403940128E100E700E100E400E100E900E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E40041B8003D40384039803840398012CE100E400E100E300E100E800E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004B38003D80384038C0384039C0384039003840390038003B003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390012EE000F500E100E800E100E500E100E600E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E40041B8403A003840390038003D40106E000F600E100E400E100E50042384039803840394038403A8038403900106E000F500E100E400E100E6004AB840398038003D8038003D803840390038003B003840390038003D80384039003840390038403900384039003840390038403900384038C03840390038403900384039003840390038403900384038C038003D4012CE100E500E100E600E100E800E000F500E000F500E000EC00E000F500E000F500E000F500E000F500E000F500E000F500E000F500E000F500E000F500E000F600E000F500E100E400E000F600E100EA00E100E400E100EA004B38003D8038403940384039C0384039003840390038003B00384039003840390038403900384039003840390038403900384039003840390038403900384038C0384038C038403A8038403A00384038C0384039C03840394012CE100E600E100E600E100E700E000F500E000F500E000EC00E000F500E000F500E000F500E000F500E000F500E000F500E000F500E000F500E000F500E000F600E000F500E100E400E000F600E100EA00E100E400E100EA004B384038C038403940384039C0384039003840390038003B00384039003840390038403900384039003840390038403900384039003840390038403900384038C0384038C038403A8038403A00384038C0384039C038403940106E100E800E100E400E100E80041B8003D803840390038403A0024A38003D403840390038003D8038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E000F600E100E400E100E5009A2DA88BA16D77216D76A16CEC216CEC216B1FA16B1FA828288C2820202020"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 5597,
+      "type": 530,
+      "handle": [
+        0,
+        2,
+        54849
+      ],
+      "size": 2700,
+      "bitsize": 21389,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        2481,
+        2481
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 21452,
+      "unknown_bits": "0A1180C441C44CA15A86DA35103C18D469F4A17284E840499EC010800D400DC00C000E400C4010400D800B4011800C000DC00C400B400D000C0010400C400B400E400C0010800D400B4010C011800C000D4010800C000E4010C00D000CC00C4010401F4012CE100EA00E100E600E000F500E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A38403A0038403900384039C038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E100E900E100E300E100E40041B840390038403A4038403940118540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F00459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C01267B00460042003400340030003400410037002D0032003300310037002D0034004300360030002D0039003000450037002D004400450045003900330039003800370045003600460036007D0041B8403A003840390038403940128E000F600E100E300E000F500E000EC00E100E700E100E900E100E400E100E900E000F500E100EA00E100E500E100E600E100EA00E100E900E000F500E100E800E000F500E100E300E100E900E100E6004B38403A40384038C038003D40384039C03840390038003B003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390012CE100E300E100E600E100E700E000F600E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004BB84039C0384038C03840398038403940384039C03840390038003B003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390012EE100E500E100E300E000F500E100E800E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004238403900384038C03840398038403900108E000F500E100E300E000F500E100E4004BB84038C0384039803840390038003D80384039003840390038003B003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390012CE100E300E000F500E100E300E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E40041B8403A803840390038403A80106E100EA00E100E400E100E50041B8403A403840398038003D8012AE100E300E100EA00E100EA00E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A38403A4038403900384039C038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900110E100EA00E100E500E100EA00E000F500E100E800E100E900E100E700E100E9004B38003D403840398038003D40384039003840390038003B003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390012CE100E700E100E300E100E900E100E600E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004B384038C0384038C038403940384039803840390038003B003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390012CE100E400E100E800E100E400E100EA00E100EA00E000EC00E100E600E100E600E100EA00E100E400E100E300E000F600E100E900E100E500E100E400E100E700E100E500E100E900E100E300E100E500E100E800E100EA004B38403A0038003D8038403A4038003D803840394038003B0038403A4038403A403840394038003D4038003D80384038C03840398038403A8038003D4038403A0038403A803840398038003D8038403A80384039C038403A00106E100E400E100E400E100E8004AB8003D8038403A80384039803840390038003B003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390012AE000F500E100EA00E000F600E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004B3840394038403A8038403A0038403A40384039C038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900128E100E600E100E400E000F600E000EC00E100E700E100E600E100E500E100E700E000F500E000F600E100E900E100E900E100E700E100E700E000F500E000F600E100E600E000F500E000F600E000F6004A38403A00384039403840390038003B00384039C038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390012EE100E800E100E300E100E700E100E600E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004BB8403A40384038C03840394038403980384039003840390038003B003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390012EE100E500E100E300E100E400E100E600E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004BB8403A00384038C038403A0038403980384039003840390038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E100E900E000F500E100E7003052A904D8A16D75216D78202904D928282904D9A8B62904DA2904DA0F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 5599,
+      "type": 524,
+      "handle": [
+        0,
+        2,
+        54854
+      ],
+      "size": 1856,
+      "bitsize": 14691,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        1,
+        26,
+        26
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 14700,
+      "unknown_bits": "0A114056506113A056A1B40FDC0B060F1ABD286C967B10092547B4424EB02C18506AF4A1B259EC40499EC010800D400DC00C000E400C4010400D800B4011800C000DC00C400B400D000C0010400C400B400E400C0010800D400B4010C011800C000D4010800C000E4010C00D000CC00C4010401F4012CE100E400E100E600E000F600E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A384038C03840390038003D8038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E000F500E100E500E100E90041B8403A80384039C038403A40106E000F600E100E500E100E700413A2565DE8A1D45241036E661A90E895461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F00499EC0118010800D000D000C000D0010400DC00B400C800CC00C400DC00B400D0010C00D800C000B400E400C0011400DC00B401100114011400E400CC00E400E000DC011400D8011800D801F40106E100E300E100E400E100E7004BB8003D80384038C038003D8038003D80384039003840390038003B003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390012CE100E400E100E300E100E700E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004BB8403A003840394038403A4038403940384039003840390038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900128E000F500E100EA00E000F600E000EC00E100E600E000F600E100E500E100E300E000F600E100E700E100E500E100E400E100E900E100E300E100E900E000F500E100E800E100E600E100E400E100E30041B8403A403840398038403A00106E100E700E100E400E100E3004A3840394038403900384039C038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900241B84038C03840390038003D40128E100E500E100E500E100E700E000EC00E100E700E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004B38403A80384038C038403940384039003840390038003B003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390012AE100E300E100E800E000F500E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004AB8003D8038403A0038403A803840390038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E100EA00E100E400E100E30041B8403A003840390038403980106E100E800E100E900E100E30041B8003D403840390038003D8024A384038C03840390038403A4038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900128E100E900E100E400E100E900E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A38003D803840390038403A8038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900128E000F600E100E400E100E700E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004B38003D80384038C038003D80384039003840390038003B00384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039001F8DEA234A3B4A3D085AC8AA2ACA2AEA26AA250A22F0F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 5604,
+      "type": 532,
+      "handle": [
+        0,
+        2,
+        54889
+      ],
+      "size": 965,
+      "bitsize": 7657,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        2485,
+        2485
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 7572,
+      "unknown_bits": "0A1190411A8849ACDBCFA4206C186C1152D56FB5F040499EC010800D400DC00C000E400C4010400D800B4011800C000DC00C400B400D000C0010400C400B400E400C0010800D400B4010C011800C000D4010800C000E4010C00D000CC00C4010401F4012CE000F500E100E600E100E800E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A38003D4038403900384039C038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E000F600E100E400E100E500461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F00499EC0118010800D000D000C000D0010400DC00B400C800CC00C400DC00B400D0010C00D800C000B400E400C0011400DC00B401100114011400E400CC00E400E000DC011400D8011800D801F40106E100E500E100E400E100E3004165A650971CD798A5FF9590531003A003100300030004A384039003840390038403A8038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900128E100E500E100E900E100E800E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A38403980384039C0384038C038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900128E100E600E100E400E100E600E000EC00E100E900E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A38403A0038403900384039C038003B0038403A80384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E100E800E100E300E100EA0041B8403900384038C038403980106E100E600E100E900E100EA00941CA904DAA8B6A8B6F"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 5724,
+      "type": 541,
+      "handle": [
+        0,
+        2,
+        56034
+      ],
+      "size": 1057,
+      "bitsize": 8331,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        2,
+        56027,
+        56027
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 8308,
+      "unknown_bits": "0A1190390842103000040001050000000000001650108081130456A1B70F74070634B1ABA76EFB005040504D2C6AE9D5BE30141C115A86D23E701C1B4B1ABA746FD805070456A1B48F9C0706D2C6AE9D1BF60141C115A86D63D401C1B4B1ABA756F8C05070456A1B58F500706499EC0108010C011400C000D8011800C800D800B40118010C00C000DC00B400D000DC0114011000B400E4010C00C400D800B400E400D800C400C4010800CC011000D400E000C400D000CC01F4012CE100E500E100E600E000F700E100E500E100E500E000E900E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E5004A38403940384039403840394038003A4038403940384039403840394038403940384039403840394038403940384039403840394038403940384039403840394038403940384039403840394038403940106E000F700E100E400E000F80041B840394038403A8038003E00106E100E700E100E400E100E500461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0105540032003000620030004155000C800C001CC00C40105A2944B7BF76DDD511F574155000C800C001CC00C8010B41002D005000550042002D00480041005400430048004155000C800C001CC00CC0105540032003000730034004155000C800C001CC00D40103A2944B7B3C78459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C01267B00460042003400340030003400410037002D0032003300310037002D0034004300360030002D0039003000450037002D004400450045003900330039003800370045003600460036007D0041B8003E003840394038003DC012EE100E800E100E400E000F700E100E500E100E500E100E500E000E900E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E50041B84038C03840398038403A40106E100E300E100E300E100E4004238003DC0384039C03840394038403940106E000F800E100E500E100EA0041B840394038403940384039C012AE100E600E000F700E100E800E100E500E000E900E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E500E100E5004A38403A00384039403840390038003A40384039403840394038403940384039403840394038403940384039403840394038403940384039403840394038403940384039403840394038403940384039402A0872A5B5B685B06085B57CA5B5B8A5B5C3"
+    },
+    {
+      "object": "LAYER",
+      "index": 18,
+      "type": 51,
+      "handle": [
+        0,
+        1,
+        23
+      ],
+      "size": 47,
+      "bitsize": 292,
+      "eed": [
+        {
+          "size": 9,
+          "handle": [
+            5,
+            2,
+            2512
+          ],
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        }
+      ],
+      "is_xdic_missing": 1,
+      "ownerhandle": [
+        10,
+        2,
+        3115,
+        3138
+      ],
+      "name": "WALL",
+      "is_xref_resolved": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "flag0": 1008,
+      "linewt": 31,
+      "color": {
+        "index": 256,
+        "rgb": "c3000009"
+      },
+      "plotstyle": [
+        5,
+        1,
+        10,
+        10
+      ],
+      "material": [
+        5,
+        1,
+        13,
+        13
+      ],
+      "ltype": [
+        5,
+        1,
+        15,
+        15
+      ]
+    },
+    {
+      "object": "LAYER",
+      "index": 20,
+      "type": 51,
+      "handle": [
+        0,
+        1,
+        26
+      ],
+      "size": 51,
+      "bitsize": 324,
+      "eed": [
+        {
+          "size": 9,
+          "handle": [
+            5,
+            2,
+            2512
+          ],
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        }
+      ],
+      "is_xdic_missing": 1,
+      "ownerhandle": [
+        10,
+        2,
+        3112,
+        3138
+      ],
+      "name": "WINDOW",
+      "is_xref_resolved": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "flag0": 1008,
+      "linewt": 31,
+      "color": {
+        "index": 256,
+        "rgb": "c3000004"
+      },
+      "plotstyle": [
+        5,
+        1,
+        10,
+        10
+      ],
+      "material": [
+        5,
+        1,
+        13,
+        13
+      ],
+      "ltype": [
+        5,
+        1,
+        15,
+        15
+      ]
+    },
+    {
+      "object": "LAYER",
+      "index": 87,
+      "type": 51,
+      "handle": [
+        0,
+        1,
+        108
+      ],
+      "size": 55,
+      "bitsize": 356,
+      "eed": [
+        {
+          "size": 9,
+          "handle": [
+            5,
+            2,
+            2512
+          ],
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        }
+      ],
+      "is_xdic_missing": 1,
+      "ownerhandle": [
+        10,
+        2,
+        3030,
+        3138
+      ],
+      "name": "PUB_TEXT",
+      "is_xref_resolved": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "flag0": 1008,
+      "linewt": 31,
+      "color": {
+        "index": 256,
+        "rgb": "c3000007"
+      },
+      "plotstyle": [
+        5,
+        1,
+        10,
+        10
+      ],
+      "material": [
+        5,
+        1,
+        13,
+        13
+      ],
+      "ltype": [
+        5,
+        1,
+        15,
+        15
+      ]
+    },
+    {
+      "object": "LAYER",
+      "index": 2272,
+      "type": 51,
+      "handle": [
+        0,
+        2,
+        2481
+      ],
+      "size": 50,
+      "bitsize": 316,
+      "eed": [
+        {
+          "size": 9,
+          "handle": [
+            5,
+            2,
+            2512
+          ],
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        }
+      ],
+      "is_xdic_missing": 1,
+      "ownerhandle": [
+        10,
+        2,
+        657,
+        3138
+      ],
+      "name": "STAIR",
+      "is_xref_resolved": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "flag0": 1008,
+      "linewt": 31,
+      "color": {
+        "index": 256,
+        "rgb": "c3000002"
+      },
+      "plotstyle": [
+        5,
+        1,
+        10,
+        10
+      ],
+      "material": [
+        5,
+        1,
+        13,
+        13
+      ],
+      "ltype": [
+        5,
+        1,
+        15,
+        15
+      ]
+    },
+    {
+      "object": "LAYER",
+      "index": 2276,
+      "type": 51,
+      "handle": [
+        0,
+        2,
+        2485
+      ],
+      "size": 56,
+      "bitsize": 364,
+      "eed": [
+        {
+          "size": 9,
+          "handle": [
+            5,
+            2,
+            2512
+          ],
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        },
+        {
+          "code": 70,
+          "value": 0
+        }
+      ],
+      "is_xdic_missing": 1,
+      "ownerhandle": [
+        10,
+        2,
+        653,
+        3138
+      ],
+      "name": "DIM_SYMB",
+      "is_xref_resolved": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "flag0": 1008,
+      "linewt": 31,
+      "color": {
+        "index": 256,
+        "rgb": "c3000003"
+      },
+      "plotstyle": [
+        5,
+        1,
+        10,
+        10
+      ],
+      "material": [
+        5,
+        1,
+        13,
+        13
+      ],
+      "ltype": [
+        5,
+        1,
+        15,
+        15
+      ]
+    },
+    {
+      "object": "LAYER",
+      "index": 5721,
+      "type": 51,
+      "handle": [
+        0,
+        2,
+        56027
+      ],
+      "size": 43,
+      "bitsize": 258,
+      "is_xdic_missing": 1,
+      "ownerhandle": [
+        4,
+        2,
+        3138,
+        3138
+      ],
+      "name": "A-COLUMN",
+      "is_xref_resolved": 0,
+      "xref": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "flag0": 1008,
+      "linewt": 31,
+      "color": {
+        "index": 5,
+        "rgb": "c30000ff"
+      },
+      "plotstyle": [
+        5,
+        1,
+        10,
+        10
+      ],
+      "material": [
+        5,
+        1,
+        13,
+        13
+      ],
+      "ltype": [
+        5,
+        1,
+        15,
+        15
+      ]
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 2804,
+      "type": 521,
+      "handle": [
+        0,
+        2,
+        3070
+      ],
+      "size": 1528,
+      "bitsize": 11981,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        1,
+        23,
+        23
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 12076,
+      "unknown_bits": "0A1183044604103F8F297F6408E069F4A1F258E940181040FE1C823DD02381A7D287C963A501267B00420035003700300039003100410036002D0046003000370031002D0034003000410031002D0039003000420035002D004300460030003500420030003900430034003300310041007D004B384039403840398038403A00384039003840390038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900128E100E300E100E400E000F500E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E40041B84039803840394038403A40106E100E700E100E700E100E30041B84038C03840394038403A80118540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0042004500470049004E005F00459500110010801600110010401500104013401040140017C01080130013C010C012C017C011401380110017C01267B00460042003400340030003400410037002D0032003300310037002D0034004300360030002D0039003000450037002D004400450045003900330039003800370045003600460036007D0041B8403A403840390038003D40128E000F500E100E400E100E300E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E40041B8403A4038403980384038C0128E100E300E100E400E000F500E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004B38403A40384038C0384038C0384039003840390038003B003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390012EE000F600E100E800E000F600E100E600E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E40041B8403A403840390038003D40106E100E800E100E300E100E70042384039C03840394038003D8038403900106E100E600E100E400E100EA004AB8403A4038003D80384039C03840390038003B003840390038003D80384039003840390038403900384039003840390038403900384038C03840390038403900384039003840390038403900384038C038003D4012AE100E300E000F500E100E300E000F500E000EC00E000F500E000F500E000F500E000F500E000F500E000F500E000F500E000F500E000F500E100EA00E100E500E100EA00E100E600E100E400E100E600E100E3004AB8403A4038003D4038403A8038003D4038003B0038003D4038003D4038003D4038003D4038003D4038003D4038003D4038003D4038003D4038003D803840394038003D4038003D403840398038003D8038003D4012CE100E800E100E300E100E500E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E800E100EA00E100E700E100EA00E100EA00E100E300E100E5004AB8403A0038003D4038403A4038003D4038003B0038003D4038003D4038003D4038003D4038003D4038003D4038003D4038003D4038003D40384039C03840394038403A00384039403840394038003D8038403A40106E100E300E100E400E100E40041B8003D403840390038003D8024A38403A4038403900384039C038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E100E700E100E400E100E600FA2CA88BA0202105FD210600213149A10600A105FFA828288C2902C6202020200E"
+    },
+    {
+      "entity": "UNKNOWN_ENT",
+      "index": 2805,
+      "type": 524,
+      "handle": [
+        0,
+        2,
+        3071
+      ],
+      "size": 1853,
+      "bitsize": 14659,
+      "preview_exists": 1,
+      "_subclass": "AcDbEntity",
+      "layer": [
+        5,
+        1,
+        26,
+        26
+      ],
+      "preview_is_proxy": 0,
+      "preview_size": 8,
+      "preview": "0800000000000000",
+      "entmode": 2,
+      "is_xdic_missing": 1,
+      "color": {
+        "index": 256,
+        "rgb": "000000",
+        "flag": 1
+      },
+      "ltype_scale": 1.0,
+      "ltype_flags": 0,
+      "plotstyle_flags": 0,
+      "material_flags": 0,
+      "shadow_flags": 0,
+      "has_full_visualstyle": 0,
+      "has_face_visualstyle": 0,
+      "has_edge_visualstyle": 0,
+      "invisible": 0,
+      "linewt": 29,
+      "num_unknown_bits": 14676,
+      "unknown_bits": "0A1140565061119D040FE34B7FD902381A7D284C97FA500664103F8D2DFF6408106AF4A1527BE940499EC010800D400DC00C000E400C4010400D800B4011800C000DC00C400B400D000C0010400C400B400E400C0010800D400B4010C011800C000D4010800C000E4010C00D000CC00C4010401F4012CE100E800E100E600E100E800E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A38403A403840390038403A8038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E100E900E100E500E100E30041B84038C0384039C038403980106E100E300E100E500E100E600413A2565DE8A1D45241036E661A90E895461500110010801600110010401500104013401040140017C01080130013C010C012C017C01080114011C01240138017C0116540044004200580044004100540041004D00410050005F0042004C004F0043004B005F0045004E0044005F00499EC0118010800D000D000C000D0010400DC00B400C800CC00C400DC00B400D0010C00D800C000B400E400C0011400DC00B401100114011400E400CC00E400E000DC011400D8011800D801F40106E100E300E100E400E100EA004B3840398038003D4038403900384039003840390038003B003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390012CE000F500E100E300E100E400E100E400E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004BB84038C0384039403840398038403940384039003840390038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900128E100E300E100E300E100E400E000EC00E100E700E100E900E100E400E100E900E000F500E100EA00E100E500E100E600E100EA00E100E900E000F500E100E800E000F600E000F500E100EA00E100EA0041B84039C038403900384039C0106E000F600E100E400E100E7004A384039403840390038003D4038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900241B8003D803840390038403900128E100E700E100E500E000F500E000EC00E100E700E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004B38003D40384038C0384039C0384039003840390038003B003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390012AE100E700E100E800E100EA00E100E400E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004AB8403A8038403A00384039C03840390038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900106E000F500E100E400E100E60041B8003D8038403900384039C0106E100E800E100E900E000F50041B840394038403900384038C024A3840394038403900384038C038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900128E100E700E100E400E100E300E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004A38403A80384039003840390038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900128E000F500E100E400E100EA00E000EC00E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E400E100E4004B384039C0384038C0384039C0384039003840390038003B0038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900384039003840390038403900178DEA234A408A2A3D08417FCA2ACA2AEA26AA250A22F"
+    }
+  ]
+}

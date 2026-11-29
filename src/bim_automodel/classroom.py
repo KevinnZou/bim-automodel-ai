@@ -256,7 +256,11 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
     inferred=lambda c:c.get('modeling_basis','').startswith(('inferred_','assumed_'))
     numeric=[(c,k) for c in components if c.get('ifc_guid') and c['category'] in CATEGORIES and not inferred(c) for k in ('x_mm','y_mm','z_mm','length_mm','width_mm','height_mm','rotation_deg')]
     evidenced=sum(any(e['field']==k and e['value']==c[k] and e['entity_ids'] for e in c['dimension_evidence']) for c,k in numeric)
-    return dict(status='completed' if validation['passed'] else 'validation_failed',dataset_kind=drawing['dataset_kind'],
+    from .import_quality import assess_recognition_quality
+    recognition_quality=assess_recognition_quality(drawing,components)
+    dump_json(out/'recognition_quality.json',recognition_quality)
+    return dict(status=('partial' if recognition_quality['missing_source_classes'] else 'completed') if validation['passed'] else 'validation_failed',
+        recognition_quality=recognition_quality,dataset_kind=drawing['dataset_kind'],
         entity_count=len(drawing['entities']),predicted_count=len(components),ifc_count=count,unresolved_count=sum(c['geometry_status']!='resolved' for c in components),
         categories=dict(Counter(c['category'] for c in components)),topology_edges=len(topology),unit_assumptions=drawing.get('unit_assumptions',[]),
         interior_summary=interior['summary'],furniture_summary=furniture['summary'],llm_status=llm['status'],understanding_status=llm['stages'].get('drawing_understanding','not_requested'),

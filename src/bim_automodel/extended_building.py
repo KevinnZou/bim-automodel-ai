@@ -157,7 +157,27 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
         (e.get('native_stair') and not re.search(r'ANNO|TTLB|图框|标注|图例|文字',e.get('layer',''),re.I))]
     default_floor_height=float(metadata.get('parameters',{}).get('storey_height_mm',3000.))
     annotation_parameters=metadata.get('annotation_parameters',{})
-    def height_of(level):return float(level.get('height_mm',default_floor_height))
+    completion_spans={}
+    def height_of(level):
+        height=float(level.get('height_mm',default_floor_height))
+        # An independent plan has no inter-storey spacing to honour. When its
+        # dominant native wall span is available, do not cap a 4.2m source wall
+        # with a roof/beam placed at the unrelated 3m display default. Explicit
+        # heights, annotated levels and multi-storey arrangements take priority.
+        if native_mode and len(levels)==1 and 'storey_height_mm' not in options and not (
+                level.get('height_evidence') or level.get('height_verified') or level.get('height_inferred')):
+            source=[c for c in components if c['storey_id']==level['label'] and c['category']=='wall'
+                and c.get('modeling_basis')=='source_custom_object' and c['geometry_status']=='resolved'
+                and abs(c['z_mm']-level['elevation_mm'])<=100 and 2200<=c['height_mm']<=20000]
+            counts=Counter(round(c['height_mm'],1) for c in source)
+            if counts:
+                span,count=counts.most_common(1)[0]
+                if count>=max(2,math.ceil(len(source)*.6)):
+                    height=span
+                    completion_spans[level['label']]=dict(height_mm=height,default_height_mm=level.get('height_mm',default_floor_height),
+                        source_component_ids=[c['component_id'] for c in source if abs(c['height_mm']-span)<.1],
+                        basis='dominant_source_wall_span_for_independent_plan_completion',verified=False)
+        return height
     def parameters_of(level):
         rows=annotation_parameters.get(level['label'],{})
         return {**parameters,**{k:r['value_mm'] for k,r in rows.items() if k in parameters}}
@@ -383,7 +403,8 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
                         [dict(parameter='beam_layout_section_and_elevation',value='neighboring column axes; section from unambiguous notes when available, otherwise explicit template; not recovered structural design',verified=False)])
                     beam['extended_metadata']['vertical_annotation_evidence']=annotation_parameters.get(level['label'],{})
                     append_unique(beam)
-    return dict(components=result,policy=parameters,source_roof_alignments=alignments,rejected=rejected,
+    metadata['completion_spans']=completion_spans
+    return dict(components=result,policy=parameters,source_roof_alignments=alignments,rejected=rejected,completion_spans=completion_spans,
         roof_network={k:v for k,v in roof_network.items() if k!='components'},
         summary=dict(count=len(result),categories=dict(Counter(c['category'] for c in result)),inferred_count=sum(c['modeling_basis'].startswith('inferred_') or c['modeling_basis'].startswith('assumed_') for c in result),
             source_based_count=sum(c['modeling_basis'].startswith('source_') for c in result)))
