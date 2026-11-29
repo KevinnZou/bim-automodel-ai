@@ -1,6 +1,6 @@
 # macOS 安装、运行与调试
 
-推荐 Python 3.12，支持 Apple Silicon / Intel。先接受 GitHub 私有仓库协作者邀请。安装依赖需要联网；六套交接案例不需要 API、CAD 软件或额外 DWG 转换器。
+推荐 Python 3.12，支持 Apple Silicon / Intel。仓库已公开，可以直接 clone，无需邀请。安装依赖需要联网；六套交接案例不需要 API、CAD 软件或额外 DWG 转换器。
 
 ## 1. 获取与安装
 
@@ -13,7 +13,7 @@ cd bim-automodel-ai
 ./scripts/start.command
 ```
 
-克隆时按 GitHub 提示登录。Repository not found 通常是没有接受私有仓库邀请。安装后也可以双击 `scripts/start.command`。浏览器打开 http://127.0.0.1:8501 。终端按 Ctrl+C 停止服务。
+公开仓库可直接克隆；网络无法访问 GitHub 时，可先解压完整交接 ZIP，按相同步骤安装。安装后也可以双击 `scripts/start.command`。浏览器打开 http://127.0.0.1:8501 。终端按 Ctrl+C 停止服务。
 
 手动安装步骤（所有命令在项目根目录执行）：
 
@@ -42,7 +42,7 @@ python3.12 -m venv .venv
 
 ## 3. DeepSeek 和 DWG（可选）
 
-网页左侧填写自己的 DeepSeek Key，选择智能辅助并勾选本次图纸云发送许可。不填 Key 仍可本地建模。Key 不要进入 Git 或交接包。CLI 可复制 `.env.example` 为 `.env`，本机填写后明确使用 `--mode fusion --allow-cloud`。网页默认不使用主机 `.env` 的 Key。
+网页左侧填写自己的 DeepSeek Key，选择智能辅助并勾选本次图纸云发送许可。不填 Key 仍可本地建模。Key 不要进入 Git 或交接包。CLI 可复制 `.env.example` 为 `.env`，本机填写后明确使用 `--mode fusion --allow-cloud`。单机可点「保存到本机」，下次打开网页或重启服务自动载入；「清除 Key」会删除本机记忆。Key 保存在本机明文 `.env`，已排除 Git 和交接包，不要手动分享。绑定 0.0.0.0 的共享服务不启用本机记忆。
 
 六个 DXF 无需此步骤。处理新的原始 DWG，可安装本机实测的 GNU LibreDWG：
 

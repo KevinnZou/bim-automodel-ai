@@ -4,11 +4,11 @@
 
 实际工程样本的输出数量、准确率边界、未支持内容及 Git 里程碑见 [当前技术状态](docs/current-status.md)。
 
-组员试用、DWG 依赖和部署方式见 [组员试用说明](TEAM_TRIAL.md)。网页侧栏「DeepSeek 设置」支持每人填写自己的 Key，按会话隔离，默认不使用主机密钥；不填也可本地建模。当前程序需要 Python 后端，不能直接部署到 GitHub Pages。
+组员试用、DWG 依赖和部署方式见 [组员试用说明](TEAM_TRIAL.md)。网页侧栏「DeepSeek 设置」支持每人填写自己的 Key，未保存时按会话隔离；单机可点“保存到本机”，下次启动自动载入，点“清除 Key”可删除记忆。不填也可本地建模。当前程序需要 Python 后端，不能直接部署到 GitHub Pages。
 
 ## 组员交接（六套固定案例）
 
-仓库：<https://github.com/KevinnZou/bim-automodel-ai>（私有，需接受协作者邀请）。新电脑从 [Windows 指南](docs/WINDOWS.md) 或 [macOS 指南](docs/MACOS.md) 开始。首次运行 setup，再运行 start；网页地址 http://127.0.0.1:8501 。VS Code 调试配置已附带。
+仓库：<https://github.com/KevinnZou/bim-automodel-ai>（公开，可直接 clone）。新电脑从 [Windows 指南](docs/WINDOWS.md) 或 [macOS 指南](docs/MACOS.md) 开始。首次运行 setup，再运行 start；网页地址 http://127.0.0.1:8501 。VS Code 调试配置已附带。
 
 [六套图纸与对应模型](samples/handoff/README.md)：邻里中心、幼儿园、社区公服楼、州长别墅、客房别墅 A / B。最后三组由同一份别墅图分开，各两层。每组均有可移植源 DXF、IFC、源图预览、离线三维和检查记录；原 DWG 单独保留。六套 DXF 无需 DWG 插件或 API 即可在本机复现。不要把 originals 一起批量导入。完整复现运行 `python scripts/reproduce_handoff.py`（使用项目虚拟环境）。
 

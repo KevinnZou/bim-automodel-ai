@@ -20,5 +20,5 @@ jobs:
           cache: pip
       - run: python -m pip install -e ".[dev]"
       - run: python scripts/doctor.py
-      - run: python -m pytest tests/test_portable_cad.py tests/test_building_groups.py -q
+      - run: python -m pytest tests/test_portable_cad.py tests/test_building_groups.py tests/test_llm_config.py tests/test_local_credentials.py -q
       - run: python scripts/reproduce_handoff.py --case 06_客房别墅B

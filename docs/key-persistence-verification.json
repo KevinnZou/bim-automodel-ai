@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-29",
+  "repository_visibility": "public",
+  "local_full_regression": {
+    "passed": 343,
+    "warnings": 32,
+    "seconds": 248.08
+  },
+  "credential_targeted_tests": 7,
+  "browser_restart_auto_load": true,
+  "existing_local_key_enabled": true,
+  "persistence": "Project .env, excluded from Git and archives; POSIX mode 0600; plaintext local settings.",
+  "checks": [
+    "save survives a new session",
+    "replacing a saved key",
+    "clear removes saved key",
+    "session keys remain isolated",
+    "shared backend cannot load/save/delete local credentials"
+  ],
+  "paid_api_calls": 0
+}

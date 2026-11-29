@@ -59,10 +59,11 @@ def test_empty_override_never_uses_host_key_and_exception_restores_scope(monkeyp
     assert 'secret' not in repr(ModelConfig(api_key='secret'))
 
 
-def test_browser_key_is_personal_clearable_and_used_by_page(monkeypatch):
+def test_browser_key_is_personal_clearable_and_used_by_page(monkeypatch,tmp_path):
     from streamlit.testing.v1 import AppTest
     from bim_automodel.pipeline import ROOT
-    from app import workspace
+    from app import workspace,model_settings
+    monkeypatch.setattr(model_settings,'ENV_PATH',tmp_path/'.env')
     monkeypatch.setenv('LLM_API_KEY', 'host-private-key')
     monkeypatch.delenv('BIM_ALLOW_SERVER_KEY', raising=False)
     seen = []

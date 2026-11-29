@@ -17,7 +17,7 @@
 
 这些是导出量，不是准确率。最后三组不是三个已经核实的独立工程。公服楼相对历史版本数量变化，当前程序直接使用原解析数据与读取可移植 DXF 的 1501 个主体源构件几何逐项一致；本次配对 IFC 均来自本次输入复跑。层高、重复标题楼层顺序、家具类型/外观及推导结构仍需人工核对，没有独立人工真值。
 
-本地完整回归 337 passed；新增源快照专项 5 passed。Windows / macOS 的安装、启动、VS Code 调试、DWG 可选依赖和 CLI 复现见对应系统指南，远程 CI 自动验证可移植案例。Windows 原始天正 DWG 工具链尚未实机验收。仓库私有，组员需接受协作者邀请。Word/PPT 继续后置。核验记录见 `docs/handoff-verification.json`。
+本地完整回归已更新为 343 passed；源快照专项 5 passed，Key 配置与记忆专项 7 passed。Windows / macOS 的安装、启动、VS Code 调试、DWG 可选依赖和 CLI 复现见对应系统指南，远程 CI 自动验证可移植案例。Windows 原始天正 DWG 工具链尚未实机验收。仓库已公开，组员可直接 clone。单机 Key 可保存至本机 .env，重启自动载入；共享监听模式保持会话配置。Word/PPT 继续后置。核验记录见 `docs/handoff-verification.json`。
 
 以下为历史阶段记录，旧输出数量与依赖状态保留当时含义。
 
