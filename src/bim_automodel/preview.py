@@ -64,15 +64,29 @@ def render_plan(drawing, components, path, focus=None, bounds_mm=None, show_sour
     def xy(p):
         return (50 + (p[0] - xmin) * scale, 100 + (ymax - p[1]) * scale)
 
+    def draw_path(points,color,width):
+        if len(points)<2:return
+        if bounds_mm is None:
+            pen.line([xy(p) for p in points],fill=color,width=width)
+            return
+        # Fitting the selected bounds alone does not clip adjacent plans: on
+        # a tall view they can still land in the unused image width.
+        from shapely.geometry import LineString,box
+        clipped=LineString([p[:2] for p in points]).intersection(box(xmin,ymin,xmax,ymax))
+        parts=[clipped] if clipped.geom_type=='LineString' else getattr(clipped,'geoms',[])
+        for part in parts:
+            if part.geom_type=='LineString' and not part.is_empty:
+                pen.line([xy(p) for p in part.coords],fill=color,width=width)
+
     pen.text((30, 20), f'Parsed DXF / {drawing["source_file"]} / {drawing["dataset_kind"]}', fill='#253848', font=font(23))
     pen.text((30, 53), 'Coordinates and outlines from input entities; labels show current predictions.', fill='#627480', font=font(17))
     for e in drawing['entities']:
         if e.get('type') in ('LINE', 'LWPOLYLINE', 'POLYLINE', 'ARC', 'CIRCLE', 'ELLIPSE', 'SPLINE'):
-            pts = [xy(p) for p in (e.get('curve_points_mm') or e.get('points_mm', []))]
+            pts = list(e.get('curve_points_mm') or e.get('points_mm', []))
             if len(pts) >= 2:
                 if e.get('closed'):
                     pts.append(pts[0])
-                pen.line(pts, fill='#b7c4cd', width=1)
+                draw_path(pts,'#b7c4cd',1)
         if show_source_text and e.get('text') and e.get('points_mm'):
             p=e['points_mm'][0]
             if xmin<=p[0]<=xmax and ymin<=p[1]<=ymax:
@@ -82,7 +96,7 @@ def render_plan(drawing, components, path, focus=None, bounds_mm=None, show_sour
         if len(pts) < 3:
             continue
         color = COLORS.get(c['category'], '#bd4052')
-        pen.line(pts + [pts[0]], fill=color, width=5 if focus and c['component_id'] == focus['component_id'] else 3)
+        draw_path([*c['footprint_mm'],c['footprint_mm'][0]],color,5 if focus and c['component_id']==focus['component_id'] else 3)
         x, y = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
         if len(components)<=80 or c.get('geometry_status')=='unresolved':
             pen.text((x + 3, y + 3), c['label'], fill=color, font=font(17))

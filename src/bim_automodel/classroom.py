@@ -141,7 +141,7 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
         attempt('plan_preview',lambda:render_plan(drawing,components,out/'plan.png'),placeholder)
     demo=None
     if options.get('enabled',True) and not has_dimension_schedule(drawing) and not drawing.get('pdf_reference') and not drawing.get('independent_plans'):
-        demo=attempt('source_architecture',lambda:build_architectural_demo(drawing,case_id,options),None)
+        demo=attempt('source_architecture',lambda:build_architectural_demo(drawing,case_id,{'split_independent_plans':True,**options}),None)
     if demo:components,modeling=demo;drawing['architectural_demo']=modeling
     else:components=attempt('local_recognition',lambda:recognize(drawing,case_id,mode='expanded_rules',settings=config.get('recognition')),[]);modeling=None
     complete_verticals(components,options)
@@ -253,6 +253,8 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
         validation=validate_ifc(out/'model.ifc',out,ids_path)
         events.append(dict(stage='source_reference',action='source_linework_or_ink_extruded_as_neutral_proxy',architectural_bim=False))
     preview(components)
+    from .plan_exports import export_plan_models
+    split_plans=attempt('independent_plan_exports',lambda:export_plan_models(components,interior,furniture,modeling,drawing,out,case_id,ids_path),[])
     if modeling:
         modeling['component_counts']=dict(Counter(c['category'] for c in components));dump_json(out/'architectural_demo.json',modeling)
     furniture['summary']['exported_count']=sum(bool(c.get('ifc_guid')) for c in furniture['items'])
@@ -278,7 +280,7 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
         categories=dict(Counter(c['category'] for c in components)),topology_edges=len(topology),unit_assumptions=drawing.get('unit_assumptions',[]),
         interior_summary=interior['summary'],furniture_summary=furniture['summary'],llm_status=llm['status'],
         intake_status=llm['stages'].get('drawing_intake','not_requested'),understanding_status=llm['stages'].get('drawing_understanding','not_requested'),
-        building_completion_summary=extended['summary'],
+        building_completion_summary=extended['summary'],split_plans=split_plans,
         annotation_summary=dict(accepted_count=len(annotations['accepted']),applied_field_count=len(annotations['applied']),conflict_count=len(annotations['conflicts']),
             contextual_floor_count=len(annotations.get('contextual_elevations',{}).get('accepted',[])),full_height_reconciliation_count=len(annotations.get('full_height_reconciliation',[])),
             changed_floor_count=len(annotations.get('level_changes',[])),source_symbols_requiring_review=sum(r.get('reason')=='NATIVE_ELEVATION_UNIT_AND_LOCAL_SCOPE_REQUIRE_REVIEW' for r in annotations.get('rejected',[]))),

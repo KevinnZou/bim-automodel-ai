@@ -164,7 +164,7 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
         # dominant native wall span is available, do not cap a 4.2m source wall
         # with a roof/beam placed at the unrelated 3m display default. Explicit
         # heights, annotated levels and multi-storey arrangements take priority.
-        if native_mode and len(levels)==1 and 'storey_height_mm' not in options and not (
+        if native_mode and (len(levels)==1 or metadata.get('all_independent_plans')) and 'storey_height_mm' not in options and not (
                 level.get('height_evidence') or level.get('height_verified') or level.get('height_inferred')):
             source=[c for c in components if c['storey_id']==level['label'] and c['category']=='wall'
                 and c.get('modeling_basis')=='source_custom_object' and c['geometry_status']=='resolved'
@@ -369,17 +369,20 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
         # If a roof sheet only shows partial wings, the highest inferred floor
         # provides a separately labelled approximate cap for uncovered areas.
         if floor_plates and options.get('infer_roof_cap',True):
-            top_base=max(c['storey_elevation_mm'] for c in floor_plates);top=[c for c in floor_plates if c['storey_elevation_mm']==top_base]
-            top_level=next(l for l in levels if l['label']==top[0]['storey_id']);floor_height=height_of(top_level)
-            existing=unary_union([polygon_of(c) for c in result if c['category']=='roof' and (c.get('geometry_mesh_parts') or abs(c['z_mm']+c['height_mm']-(top_base+floor_height))<1)])
+            top_base=max(c['storey_elevation_mm'] for c in floor_plates)
+            top=[c for c in floor_plates if metadata.get('all_independent_plans') or c['storey_elevation_mm']==top_base]
             for plate in top:
-                rest=polygon_of(plate).difference(existing)
                 level=next(l for l in levels if l['label']==plate['storey_id'])
+                base=level['elevation_mm'];floor_height=height_of(level)
+                existing=unary_union([polygon_of(c) for c in result if c['category']=='roof' and
+                    (not metadata.get('all_independent_plans') or c['storey_id']==level['label']) and
+                    (c.get('geometry_mesh_parts') or abs(c['z_mm']+c['height_mm']-(base+floor_height))<1)])
+                rest=polygon_of(plate).difference(existing)
                 sources=source_for([plate])
                 for poly in polygons(rest):
                     if poly.area<4e6:continue
                     thickness=parameters_of(level)['plate_thickness_mm']
-                    append_unique(make_component(poly,'roof',level,sources,case_id,'inferred_roof_cap_from_top_enclosure',top_base+floor_height-thickness,thickness,
+                    append_unique(make_component(poly,'roof',level,sources,case_id,'inferred_roof_cap_from_top_enclosure',base+floor_height-thickness,thickness,
                         [dict(parameter='roof_extent_and_height',value='approximate flat cap from highest modeled enclosure; pitch/construction unverified',verified=False)]))
     # Beam candidates connect neighboring, collinear source columns only. They
     # remain explicitly inferred until a structural drawing supplies sections.

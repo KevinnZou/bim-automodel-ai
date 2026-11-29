@@ -5,6 +5,7 @@ floors). Competing values are archived and left unapplied. Source custom-object
 and schedule dimensions take priority over text defaults.
 """
 from collections import defaultdict
+from copy import deepcopy
 import math
 import re
 import unicodedata
@@ -104,6 +105,31 @@ def collect_annotations(drawing,metadata=None):
 def apply_vertical_annotations(components,drawing,metadata=None):
     """Update only defaults and floor placement; preserve native local dimensions."""
     metadata={} if metadata is None else metadata
+    if metadata.get('all_independent_plans'):
+        # Several unrelated plans may all say "首层". Associate quantities
+        # inside each source cell, and never accumulate their floor heights.
+        regions={r['region_id']:r for r in metadata['available_regions'] if r.get('boundary_mm')}
+        merged=dict(version='independent-plan-annotations-v1',levels=[],independent_plan_reports={},
+                    contextual_elevations=dict(accepted=[],datums=[],reason='Independent plans; no cross-plan elevation sequence.'))
+        for key in ('candidates','accepted','conflicts','rejected','applied','level_changes','unassociated'):merged[key]=[]
+        params={}
+        for level in metadata['storeys']:
+            region=regions[level['region_id']];scope=Polygon(region['boundary_mm'])
+            items=[c for c in components if c['storey_id']==level['label']]
+            sources={c['source_file'] for c in items}
+            entities=[e for e in drawing['entities'] if e.get('points_mm') and
+                      e.get('source_file',drawing['source_file']) in sources and
+                      scope.covers(Point(e['points_mm'][0][:2]))]
+            local={**metadata,'all_independent_plans':False,'storeys':[deepcopy(level)],
+                   'available_regions':[region],'selected_region':region,'ignored_regions':[]}
+            report=apply_vertical_annotations(items,{**drawing,'entities':entities},local)
+            merged['independent_plan_reports'][region['region_id']]=report
+            for key in ('candidates','accepted','conflicts','rejected','applied','level_changes','unassociated'):
+                merged[key].extend({**row,'region_id':region['region_id']} for row in report[key])
+            merged['levels'].extend(local['storeys']);params.update(local['annotation_parameters'])
+            merged['contextual_elevations']['datums'].extend(report['contextual_elevations'].get('datums',[]))
+        metadata.update(storeys=merged['levels'],annotation_parameters=params)
+        return merged
     report=collect_annotations(drawing,metadata);report.update(applied=[],level_changes=[],unassociated=[])
     from .level_context import infer_floor_datums
     contextual=infer_floor_datums(drawing,metadata,floor_key)

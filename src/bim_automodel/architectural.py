@@ -110,6 +110,23 @@ def plan_regions(drawing):
     for i,frame in enumerate(frames):
         titles=[e for e in texts if re.search(r'平面图|立面图|剖面图|floor\s*plan|roof\s*plan',e['text'],re.I)
             and frame['polygon'].covers(Point(e['points_mm'][0][:2]))]
+        floor_titles=[t for t in titles if re.search(r'平面图|floor\s*plan',t['text'],re.I)
+                      and not re.search(r'屋顶|roof',t['text'],re.I)]
+        if len(floor_titles)>1:
+            # Several floor plans can share one large sheet border. Partition
+            # its contents rather than treating the outer border as a building.
+            scoped=[e for e in drawing['entities'] if e.get('points_mm') and
+                    all(frame['polygon'].buffer(.5).covers(Point(p[:2])) for p in e['points_mm'])]
+            children=title_plan_regions({**drawing,'entities':scoped},floor_titles)
+            if children:
+                for child in children:
+                    boundary=Polygon(child['boundary_mm']).intersection(frame['polygon'])
+                    if boundary.geom_type!='Polygon' or boundary.is_empty:continue
+                    child.update(region_id=f'plan_{i+1}_{child["region_id"]}',bounds=list(boundary.bounds),
+                                 boundary_mm=[list(p) for p in boundary.exterior.coords],
+                                 frame_entity_ids=frame['source_entity_ids'],partition_basis='positioned_titles_in_shared_frame')
+                    result.append(child)
+                continue
         # A sheet can contain a detail title or a lower annex roof in addition
         # to its main floor plan. Keep the main floor rather than dropping it.
         primary=sorted(titles,key=lambda t:(bool(re.search('屋顶|roof',t['text'],re.I)),-len(t['text']),t['entity_id']))
@@ -126,14 +143,21 @@ def plan_regions(drawing):
 def title_plan_regions(drawing,titles):
     """Partition an unframed multi-plan sheet by positioned drawing titles.
 
-    Only native drawing titles and substantial native architectural geometry
+    Native or short literal plan titles and substantial architectural geometry
     enable this fallback. Cells follow the title grid, not guessed building
     footprints; every admitted object must remain wholly inside its cell.
     """
-    titles=[t for t in titles if t.get('custom_class')=='TCH_DRAWINGNAME']
-    native=[e for e in drawing['entities'] if e.get('native_component')]
-    if len(titles)<2 or len(native)<4:return []
-    points=[p for e in native for p in e['native_component']['footprint_mm']]
+    titles=[t for t in titles if t.get('custom_class')=='TCH_DRAWINGNAME' or
+            (len(t['text'].strip())<=70 and not re.search(r'参见|详见|说明|索引|图例|see\s|refer',t['text'],re.I))]
+    geometry=[e for e in drawing['entities'] if entity_architectural_category(e) in ('wall','column')
+              and e.get('points_mm') and len(e['points_mm'])>=2 and e.get('status')!='parse_error']
+    if len(titles)<2 or len(geometry)<4:return []
+    # A title grid cannot join unrelated input sheets sharing CAD coordinates.
+    files={t.get('source_file',drawing['source_file']) for t in titles}
+    if len(files)!=1:return []
+    geometry=[e for e in geometry if e.get('source_file',drawing['source_file']) in files]
+    if len(geometry)<4:return []
+    points=[p[:2] for e in geometry for p in e['points_mm']]
     points.extend(t['points_mm'][0][:2] for t in titles)
     xmin,ymin=min(p[0] for p in points)-1000,min(p[1] for p in points)-1000
     xmax,ymax=max(p[0] for p in points)+1000,max(p[1] for p in points)+1000
@@ -153,12 +177,17 @@ def title_plan_regions(drawing,titles):
             right=xmax if j==len(row)-1 else (x+row[j+1]['points_mm'][0][0])/2
             if right<=left or top<=bottom:continue
             polygon=__import__('shapely').geometry.box(left,bottom,right,top)
-            if not any(polygon.covers(Polygon(e['native_component']['footprint_mm'])) for e in native):continue
+            contained=[e for e in geometry if all(polygon.covers(Point(p[:2])) for p in e['points_mm'])]
+            if not contained:continue
             number=len(result)+1;label=title['text'].strip()
             result.append(dict(region_id=f'title_plan_{number}',label=f'{label}（图幅 {number}）' if counts[label]>1 else label,
                 original_title=label,bounds=list(polygon.bounds),boundary_mm=[list(p) for p in polygon.exterior.coords],
                 title_entity_id=title['entity_id'],frame_entity_ids=[],partition_basis='positioned_titles_without_frames'))
-    return result
+    # Reject an unsupported grid instead of slicing many walls through their
+    # middles. A few crossing source lines remain explicitly unassigned.
+    if len(result)<2:return []
+    assigned=sum(any(all(Polygon(r['boundary_mm']).covers(Point(p[:2])) for p in e['points_mm']) for r in result) for e in geometry)
+    return result if assigned>=.9*len(geometry) else []
 
 
 def outline_polygon(entity):
@@ -189,6 +218,37 @@ def outline_polygon(entity):
 
 
 def build_architectural_demo(drawing,case_id,options=None):
+    options=dict(options or {})
+    if options.get('region_id')=='independent_plans':options.pop('region_id')
+    first=_build_architectural_demo(drawing,case_id,options)
+    if first is None:return None
+    components,metadata=first
+    plans=[p for p in metadata['available_regions'] if p.get('boundary_mm')]
+    independent=metadata.get('independent_plans') or metadata['profile']=='architectural_demo'
+    if not options.get('split_independent_plans') or options.get('region_id') or not independent or len(plans)<2:return first
+    results=[first if p['region_id']==metadata['selected_region']['region_id'] else
+             _build_architectural_demo(drawing,case_id,{**options,'region_id':p['region_id']}) for p in plans]
+    combined=[];levels=[];rejected=[]
+    counts=Counter(p['label'] for p in plans)
+    for index,(plan,result) in enumerate(zip(plans,results),1):
+        if result is None:continue
+        items,meta=result
+        label=plan['label'] if counts[plan['label']]==1 else f'{plan["label"]}（图幅 {index}）'
+        plan['model_storey_id']=label
+        for c in items:c['storey_id']=label
+        combined.extend(items);rejected.extend(meta.get('rejected_source_entities',[]))
+        levels.append(dict(label=label,region_id=plan['region_id'],elevation_mm=0.,
+                           alignment={'translation_mm':[0.,0.]},independent_plan=True))
+    selected=dict(region_id='independent_plans',label='全部独立图幅（分别建模）',bounds=None,
+                  frame_entity_ids=[],title_entity_id=None,architectural_entity_count=len(combined))
+    return combined,{**metadata,'selected_region':selected,'available_regions':[selected,*plans],
+        'storeys':levels,'independent_plans':True,'all_independent_plans':True,
+        'component_counts':dict(Counter(c['category'] for c in combined)),
+        'rejected_source_entities':rejected,
+        'note':'Independent drawing plans modeled separately in original CAD coordinates. They are not aligned or stacked as a single building. Missing heights remain explicit demonstration assumptions.'}
+
+
+def _build_architectural_demo(drawing,case_id,options=None):
     options=options or {}
     parameters={key:float(options.get(key,value)) for key,value in DEFAULTS.items()}
     if any(not math.isfinite(v) or not 50<=v<=20000 for v in parameters.values()):
@@ -204,7 +264,7 @@ def build_architectural_demo(drawing,case_id,options=None):
     def eligible_source(e):
         parents=[inserts.get(tuple(e.get('block_path',[])[:i])) for i in range(1,len(e.get('block_path',[]))+1)]
         return bool(entity_architectural_category(e) and e.get('points_mm') and not any(p and re.search(r'ANNO|TTLB|DIM|图框|标注|家具|FURN|LEGEND|图例',p['layer']+' '+p.get('block_name',''),re.I) for p in parents))
-    eligible=[e for e in [*drawing['entities'],*source_plan_outlines(drawing)] if eligible_source(e)]
+    eligible=[e for e in drawing['entities'] if eligible_source(e)]
     regions=plan_regions(drawing)
     for region in regions:
         scope=Polygon(region['boundary_mm']) if region['bounds'] else None
@@ -217,6 +277,11 @@ def build_architectural_demo(drawing,case_id,options=None):
     region=next((r for r in available if r['region_id']==region_id),None)
     if region is None:raise ValueError('Selected drawing plan is unavailable.')
     scope=Polygon(region['boundary_mm']) if region['bounds'] else None
+    # Generate bounded line-loop/pair candidates inside the chosen plan. A
+    # dense multi-plan layer must not exhaust a single plan's pairing budget.
+    scoped=[e for e in drawing['entities'] if e['type']=='INSERT' or scope is None or
+            (e.get('points_mm') and all(scope.buffer(.5).covers(Point(p[:2])) for p in e['points_mm']))]
+    eligible=[e for e in [*scoped,*source_plan_outlines({**drawing,'entities':scoped})] if eligible_source(e)]
     grouped={};rejected=[]
     for e in eligible:
         if scope is not None and not all(scope.buffer(.5).covers(Point(p[:2])) for p in e['points_mm']):continue
@@ -380,10 +445,10 @@ def build_native_architecture(drawing,case_id,options,parameters):
     if len(plans)==1:return _build_native_plan(drawing,case_id,options,parameters)
     # Duplicate floor titles indicate alternatives / multiple buildings. Keep
     # them individually selectable, never silently turn them into six storeys.
-    if any(p.get('partition_basis')=='positioned_titles_without_frames' for p in plans) and len(set(keys))!=len(keys):
+    if len(set(keys))!=len(keys):
         result=_build_native_plan(drawing,case_id,options,parameters)
         result[1]['independent_plans']=True
-        result[1]['note']+=' Multiple unframed plans have repeated floor titles; select a plan independently. They are not automatically stacked.'
+        result[1]['note']+=' Multiple plans have repeated floor titles; select a plan independently. They are not automatically stacked.'
         return result
     # Elevations between independent plans are explicit adjustable assumptions;
     # horizontal transforms are independently supported by repeated source columns.
@@ -411,6 +476,7 @@ def build_native_architecture(drawing,case_id,options,parameters):
     if chosen!='building':
         result=_build_native_plan(drawing,case_id,{**options,'region_id':chosen},parameters)
         if aligned:result[1]['available_regions']=[building,*plans]
+        else:result[1]['independent_plans']=True
         return result
     if not aligned:raise ValueError('Floor column patterns do not support a unique translation; select one independent plan.')
     storey_height=float(options.get('storey_height_mm',3000.))

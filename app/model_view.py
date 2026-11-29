@@ -8,8 +8,10 @@ _camera_memory = component('bim_camera_memory',js=Path(__file__).with_name('view
 
 
 def model_chart(fig, key):
-    container='model-view-'+sha256(key.encode()).hexdigest()[:16]
     scope=sha256((key+'|'+str(fig.layout.uirevision)).encode()).hexdigest()
+    # A new plan/object needs its own root as well as its own saved camera;
+    # otherwise the old observer can restore its camera into the next scene.
+    container='model-view-'+scope[:16]
     with st.container(key=container,gap=None):
         st.plotly_chart(fig,width='stretch',key=key,config={'displaylogo':False,'scrollZoom':True})
         _camera_memory(key='camera-'+container,data={'container':container,'scope':scope})

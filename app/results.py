@@ -178,7 +178,9 @@ def model_options(folder,case,manifest,run,selected,demo,native):
             st.info(f'当前范围：{demo["selected_region"]["label"]} · 墙、柱、门窗尺寸取自源对象。'+
                 (f'梁与屋顶补全高度参考源墙高 {completion_height:g} mm，尚未核实为层高。' if completion_height is not None else
                  (('楼层标高与层高优先采用已关联源标注，剩余假定保存在结果中。' if any(l.get('height_verified') or l.get('elevation_verified') for l in demo['storeys']) else f'层间高度暂按 {demo["parameters"].get("storey_height_mm",demo["parameters"]["wall_height_mm"]):g} mm 演示，可在下方调整。') if demo.get('storeys') else '自定义对象适配结果仍需与原 CAD 核对。')))
-            if demo.get('independent_plans'):
+            if demo.get('all_independent_plans'):
+                st.info('原文件的独立图幅已分别建模；上方可切换预览和下载各自 IFC。各图幅保留原 CAD 位置，没有叠加成同一栋建筑。')
+            elif demo.get('independent_plans'):
                 st.info(f'原文件包含 {len(demo["available_regions"])} 张独立图幅，部分楼层标题重复。当前仅生成所选图幅；可在“切换建模范围与高度”中选择其他图幅，尚未自动合并为整栋建筑。')
             if completion_height is not None:
                 st.caption(f'自动补全的梁和屋顶参考源墙高 {completion_height:g} mm 放置，尚未核实为建筑层高；源构件自身高度保留。')
@@ -283,6 +285,14 @@ def results():
     has_interior=bool(layout and layout['spaces'])
     furniture=read_json(folder/'furniture.json') if (folder/'furniture.json').is_file() else {'items':[]}
     has_furniture=bool(furniture['items'])
+    independent_plans=[r for r in (demo or {}).get('available_regions',[]) if r.get('model_storey_id')]
+    active_plan=None;plan_export=None
+    if (demo or {}).get('all_independent_plans') and independent_plans:
+        st.info(f'已自动拆分为 {len(independent_plans)} 个独立图幅并分别建模。下方每次只显示选中的图幅，不把它们拼成一栋建筑。')
+        plan_ids=[p['region_id'] for p in independent_plans]
+        active_id=st.selectbox('查看独立图幅',plan_ids,format_func=lambda rid:next(p['label'] for p in independent_plans if p['region_id']==rid),key=f'split_view_{run.name}_{selected}')
+        active_plan=next(p for p in independent_plans if p['region_id']==active_id)
+        plan_export=next((p for p in case.get('split_plans',[]) if p['region_id']==active_id),None)
     left,right=st.columns([2,1],gap='large')
     with right:
         with st.container(key='result-summary'):
@@ -290,13 +300,21 @@ def results():
             a,b=st.columns(2)
             a.metric('建筑构件',case['ifc_count'])
             b.metric('家具与洁具',furniture['summary'].get('exported_count',len(furniture['items']))) if has_furniture else b.metric('待补充',case['unresolved_count'])
-            if has_interior:st.caption(f'{len(layout["storeys"])} 个楼层 · {layout["summary"]["space_count"]} 个空间')
+            if active_plan:st.caption(f'以上为全部 {len(independent_plans)} 个图幅的合计；当前查看：{active_plan["label"]}')
+            elif has_interior:st.caption(f'{len(layout["storeys"])} 个楼层 · {layout["summary"]["space_count"]} 个空间')
             if case['unresolved_count']:st.caption(f'{case["unresolved_count"]} 个建筑候选待核对，详见下方识别说明。')
             if has_furniture:
                 unknown=furniture['summary']['unclassified_count']
                 st.caption(f'{unknown} 个家具类型待确认。高度与细部使用简化模板。' if unknown else '家具平面位置来自 CAD，高度与细部使用简化模板。')
-            st.download_button('下载 IFC 模型',(folder/'model.ifc').read_bytes(),file_name=f'{selected}.ifc',mime='application/x-step',type='primary',width='stretch',disabled=not (case['ifc_count'] or has_furniture))
+            if plan_export and (folder/plan_export['ifc_file']).is_file():
+                st.download_button('下载当前图幅 IFC',(folder/plan_export['ifc_file']).read_bytes(),file_name=f'{selected}_{plan_export["region_id"]}.ifc',mime='application/x-step',type='primary',width='stretch')
+                st.download_button('下载全部独立模型 ZIP',zipped_folder(str(folder/'plans'),max(p.stat().st_mtime_ns for p in (folder/'plans').rglob('*') if p.is_file())),file_name=f'{selected}_独立图幅.zip',mime='application/zip',width='stretch')
+                if not plan_export['validation_passed']:st.warning('当前图幅的部分检查未通过，详情随下载包保存。')
+            else:
+                if active_plan:st.warning('当前图幅的单独导出未完成，可先下载保留全部图幅的合并 IFC。')
+                st.download_button('下载全部图幅 IFC' if active_plan else '下载 IFC 模型',(folder/'model.ifc').read_bytes(),file_name=f'{selected}.ifc',mime='application/x-step',type='primary',width='stretch',disabled=not (case['ifc_count'] or has_furniture))
             with st.expander('更多下载'):
+                if active_plan:st.download_button('下载全部图幅合并 IFC',(folder/'model.ifc').read_bytes(),file_name=f'{selected}_全部图幅.ifc',mime='application/x-step')
                 st.download_button('下载完整结果',zipped_folder(str(folder),max(p.stat().st_mtime_ns for p in folder.rglob('*') if p.is_file())),file_name=f'{selected}_结果.zip',mime='application/zip',width='stretch')
                 if len(cases)>1:st.download_button('下载整批模型与结果',zipped_folder(str(run),(run/'manifest.json').stat().st_mtime_ns),file_name=f'{run.name}_整批结果.zip',mime='application/zip')
             with st.expander('显示与更多工具'):
@@ -325,26 +343,33 @@ def results():
             if meshes:
                 shown=meshes
                 mode='完整模型';floor=None
-                if has_interior:
+                if active_plan:
+                    sid=active_plan['model_storey_id']
+                    ids={c['component_id'] for c in [*predictions,*furniture['items']] if c['storey_id']==sid}
+                    ids.update(s['space_id'] for s in (layout or {}).get('spaces',[]) if s['storey_id']==sid)
+                    shown=[m for m in meshes if m['component_id'] in ids]
+                if has_interior or active_plan:
                     a,b=st.columns([1.5,1])
                     mode=a.radio('查看方式',['内部剖切','完整模型'],horizontal=True,label_visibility='collapsed',key=f'model_view_{run.name}_{selected}')
-                    levels=[s['storey_id'] for s in layout['storeys'] if s['space_count']]
+                    levels=[s['storey_id'] for s in (layout or {}).get('storeys',[]) if s['space_count']]
                     if mode=='内部剖切':
-                        floor=b.selectbox('当前楼层',levels,label_visibility='collapsed',key=f'model_floor_{run.name}_{selected}') if len(levels)>1 else levels[0]
+                        floor=active_plan['model_storey_id'] if active_plan else (b.selectbox('当前楼层',levels,label_visibility='collapsed',key=f'model_floor_{run.name}_{selected}') if len(levels)>1 else levels[0])
                         from bim_automodel.interior import clip_storey_meshes
-                        shown=clip_storey_meshes(meshes,[*predictions,*furniture['items']],floor,1400)
+                        shown=clip_storey_meshes(shown,[*predictions,*furniture['items']],floor,1400)
                 fig=mesh_figure(shown,visible)
                 for trace in fig.data:
                     category=trace.name
                     trace.name=LABELS.get(category,category)
                     trace.color={'wall':'#6fa9a3','column':'#4385b7','beam':'#d99b55','slab':'#dbe3e9','door':'#219b83','window':'#77bdd6'}.get(category,trace.color)
                     if category=='wall':trace.opacity=.65
-                fig.update_layout(height=520,showlegend=False,margin=dict(l=0,r=0,t=0,b=0),uirevision=f'viewer-{run.name}-{selected}')
+                fig.update_layout(height=520,showlegend=False,margin=dict(l=0,r=0,t=0,b=0),uirevision=f'viewer-{run.name}-{selected}-{active_plan["region_id"] if active_plan else "building"}')
                 model_chart(fig,key=f'viewer_{run.name}_{selected}')
                 if mode=='内部剖切':st.caption('当前按 1.4 米剖切查看内部布置；导出的 IFC 保留完整高度。')
                 if not visible:st.caption('所有类别已隐藏。勾选右侧类别重新显示模型。')
             else:st.info('当前没有可显示的完整几何，请展开“待补充信息”查看原因。')
         with plan:
+            if plan_export and (folder/plan_export['preview_file']).is_file():
+                st.image(str(folder/plan_export['preview_file']),caption='当前独立图幅的原图线条与文字',width='stretch')
             comparison_path=folder/'source-ifc-comparison.json'
             if comparison_path.is_file():
                 comparison=read_json(comparison_path)
