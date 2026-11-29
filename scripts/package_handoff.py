@@ -19,7 +19,13 @@ def package(destination):
     destination=destination.resolve();destination.mkdir(parents=True,exist_ok=True)
     archive=ROOT/'outputs'/'handoff-source.zip';archive.parent.mkdir(exist_ok=True)
     subprocess.run(['git','archive','--format=zip','--output',str(archive),'HEAD'],cwd=ROOT,check=True)
-    with zipfile.ZipFile(archive) as z:z.extractall(destination)
+    with zipfile.ZipFile(archive) as z:
+        z.extractall(destination)
+        # zipfile does not restore executable bits; macOS launchers need them.
+        for entry in z.infolist():
+            mode=(entry.external_attr >> 16) & 0o777
+            if mode and not entry.is_dir():
+                (destination/entry.filename).chmod(mode)
     index(destination)
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     (destination/'交接版本.txt').write_text('Git commit: '+commit+'\n仓库：https://github.com/KevinnZou/bim-automodel-ai\n先打开 00_先看这里.html，再按 docs 中系统指南安装。\n',encoding='utf-8')
