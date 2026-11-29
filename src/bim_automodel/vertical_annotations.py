@@ -122,6 +122,10 @@ def apply_vertical_annotations(components,drawing,metadata=None):
                       scope.covers(Point(e['points_mm'][0][:2]))]
             local={**metadata,'all_independent_plans':False,'storeys':[deepcopy(level)],
                    'available_regions':[region],'selected_region':region,'ignored_regions':[]}
+            if level.get('building_id'):
+                local['parameters']={**metadata.get('parameters',{}),'storey_height_mm':level['height_mm']}
+                local['available_regions']=[{**region,'label':level['label']}]
+                local['selected_region']=local['available_regions'][0]
             report=apply_vertical_annotations(items,{**drawing,'entities':entities},local)
             merged['independent_plan_reports'][region['region_id']]=report
             for key in ('candidates','accepted','conflicts','rejected','applied','level_changes','unassociated'):
@@ -129,6 +133,23 @@ def apply_vertical_annotations(components,drawing,metadata=None):
             merged['levels'].extend(local['storeys']);params.update(local['annotation_parameters'])
             merged['contextual_elevations']['datums'].extend(report['contextual_elevations'].get('datums',[]))
         metadata.update(storeys=merged['levels'],annotation_parameters=params)
+        if metadata.get('independent_buildings'):
+            by_label={l['label']:l for l in metadata['storeys']}
+            for building in metadata['buildings']:
+                previous=None
+                for sid in building['model_storey_ids']:
+                    level=by_label[sid]
+                    if previous and not level.get('elevation_evidence'):
+                        base=previous['elevation_mm']+previous['height_mm'];delta=base-level['elevation_mm']
+                        for c in components:
+                            if c['storey_id']!=sid:continue
+                            c['z_mm']+=delta;c['storey_elevation_mm']=base
+                            for assumption in c['modeling_assumptions']:
+                                if assumption['parameter']=='grouped_floor_placement':assumption['value']['elevation_mm']=base
+                            for evidence in c['dimension_evidence']:
+                                if evidence['field']=='z_mm':evidence['value']=c['z_mm']
+                        level['elevation_mm']=base
+                    previous=level
         return merged
     report=collect_annotations(drawing,metadata);report.update(applied=[],level_changes=[],unassociated=[])
     from .level_context import infer_floor_datums

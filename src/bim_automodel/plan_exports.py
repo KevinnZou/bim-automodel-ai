@@ -25,14 +25,18 @@ def export_plan_models(components, interior, furniture, metadata, drawing, out, 
     from .preview import render_plan
     regions={r['region_id']:r for r in metadata['available_regions']}
     records=[]
-    for index,level in enumerate(metadata['storeys'],1):
-        sid=level['label'];region=regions[level['region_id']]
+    grouped=metadata.get('independent_buildings',False)
+    units=metadata['buildings'] if grouped else [dict(region_id=l['region_id'],label=l['label'],model_storey_ids=[l['label']],bounds=regions[l['region_id']]['bounds']) for l in metadata['storeys']]
+    for index,unit in enumerate(units,1):
+        sids=unit['model_storey_ids'];region=unit if grouped else regions[unit['region_id']]
+        levels=[l for l in metadata['storeys'] if l['label'] in sids]
         folder=out/'plans'/f'plan_{index:02d}';folder.mkdir(parents=True,exist_ok=True)
-        parts=deepcopy([c for c in components if c['storey_id']==sid])
-        rooms=deepcopy({**interior,'spaces':[s for s in interior['spaces'] if s['storey_id']==sid]})
-        objects=deepcopy({**furniture,'items':[f for f in furniture['items'] if f['storey_id']==sid]})
-        meta=deepcopy({**metadata,'selected_region':region,'storeys':[level],'all_independent_plans':False})
-        record=dict(region_id=region['region_id'],label=sid,storey_id=sid,bounds_mm=region['bounds'],
+        parts=deepcopy([c for c in components if c['storey_id'] in sids])
+        rooms=deepcopy({**interior,'spaces':[s for s in interior['spaces'] if s['storey_id'] in sids]})
+        objects=deepcopy({**furniture,'items':[f for f in furniture['items'] if f['storey_id'] in sids]})
+        meta=deepcopy({**metadata,'selected_region':region,'storeys':levels,'all_independent_plans':False})
+        if grouped:meta['buildings']=[unit]
+        record=dict(region_id=region['region_id'],label=unit['label'],storey_id=sids[0] if len(sids)==1 else None,storey_ids=sids,bounds_mm=region['bounds'],
                     ifc_file=str((folder/'model.ifc').relative_to(out)),preview_file=str((folder/'source.png').relative_to(out)),
                     component_count=0,furniture_count=len(objects['items']),space_count=len(rooms['spaces']),
                     validation_passed=False,export_errors=[])

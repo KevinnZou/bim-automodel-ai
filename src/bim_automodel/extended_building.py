@@ -370,7 +370,9 @@ def detect_extended_components(components,drawing,interior,metadata,case_id,opti
         # provides a separately labelled approximate cap for uncovered areas.
         if floor_plates and options.get('infer_roof_cap',True):
             top_base=max(c['storey_elevation_mm'] for c in floor_plates)
-            top=[c for c in floor_plates if metadata.get('all_independent_plans') or c['storey_elevation_mm']==top_base]
+            top_storeys={b['model_storey_ids'][-1] for b in metadata.get('buildings',[])}
+            top=[c for c in floor_plates if (c['storey_id'] in top_storeys if top_storeys else
+                 metadata.get('all_independent_plans') or c['storey_elevation_mm']==top_base)]
             for plate in top:
                 level=next(l for l in levels if l['label']==plate['storey_id'])
                 base=level['elevation_mm'];floor_height=height_of(level)

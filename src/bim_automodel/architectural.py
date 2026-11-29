@@ -241,11 +241,14 @@ def build_architectural_demo(drawing,case_id,options=None):
                            alignment={'translation_mm':[0.,0.]},independent_plan=True))
     selected=dict(region_id='independent_plans',label='全部独立图幅（分别建模）',bounds=None,
                   frame_entity_ids=[],title_entity_id=None,architectural_entity_count=len(combined))
-    return combined,{**metadata,'selected_region':selected,'available_regions':[selected,*plans],
+    metadata={**metadata,'selected_region':selected,'available_regions':[selected,*plans],
         'storeys':levels,'independent_plans':True,'all_independent_plans':True,
         'component_counts':dict(Counter(c['category'] for c in combined)),
         'rejected_source_entities':rejected,
         'note':'Independent drawing plans modeled separately in original CAD coordinates. They are not aligned or stacked as a single building. Missing heights remain explicit demonstration assumptions.'}
+    from .building_groups import group_buildings
+    group_buildings(combined,metadata,drawing,options)
+    return combined,metadata
 
 
 def _build_architectural_demo(drawing,case_id,options=None):

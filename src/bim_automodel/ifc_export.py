@@ -35,15 +35,20 @@ def export_ifc(components, path, case_id, topology=None, unit_assumptions=None,m
     context = api.run('context.add_context', model, context_type='Model')
     body = api.run('context.add_context', model, context_type='Model', context_identifier='Body', target_view='MODEL_VIEW', parent=context)
     site = api.run('root.create_entity', model, ifc_class='IfcSite', name='Site')
-    building = api.run('root.create_entity', model, ifc_class='IfcBuilding', name=case_id)
     api.run('aggregate.assign_object', model, products=[site], relating_object=project)
-    api.run('aggregate.assign_object', model, products=[building], relating_object=site)
+    groups=(modeling_metadata or {}).get('buildings') or [dict(region_id='default',label=case_id,model_storey_ids=[])]
+    buildings={}
+    for group in groups:
+        item=api.run('root.create_entity',model,ifc_class='IfcBuilding',name=group['label'])
+        api.run('aggregate.assign_object',model,products=[item],relating_object=site)
+        buildings[group['region_id']]=item
+    group_by_storey={sid:b['region_id'] for b in groups for sid in b['model_storey_ids']}
     storeys = {}
     for sid in sorted({c['storey_id'] for c in [*components,*(furniture or {}).get('items',[])]} or {'UNASSIGNED'}):
         storey = api.run('root.create_entity', model, ifc_class='IfcBuildingStorey', name=sid)
         elevations={c.get('storey_elevation_mm',0.) for c in [*components,*(furniture or {}).get('items',[])] if c['storey_id']==sid}
         if len(elevations)==1:storey.Elevation=next(iter(elevations))/1000
-        api.run('aggregate.assign_object', model, products=[storey], relating_object=building)
+        api.run('aggregate.assign_object', model, products=[storey], relating_object=buildings[group_by_storey.get(sid,groups[0]['region_id'])])
         storeys[sid] = storey
     objects = {}
 
