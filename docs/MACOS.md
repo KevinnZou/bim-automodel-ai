@@ -69,3 +69,9 @@ VS Code 打开项目根目录，安装 Python 扩展并选择 `.venv/bin/python`
 小修改只跑相关测试，例如 `.venv/bin/python -m pytest tests/test_portable_cad.py -q`；大改或远程提交前 `.venv/bin/python -m pytest -q`。更新代码：`git pull` 后重新 `pip install -e '.[dev]'`。本机已有 8501 服务时调试请先停旧服务。
 
 本项目是本机 Python 后端，GitHub 负责保存代码和样本；GitHub Pages 不能执行建模后端。IFC/schema/网格检查通过不等于人工确认完整还原，独立人工真值与正式评测记录仍待补充；Word/PPT 暂不制作。
+
+## AI 深度识图与对照（可选）
+
+侧栏保存本人的官方 DeepSeek Key，首页选择“智能辅助”并允许发送本次源图。模型参与图幅/楼层判断、源实体组合和家具视觉分类；所有几何由本地程序计算，实际采用动作可在结果页“智能处理记录”下载。未完成阶段如实显示，已完成的模型保留。详细采用条件见 [深度识图说明](DEEP_RECOGNITION.md)。
+
+完整交接 ZIP 中的 `大模型对照实验/00_大模型对照.html` 可离线比较两版 IFC 和实际调用记录，无需 Key。若要重新实验，在已激活的 Python 环境中运行 `python scripts/compare_handoff_ai.py`，会产生真实 API 费用。余额或网络恢复后可用 `--retry-incomplete` 仅补跑未完成 AI 版本；程序已改版则指定新的 `--output-root` 重新配对，旧结果不会默认为新版本。模型自评置信度和 IFC 校验不能替代独立准确率评测。

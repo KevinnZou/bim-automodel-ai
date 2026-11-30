@@ -1,0 +1,113 @@
+{
+  "plan_decisions": [],
+  "plan_grouping_applied": false,
+  "source_objects_proposed": 1,
+  "source_objects_adopted": 1,
+  "building_category_changes": [],
+  "furniture_type_changes": [
+    {
+      "component_id": "furniture:8a800e030de496",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "B2E",
+        "B2F",
+        "B30",
+        "B31",
+        "B36",
+        "B37",
+        "B38",
+        "B3A",
+        "B3B",
+        "B41",
+        "B42"
+      ],
+      "reason": "可见两侧带扶手圆弧、靠背及多个坐垫分隔线的完整家具轮廓，符合沙发平面符号的典型特征。"
+    },
+    {
+      "component_id": "furniture:020de99af0b2ad",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "B2E",
+        "B2F",
+        "B30",
+        "B31",
+        "B36",
+        "B37",
+        "B38",
+        "B3A",
+        "B3B",
+        "B41",
+        "B42"
+      ],
+      "reason": "可见两侧带扶手圆弧、靠背及多个坐垫分隔线的完整家具轮廓，符合沙发平面符号的典型特征。"
+    },
+    {
+      "component_id": "furniture:61f80c6c54158f",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "B2E",
+        "B48",
+        "B7A"
+      ],
+      "reason": "卧室内组合沙发：中央矩形坐垫、左右带弧形把手的单人座、端部两个带圆纹的方形边几，属多件组合；按主体坐具判为沙发，但组合含边几，仍有不确定性。"
+    },
+    {
+      "component_id": "furniture:69a97bb4ed3975",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "B2E",
+        "B48",
+        "B84"
+      ],
+      "reason": "与F017同源块镜像布置，可见大U形轮廓、两侧扶手端头及端部圆形边几，主体为多人沙发组合。"
+    },
+    {
+      "component_id": "furniture:c0a48061b6de0e",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "5A5",
+        "5D5"
+      ],
+      "reason": "卧室内矩形床体，床头有枕头折线、床尾有被角斜线与两个圆形床头柜(圆纹)，为典型双人床符号。"
+    },
+    {
+      "component_id": "furniture:9bb498a9983ab1",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "5A5",
+        "5D5"
+      ],
+      "reason": "同F019翻转90°的床符号：床体矩形、枕头与掀被斜折线、两侧圆纹床头柜，位于未命名空间08，判为床。"
+    },
+    {
+      "component_id": "furniture:15c63dd4c2b2c5",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "5A5",
+        "5D5"
+      ],
+      "reason": "BEDROOM 10中的同款床符号，含枕头折线、被角斜线及两个圆形床头柜，判为床。"
+    },
+    {
+      "component_id": "furniture:90502171a51bb9",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "16B7",
+        "16BA",
+        "16BD"
+      ],
+      "reason": "600×600小尺寸符号：主体圆形座面加背部弧形靠背及两侧小凸起，形似单人椅/扶手椅俯视，尺度符合单人座具。"
+    }
+  ]
+}

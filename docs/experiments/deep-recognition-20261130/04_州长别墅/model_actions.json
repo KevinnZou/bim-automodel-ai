@@ -1,0 +1,520 @@
+{
+  "plan_decisions": [
+    {
+      "region_id": "title_plan_1",
+      "kind": "floor",
+      "building_ref": "tch/1DEB",
+      "floor_order": 1,
+      "confidence": 0.92,
+      "evidence_uids": [
+        "tch/1D16",
+        "tch/1DEB",
+        "tch/B744"
+      ],
+      "reason": "源标题“首层平面图”（tch/1D16），同图有建筑标题“州长别墅”（tch/1DEB）及“本层面积：1190.39”，图面为完整一层平面（STUDY/MEETING/LOBBY/KITCHEN/客卧1-3），判为首层，楼层序号 1。"
+    },
+    {
+      "region_id": "title_plan_2",
+      "kind": "floor",
+      "building_ref": "tch/1DEB",
+      "floor_order": 2,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/4418",
+        "tch/B7B1",
+        "tch/BE24"
+      ],
+      "reason": "源标题“二层平面图”（tch/4418），附“本层面积：939.81”，图面含 BEDROOM 6、BAR、VIDEO ROOM 及圆形楼梯，与首层同属“州长别墅”，楼层序号 2；标题与首层不重复，顺序明确。"
+    }
+  ],
+  "plan_grouping_applied": true,
+  "source_objects_proposed": 0,
+  "source_objects_adopted": 0,
+  "building_category_changes": [],
+  "furniture_type_changes": [
+    {
+      "component_id": "furniture:8f80f75910753f",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "461",
+        "463",
+        "46A",
+        "479",
+        "A00"
+      ],
+      "reason": "长条矩形台盆柜内含两个带龙头十字的椭圆盆形轮廓，为双盆洗手台；室内卫生间语境支持。"
+    },
+    {
+      "component_id": "furniture:baaefec84a6ab0",
+      "before": "unknown",
+      "after": "urinal",
+      "evidence_entity_ids": [
+        "4EE",
+        "4F0",
+        "4F8",
+        "A06"
+      ],
+      "reason": "三件重复出现，外形为拱顶竖圆角面板，卫生间房间内，符合小便器平面符号。"
+    },
+    {
+      "component_id": "furniture:56ef8aa2db0e96",
+      "before": "unknown",
+      "after": "urinal",
+      "evidence_entity_ids": [
+        "4EE",
+        "4F0",
+        "4F8",
+        "A06"
+      ],
+      "reason": "三件重复出现，外形为拱顶竖圆角面板，卫生间房间内，符合小便器平面符号。"
+    },
+    {
+      "component_id": "furniture:fee47b2f15ac8b",
+      "before": "unknown",
+      "after": "urinal",
+      "evidence_entity_ids": [
+        "4EE",
+        "4F0",
+        "4F8",
+        "A06"
+      ],
+      "reason": "三件重复出现，外形为拱顶竖圆角面板，卫生间房间内，符合小便器平面符号。"
+    },
+    {
+      "component_id": "furniture:a67c9099cd4970",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "461",
+        "463",
+        "46A",
+        "479",
+        "A22"
+      ],
+      "reason": "长条台面内两个带龙头的椭圆盆轮廓，为双盆洗手台，与F001同源符号。"
+    },
+    {
+      "component_id": "furniture:a4cc5c442a3fac",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "461",
+        "463",
+        "46A",
+        "479",
+        "A3B"
+      ],
+      "reason": "横向长条内两个带龙头椭圆盆，为双盆洗手台，卫生间语境支持。"
+    },
+    {
+      "component_id": "furniture:78fabac4a26a6f",
+      "before": "unknown",
+      "after": "cabinet",
+      "evidence_entity_ids": [
+        "431",
+        "432",
+        "433"
+      ],
+      "reason": "600×2100细长矩形，两端及中部有横向分隔线，呈窄柜/储物柜分格特征，成对布置。"
+    },
+    {
+      "component_id": "furniture:2d2b5432f8544e",
+      "before": "unknown",
+      "after": "cabinet",
+      "evidence_entity_ids": [
+        "431",
+        "432",
+        "433"
+      ],
+      "reason": "600×2100细长矩形，两端及中部有横向分隔线，呈窄柜/储物柜分格特征，成对布置。"
+    },
+    {
+      "component_id": "furniture:bef8f932003b3a",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "4EE",
+        "4EF",
+        "4F0"
+      ],
+      "reason": "前缘弧形盆体加内嵌椭圆盆边，位于卫生间，成对紧邻布置，符合台式洗手盆符号。"
+    },
+    {
+      "component_id": "furniture:572fef7ffc182e",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "4EE",
+        "4EF",
+        "4F0"
+      ],
+      "reason": "前缘弧形盆体加内嵌椭圆盆边，位于卫生间，成对紧邻布置，符合台式洗手盆符号。"
+    },
+    {
+      "component_id": "furniture:9ba83dc9a6c272",
+      "before": "unknown",
+      "after": "urinal",
+      "evidence_entity_ids": [
+        "45E",
+        "461",
+        "463"
+      ],
+      "reason": "外框内为两个上下排列的蛋形立式单元，前端带冲洗/出水小圆与连接短线，符合壁挂小便器符号。"
+    },
+    {
+      "component_id": "furniture:fb1b6460184486",
+      "before": "unknown",
+      "after": "urinal",
+      "evidence_entity_ids": [
+        "45E",
+        "461",
+        "463"
+      ],
+      "reason": "外框内为两个上下排列的蛋形立式单元，前端带冲洗/出水小圆与连接短线，符合壁挂小便器符号。"
+    },
+    {
+      "component_id": "furniture:13ef06b89ad93e",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "4EB",
+        "4EE",
+        "4EF"
+      ],
+      "reason": "弧形盆体加内嵌盆沿，位于卫生间，与F016同一类洗手盆符号。"
+    },
+    {
+      "component_id": "furniture:dfc85ecc459cb8",
+      "before": "unknown",
+      "after": "cabinet",
+      "evidence_entity_ids": [
+        "578",
+        "579",
+        "57A"
+      ],
+      "reason": "矩形外框内含一个略小的内框矩形及一侧把手短线，为标准单门柜/储物柜符号。"
+    },
+    {
+      "component_id": "furniture:78080a12dd8726",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "461",
+        "463",
+        "464"
+      ],
+      "reason": "长台面外框内并列两个椭圆盆，配龙头圆点，位于卫生间，为双盆洗手台。"
+    },
+    {
+      "component_id": "furniture:e4ba0da74bf4c2",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "461",
+        "463",
+        "464"
+      ],
+      "reason": "长台面外框内并列两个椭圆盆，配龙头圆点，位于卫生间，为双盆洗手台。"
+    },
+    {
+      "component_id": "furniture:c7d816c05dc0ce",
+      "before": "unknown",
+      "after": "cabinet",
+      "evidence_entity_ids": [
+        "578",
+        "579",
+        "57A"
+      ],
+      "reason": "矩形内框加底边短把手，与F023同型，为单门柜类符号。"
+    },
+    {
+      "component_id": "furniture:3054c8cf0b73fb",
+      "before": "unknown",
+      "after": "cabinet",
+      "evidence_entity_ids": [
+        "578",
+        "579",
+        "57A"
+      ],
+      "reason": "矩形内框加底边短把手，与F023同型，为单门柜类符号。"
+    },
+    {
+      "component_id": "furniture:ddea6376f4aa07",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "76",
+        "77",
+        "7A",
+        "7B"
+      ],
+      "reason": "四角对称布置的座垫与靠背线条组成U形围合，中央有方形茶几，为典型沙发组俯视符号。"
+    },
+    {
+      "component_id": "furniture:c7a6ca1cf2c2ad",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "76",
+        "77",
+        "7A",
+        "7B"
+      ],
+      "reason": "与F031同款沙发组符号，四角座垫、靠背及中央茶几重复排布，位于客厅，支持沙发组判断。"
+    },
+    {
+      "component_id": "furniture:eba52b10a264ae",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "9A1",
+        "9A2"
+      ],
+      "reason": "餐桌区大椭圆桌面配内部平行细线（桌沿/台面示意），位于DININGROOM，符合餐桌符号。"
+    },
+    {
+      "component_id": "furniture:035540ec1e21b2",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "9A1",
+        "9A2"
+      ],
+      "reason": "会议室同款椭圆桌符号，内圈平行线表示台面，房间为MEETING，支持会议桌/餐桌。"
+    },
+    {
+      "component_id": "furniture:4eb52deae87ff6",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "5A0",
+        "5A1",
+        "5BB",
+        "5BC"
+      ],
+      "reason": "双人床符号：矩形床垫外框+两个枕头+两侧床头柜带圆形装饰（台灯），被子折角与褶皱线为典型床图形，2000x2700符合双人床。"
+    },
+    {
+      "component_id": "furniture:f5b07b67147a52",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "5A0",
+        "5A1",
+        "5BB",
+        "5BC"
+      ],
+      "reason": "与F038同款双人床符号：床垫矩形、双枕头、两侧床头柜圆形台灯及被角褶皱，布置于卧室。"
+    },
+    {
+      "component_id": "furniture:f61fad93c31896",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "5A0",
+        "5A1",
+        "5BB",
+        "5BC"
+      ],
+      "reason": "同款双人床符号旋转90度：床垫矩形+双枕头+两侧带圆形台灯的床头柜，被角折线清晰。"
+    },
+    {
+      "component_id": "furniture:9b5566da885b07",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "EFB",
+        "EFC",
+        "F04",
+        "F08",
+        "F0A"
+      ],
+      "reason": "弧形座面外轮廓+一端密排线条（靠背/软包绗缝）+圆润座部，为单人休闲椅/扶手椅符号；轮廓由圆弧与直线段组合，非矩形桌。"
+    },
+    {
+      "component_id": "furniture:2eb53a41387c15",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "AA1",
+        "AA5",
+        "AAF",
+        "AF3",
+        "B19"
+      ],
+      "reason": "中央大矩形台面+四侧各伸出两块小矩形（椅子/座位），为餐桌/会议桌带座椅组合符号，中央矩形为桌。"
+    },
+    {
+      "component_id": "furniture:0d5f8c59e1fa06",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "4E3",
+        "4E4",
+        "4E5",
+        "4E6"
+      ],
+      "reason": "弧形长条座体，两端圆头靠背，内弧为座面外弧为靠背，典型弧形沙发/长椅符号，3050x980符合多人沙发。"
+    },
+    {
+      "component_id": "furniture:c7b4ad23d8221b",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "4E3",
+        "4E4",
+        "4E5",
+        "4E6"
+      ],
+      "reason": "与F045同款弧形沙发符号，圆端扶手+弧形座面与靠背线，唯方向相反。"
+    },
+    {
+      "component_id": "furniture:8accc8d696bfbe",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "76C",
+        "772",
+        "77E",
+        "7B4",
+        "7FF"
+      ],
+      "reason": "斜置的椭圆弧外轮廓+一端坐垫/靠背分隔弧线+角落装饰线，为斜置单人/双人沙发（躺椅）符号，与F049同款。"
+    },
+    {
+      "component_id": "furniture:727e86b52a3b99",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "76C",
+        "772",
+        "77E",
+        "7B4",
+        "7FF"
+      ],
+      "reason": "与F048同款斜置弧形沙发符号：椭圆座面外框、内部坐垫分隔弧、端部靠背线及角落纹理。"
+    },
+    {
+      "component_id": "furniture:bebe30d9691abc",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "6F3",
+        "6F4",
+        "6F5",
+        "6F6",
+        "6F7",
+        "6F8"
+      ],
+      "reason": "弧形外轮廓带扶手、靠背分段和内部分格线，呈现沙发/休闲椅特征，两组相同图形成对布置。"
+    },
+    {
+      "component_id": "furniture:71dbc560908ff5",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "6F3",
+        "6F4",
+        "6F5",
+        "6F6",
+        "6F7",
+        "6F8"
+      ],
+      "reason": "弧形外轮廓带扶手、靠背分段和内部分格线，呈现沙发/休闲椅特征，两组相同图形成对布置。"
+    },
+    {
+      "component_id": "furniture:7b4be8c7f5c3a8",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "6F3",
+        "6F4",
+        "6F5",
+        "7B8",
+        "7B9"
+      ],
+      "reason": "与F057同型的弧线扶手、靠背分段轮廓，判为沙发/休闲椅。"
+    },
+    {
+      "component_id": "furniture:fa34c561abc68e",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "76",
+        "77",
+        "78",
+        "79",
+        "7A",
+        "7B",
+        "7C",
+        "7D",
+        "7E",
+        "7F",
+        "80"
+      ],
+      "reason": "可见两组带分格的长条软包座面(上下对置)与右侧两个圆角单人座，中间方几，构成沙发布置；VIDEO ROOM房间语境支持。"
+    },
+    {
+      "component_id": "furniture:d857174d9f6abb",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "36CD",
+        "36CE",
+        "36CF",
+        "36D0",
+        "36D1",
+        "36D2"
+      ],
+      "reason": "可见大块床面轮廓、顶部带枕位的小矩形、侧边圆凳及地毯斜线交叉纹，符合床+床头柜/坐凳组合；LIVING ROOM语境可作休息卧具。"
+    },
+    {
+      "component_id": "furniture:7ea949f8fc5dc6",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "B2E",
+        "B2F",
+        "B30",
+        "B31",
+        "B3A",
+        "B41",
+        "B42"
+      ],
+      "reason": "内部有枕位圆角矩形、床侧曲线扶手与床头柜弧线，且有两个圆凳，整体为床组轮廓。"
+    },
+    {
+      "component_id": "furniture:3be6e9f2e90ec8",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "59D",
+        "59E",
+        "59F",
+        "5A0",
+        "5A1",
+        "5A2"
+      ],
+      "reason": "大矩形床面内有斜置枕头形线，右侧两个带十字圆的床头柜，典型双人床组符号。"
+    },
+    {
+      "component_id": "furniture:907efe99504788",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "AA1",
+        "AA5",
+        "AA6",
+        "AAC",
+        "AAD",
+        "AAE"
+      ],
+      "reason": "中央大矩形台面，两侧各两个带靠背弧线的座椅符号，明确的桌+四椅组合。"
+    }
+  ]
+}

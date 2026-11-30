@@ -1,0 +1,694 @@
+{
+  "case_id": "04_州长别墅",
+  "source_sha256": "e36b0a09dab05f94800db34048df133e3c47dfddeb3f430ba75a1740baa1469e",
+  "model": "deepseek-flash",
+  "endpoint": "https://api.deepseek.com",
+  "rules": {
+    "status": "completed",
+    "validation_passed": true,
+    "architecture": 331,
+    "furniture": 165,
+    "spaces": 56,
+    "buildings": 1,
+    "storeys": 2,
+    "furniture_types": {
+      "unknown": 154,
+      "toilet": 11
+    },
+    "reviewed_building_components": 0,
+    "reviewed_furniture": 0,
+    "ai_typed_furniture": 0,
+    "intake_evidenced_items": 0,
+    "effective_actions": {
+      "plan_decisions": [],
+      "plan_grouping_applied": false,
+      "source_objects_proposed": 0,
+      "source_objects_adopted": 0,
+      "building_category_changes": [],
+      "furniture_type_changes": []
+    },
+    "stages": {
+      "furniture_semantics": "not_run"
+    },
+    "llm_status": "not_requested",
+    "api_attempts": 0,
+    "api_successes": 0,
+    "api_http_successes": 0,
+    "tool_calls": 0,
+    "failed_calls": [],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "estimated_usd_upper": 0,
+    "fallback_events": [],
+    "export_errors": [],
+    "elapsed_seconds": 80.25,
+    "ifc_sha256": "539c7941a9f08a9ab6faa279a6d83f7b7d4a1091242f97661c396da9b41e2b04"
+  },
+  "fusion": {
+    "status": "completed",
+    "validation_passed": true,
+    "architecture": 331,
+    "furniture": 165,
+    "spaces": 56,
+    "buildings": 1,
+    "storeys": 2,
+    "furniture_types": {
+      "unknown": 154,
+      "toilet": 11
+    },
+    "reviewed_building_components": 0,
+    "reviewed_furniture": 0,
+    "ai_typed_furniture": 0,
+    "intake_evidenced_items": 0,
+    "effective_actions": {
+      "plan_decisions": [
+        {
+          "region_id": "title_plan_1",
+          "kind": "floor",
+          "building_ref": "tch/1DEB",
+          "floor_order": 1,
+          "confidence": 0.88,
+          "evidence_uids": [
+            "tch/1D16",
+            "tch/1DEB",
+            "tch/B744"
+          ],
+          "reason": "标题「首层平面图」位于该区域下方，另有建筑标题「州长别墅」；区域内含 STUDY、LOBBY、KITCHEN、客卧1/2/3 等房间名和「本层面积：1190.39」，因此判为首层平面。"
+        },
+        {
+          "region_id": "title_plan_2",
+          "kind": "floor",
+          "building_ref": "tch/1DEB",
+          "floor_order": 2,
+          "confidence": 0.85,
+          "evidence_uids": [
+            "tch/4418",
+            "tch/BE24",
+            "tch/BF8B",
+            "tch/B7B1"
+          ],
+          "reason": "标题「二层平面图」位于该区域右下方，房间名 LIVING ROOM、BEDROOM 6、BAR、VIDEO ROOM 与首层互不重复，并标注「本层面积：939.81」；与首层同属州长别墅，层序为 2。"
+        }
+      ],
+      "plan_grouping_applied": true,
+      "source_objects_proposed": 0,
+      "source_objects_adopted": 0,
+      "building_category_changes": [],
+      "furniture_type_changes": []
+    },
+    "stages": {
+      "drawing_intake": "success",
+      "drawing_understanding": "failed_or_partial",
+      "furniture_semantics": "failed_or_partial"
+    },
+    "llm_status": "failed_or_partial",
+    "api_attempts": 17,
+    "api_successes": 1,
+    "api_http_successes": 5,
+    "tool_calls": 8,
+    "failed_calls": [
+      {
+        "stage": "architectural_source_understanding",
+        "http_status": 402,
+        "error_type": "HTTPError",
+        "validation_error": null,
+        "failure_hint": "Account balance or payment required."
+      },
+      {
+        "stage": "architectural_source_understanding",
+        "http_status": 402,
+        "error_type": "HTTPError",
+        "validation_error": null,
+        "failure_hint": "Account balance or payment required."
+      },
+      {
+        "stage": "furniture_semantics",
+        "http_status": 402,
+        "error_type": "HTTPError",
+        "validation_error": null,
+        "failure_hint": "Account balance or payment required."
+      },
+      {
+        "stage": "furniture_semantics",
+        "http_status": 402,
+        "error_type": "HTTPError",
+        "validation_error": null,
+        "failure_hint": "Account balance or payment required."
+      },
+      {
+        "stage": "furniture_semantics",
+        "http_status": 402,
+        "error_type": "HTTPError",
+        "validation_error": null,
+        "failure_hint": "Account balance or payment required."
+      },
+      {
+        "stage": "furniture_semantics",
+        "http_status": 402,
+        "error_type": "HTTPError",
+        "validation_error": null,
+        "failure_hint": "Account balance or payment required."
+      },
+      {
+        "stage": "furniture_semantics",
+        "http_status": 402,
+        "error_type": "HTTPError",
+        "validation_error": null,
+        "failure_hint": "Account balance or payment required."
+      },
+      {
+        "stage": "furniture_semantics",
+        "http_status": 402,
+        "error_type": "HTTPError",
+        "validation_error": null,
+        "failure_hint": "Account balance or payment required."
+      },
+      {
+        "stage": "furniture_semantics",
+        "http_status": 402,
+        "error_type": "HTTPError",
+        "validation_error": null,
+        "failure_hint": "Account balance or payment required."
+      },
+      {
+        "stage": "furniture_semantics",
+        "http_status": 402,
+        "error_type": "HTTPError",
+        "validation_error": null,
+        "failure_hint": "Account balance or payment required."
+      },
+      {
+        "stage": "furniture_semantics",
+        "http_status": 402,
+        "error_type": "HTTPError",
+        "validation_error": null,
+        "failure_hint": "Account balance or payment required."
+      },
+      {
+        "stage": "furniture_semantics",
+        "http_status": 402,
+        "error_type": "HTTPError",
+        "validation_error": null,
+        "failure_hint": "Account balance or payment required."
+      }
+    ],
+    "prompt_tokens": 299943,
+    "completion_tokens": 9997,
+    "estimated_usd_upper": 0.051702948,
+    "fallback_events": [],
+    "export_errors": [],
+    "elapsed_seconds": 186.395,
+    "ifc_sha256": "1715657a9737ae5290da9119d3ded3ff545534293c333a92b3d76a9ab7cee458"
+  },
+  "differences": {
+    "added_building_ids": [],
+    "removed_building_ids": [],
+    "changed_building_geometry_ids": [],
+    "added_furniture_ids": [],
+    "removed_furniture_ids": [],
+    "furniture_type_changes": []
+  },
+  "intake": {
+    "status": "success",
+    "stage": "drawing_intake",
+    "model": "deepseek-flash",
+    "applied": [],
+    "skipped": [
+      {
+        "group_id": "S0014",
+        "role": "wall",
+        "scope": "group",
+        "confidence": 0.92,
+        "evidence_uids": [
+          "tch/61",
+          "tch/40D",
+          "tch/43A",
+          "tch/44F"
+        ],
+        "reason": "位于 WALL 图层，native_explicit 的 TCH_WALL；闭合的瘦长四边形，厚 200，沿平面网格连续分布，与首层、二层的房间分隔完全吻合，因此确认为墙体。",
+        "skip_reason": "source_role_locked_or_no_supported_geometry"
+      },
+      {
+        "group_id": "S0006",
+        "role": "column",
+        "scope": "group",
+        "confidence": 0.93,
+        "evidence_uids": [
+          "tch/DB08",
+          "tch/DB09",
+          "tch/DB0A",
+          "tch/DB0B"
+        ],
+        "reason": "A-COLUMN 图层，TCH_COLUMN；600×600 的闭合方形，沿墙轴交点和角部等间距排列，是典型的柱截面，确认是柱。",
+        "skip_reason": "source_role_locked_or_no_supported_geometry"
+      },
+      {
+        "group_id": "S0016",
+        "role": "window",
+        "scope": "group",
+        "confidence": 0.88,
+        "evidence_uids": [
+          "tch/64",
+          "tch/44D",
+          "tch/497",
+          "tch/A76",
+          "tch/8853"
+        ],
+        "reason": "WINDOW 图层，TCH_OPENING 的 source_family 为「普通窗」；均为宽 200、长短不一的闭合矩形，贴合墙线并嵌在墙体厚度内，确认是窗（首层、二层都有）。",
+        "skip_reason": "source_role_locked_or_no_supported_geometry"
+      },
+      {
+        "group_id": "S0017",
+        "role": "door",
+        "scope": "group",
+        "confidence": 0.86,
+        "evidence_uids": [
+          "tch/43B",
+          "tch/450",
+          "tch/9C8",
+          "tch/A6D",
+          "tch/C6C7"
+        ],
+        "reason": "WINDOW 图层，TCH_OPENING 的 source_family 为「普通门」；洞口宽度多在 900–1800 之间，与门窗带、走廊界面吻合，确认是门。注：图中门与窗同层存放，仅凭层名无法判断。",
+        "skip_reason": "source_role_locked_or_no_supported_geometry"
+      },
+      {
+        "group_id": "S0015",
+        "role": "window",
+        "scope": "group",
+        "confidence": 0.6,
+        "evidence_uids": [
+          "tch/6373",
+          "tch/326E",
+          "tch/A60",
+          "tch/C11",
+          "tch/A6C"
+        ],
+        "reason": "WINDOW 图层，TCH_OPENING，但 source_family 为空，且几何在 z=300 高程。查看 tch/6373、tch/326E 的局部视图，它们是嵌在墙带中的 200 厚闭合矩形，形态与 S0016 普通窗一致。因此倾向判断为窗（可能是高窗或窗台较高的窗），但尚未确认族名，存在不确定性。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0013",
+        "role": "unknown",
+        "scope": "group",
+        "confidence": 0.5,
+        "evidence_uids": [
+          "A068",
+          "A069",
+          "A06A",
+          "A06B"
+        ],
+        "reason": "STAIR 图层的 23 条 LINE，位于二层 x≈142–144k、y≈82–84k 的旋转楼梯位置；但输出角色枚举中没有 stair，这里只能填 unknown，以免误填为墙或梁。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0012",
+        "role": "unknown",
+        "scope": "group",
+        "confidence": 0.45,
+        "evidence_uids": [
+          "A248",
+          "A35D"
+        ],
+        "reason": "RAIL 图层的 LWPOLYLINE，围合出圆弧形轮廓，与 S0010、S0011 的弧、圆共同构成二层楼梯井或挑空的栏板；但输出角色枚举中没有 railing，因此标为 unknown。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0010",
+        "role": "unknown",
+        "scope": "group",
+        "confidence": 0.45,
+        "evidence_uids": [
+          "A07F"
+        ],
+        "reason": "RAIL 图层的单条 ARC，圆心与首层、二层楼梯圆心重合，属于栏板或弧形边界的一部分；没有对应的角色枚举。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0011",
+        "role": "unknown",
+        "scope": "group",
+        "confidence": 0.45,
+        "evidence_uids": [
+          "A374"
+        ],
+        "reason": "RAIL 图层的整圆（直径约 800），位于楼梯中心，可能表示中柱或楼梯井边界；语义不明确。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0027",
+        "role": "slab",
+        "scope": "group",
+        "confidence": 0.55,
+        "evidence_uids": [
+          "40C2"
+        ],
+        "reason": "「木地板」图层的单个闭合矩形（约 13300×2100），位于首层 KITCHEN 南侧走廊带，判断为地面或楼板面层轮廓；不排除是局部铺装示意。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0026",
+        "role": "unknown",
+        "scope": "group",
+        "confidence": 0.4,
+        "evidence_uids": [
+          "C6C5"
+        ],
+        "reason": "「屋顶轮廓线」图层仅有一条 3 点折线，位于二层右侧，看起来像屋面投影或檐口示意线；单条折线不足以构成屋面实体。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0021",
+        "role": "furniture",
+        "scope": "group",
+        "confidence": 0.6,
+        "evidence_uids": [
+          "9D5/9F9",
+          "9D5/A06",
+          "9D5/A08",
+          "9D5/A09",
+          "9D5/A16"
+        ],
+        "reason": "fur 图层的块插入 ($plan$...)，块名不表义，但分布位置落在客卧、书房的家具布置区；按家具先验保留，具体是家具还是洁具尚未逐一确认。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0029",
+        "role": "sanitary",
+        "scope": "group",
+        "confidence": 0.5,
+        "evidence_uids": [
+          "9D5/A00/471",
+          "9D5/A00/475",
+          "9D5/A00/47B",
+          "9D5/A00/47C"
+        ],
+        "reason": "「洁具」图层的 CIRCLE，成对同心圆位于客卫、客卧卫生间内；按层名和几何形态判为洁具，但先验锁定角色是 furniture，此项属于语义调整，未做实体级的层名修正，需要复核。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0032",
+        "role": "sanitary",
+        "scope": "group",
+        "confidence": 0.5,
+        "evidence_uids": [
+          "9D5/A00/477",
+          "9D5/A00/479",
+          "9D5/A00/48B",
+          "9D5/A00/48C"
+        ],
+        "reason": "「洁具」图层的闭合多段线，为 65 点的椭圆环状轮廓，成对套叠形成台盆或便器的外轮廓；同样依据层名判断，存在把家具类型误判的风险。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0031",
+        "role": "sanitary",
+        "scope": "group",
+        "confidence": 0.45,
+        "evidence_uids": [
+          "9D5/A00/461",
+          "9D5/A00/463",
+          "9D5/A00/464",
+          "9D5/A00/466"
+        ],
+        "reason": "「洁具」图层的 LINE（1130 条），均为短线段，与其他洁具图元坐标范围重叠，推测是洁具轮廓的碎线；数量极大，无法逐条核验，置信度偏低。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0028",
+        "role": "sanitary",
+        "scope": "group",
+        "confidence": 0.45,
+        "evidence_uids": [
+          "9D5/A08/572",
+          "9D5/A08/573",
+          "9D5/A2B/572"
+        ],
+        "reason": "「洁具」图层的 ARC，成对镜像的圆弧分布在卫生间角部，疑似便器或盆沿；仅凭几何形态不足以确证具体器具。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0030",
+        "role": "sanitary",
+        "scope": "group",
+        "confidence": 0.4,
+        "evidence_uids": [
+          "9D5/A01/6CE",
+          "9D5/A01/6D2",
+          "9D5/A01/6D4"
+        ],
+        "reason": "「洁具」图层的椭圆，位于客卧卫生间，可能表示洁具的圆角或盆体；证据较弱。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0018",
+        "role": "furniture",
+        "scope": "group",
+        "confidence": 0.5,
+        "evidence_uids": [
+          "9D5/9F9/5B0",
+          "9D5/9F9/5B2",
+          "9D5/9F9/5B3"
+        ],
+        "reason": "fur 图层的 ARC（1924 条），属于家具图块的内部弧线；不整体细分为具体家具，仅保留家具先验。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0022",
+        "role": "furniture",
+        "scope": "group",
+        "confidence": 0.45,
+        "evidence_uids": [
+          "9D5/A12",
+          "9D5/A13",
+          "9D5/A14",
+          "9D5/A15"
+        ],
+        "reason": "fur 图层的 LINE（1802 条），大量交叉短线构成桌椅、床等符号；该层是混合图形，不能把整组当作单一对象。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0023",
+        "role": "furniture",
+        "scope": "group",
+        "confidence": 0.45,
+        "evidence_uids": [
+          "56A",
+          "56B",
+          "9D5/A07",
+          "9D5/A10"
+        ],
+        "reason": "fur 图层的闭合多段线（164 条），含床头柜、台面、柜体等矩形轮廓；确认该层是家具，但内部对象需要按局部几何组合。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0024",
+        "role": "furniture",
+        "scope": "group",
+        "confidence": 0.45,
+        "evidence_uids": [
+          "F7A/EFE",
+          "F7A/F04",
+          "F7A/F0D"
+        ],
+        "reason": "fur 图层的 POLYLINE（20 条），位于首层西侧房间，疑似坐具或洁具轮廓；类型不明。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0025",
+        "role": "furniture",
+        "scope": "group",
+        "confidence": 0.4,
+        "evidence_uids": [
+          "9D5/A16/6F6",
+          "9D5/A16/744",
+          "9D5/A16/778"
+        ],
+        "reason": "fur 图层的 SPLINE（26 条），曲线形态像植物、软包或装饰构件，难以判为正规家具。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0020",
+        "role": "furniture",
+        "scope": "group",
+        "confidence": 0.35,
+        "evidence_uids": [
+          "9D5/A16/770",
+          "9D5/A19/770",
+          "9D5/A41/95B"
+        ],
+        "reason": "fur 图层的 ELLIPSE，可能是圆桌、盆或装饰球；其中 9D5/A19/770 与 C15/C18 位于首层左端，形态偏装饰，不宜直接当作家具实体。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0033",
+        "role": "annotation",
+        "scope": "group",
+        "confidence": 0.6,
+        "evidence_uids": [
+          "B742",
+          "B7B0",
+          "B7B2",
+          "B7B3"
+        ],
+        "reason": "「面积」图层的闭合多段线，与「本层面积：1190.39」「本层面积：939.81」文字相邻，是面积计算边界，不是建筑实体。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0009",
+        "role": "annotation",
+        "scope": "group",
+        "confidence": 0.85,
+        "evidence_uids": [
+          "tch/4E8",
+          "tch/4E9",
+          "tch/4EA",
+          "tch/95F"
+        ],
+        "reason": "PUB_TEXT 图层的 TEXT，内容是 STUDY、MEETING、LIVING ROOM、LOBBY 等房间名，确认为房间标注。",
+        "skip_reason": "source_role_locked_or_no_supported_geometry"
+      },
+      {
+        "group_id": "S0007",
+        "role": "annotation",
+        "scope": "group",
+        "confidence": 0.88,
+        "evidence_uids": [
+          "tch/1D16",
+          "tch/4418"
+        ],
+        "reason": "DIM_SYMB 图层的 TCH_DRAWINGNAME，内容为「首层平面图」「二层平面图」，正是两个区域的标题文字。",
+        "skip_reason": "source_role_locked_or_no_supported_geometry"
+      },
+      {
+        "group_id": "S0008",
+        "role": "annotation",
+        "scope": "group",
+        "confidence": 0.6,
+        "evidence_uids": [
+          "8842",
+          "D57B"
+        ],
+        "reason": "DOTE 图层的两条重合 LINE，位于二层 x=130k–146.8k、y=94343 处，是点划线或基准线，属于绘图辅助或标注线。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0001",
+        "role": "unknown",
+        "scope": "group",
+        "confidence": 0.3,
+        "evidence_uids": [
+          "45E",
+          "49E",
+          "A77",
+          "C15"
+        ],
+        "reason": "0 图层的 INSERT（10 个 $plan$ 块），块名不表义，也没有对应的层语义；其中 45E、A77 位于首层，但看不出是家具还是符号，因此保持 unknown。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0004",
+        "role": "unknown",
+        "scope": "group",
+        "confidence": 0.3,
+        "evidence_uids": [
+          "9D5/A00",
+          "9D5/A01",
+          "9D5/A22",
+          "9D5/A23"
+        ],
+        "reason": "0-RefEdit0 图层的 INSERT（9 个），位于首层右下部客卧1、客卧2 一带，疑似洁具或家具块，但块名与层名都无法判断语义，不做推断。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0002",
+        "role": "unknown",
+        "scope": "group",
+        "confidence": 0.25,
+        "evidence_uids": [
+          "A354",
+          "45E/465",
+          "A77/465",
+          "885D/465"
+        ],
+        "reason": "0 图层的短 LINE，多数为块内短线，零散分布；可能属于门窗符号或家具细节，缺少整体闭合关系。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0005",
+        "role": "unknown",
+        "scope": "group",
+        "confidence": 0.25,
+        "evidence_uids": [
+          "9D5/A00/465",
+          "9D5/A22/465",
+          "9D5/A3B/465"
+        ],
+        "reason": "0-RefEdit0 图层的 600 长 LINE（3 条），只是块内的局部短线，未形成可判读的构件轮廓。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0003",
+        "role": "unknown",
+        "scope": "group",
+        "confidence": 0.3,
+        "evidence_uids": [
+          "8C62",
+          "8C63",
+          "8CE2",
+          "8EA8"
+        ],
+        "reason": "0 图层的 3 点开放 LWPOLYLINE（5 条），分布在二层，端点多落在墙面或开洞边缘，疑似转角细线或屋顶、檐口线，语义不明。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      }
+    ],
+    "geometry_from_llm": false,
+    "prompt_version": "drawing-intake-v3",
+    "prompt_sha256": "d2d91d218907db086f31ae923da767cb915259eec130c99061268002fde2b8f0",
+    "plan_decisions": [
+      {
+        "region_id": "title_plan_1",
+        "kind": "floor",
+        "building_ref": "tch/1DEB",
+        "floor_order": 1,
+        "confidence": 0.88,
+        "evidence_uids": [
+          "tch/1D16",
+          "tch/1DEB",
+          "tch/B744"
+        ],
+        "reason": "标题「首层平面图」位于该区域下方，另有建筑标题「州长别墅」；区域内含 STUDY、LOBBY、KITCHEN、客卧1/2/3 等房间名和「本层面积：1190.39」，因此判为首层平面。"
+      },
+      {
+        "region_id": "title_plan_2",
+        "kind": "floor",
+        "building_ref": "tch/1DEB",
+        "floor_order": 2,
+        "confidence": 0.85,
+        "evidence_uids": [
+          "tch/4418",
+          "tch/BE24",
+          "tch/BF8B",
+          "tch/B7B1"
+        ],
+        "reason": "标题「二层平面图」位于该区域右下方，房间名 LIVING ROOM、BEDROOM 6、BAR、VIDEO ROOM 与首层互不重复，并标注「本层面积：939.81」；与首层同属州长别墅，层序为 2。"
+      }
+    ],
+    "plan_rejections": [],
+    "source_objects": [],
+    "summary": "文件 04_州长别墅.dxf 中有两个平面区域：title_plan_1「首层平面图」和 title_plan_2「二层平面图」；另有建筑标题「州长别墅」(tch/1DEB) 位于图面左上部。把首层和二层都归到同一建筑引用 tch/1DEB，首层 floor_order=1，二层 floor_order=2。首层可见 STUDY、MEETING、LOBBY、LIVING ROOM、DININGROOM、KITCHEN、BEDROOM 1、书房、客卧1/2/3；二层可见 LIVING ROOM、BEDROOM 6、BAR、VIDEO ROOM，层高与层序由标题文字判断，并未由几何高度推算。原生 CAD 对象中的 TCH_WALL（S0014）、TCH_COLUMN（S0006）、TCH_OPENING 普通窗（S0016）和普通门（S0017）与图面上的墙、柱、门窗一致，因此予以确认；S0015 虽在 WINDOW 层且同为 TCH_OPENING，但 source_family 为空，且几何位于 300 高程，按窗处理。洁具层的 5 个组（S0028-S0032）先前的锁定角色是 furniture，但层名为「洁具」，几何是圆形、椭圆形的盆、便器等图形，这里按洁具给出偏低置信度的语义标注，并列为待核实项，不进行高置信度的层名修正。家具层的组非常庞杂（ARC 1924、LINE 1802 等混合图形），不整体重新标注，只在个别局部几何上组合可识别的单件家具。",
+    "concerns": [
+      "源文件单位声明缺失（unit_assumptions 标注 missing_declaration，未验证），所有 mm 尺寸与几何数值不能当作已确认的实测值。",
+      "两个区域只有定位的标题文字，没有图框（frame_entity_ids 为空），因此首层、二层的范围是按标题位置切分的，边界可能包含相邻图形的少量图元。",
+      "两个楼层区域在图纸上呈左右并置，但实际建筑位置是否需要平移或旋转才能叠合，必须由本地几何配准来确定；我们给出的 floor_order 只表示语义上的层序，不是高度。",
+      "WINDOW 图层同时存放门与窗（S0016 为普通窗、S0017 为普通门），层名不能单独作为依据；S0015 的族名为空且几何位于 z=300，判断为窗的置信度偏低。",
+      "「洁具」层的先验锁定角色是 furniture，但层名和图形更像是卫生洁具；未经实体级局部视图逐条核验，因此没有做 0.85 以上的层名修正，只在组级给出偏低的置信度。",
+      "fur 与 洁具 层含数千条 ARC/LINE，且图块名称都是无意义的编号（$plan$00002xxx），无法只凭块名判断家具类型。",
+      "STAIR、RAIL 两个图层在本工具的角色枚举中没有对应值（stair/railing），只能退化为 unknown，可能影响后续楼梯与栏板的建模。",
+      "「屋顶轮廓线」只有一条 3 点折线，不能作为屋面实体；二层右侧出现的大三角斜线也为开放线，可能是屋面投影，并未经确认。",
+      "「面积」层的闭合多段线与房间轮廓部分重合，需要注意不要把它误当作楼板或地面边界。",
+      "所有结论都是基于 DXF 抽样几何和局部视图得出的，原始 DWG 仍是权威来源。"
+    ],
+    "tool_call_count": 8
+  }
+}

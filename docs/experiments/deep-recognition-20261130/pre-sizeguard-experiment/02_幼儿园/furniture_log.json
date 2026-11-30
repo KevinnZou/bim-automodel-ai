@@ -1,0 +1,1177 @@
+{
+  "stage": "furniture_semantics",
+  "status": "success",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 17525,
+        "completion_tokens": 1045,
+        "total_tokens": 18570,
+        "prompt_tokens_details": {
+          "cached_tokens": 17280
+        },
+        "prompt_cache_hit_tokens": 17280,
+        "prompt_cache_miss_tokens": 245
+      },
+      "estimated_usd": 0.00143118,
+      "estimated_usd_low": 0.00071559,
+      "estimated_usd_high": 0.00143118,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "267110b0-009c-4127-ac77-62b4ca641324",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F007",
+            "kind": "unknown",
+            "confidence": 0.45,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "88",
+              "89",
+              "8A"
+            ],
+            "reason": "细长平行四边形带密排平行短斜线，呈阶梯/停车位式排列，无明确家具轮廓；紧邻椅类F042，暂按复合未知处理。"
+          },
+          {
+            "group_id": "F008",
+            "kind": "unknown",
+            "confidence": 0.45,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "88",
+              "89",
+              "8A"
+            ],
+            "reason": "与F007同一组符号，密排斜线加斜向平行四边形，形状不指向桌柜椅，暂判未知。"
+          },
+          {
+            "group_id": "F009",
+            "kind": "unknown",
+            "confidence": 0.45,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "88",
+              "89",
+              "8A"
+            ],
+            "reason": "斜置平行四边形内密排平行细线，与F007/F008一致，无家具特征，暂判未知。"
+          },
+          {
+            "group_id": "F010",
+            "kind": "unknown",
+            "confidence": 0.45,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "88",
+              "89",
+              "8A"
+            ],
+            "reason": "同为密排平行细线的斜平行四边形，无椅背扶手等椅类笔画，暂判未知。"
+          },
+          {
+            "group_id": "F011",
+            "kind": "unknown",
+            "confidence": 0.45,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "88",
+              "89",
+              "8A"
+            ],
+            "reason": "同类阶梯状斜线平行四边形，无明确家具图形，暂判未知。"
+          },
+          {
+            "group_id": "F012",
+            "kind": "unknown",
+            "confidence": 0.7,
+            "evidence_entity_ids": [
+              "723",
+              "726",
+              "729",
+              "72A",
+              "72B",
+              "73D"
+            ],
+            "reason": "外框内为椭圆弧加小圆孔（排水/龙头符号），形似浴缸，但现有类型无浴缸且无锁定名称，暂判未知。"
+          },
+          {
+            "group_id": "F018",
+            "kind": "unknown",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "6C0",
+              "6C1",
+              "6C2",
+              "6C3",
+              "6C4",
+              "6C5",
+              "774"
+            ],
+            "reason": "矩形框内四角斜线聚于中心小圆，为对称线框符号，无洗手盆/坐便轮廓，暂判未知。"
+          },
+          {
+            "group_id": "F019",
+            "kind": "unknown",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "7D3",
+              "7D8",
+              "7DB",
+              "7DC",
+              "7DD",
+              "7E4"
+            ],
+            "reason": "圆角大盖加右侧窄弧边，形似坐便器平面，但未锁定类型且周边无已知卫生洁具，暂判未知。"
+          },
+          {
+            "group_id": "F020",
+            "kind": "unknown",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "6C0",
+              "6C1",
+              "6C2",
+              "6C3",
+              "6C4",
+              "6C5",
+              "7EB"
+            ],
+            "reason": "与F018同款对角斜线加中心圆线框，未见洁具特征笔画，暂判未知。"
+          },
+          {
+            "group_id": "F021",
+            "kind": "unknown",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "7D8",
+              "7DB",
+              "7DC",
+              "7DD",
+              "7E4",
+              "811"
+            ],
+            "reason": "弧形轮廓加一侧窄边，类似坐便器，但无来源类型，暂判未知。"
+          },
+          {
+            "group_id": "F022",
+            "kind": "unknown",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "812",
+              "816",
+              "818",
+              "819",
+              "81A",
+              "81F"
+            ],
+            "reason": "长约2000mm的斜置矩形，下端有小折角，门卫室内可能为桌/台，但轮廓不具桌腿或柜门特征，暂判未知。"
+          },
+          {
+            "group_id": "F026",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "E351",
+              "E355",
+              "E356",
+              "E357",
+              "E358"
+            ],
+            "reason": "三臂Y形复合体，无家具笔画且不能拆成受支持的单体，按复合未知处理。"
+          }
+        ]
+      },
+      "elapsed_seconds": 9.655,
+      "furniture_batch": 0
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 11237,
+        "completion_tokens": 809,
+        "total_tokens": 12046,
+        "prompt_tokens_details": {
+          "cached_tokens": 11008
+        },
+        "prompt_cache_hit_tokens": 11008,
+        "prompt_cache_miss_tokens": 229
+      },
+      "estimated_usd": 0.001105548,
+      "estimated_usd_low": 0.000552774,
+      "estimated_usd_high": 0.001105548,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "8effb72a-e667-4fa9-8cea-6c7626a7a8bc",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F028",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "6C0",
+              "6C1",
+              "E897"
+            ],
+            "reason": "对角线加中心圆的方形符号位于盥洗区，仅凭十字对角线无法确认为卫生器具，保留未知。"
+          },
+          {
+            "group_id": "F029",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "6C0",
+              "6C3",
+              "E898"
+            ],
+            "reason": "与F028同型的对角线方框符号，位于卫生间但无洁具内部特征，不臆断类型。"
+          },
+          {
+            "group_id": "F034",
+            "kind": "cabinet",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "7D2"
+            ],
+            "reason": "仅一个闭合矩形轮廓，无门扇、隔板等柜体细节，按普通矩形不得定性，暂视为未知更稳妥。"
+          },
+          {
+            "group_id": "F036",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "E839"
+            ],
+            "reason": "单一斜置四边形，无任何内部笔画或重复排列，无法判定家具类型。"
+          },
+          {
+            "group_id": "F037",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "7C6",
+              "7C7",
+              "7C9",
+              "7CA"
+            ],
+            "reason": "大矩形内仅一小段短笔画，不足以支撑具体家具类型，保留未知。"
+          },
+          {
+            "group_id": "F039",
+            "kind": "unknown",
+            "confidence": 0.45,
+            "evidence_entity_ids": [
+              "7CE",
+              "7CF"
+            ],
+            "reason": "矩形仅加一条对角线，属简单标注符号，非明确家具轮廓。"
+          },
+          {
+            "group_id": "F045",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "7C8",
+              "7CB"
+            ],
+            "reason": "250×250小方形，无内部特征，不足以认定为椅凳或设备。"
+          },
+          {
+            "group_id": "F046",
+            "kind": "unknown",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "C2"
+            ],
+            "reason": "含重复短斜线排（条纹）的复合块，附近仅有椅子，但条纹是否为座垫或排版无法确认，按复合体保留未知。"
+          },
+          {
+            "group_id": "F047",
+            "kind": "unknown",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "C2"
+            ],
+            "reason": "与F046同型条纹块，缺少可与已知家具对应的独有笔画，不作猜测。"
+          },
+          {
+            "group_id": "F048",
+            "kind": "unknown",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "C2"
+            ],
+            "reason": "同一复合符号的另一旋转副本，内部仍只有条纹带，无法分离为受支持对象。"
+          },
+          {
+            "group_id": "F049",
+            "kind": "unknown",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "C2"
+            ],
+            "reason": "同型条纹复合块，仅相邻椅子不足以判定其类型，保留未知。"
+          },
+          {
+            "group_id": "F050",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "6BD",
+              "6C0",
+              "6C1"
+            ],
+            "reason": "对角方框符号，附近有洗手盆但符号本身无盆体或龙头特征，不作改判。"
+          }
+        ]
+      },
+      "elapsed_seconds": 7.24,
+      "furniture_batch": 1
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 34365,
+        "completion_tokens": 1043,
+        "total_tokens": 35408,
+        "prompt_tokens_details": {
+          "cached_tokens": 34176
+        },
+        "prompt_cache_hit_tokens": 34176,
+        "prompt_cache_miss_tokens": 189
+      },
+      "estimated_usd": 0.001513356,
+      "estimated_usd_low": 0.000756678,
+      "estimated_usd_high": 0.001513356,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "73724a11-af3d-4176-9df4-cbb9459b8c23",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F061",
+            "kind": "equipment",
+            "confidence": 0.62,
+            "evidence_entity_ids": [
+              "6ED",
+              "6EE",
+              "6EF",
+              "6F1",
+              "6F2"
+            ],
+            "reason": "轮廓为U形/半椭圆加一条直边，内部无重复结构；与已知洁具、床、椅均不符，暂判设备类，证据不足不细分类。"
+          },
+          {
+            "group_id": "F062",
+            "kind": "chair",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "84",
+              "85",
+              "86",
+              "87",
+              "88",
+              "89"
+            ],
+            "reason": "整体为座椅平面：主靠背/座面条带加平行短划线表示软包分格，另有轮廓相近的扶手/侧板构件；与邻近已知chair布置一致。"
+          },
+          {
+            "group_id": "F063",
+            "kind": "chair",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "84",
+              "85",
+              "86"
+            ],
+            "reason": "同一座椅符号旋转放置：条带分格+平行短线，比例990×1430接近座椅；邻近已知chair。"
+          },
+          {
+            "group_id": "F064",
+            "kind": "chair",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "84",
+              "85"
+            ],
+            "reason": "与F062同款座椅符号，仅旋转方向不同；条带与分格线可见，邻近已知chair。"
+          },
+          {
+            "group_id": "F065",
+            "kind": "chair",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "84",
+              "85"
+            ],
+            "reason": "同款座椅平面符号旋转后出现，条带分格清晰；邻近已知chair。"
+          },
+          {
+            "group_id": "F002",
+            "kind": "squat_toilet",
+            "confidence": 0.86,
+            "evidence_entity_ids": [
+              "682",
+              "685",
+              "686",
+              "68B",
+              "68C",
+              "68D",
+              "68E"
+            ],
+            "reason": "长条形蹲位轮廓+前端椭圆/圆孔排水口，室内为卫生间且邻近同型蹲位；符合蹲便器平面表达。"
+          },
+          {
+            "group_id": "F003",
+            "kind": "squat_toilet",
+            "confidence": 0.86,
+            "evidence_entity_ids": [
+              "685",
+              "686",
+              "68B",
+              "68C",
+              "68D",
+              "68E"
+            ],
+            "reason": "与F002同组几何，长条蹲位+圆孔，卫生间内成组排列；维持蹲便器。"
+          },
+          {
+            "group_id": "F004",
+            "kind": "washbasin",
+            "confidence": 0.88,
+            "evidence_entity_ids": [
+              "7ED",
+              "7F0",
+              "7F1",
+              "7F2",
+              "7F3"
+            ],
+            "reason": "椭圆盆体+内部小圆排水口和龙头/溢流短弧，是典型台盆平面符号。"
+          },
+          {
+            "group_id": "F005",
+            "kind": "washbasin",
+            "confidence": 0.88,
+            "evidence_entity_ids": [
+              "7F0",
+              "7F1",
+              "7F2",
+              "7F3",
+              "7F4"
+            ],
+            "reason": "同款椭圆盆体、中心小圆和龙头弧线，卫生间内与马桶相邻；判为台盆。"
+          },
+          {
+            "group_id": "F006",
+            "kind": "washbasin",
+            "confidence": 0.88,
+            "evidence_entity_ids": [
+              "7F0",
+              "7F1",
+              "7F2",
+              "7F3",
+              "7F5"
+            ],
+            "reason": "椭圆洗手盆轮廓+排水孔+龙头短弧，与F005同型；维持台盆。"
+          },
+          {
+            "group_id": "F013",
+            "kind": "bed",
+            "confidence": 0.86,
+            "evidence_entity_ids": [
+              "43",
+              "44",
+              "45",
+              "F6",
+              "F7",
+              "F8"
+            ],
+            "reason": "600×1400长条矩形，端部有横向分带（床头/枕位）及对角线，邻近大量已识别bed；符合单人床平面。"
+          },
+          {
+            "group_id": "F014",
+            "kind": "bed",
+            "confidence": 0.86,
+            "evidence_entity_ids": [
+              "43",
+              "44",
+              "45",
+              "DE",
+              "DF",
+              "E0"
+            ],
+            "reason": "与F013同型：矩形床体+端部分带+对角线，成组重复；邻近已知bed，维持床。"
+          }
+        ]
+      },
+      "elapsed_seconds": 9.943,
+      "furniture_batch": 2
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33061,
+        "completion_tokens": 907,
+        "total_tokens": 33968,
+        "prompt_tokens_details": {
+          "cached_tokens": 32896
+        },
+        "prompt_cache_hit_tokens": 32896,
+        "prompt_cache_miss_tokens": 165
+      },
+      "estimated_usd": 0.0013352759999999998,
+      "estimated_usd_low": 0.0006676379999999999,
+      "estimated_usd_high": 0.0013352759999999998,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "4fc49513-954f-457d-a736-c0192deb7a86",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F015",
+            "kind": "toilet",
+            "confidence": 0.93,
+            "evidence_entity_ids": [
+              "6E8",
+              "6ED",
+              "6EE",
+              "6EF",
+              "6F0",
+              "6F1",
+              "6F2",
+              "7CC"
+            ],
+            "reason": "放大图6E8显示水箱矩形加椭圆便器轮廓及侧向进水管，为典型坐便器平面符号，位于卫生间；与蹲便器（无水箱椭圆口）不同，维持toilet。"
+          },
+          {
+            "group_id": "F016",
+            "kind": "washbasin",
+            "confidence": 0.9,
+            "evidence_entity_ids": [
+              "69D",
+              "6A2",
+              "6A6",
+              "6A7",
+              "6A8",
+              "767"
+            ],
+            "reason": "放大图767显示台面内凹弧边加圆形排水孔及龙头小圆，为洗手盆侧视轮廓，房间标注“男卫”，与washbasin一致。"
+          },
+          {
+            "group_id": "F017",
+            "kind": "washbasin",
+            "confidence": 0.9,
+            "evidence_entity_ids": [
+              "39B",
+              "39C",
+              "39D",
+              "3A9",
+              "3B8",
+              "76B"
+            ],
+            "reason": "轮廓为方形台面内嵌椭圆盆，中央十字龙头与两侧排水小圆，盥洗室重复排列，符合洗手盆组。"
+          },
+          {
+            "group_id": "F024",
+            "kind": "bed",
+            "confidence": 0.88,
+            "evidence_entity_ids": [
+              "43",
+              "44",
+              "45",
+              "C9E",
+              "CA0",
+              "CB2"
+            ],
+            "reason": "矩形长条1400×600，内部斜线分隔枕头/被褥区并有对角折线，为床位平面符号，多个重复排列。"
+          },
+          {
+            "group_id": "F025",
+            "kind": "bed",
+            "confidence": 0.88,
+            "evidence_entity_ids": [
+              "43",
+              "44",
+              "45",
+              "CCB",
+              "CCD",
+              "CD2"
+            ],
+            "reason": "与F024同源43433，同尺寸1400×600矩形带内部分隔斜线，按床符号重复布置。"
+          },
+          {
+            "group_id": "F027",
+            "kind": "washbasin",
+            "confidence": 0.9,
+            "evidence_entity_ids": [
+              "39B",
+              "39C",
+              "39D",
+              "3A9",
+              "E895",
+              "E896"
+            ],
+            "reason": "方形台面加椭圆盆、中央龙头十字，盥洗区重复，符合洗手盆。"
+          },
+          {
+            "group_id": "F030",
+            "kind": "washbasin",
+            "confidence": 0.9,
+            "evidence_entity_ids": [
+              "39B",
+              "39C",
+              "39D",
+              "3A9",
+              "E8A7",
+              "E8B1"
+            ],
+            "reason": "椭圆盆+方台+中央龙头，盥洗区成排重复，判定washbasin。"
+          },
+          {
+            "group_id": "F031",
+            "kind": "washbasin",
+            "confidence": 0.88,
+            "evidence_entity_ids": [
+              "39B",
+              "39C",
+              "39D",
+              "3A9",
+              "E8B7"
+            ],
+            "reason": "与F017同源同形，椭圆盆内方台，中央龙头十字，房间为卫生间，判为洗手盆。"
+          },
+          {
+            "group_id": "F032",
+            "kind": "washbasin",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "39B",
+              "39C",
+              "39D",
+              "3A9",
+              "E8B8"
+            ],
+            "reason": "同$plan$00003671重复形，椭圆盆+方台+龙头，符合洗手盆；房间名未命名但符号同源一致。"
+          },
+          {
+            "group_id": "F040",
+            "kind": "chair",
+            "confidence": 0.82,
+            "evidence_entity_ids": [
+              "52",
+              "53",
+              "54",
+              "5E",
+              "CA",
+              "CB"
+            ],
+            "reason": "350×350近方形轮廓，一侧带横条椅背线（内部单线分隔），符合单椅平面符号，A-家具图层重复28个。"
+          },
+          {
+            "group_id": "F041",
+            "kind": "chair",
+            "confidence": 0.82,
+            "evidence_entity_ids": [
+              "52",
+              "53",
+              "54",
+              "5E",
+              "CA",
+              "CB"
+            ],
+            "reason": "与F040同源A-家具，正方形加椅背横线，同尺寸350×350，判定为椅。"
+          },
+          {
+            "group_id": "F042",
+            "kind": "chair",
+            "confidence": 0.82,
+            "evidence_entity_ids": [
+              "52",
+              "53",
+              "54",
+              "5E",
+              "CA",
+              "CB"
+            ],
+            "reason": "同A-家具方块加单侧椅背线，350×350，重复28个，符合椅子符号。"
+          }
+        ]
+      },
+      "elapsed_seconds": 6.03,
+      "furniture_batch": 3
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 7860,
+        "completion_tokens": 818,
+        "total_tokens": 8678,
+        "prompt_tokens_details": {
+          "cached_tokens": 7680
+        },
+        "prompt_cache_hit_tokens": 7680,
+        "prompt_cache_miss_tokens": 180
+      },
+      "estimated_usd": 0.0010816799999999998,
+      "estimated_usd_low": 0.0005408399999999999,
+      "estimated_usd_high": 0.0010816799999999998,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "c20850c0-28eb-4ce3-a200-4e0d15a3ce03",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F043",
+            "kind": "chair",
+            "confidence": 0.82,
+            "evidence_entity_ids": [
+              "52",
+              "53",
+              "54",
+              "55",
+              "CA",
+              "CB",
+              "CC",
+              "CD"
+            ],
+            "reason": "封闭方轮廓加一侧靠背细条内部线，成组重复，尺寸350×350，符合椅子符号；图中确见靠背线。"
+          },
+          {
+            "group_id": "F044",
+            "kind": "chair",
+            "confidence": 0.82,
+            "evidence_entity_ids": [
+              "56",
+              "57",
+              "58",
+              "59",
+              "CE",
+              "CF",
+              "D0",
+              "D1"
+            ],
+            "reason": "与F043同一椅子符号，方块+一侧细条靠背，成排重复布置，支持chair。"
+          },
+          {
+            "group_id": "F051",
+            "kind": "bed",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "43",
+              "44",
+              "AE6",
+              "AE7",
+              "AE8",
+              "AE9"
+            ],
+            "reason": "外轮廓为长条封闭形，内有一端枕部横线及对角分隔线，1400×600床形，成组按房间重复，支持bed。"
+          },
+          {
+            "group_id": "F052",
+            "kind": "bed",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "43",
+              "44",
+              "B08",
+              "B09",
+              "B0A",
+              "B0B"
+            ],
+            "reason": "狭长封闭轮廓，端部矩形枕区加对角内线，与F051同型，判为床。"
+          },
+          {
+            "group_id": "F053",
+            "kind": "bed",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "43",
+              "44",
+              "D95",
+              "D96",
+              "D97",
+              "D98"
+            ],
+            "reason": "与F051相同块型：端头枕部线与对角单线，1400×600床符号。"
+          },
+          {
+            "group_id": "F054",
+            "kind": "bed",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "43",
+              "44",
+              "DB8",
+              "DB9",
+              "DBA",
+              "DBB"
+            ],
+            "reason": "长条轮廓含端部枕区横线与对角内线，尺寸与同组床一致，支持bed。"
+          },
+          {
+            "group_id": "F058",
+            "kind": "chair",
+            "confidence": 0.82,
+            "evidence_entity_ids": [
+              "5A",
+              "5B",
+              "5C",
+              "5D",
+              "D2",
+              "D3",
+              "D4",
+              "D5"
+            ],
+            "reason": "方形轮廓一侧带靠背窄条内部虚线，成组重复，符合chair。"
+          },
+          {
+            "group_id": "F059",
+            "kind": "chair",
+            "confidence": 0.82,
+            "evidence_entity_ids": [
+              "5E",
+              "5F",
+              "60",
+              "61",
+              "D6",
+              "D7",
+              "D8",
+              "D9"
+            ],
+            "reason": "方块加单侧靠背条纹，350×350成排，判为椅子。"
+          },
+          {
+            "group_id": "F060",
+            "kind": "chair",
+            "confidence": 0.82,
+            "evidence_entity_ids": [
+              "62",
+              "63",
+              "64",
+              "65",
+              "DA",
+              "DB",
+              "DC",
+              "52"
+            ],
+            "reason": "与F058同形：方形靠背线，成组布置，支持chair。"
+          },
+          {
+            "group_id": "F066",
+            "kind": "bed",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "43",
+              "44",
+              "893",
+              "894",
+              "895",
+              "896"
+            ],
+            "reason": "长条封闭轮廓，端部枕区横线与对角内线，1400×600，同床符号。"
+          },
+          {
+            "group_id": "F067",
+            "kind": "bed",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "43",
+              "44",
+              "8B6",
+              "8B7",
+              "8B8",
+              "8B9"
+            ],
+            "reason": "狭长形含枕部短横线及对角分隔线，与F052同型，判为床。"
+          },
+          {
+            "group_id": "F068",
+            "kind": "bed",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "43",
+              "44",
+              "9D2",
+              "9D3",
+              "9D4",
+              "9D5"
+            ],
+            "reason": "外轮廓长条、端头枕区线加对角内线，成组重复，判决bed。"
+          }
+        ]
+      },
+      "elapsed_seconds": 4.823,
+      "furniture_batch": 4
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3954,
+        "completion_tokens": 427,
+        "total_tokens": 4381,
+        "prompt_tokens_details": {
+          "cached_tokens": 3712
+        },
+        "prompt_cache_hit_tokens": 3712,
+        "prompt_cache_miss_tokens": 242
+      },
+      "estimated_usd": 0.000607272,
+      "estimated_usd_low": 0.000303636,
+      "estimated_usd_high": 0.000607272,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "b9feb144-5325-461a-940a-a7d0fb427e90",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F069",
+            "kind": "bed",
+            "confidence": 0.75,
+            "evidence_entity_ids": [
+              "43",
+              "44",
+              "45",
+              "9F4",
+              "9F5"
+            ],
+            "reason": "轮廓为细长矩形1400x600，一端有横向分带并带对角线内部线，符合单人床/躺椅平面符号；但尺寸偏窄且无床头细节，暂保持床类别并标注需复核。"
+          },
+          {
+            "group_id": "F070",
+            "kind": "chair",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "52",
+              "53",
+              "54",
+              "CA",
+              "CB"
+            ],
+            "reason": "近方形350x350轮廓，一侧有一条平行短线形成靠背/座面分带，为典型椅类平面符号；与F071/F072同型成组排列，支持椅类判断。"
+          },
+          {
+            "group_id": "F071",
+            "kind": "chair",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "52",
+              "53",
+              "54",
+              "CA",
+              "CB"
+            ],
+            "reason": "同F070方形轮廓带侧边平行分带线，内部斜线为座面示意，重复成组布置，支持椅类。"
+          },
+          {
+            "group_id": "F072",
+            "kind": "chair",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "52",
+              "53",
+              "54",
+              "CA",
+              "CB"
+            ],
+            "reason": "方形轮廓一侧平行短线形成靠背带，与已知椅组同构且成组阵列，判定为椅。"
+          },
+          {
+            "group_id": "F073",
+            "kind": "chair",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "52",
+              "53",
+              "54",
+              "CA",
+              "CB"
+            ],
+            "reason": "方形轮廓带单侧平行分带线，内部斜线示意座面，重复排列，与F070-F072同型，判定为椅。"
+          }
+        ]
+      },
+      "elapsed_seconds": 3.358,
+      "furniture_batch": 5
+    }
+  ],
+  "geometry_from_llm": false,
+  "prompt_version": "furniture-v4",
+  "prompt_sha256": "a66031c5aa65803ef2bc1bb51695bf82de77efa743576438982ecac2c9bb406a",
+  "group_count": 73,
+  "inferred_type_min_confidence": 0.7,
+  "confidence_is_calibrated": false,
+  "review_group_count": 65,
+  "retained_known_group_count": 8,
+  "adoption_rejections": [],
+  "adopted_type_changes": [
+    {
+      "component_id": "furniture:253f9e711ec80d",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "87",
+        "88",
+        "89"
+      ],
+      "reason": "整体为座椅平面：主靠背/座面条带加平行短划线表示软包分格，另有轮廓相近的扶手/侧板构件；与邻近已知chair布置一致。"
+    },
+    {
+      "component_id": "furniture:27a4e25d5dc2f3",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86"
+      ],
+      "reason": "同一座椅符号旋转放置：条带分格+平行短线，比例990×1430接近座椅；邻近已知chair。"
+    },
+    {
+      "component_id": "furniture:322eef7f2d5732",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85"
+      ],
+      "reason": "与F062同款座椅符号，仅旋转方向不同；条带与分格线可见，邻近已知chair。"
+    },
+    {
+      "component_id": "furniture:dc28ac98c3c18e",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85"
+      ],
+      "reason": "同款座椅平面符号旋转后出现，条带分格清晰；邻近已知chair。"
+    }
+  ],
+  "completed_group_count": 65
+}

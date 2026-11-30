@@ -1,0 +1,650 @@
+{
+  "plan_decisions": [],
+  "plan_grouping_applied": false,
+  "source_objects_proposed": 0,
+  "source_objects_adopted": 0,
+  "building_category_changes": [],
+  "furniture_type_changes": [
+    {
+      "component_id": "furniture:b0a2d2a2383b0a",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "1000x2000矩形单元，一端有枕头状内框和斜角翻边线条，符合单人床俯视符号；多间房重复排列。"
+    },
+    {
+      "component_id": "furniture:d6a7c07202a436",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "1000x2000矩形单元，一端有枕头状内框和斜角翻边线条，符合单人床俯视符号；多间房重复排列。"
+    },
+    {
+      "component_id": "furniture:7e878d819ad8b8",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "1000x2000矩形单元，一端有枕头状内框和斜角翻边线条，符合单人床俯视符号；多间房重复排列。"
+    },
+    {
+      "component_id": "furniture:237f7ecccb869e",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "同F014镜像，一端枕头内框加斜角线条，尺寸1000x2000，为床符号。"
+    },
+    {
+      "component_id": "furniture:3835e976edcd1f",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "同F014镜像，一端枕头内框加斜角线条，尺寸1000x2000，为床符号。"
+    },
+    {
+      "component_id": "furniture:cb5c81b674b3cf",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "同F014镜像，一端枕头内框加斜角线条，尺寸1000x2000，为床符号。"
+    },
+    {
+      "component_id": "furniture:e9715b4c6e493c",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "与F014相同的床符号：枕头内框、斜角翻边，1000x2000。"
+    },
+    {
+      "component_id": "furniture:350c3cea9a5890",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "与F014相同的床符号：枕头内框、斜角翻边，1000x2000。"
+    },
+    {
+      "component_id": "furniture:3150e33d283bde",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "与F014相同的床符号：枕头内框、斜角翻边，1000x2000。"
+    },
+    {
+      "component_id": "furniture:10d03352129a9b",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "镜像床符号，枕头内框及斜角线条清晰，尺寸1000x2000。"
+    },
+    {
+      "component_id": "furniture:d0c06a581fc892",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "镜像床符号，枕头内框及斜角线条清晰，尺寸1000x2000。"
+    },
+    {
+      "component_id": "furniture:db65cf203dad65",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "镜像床符号，枕头内框及斜角线条清晰，尺寸1000x2000。"
+    },
+    {
+      "component_id": "furniture:a7ec8732b1e6e2",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "与F014一致的床符号，含枕头内框与斜角翻边线条。"
+    },
+    {
+      "component_id": "furniture:eb57fbd0dce598",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "与F014一致的床符号，含枕头内框与斜角翻边线条。"
+    },
+    {
+      "component_id": "furniture:dde2f24fd58ee6",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "与F014一致的床符号，含枕头内框与斜角翻边线条。"
+    },
+    {
+      "component_id": "furniture:47222b0b810c6b",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "镜像床符号，1000x2000，枕头内框和斜角线条典型。"
+    },
+    {
+      "component_id": "furniture:74f5ad1d572ac9",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "镜像床符号，1000x2000，枕头内框和斜角线条典型。"
+    },
+    {
+      "component_id": "furniture:2712c8bc094318",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "镜像床符号，1000x2000，枕头内框和斜角线条典型。"
+    },
+    {
+      "component_id": "furniture:b3113f62a8a6b0",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "与F014相同结构，床符号，1000x2000。"
+    },
+    {
+      "component_id": "furniture:6c4c78c2edb99e",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "与F014相同结构，床符号，1000x2000。"
+    },
+    {
+      "component_id": "furniture:eb605304da43e9",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "与F014相同结构，床符号，1000x2000。"
+    },
+    {
+      "component_id": "furniture:a58d364b3edcb7",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "镜像床符号，含枕头内框与斜角线条。"
+    },
+    {
+      "component_id": "furniture:6d82a5f6f114d8",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "镜像床符号，含枕头内框与斜角线条。"
+    },
+    {
+      "component_id": "furniture:91e8ab25dd1c56",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "镜像床符号，含枕头内框与斜角线条。"
+    },
+    {
+      "component_id": "furniture:e1d6f5bbbde7ba",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "位于多功能活动室，但轮廓与内框仍为床式符号，尺寸1000x2000；按可见墨迹归为床。"
+    },
+    {
+      "component_id": "furniture:1fb4c48f3d9645",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "位于多功能活动室，但轮廓与内框仍为床式符号，尺寸1000x2000；按可见墨迹归为床。"
+    },
+    {
+      "component_id": "furniture:f20cbebea8d719",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "位于多功能活动室，但轮廓与内框仍为床式符号，尺寸1000x2000；按可见墨迹归为床。"
+    },
+    {
+      "component_id": "furniture:248144eca0e088",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "镜像床符号，枕头内框清晰，尺寸1000x2000。"
+    },
+    {
+      "component_id": "furniture:d82ad405799551",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "镜像床符号，枕头内框清晰，尺寸1000x2000。"
+    },
+    {
+      "component_id": "furniture:134a816c04ffb5",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "50F",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "51A",
+        "51B",
+        "51D",
+        "51E"
+      ],
+      "reason": "镜像床符号，枕头内框清晰，尺寸1000x2000。"
+    },
+    {
+      "component_id": "furniture:8b2fd8308c784c",
+      "before": "unknown",
+      "after": "toilet",
+      "evidence_entity_ids": [
+        "F78",
+        "F7B",
+        "F7C"
+      ],
+      "reason": "圆角方形主体上方带小矩形水箱/盖板，附短管连接，是典型坐便器俯视符号，尺寸约380x480mm吻合；房间为未命名空间无法确认但图形特征明确。"
+    }
+  ]
+}

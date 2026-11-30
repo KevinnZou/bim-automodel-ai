@@ -1,0 +1,64 @@
+{
+  "plan_decisions": [
+    {
+      "region_id": "plan_7",
+      "kind": "floor",
+      "building_ref": "plan_7",
+      "floor_order": 1,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/AAE"
+      ],
+      "reason": "标题“2#、3#、4#首层平面图”，语义为首层，作为本组楼层的共享锚点区域。"
+    },
+    {
+      "region_id": "plan_6",
+      "kind": "floor",
+      "building_ref": "plan_7",
+      "floor_order": 2,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/AAF"
+      ],
+      "reason": "标题“2#、3#、4#二层平面图”，位于首层图框上方，按标题定为二层。"
+    },
+    {
+      "region_id": "plan_4",
+      "kind": "floor",
+      "building_ref": "plan_7",
+      "floor_order": 4,
+      "confidence": 0.85,
+      "evidence_uids": [
+        "tch/ACE"
+      ],
+      "reason": "标题“2#、3#四层平面图”，按标题为四层；注意本条标题只列 2#、3#，未列 4#。"
+    },
+    {
+      "region_id": "plan_3",
+      "kind": "floor",
+      "building_ref": "plan_7",
+      "floor_order": 5,
+      "confidence": 0.85,
+      "evidence_uids": [
+        "tch/AD0"
+      ],
+      "reason": "标题“2#、3#五层平面图”，按标题为五层；同样只覆盖 2#、3#。"
+    },
+    {
+      "region_id": "plan_2",
+      "kind": "floor",
+      "building_ref": "plan_7",
+      "floor_order": 6,
+      "confidence": 0.85,
+      "evidence_uids": [
+        "tch/AD1"
+      ],
+      "reason": "标题“2#、3#六层平面图”，按标题为六层，且只覆盖 2#、3#。"
+    }
+  ],
+  "plan_grouping_applied": false,
+  "source_objects_proposed": 0,
+  "source_objects_adopted": 0,
+  "building_category_changes": [],
+  "furniture_type_changes": []
+}

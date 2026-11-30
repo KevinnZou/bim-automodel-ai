@@ -1,0 +1,26 @@
+{
+  "plan_decisions": [],
+  "plan_grouping_applied": false,
+  "source_objects_proposed": 0,
+  "source_objects_adopted": 0,
+  "building_category_changes": [],
+  "furniture_type_changes": [
+    {
+      "component_id": "furniture:d6a92f304f1ca0",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "461",
+        "463",
+        "464",
+        "465",
+        "466",
+        "467",
+        "468",
+        "469",
+        "D7A8"
+      ],
+      "reason": "矩形台面内有两个带龙头和排水圆点的椭圆盆体，左右对称重复排列，符合双盆洗手台，源类型未锁定，采用洗手盆类型。"
+    }
+  ]
+}

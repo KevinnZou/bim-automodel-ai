@@ -1,0 +1,679 @@
+{
+  "status": "success",
+  "stage": "drawing_intake",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "drawing_intake",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 105846,
+        "completion_tokens": 113,
+        "total_tokens": 105959,
+        "prompt_tokens_details": {
+          "cached_tokens": 1792
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 21
+        },
+        "prompt_cache_hit_tokens": 1792,
+        "prompt_cache_miss_tokens": 104054
+      },
+      "estimated_usd": 0.031362551999999995,
+      "estimated_usd_low": 0.015681275999999997,
+      "estimated_usd_high": 0.031362551999999995,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "7963d4d7-b90b-458c-98e9-922eab522de8",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 1,
+      "tool_events": [
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_1"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_1",
+            "title": "首层平面图",
+            "title_uid": "tch/15B",
+            "bounds_mm": [
+              245459.8422709275,
+              -63313.65629079585,
+              369200.8618200404,
+              27833.3876294309
+            ],
+            "image_file": "intake_views/plan_view_001.png"
+          }
+        },
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_2"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_2",
+            "title": "二层平面图",
+            "title_uid": "tch/15C",
+            "bounds_mm": [
+              364034.9735163226,
+              -70619.69832034073,
+              487775.99306543556,
+              20527.345599886015
+            ],
+            "image_file": "intake_views/plan_view_002.png"
+          }
+        }
+      ],
+      "elapsed_seconds": 5.332
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 107837,
+        "completion_tokens": 98,
+        "total_tokens": 107935,
+        "prompt_tokens_details": {
+          "cached_tokens": 105856
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 20
+        },
+        "prompt_cache_hit_tokens": 105856,
+        "prompt_cache_miss_tokens": 1981
+      },
+      "estimated_usd": 0.0013470359999999998,
+      "estimated_usd_low": 0.0006735179999999999,
+      "estimated_usd_high": 0.0013470359999999998,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "b1d6c5b6-ce39-4529-ab1f-c80f6ce527a1",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 2,
+      "tool_events": [
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_3"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_3",
+            "title": "三层平面图",
+            "title_uid": "tch/15D",
+            "bounds_mm": [
+              482610.1047617178,
+              -77925.74034988541,
+              606351.1243108308,
+              13221.303570341319
+            ],
+            "image_file": "intake_views/plan_view_003.png"
+          }
+        },
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_4"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_4",
+            "title": "屋顶层平面图",
+            "title_uid": "tch/15E",
+            "bounds_mm": [
+              601185.236007113,
+              -85231.78237943046,
+              724926.255556226,
+              5915.261540796295
+            ],
+            "image_file": "intake_views/plan_view_004.png"
+          }
+        }
+      ],
+      "elapsed_seconds": 3.964
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 109823,
+        "completion_tokens": 98,
+        "total_tokens": 109921,
+        "prompt_tokens_details": {
+          "cached_tokens": 107904
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 20
+        },
+        "prompt_cache_hit_tokens": 107904,
+        "prompt_cache_miss_tokens": 1919
+      },
+      "estimated_usd": 0.0013407239999999997,
+      "estimated_usd_low": 0.0006703619999999999,
+      "estimated_usd_high": 0.0013407239999999997,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "3aaf51a6-4ddc-4ea1-936c-cbb4ea5a5396",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 3,
+      "tool_events": [
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_5"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_5",
+            "title": null,
+            "title_uid": null,
+            "bounds_mm": [
+              719760.3672525084,
+              -92537.8244089744,
+              843501.3868016214,
+              -1390.7804887476523
+            ],
+            "image_file": "intake_views/plan_view_005.png"
+          }
+        },
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_6"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_6",
+            "title": "南立面图",
+            "title_uid": "tch/167",
+            "bounds_mm": [
+              225026.6230384835,
+              -201295.6274131299,
+              348767.6425875964,
+              -110148.5834929033
+            ],
+            "image_file": "intake_views/plan_view_006.png"
+          }
+        }
+      ],
+      "elapsed_seconds": 3.562
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 4,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 111802,
+        "completion_tokens": 218,
+        "total_tokens": 112020,
+        "prompt_tokens_details": {
+          "cached_tokens": 109824
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 140
+        },
+        "prompt_cache_hit_tokens": 109824,
+        "prompt_cache_miss_tokens": 1978
+      },
+      "estimated_usd": 0.001513944,
+      "estimated_usd_low": 0.000756972,
+      "estimated_usd_high": 0.001513944,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "9f2073e9-2701-490e-b43c-9c18d1f17c6d",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 4,
+      "tool_events": [
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_7"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_7",
+            "title": "东立面图",
+            "title_uid": "tch/187",
+            "bounds_mm": [
+              343601.7542838787,
+              -208601.6694426748,
+              467342.7738329917,
+              -117454.6255224482
+            ],
+            "image_file": "intake_views/plan_view_007.png"
+          }
+        },
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_8"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_8",
+            "title": "1-1剖面图",
+            "title_uid": "tch/18D",
+            "bounds_mm": [
+              462176.8855292739,
+              -215907.7114722187,
+              585917.9050783869,
+              -124760.6675519921
+            ],
+            "image_file": "intake_views/plan_view_008.png"
+          }
+        }
+      ],
+      "elapsed_seconds": 4.875
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 5,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 113211,
+        "completion_tokens": 4105,
+        "total_tokens": 117316,
+        "prompt_tokens_details": {
+          "cached_tokens": 1280
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2002
+        },
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 111931
+      },
+      "estimated_usd": 0.038512979999999995,
+      "estimated_usd_low": 0.019256489999999998,
+      "estimated_usd_high": 0.038512979999999995,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "7599ed61-53d5-4f4a-a7bb-18ff659f2954",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "summary": "该 DXF 为「02_幼儿园.dxf」（单位假定 mm，未声明）。图幅按标题分为 8 个区域：plan_1 首层平面图、plan_2 二层平面图、plan_3 三层平面图、plan_4 屋顶层平面图，标题均以 tch/ 前缀的图名实体给出，属同一栋幼儿园的三个楼层加屋顶层，可用 plan_1 作为共用建筑锚点，楼层序 1/2/3/4。plan_5 无图名，从图上内容（货车停车、停车位、1F/2F/3F 建筑高度标注、班级活动场地、30m 跑道）判断为总平面/场地放线类图纸，不是楼层平面，故置 unknown。plan_6/plan_7 分别为南立面图、东立面图，但同一图幅内还并列了北立面图、西立面图，属立面类；plan_8 为 1-1 剖面图，属剖面类。源文件中墙体（A-WALL-填充墙/砖墙/WALL 的 TCH_WALL）、柱（COLUMN 的 TCH_COLUMN）、门窗（A-DOOR-门窗、WINDOW 的 TCH_OPENING）多为原生带类别几何，未作改动，仅对无法判定的 WINDOW 层空族开口与个别游离图层给出疑点。",
+        "groups": [
+          {
+            "group_id": "S0089",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.4,
+            "evidence_uids": [
+              "tch/486",
+              "tch/4AC",
+              "tch/4B1",
+              "tch/4B4"
+            ],
+            "reason": "位于 WINDOW 图层、source_class=TCH_OPENING 但 source_family 为空，图形为细长四边形（约 1000×2400 与 830×900 量级），既可能是窗也可能是门洞轮廓；图名与文字中未见对应编号，暂不强行归为 window，标记为待确认开口。"
+          },
+          {
+            "group_id": "S0007",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.35,
+            "evidence_uids": [
+              "11E"
+            ],
+            "reason": "图层 0-内部道路，仅一条不闭合多段线，位于首层范围内但为室外道路边线，不构成建筑构件；既非墙体也不宜作室内家具，故保持 unknown。"
+          },
+          {
+            "group_id": "S0021",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "E422/E427",
+              "E422/E428",
+              "E422/E429"
+            ],
+            "reason": "A-DOTE 图层大量成组等长短线，分布于首层外轮廓附近，形态为点划/虚线示意而非实体构件，倾向标记为注释类线型。"
+          }
+        ],
+        "concerns": [
+          "源文件未声明单位，import_quality 按 mm 假定（未验证）；本计划未做任何尺寸换算。",
+          "plan_6（南立面图）与 plan_7（东立面图）的图幅内实际并列了第二个立面（图中可见“北立面图”“西立面图”图名），一区两图，按区域分类只能整体判为 elevation，提取时可能混入相邻立面内容。",
+          "plan_5 无图名，凭内容判为总平面类图纸，暂归 unknown；其中“3F H=15.25m / 2F H=12.15m / 1F H=5.95m”等文字为高度标注，不可当作楼层高度或层数依据使用。",
+          "图中大量 WINDOW 层 LINE（S0087，5943 条）与 POLYLINE（S0091）为窗块炸开后的碎线，且存在跨越极大范围的异常长线，直接按图层归类易产生错误窗构件，需以原生 TCH_OPENING 为准。",
+          "图层 A-家具 中混有 source_class=TCH_WALL 的墙段（S0039）与 A-家具 层上的门（S0038），说明该图层并非纯家具层，按图层直接判定家具存在风险。",
+          "剖面看线（剖面看线/A-DOTE 等）与结构建议图层（含 IMAGE、隔振墙说明文字，坐标 x≈190k 远离所有图幅）散布在已分类区域之外，属图外/附属内容，未纳入本次楼层关系。",
+          "四个楼层图幅在 CAD 中呈斜向排布且彼此相邻，仅凭区域 ID 相邻不能证明同属一栋；本计划依据图名“首层/二层/三层/屋顶层平面图”的连续命名判定为同一栋，但仍需程序做唯一几何配准后确认。",
+          "未发现 source 中的建筑总标题（building_headings 为空），建筑归属以 plan_1 作为共用锚点，属推断。"
+        ],
+        "regions": [
+          {
+            "region_id": "plan_1",
+            "kind": "floor",
+            "building_ref": "plan_1",
+            "floor_order": 1,
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/15B",
+              "31",
+              "33"
+            ],
+            "reason": "图名实体 tch/15B 文字为“首层平面图”，图内可见幼儿活动用房、门厅、厨房、30m 跑道等首层房间名，判为首层平面，楼层序 1。"
+          },
+          {
+            "region_id": "plan_2",
+            "kind": "floor",
+            "building_ref": "plan_1",
+            "floor_order": 2,
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/15C",
+              "5D4",
+              "5C3"
+            ],
+            "reason": "图名 tch/15C 为“二层平面图”，内容含多功能活动室上空、幼儿活动用房、备餐等，与首层同构，判为二层，楼层序 2。"
+          },
+          {
+            "region_id": "plan_3",
+            "kind": "floor",
+            "building_ref": "plan_1",
+            "floor_order": 3,
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/15D",
+              "5DF"
+            ],
+            "reason": "图名 tch/15D 为“三层平面图”，内容含教具制作室、幼儿活动用房、屋顶平台等，判为三层，楼层序 3。"
+          },
+          {
+            "region_id": "plan_4",
+            "kind": "roof",
+            "building_ref": "plan_1",
+            "floor_order": 4,
+            "confidence": 0.8,
+            "evidence_uids": [
+              "tch/15E",
+              "5E3"
+            ],
+            "reason": "图名 tch/15E 为“屋顶层平面图”，图面仅见六边形屋面分格与 P1/P2/P3/P11/P12 编号，无室内家具与房间名，判为屋顶层。"
+          },
+          {
+            "region_id": "plan_5",
+            "kind": "unknown",
+            "building_ref": null,
+            "floor_order": null,
+            "confidence": 0.5,
+            "evidence_uids": [
+              "191",
+              "192",
+              "1AC"
+            ],
+            "reason": "无图名实体；图内为场地总平面性质内容（货车停车、停车位、班级活动场地、30m 跑道、1F/2F/3F 高度标注），既非楼层平面也非立面剖面，故置 unknown，不参与楼层堆叠。"
+          },
+          {
+            "region_id": "plan_6",
+            "kind": "elevation",
+            "building_ref": "plan_1",
+            "floor_order": null,
+            "confidence": 0.7,
+            "evidence_uids": [
+              "tch/167"
+            ],
+            "reason": "图名 tch/167 为“南立面图”，图面为带窗洞的立面投影线；但同幅内另见“北立面图”图名，一区含两立面，置信度下调。"
+          },
+          {
+            "region_id": "plan_7",
+            "kind": "elevation",
+            "building_ref": "plan_1",
+            "floor_order": null,
+            "confidence": 0.7,
+            "evidence_uids": [
+              "tch/187"
+            ],
+            "reason": "图名 tch/187 为“东立面图”，内容为立面窗墙投影；同幅内另见“西立面图”图名，一区含两立面。"
+          },
+          {
+            "region_id": "plan_8",
+            "kind": "section",
+            "building_ref": "plan_1",
+            "floor_order": null,
+            "confidence": 0.75,
+            "evidence_uids": [
+              "tch/18D",
+              "644"
+            ],
+            "reason": "图名 tch/18D 为“1-1剖面图”，图内可见综合报告厅、厨房、走廊、幼儿活动用房分层剖切标注，判为剖面。"
+          }
+        ],
+        "objects": [
+          {
+            "object_id": "obj_table_3C",
+            "role": "furniture",
+            "kind": "table",
+            "source_uids": [
+              "3C"
+            ],
+            "confidence": 0.45,
+            "reason": "A-家具 图层 S0035 中的家具块 INSERT（block_name 43433，块名无语义），位于幼儿活动用房内，仅一个块实例，按桌/活动桌处理；块名不可解读，种类存疑。"
+          },
+          {
+            "object_id": "obj_table_47",
+            "role": "furniture",
+            "kind": "table",
+            "source_uids": [
+              "47"
+            ],
+            "confidence": 0.45,
+            "reason": "同上，A-家具 图层中另一 43433 块实例，与 3C 为并列的单件家具，不合并成组。"
+          },
+          {
+            "object_id": "obj_toilet_13E",
+            "role": "sanitary",
+            "kind": "toilet",
+            "source_uids": [
+              "13E"
+            ],
+            "confidence": 0.6,
+            "reason": "01I-FF-卫生 洁具 图层 INSERT，block_name 明确为 TOILET-P20，配合同位置的洁具轮廓线，构成一件坐便器，作为单个洁具对象。"
+          },
+          {
+            "object_id": "obj_toilet_146",
+            "role": "sanitary",
+            "kind": "toilet",
+            "source_uids": [
+              "146"
+            ],
+            "confidence": 0.6,
+            "reason": "同为 TOILET-P20 块的另一实例，与 13E 沿墙并排布置，各自独立成件。"
+          }
+        ]
+      },
+      "elapsed_seconds": 28.109
+    }
+  ],
+  "applied": [],
+  "skipped": [
+    {
+      "group_id": "S0089",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.4,
+      "evidence_uids": [
+        "tch/486",
+        "tch/4AC",
+        "tch/4B1",
+        "tch/4B4"
+      ],
+      "reason": "位于 WINDOW 图层、source_class=TCH_OPENING 但 source_family 为空，图形为细长四边形（约 1000×2400 与 830×900 量级），既可能是窗也可能是门洞轮廓；图名与文字中未见对应编号，暂不强行归为 window，标记为待确认开口。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0007",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.35,
+      "evidence_uids": [
+        "11E"
+      ],
+      "reason": "图层 0-内部道路，仅一条不闭合多段线，位于首层范围内但为室外道路边线，不构成建筑构件；既非墙体也不宜作室内家具，故保持 unknown。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0021",
+      "role": "annotation",
+      "scope": "group",
+      "confidence": 0.5,
+      "evidence_uids": [
+        "E422/E427",
+        "E422/E428",
+        "E422/E429"
+      ],
+      "reason": "A-DOTE 图层大量成组等长短线，分布于首层外轮廓附近，形态为点划/虚线示意而非实体构件，倾向标记为注释类线型。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    }
+  ],
+  "geometry_from_llm": false,
+  "prompt_version": "drawing-intake-v3",
+  "prompt_sha256": "d2d91d218907db086f31ae923da767cb915259eec130c99061268002fde2b8f0",
+  "plan_decisions": [
+    {
+      "region_id": "plan_1",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 1,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/15B",
+        "31",
+        "33"
+      ],
+      "reason": "图名实体 tch/15B 文字为“首层平面图”，图内可见幼儿活动用房、门厅、厨房、30m 跑道等首层房间名，判为首层平面，楼层序 1。"
+    },
+    {
+      "region_id": "plan_2",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 2,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/15C",
+        "5D4",
+        "5C3"
+      ],
+      "reason": "图名 tch/15C 为“二层平面图”，内容含多功能活动室上空、幼儿活动用房、备餐等，与首层同构，判为二层，楼层序 2。"
+    },
+    {
+      "region_id": "plan_3",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 3,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/15D",
+        "5DF"
+      ],
+      "reason": "图名 tch/15D 为“三层平面图”，内容含教具制作室、幼儿活动用房、屋顶平台等，判为三层，楼层序 3。"
+    },
+    {
+      "region_id": "plan_4",
+      "kind": "roof",
+      "building_ref": "plan_1",
+      "floor_order": 4,
+      "confidence": 0.8,
+      "evidence_uids": [
+        "tch/15E",
+        "5E3"
+      ],
+      "reason": "图名 tch/15E 为“屋顶层平面图”，图面仅见六边形屋面分格与 P1/P2/P3/P11/P12 编号，无室内家具与房间名，判为屋顶层。"
+    }
+  ],
+  "plan_rejections": [
+    {
+      "region_id": "plan_5",
+      "kind": "unknown",
+      "building_ref": null,
+      "floor_order": null,
+      "confidence": 0.5,
+      "evidence_uids": [
+        "191",
+        "192",
+        "1AC"
+      ],
+      "reason": "无图名实体；图内为场地总平面性质内容（货车停车、停车位、班级活动场地、30m 跑道、1F/2F/3F 高度标注），既非楼层平面也非立面剖面，故置 unknown，不参与楼层堆叠。",
+      "rejection": "UNCERTAIN_PLAN_ROLE"
+    },
+    {
+      "region_id": "plan_6",
+      "kind": "elevation",
+      "building_ref": "plan_1",
+      "floor_order": null,
+      "confidence": 0.7,
+      "evidence_uids": [
+        "tch/167"
+      ],
+      "reason": "图名 tch/167 为“南立面图”，图面为带窗洞的立面投影线；但同幅内另见“北立面图”图名，一区含两立面，置信度下调。",
+      "rejection": "UNCERTAIN_PLAN_ROLE"
+    },
+    {
+      "region_id": "plan_7",
+      "kind": "elevation",
+      "building_ref": "plan_1",
+      "floor_order": null,
+      "confidence": 0.7,
+      "evidence_uids": [
+        "tch/187"
+      ],
+      "reason": "图名 tch/187 为“东立面图”，内容为立面窗墙投影；同幅内另见“西立面图”图名，一区含两立面。",
+      "rejection": "UNCERTAIN_PLAN_ROLE"
+    },
+    {
+      "region_id": "plan_8",
+      "kind": "section",
+      "building_ref": "plan_1",
+      "floor_order": null,
+      "confidence": 0.75,
+      "evidence_uids": [
+        "tch/18D",
+        "644"
+      ],
+      "reason": "图名 tch/18D 为“1-1剖面图”，图内可见综合报告厅、厨房、走廊、幼儿活动用房分层剖切标注，判为剖面。",
+      "rejection": "UNCERTAIN_PLAN_ROLE"
+    }
+  ],
+  "source_objects": [],
+  "summary": "该 DXF 为「02_幼儿园.dxf」（单位假定 mm，未声明）。图幅按标题分为 8 个区域：plan_1 首层平面图、plan_2 二层平面图、plan_3 三层平面图、plan_4 屋顶层平面图，标题均以 tch/ 前缀的图名实体给出，属同一栋幼儿园的三个楼层加屋顶层，可用 plan_1 作为共用建筑锚点，楼层序 1/2/3/4。plan_5 无图名，从图上内容（货车停车、停车位、1F/2F/3F 建筑高度标注、班级活动场地、30m 跑道）判断为总平面/场地放线类图纸，不是楼层平面，故置 unknown。plan_6/plan_7 分别为南立面图、东立面图，但同一图幅内还并列了北立面图、西立面图，属立面类；plan_8 为 1-1 剖面图，属剖面类。源文件中墙体（A-WALL-填充墙/砖墙/WALL 的 TCH_WALL）、柱（COLUMN 的 TCH_COLUMN）、门窗（A-DOOR-门窗、WINDOW 的 TCH_OPENING）多为原生带类别几何，未作改动，仅对无法判定的 WINDOW 层空族开口与个别游离图层给出疑点。",
+  "concerns": [
+    "源文件未声明单位，import_quality 按 mm 假定（未验证）；本计划未做任何尺寸换算。",
+    "plan_6（南立面图）与 plan_7（东立面图）的图幅内实际并列了第二个立面（图中可见“北立面图”“西立面图”图名），一区两图，按区域分类只能整体判为 elevation，提取时可能混入相邻立面内容。",
+    "plan_5 无图名，凭内容判为总平面类图纸，暂归 unknown；其中“3F H=15.25m / 2F H=12.15m / 1F H=5.95m”等文字为高度标注，不可当作楼层高度或层数依据使用。",
+    "图中大量 WINDOW 层 LINE（S0087，5943 条）与 POLYLINE（S0091）为窗块炸开后的碎线，且存在跨越极大范围的异常长线，直接按图层归类易产生错误窗构件，需以原生 TCH_OPENING 为准。",
+    "图层 A-家具 中混有 source_class=TCH_WALL 的墙段（S0039）与 A-家具 层上的门（S0038），说明该图层并非纯家具层，按图层直接判定家具存在风险。",
+    "剖面看线（剖面看线/A-DOTE 等）与结构建议图层（含 IMAGE、隔振墙说明文字，坐标 x≈190k 远离所有图幅）散布在已分类区域之外，属图外/附属内容，未纳入本次楼层关系。",
+    "四个楼层图幅在 CAD 中呈斜向排布且彼此相邻，仅凭区域 ID 相邻不能证明同属一栋；本计划依据图名“首层/二层/三层/屋顶层平面图”的连续命名判定为同一栋，但仍需程序做唯一几何配准后确认。",
+    "未发现 source 中的建筑总标题（building_headings 为空），建筑归属以 plan_1 作为共用锚点，属推断。"
+  ],
+  "tool_call_count": 8
+}

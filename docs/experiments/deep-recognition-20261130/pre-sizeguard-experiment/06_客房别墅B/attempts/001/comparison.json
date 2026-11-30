@@ -1,0 +1,131 @@
+{
+  "case_id": "06_客房别墅B",
+  "source_sha256": "64e218e7c2a60ea3fb5a342a5ef32d76bd14bc75458492e13996a7db758483b0",
+  "model": "deepseek-flash",
+  "endpoint": "https://api.deepseek.com",
+  "rules": {
+    "status": "completed",
+    "validation_passed": true,
+    "architecture": 94,
+    "furniture": 3,
+    "spaces": 9,
+    "buildings": 1,
+    "storeys": 2,
+    "furniture_types": {
+      "unknown": 1,
+      "toilet": 2
+    },
+    "reviewed_building_components": 0,
+    "reviewed_furniture": 0,
+    "ai_typed_furniture": 0,
+    "intake_evidenced_items": 0,
+    "effective_actions": {
+      "plan_decisions": [],
+      "plan_grouping_applied": false,
+      "source_objects_proposed": 0,
+      "source_objects_adopted": 0,
+      "building_category_changes": [],
+      "furniture_type_changes": []
+    },
+    "stages": {
+      "furniture_semantics": "not_run"
+    },
+    "llm_status": "not_requested",
+    "api_attempts": 0,
+    "api_successes": 0,
+    "api_http_successes": 0,
+    "tool_calls": 0,
+    "failed_calls": [],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "estimated_usd_upper": 0,
+    "fallback_events": [],
+    "export_errors": [],
+    "elapsed_seconds": 6.882,
+    "ifc_sha256": "f8707581b8f1d16b5f24acc14ab1f6a0a13185d95e75cc5461a4ba6d58e33775"
+  },
+  "fusion": {
+    "status": "completed",
+    "validation_passed": true,
+    "architecture": 94,
+    "furniture": 3,
+    "spaces": 9,
+    "buildings": 1,
+    "storeys": 2,
+    "furniture_types": {
+      "unknown": 1,
+      "toilet": 2
+    },
+    "reviewed_building_components": 0,
+    "reviewed_furniture": 0,
+    "ai_typed_furniture": 0,
+    "intake_evidenced_items": 0,
+    "effective_actions": {
+      "plan_decisions": [],
+      "plan_grouping_applied": false,
+      "source_objects_proposed": 0,
+      "source_objects_adopted": 0,
+      "building_category_changes": [],
+      "furniture_type_changes": []
+    },
+    "stages": {
+      "drawing_intake": "failed_or_partial",
+      "drawing_understanding": "failed_or_partial",
+      "furniture_semantics": "failed_or_partial"
+    },
+    "llm_status": "failed_or_partial",
+    "api_attempts": 3,
+    "api_successes": 0,
+    "api_http_successes": 0,
+    "tool_calls": 0,
+    "failed_calls": [
+      {
+        "stage": "drawing_intake",
+        "http_status": 402,
+        "error_type": "HTTPError",
+        "validation_error": null,
+        "failure_hint": "Account balance or payment required."
+      },
+      {
+        "stage": "architectural_source_understanding",
+        "http_status": 402,
+        "error_type": "HTTPError",
+        "validation_error": null,
+        "failure_hint": "Account balance or payment required."
+      },
+      {
+        "stage": "furniture_semantics",
+        "http_status": 402,
+        "error_type": "HTTPError",
+        "validation_error": null,
+        "failure_hint": "Account balance or payment required."
+      }
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "estimated_usd_upper": 0,
+    "fallback_events": [],
+    "export_errors": [],
+    "elapsed_seconds": 14.848,
+    "ifc_sha256": "aa63246f449742896cec6b4590f369ae2510e5df9a55076d4d99d10e8afaa9ae"
+  },
+  "differences": {
+    "added_building_ids": [],
+    "removed_building_ids": [],
+    "changed_building_geometry_ids": [],
+    "added_furniture_ids": [],
+    "removed_furniture_ids": [],
+    "furniture_type_changes": []
+  },
+  "intake": {
+    "status": "failed_or_partial",
+    "stage": "drawing_intake",
+    "model": "deepseek-flash",
+    "applied": [],
+    "skipped": [],
+    "geometry_from_llm": false,
+    "prompt_version": "drawing-intake-v3",
+    "prompt_sha256": "d2d91d218907db086f31ae923da767cb915259eec130c99061268002fde2b8f0",
+    "tool_call_count": 0
+  }
+}

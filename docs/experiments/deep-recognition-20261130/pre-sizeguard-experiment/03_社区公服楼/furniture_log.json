@@ -1,0 +1,1497 @@
+{
+  "stage": "furniture_semantics",
+  "status": "success",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 13469,
+        "completion_tokens": 1555,
+        "total_tokens": 15024,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 13085
+      },
+      "estimated_usd": 0.0057938040000000005,
+      "estimated_usd_low": 0.0028969020000000002,
+      "estimated_usd_high": 0.0057938040000000005,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "a718a350-bf30-42a4-a1d0-768b81282b72",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F014",
+            "kind": "unknown",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "1000x2000竖向轮廓，内部仅见斜角与短隔断线，类似门/隔屏类符号，但与门扇+开启弧线不符，且成对镜像重复（与F018成组），无法确认为家具体量，保留unknown。"
+          },
+          {
+            "group_id": "F018",
+            "kind": "unknown",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "与F014互为镜像的同源符号，内部斜角与短隔断线为门/隔断类构造画法，非家具轮廓，证据不足以下家具结论，保留unknown。"
+          },
+          {
+            "group_id": "F020",
+            "kind": "unknown",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "同F014画法（1m×2m，斜角+短隔断），成镜像对出现，属建筑构件/门类示意，非可支持的家具体量，保留unknown。"
+          },
+          {
+            "group_id": "F021",
+            "kind": "unknown",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "F020的镜像同源符号，内线为斜角与短隔断，与家具内部画法不符，无类型锁定，保留unknown。"
+          },
+          {
+            "group_id": "F022",
+            "kind": "unknown",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "重复出现的1m×2m斜角符号，画法一致且成对，疑为门/隔断类构件的平面表达，非家具，保留unknown。"
+          },
+          {
+            "group_id": "F023",
+            "kind": "unknown",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "F022镜像同源，轮廓内仅有斜角与短隔断线，无家具内部构造（座面/抽屉/靠背），保留unknown。"
+          },
+          {
+            "group_id": "F024",
+            "kind": "unknown",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "与F014/F020完全同源重复，斜角+短隔断样式，属建筑构件示意而非家具符号，保留unknown。"
+          },
+          {
+            "group_id": "F025",
+            "kind": "unknown",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "F024镜像同源，内部线条为斜角/隔断画法，缺乏可支持的家具体量证据，保留unknown。"
+          },
+          {
+            "group_id": "F026",
+            "kind": "unknown",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "位于多功能活动室，同源1m×2m斜角符号，画法与F014一致；虽在活动室但无可辨家具内部，保留unknown。"
+          },
+          {
+            "group_id": "F027",
+            "kind": "unknown",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "F026镜像同源符号，斜角+短隔断线为构件画法，缺少家具特征笔画，保留unknown。"
+          },
+          {
+            "group_id": "F029",
+            "kind": "equipment",
+            "confidence": 0.62,
+            "evidence_entity_ids": [
+              "100",
+              "101",
+              "102",
+              "103",
+              "104",
+              "105",
+              "106",
+              "107",
+              "108",
+              "109",
+              "10A",
+              "630",
+              "631",
+              "632",
+              "633",
+              "634",
+              "635",
+              "DD",
+              "E5",
+              "E9",
+              "EA",
+              "EB",
+              "EC",
+              "ED",
+              "EE",
+              "EF",
+              "F0"
+            ],
+            "reason": "550x1650竖向长条，两端各有带圆角/托架的方框、中部为长直板条（56.5,1490.9-(484,1277)）、并有圆弧与三角托架笔画，似健身/治疗类器械或担架式装置；内部笔画具器械特征但不明确指向某类标准家具，暂定equipment，置信度不高。"
+          },
+          {
+            "group_id": "F038",
+            "kind": "equipment",
+            "confidence": 0.72,
+            "evidence_entity_ids": [
+              "D78",
+              "D7D",
+              "D81",
+              "D82",
+              "D83",
+              "D84",
+              "D85",
+              "D86",
+              "D87",
+              "D88",
+              "D89",
+              "D8A",
+              "D8B",
+              "D8C",
+              "D8D",
+              "D8E",
+              "D8F",
+              "D90",
+              "D91",
+              "D92",
+              "D93",
+              "D94",
+              "D95",
+              "D96",
+              "D97",
+              "D98",
+              "D99",
+              "E00"
+            ],
+            "reason": "约950x610的体块：上部方形凹槽面板、下部密集短平行线排（88.5-511.9区间的条纹）、两侧弧线耳部，呈机台/控制面板+键盘式按键阵列的画法，更符合设备/器械而非桌椅柜；保留equipment。"
+          }
+        ]
+      },
+      "elapsed_seconds": 8.932,
+      "furniture_batch": 0
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 15066,
+        "completion_tokens": 812,
+        "total_tokens": 15878,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 14810
+      },
+      "estimated_usd": 0.005418936,
+      "estimated_usd_low": 0.002709468,
+      "estimated_usd_high": 0.005418936,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "5f4567ad-9bfb-4c87-9348-dce08aef82fb",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F039",
+            "kind": "unknown",
+            "confidence": 0.45,
+            "evidence_entity_ids": [
+              "F78",
+              "F7B",
+              "F7C",
+              "F7D"
+            ],
+            "reason": "仅见圆角方形加顶部小横条的组合，无座圈孔、冲水等卫生器具特征，也无桌椅分件，无法归入已有类型。"
+          },
+          {
+            "group_id": "F040",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "F80",
+              "F85",
+              "F89",
+              "F8A",
+              "F8B",
+              "F8C",
+              "F8D",
+              "F8E"
+            ],
+            "reason": "内部为斜切角块加矩形分区，类似台面或家具侧板示意，但缺少可分离的支撑对象，不能确认为家具。"
+          },
+          {
+            "group_id": "F041",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "D77"
+            ],
+            "reason": "L形圆角粗条带，内部无分件，可能是台面或服务台外形，但轮廓单一，无法判定具体家具类型。"
+          },
+          {
+            "group_id": "F042",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "F7F"
+            ],
+            "reason": "仅为600×3100长条形空白块，无内部细节，不能仅凭矩形判定为柜体或桌子。"
+          },
+          {
+            "group_id": "F043",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "636"
+            ],
+            "reason": "1500mm正圆单一轮廓，无极坐标、无分件，无法确认为圆桌等家具。"
+          },
+          {
+            "group_id": "F046",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "505",
+              "506",
+              "507",
+              "508",
+              "509"
+            ],
+            "reason": "仅方框加圆十字辅助线，属通用块占位，无家具特有墨线，不应推断类型。"
+          },
+          {
+            "group_id": "F047",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "4FD",
+              "501",
+              "502",
+              "503",
+              "504",
+              "50A",
+              "50B",
+              "50C",
+              "50D",
+              "50E"
+            ],
+            "reason": "同上为方框圆十字符号，缺少可辨识的家具内部笔划，维持未知。"
+          },
+          {
+            "group_id": "F048",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "4FD",
+              "501",
+              "502",
+              "503",
+              "504",
+              "505",
+              "506",
+              "507",
+              "508",
+              "509",
+              "50A",
+              "50B",
+              "50C",
+              "50D",
+              "50E"
+            ],
+            "reason": "重复的方框圆十字块，无内部结构或成组排列证据，不能分类。"
+          },
+          {
+            "group_id": "F049",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "4FD",
+              "501",
+              "502",
+              "503",
+              "504",
+              "505",
+              "506",
+              "507",
+              "508",
+              "509"
+            ],
+            "reason": "与前述相同的占位符号，仅有圆和十字线，无家具特征墨线。"
+          },
+          {
+            "group_id": "F050",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "50A",
+              "50B",
+              "50C",
+              "50D",
+              "50E"
+            ],
+            "reason": "单一方框圆十字符号，证据不足以判定为桌或椅。"
+          },
+          {
+            "group_id": "F051",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "4FD",
+              "501",
+              "502",
+              "503",
+              "504",
+              "505",
+              "506",
+              "507",
+              "508",
+              "509",
+              "50A",
+              "50B",
+              "50C",
+              "50D",
+              "50E"
+            ],
+            "reason": "重复方框圆十字，无成组桌椅区分，维持未知。"
+          },
+          {
+            "group_id": "F052",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "4FD",
+              "501",
+              "502",
+              "503",
+              "504",
+              "505",
+              "506",
+              "507",
+              "508",
+              "509"
+            ],
+            "reason": "同为方框加圆十字的通用占位图形，不能确认为家具。"
+          }
+        ]
+      },
+      "elapsed_seconds": 5.314,
+      "furniture_batch": 1
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19432,
+        "completion_tokens": 703,
+        "total_tokens": 20135,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 19176
+      },
+      "estimated_usd": 0.006597936,
+      "estimated_usd_low": 0.003298968,
+      "estimated_usd_high": 0.006597936,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "694f4259-5776-41d1-85f6-be19115377e9",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F053",
+            "kind": "unknown",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "50A",
+              "50B",
+              "50C",
+              "50D",
+              "50E"
+            ],
+            "reason": "450x450方形外框内切圆加十字线，仅几何图形，缺乏家具特征笔触，按规则不推断为家具。"
+          },
+          {
+            "group_id": "F054",
+            "kind": "unknown",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "4FD",
+              "501",
+              "505"
+            ],
+            "reason": "与F053同款的方框内切圆十字符号，重复3处，无可辨识家具细节，维持未知。"
+          },
+          {
+            "group_id": "F055",
+            "kind": "unknown",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "503",
+              "504",
+              "506"
+            ],
+            "reason": "同一方框内切圆模板，无椅背或台面线等家具线索，判为未知。"
+          },
+          {
+            "group_id": "F056",
+            "kind": "unknown",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "50A",
+              "50B",
+              "50C"
+            ],
+            "reason": "孤立方框圆十字符号，缺少可支持家具类型的笔画，维持未知。"
+          },
+          {
+            "group_id": "F057",
+            "kind": "unknown",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "4FD",
+              "501",
+              "502",
+              "50E"
+            ],
+            "reason": "重复方框内切圆符号，无家具专属结构，不归类。"
+          },
+          {
+            "group_id": "F058",
+            "kind": "unknown",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "4FD",
+              "503",
+              "504"
+            ],
+            "reason": "标准方框圆十字图块，几何证据不足以确定家具类型。"
+          },
+          {
+            "group_id": "F059",
+            "kind": "unknown",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "50A",
+              "50D",
+              "50E"
+            ],
+            "reason": "同款方框内切圆符号，无功能笔触，保持未知。"
+          },
+          {
+            "group_id": "F060",
+            "kind": "unknown",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "501",
+              "505",
+              "509"
+            ],
+            "reason": "方框加内切圆与十字，属于通用占位图块，不推断具体家具。"
+          },
+          {
+            "group_id": "F061",
+            "kind": "unknown",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "649",
+              "64A",
+              "64B",
+              "64D",
+              "66D"
+            ],
+            "reason": "细长弧形轮廓条带，内部有一条短台阶线，缺少可分离的家具对象，按复合图形保持未知。"
+          },
+          {
+            "group_id": "F062",
+            "kind": "unknown",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "64B",
+              "64C",
+              "64D",
+              "651",
+              "66D"
+            ],
+            "reason": "300x1020矩形条带，两端圆角，无座面或柜体分割线，证据不足。"
+          },
+          {
+            "group_id": "F078",
+            "kind": "unknown",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "BC0",
+              "BC3",
+              "BC6",
+              "BC9"
+            ],
+            "reason": "块外轮廓呈弧形靠背状，内部有分区线，但无法确认为床或沙发，保持未知。"
+          },
+          {
+            "group_id": "F001",
+            "kind": "toilet",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "57D",
+              "580",
+              "582",
+              "58D",
+              "591"
+            ],
+            "reason": "卫生间内重复9处，可见水箱矩形与椭圆便器体及内椭圆，符合坐便器平面符号。"
+          }
+        ]
+      },
+      "elapsed_seconds": 5.178,
+      "furniture_batch": 2
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 38705,
+        "completion_tokens": 820,
+        "total_tokens": 39525,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 38449
+      },
+      "estimated_usd": 0.012520235999999999,
+      "estimated_usd_low": 0.006260117999999999,
+      "estimated_usd_high": 0.012520235999999999,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "3bfe2439-d597-4371-8897-99505d45d812",
+      "finish_reason": "stop",
+      "status": "failed",
+      "error_type": "ValueError",
+      "validation_error": "Furniture evidence must belong to its source group",
+      "rejected_response": {
+        "groups": [
+          {
+            "group_id": "F002",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "549",
+              "54E",
+              "76D"
+            ],
+            "reason": "矩形加内部竖线框和侧边椭圆的组合符号，原位图显示为竖向长矩形带小椭圆，更像是淋浴隔断或小便斗隔板组合，非典型台盆轮廓，无法确认为washbasin。"
+          },
+          {
+            "group_id": "F004",
+            "kind": "washbasin",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "7BD",
+              "C8F",
+              "D22"
+            ],
+            "reason": "圆形/椭圆盆体加两侧渐收侧壁的典型台盆俯视轮廓，局部放大图中可见顶部圆环下水口与盆面曲线，与盥洗区上下文一致。"
+          },
+          {
+            "group_id": "F005",
+            "kind": "washbasin",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "7FA",
+              "C9A",
+              "D2D"
+            ],
+            "reason": "菱形外框内为大椭圆盆面，含两个圆孔（龙头/下水），符合角式台盆符号，盥洗区布置支持。"
+          },
+          {
+            "group_id": "F006",
+            "kind": "washbasin",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "7FD",
+              "C6B",
+              "D00"
+            ],
+            "reason": "与F005同源镜像旋转的菱形椭圆台盆符号，含双圆孔，布置在盥洗区。"
+          },
+          {
+            "group_id": "F011",
+            "kind": "washbasin",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "7C0",
+              "7F2",
+              "CDC"
+            ],
+            "reason": "与F004相同的圆盆加渐收侧壁轮廓符号，空间上下文为盥洗区。"
+          },
+          {
+            "group_id": "F016",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "549",
+              "71F",
+              "560"
+            ],
+            "reason": "竖向长矩形内多个圆弧与椭圆的组合，原位图为竖向长条带两侧挂件，更像淋浴房/隔断组件，与台盆轮廓不符，不能确认为washbasin。"
+          },
+          {
+            "group_id": "F017",
+            "kind": "toilet",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "57D",
+              "591",
+              "58C"
+            ],
+            "reason": "椭圆便器主体加大圆水箱/座圈的侧视轮廓，典型坐便器符号，卫生间上下文支持。"
+          },
+          {
+            "group_id": "F019",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "549",
+              "560",
+              "56E"
+            ],
+            "reason": "与F016同源的竖向长矩形加圆弧符号，轮廓偏向隔断/淋浴组件，非标准坐便器与台盆轮廓，保持未知。"
+          },
+          {
+            "group_id": "F028",
+            "kind": "toilet",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "580",
+              "591",
+              "6F0"
+            ],
+            "reason": "椭圆便器主体与底部水箱矩形组合，方向旋转的坐便器俯视符号，t2图块与卫生间位置支持。"
+          },
+          {
+            "group_id": "F031",
+            "kind": "washbasin",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "694",
+              "1127",
+              "6E9"
+            ],
+            "reason": "圆角矩形台面配右侧盆区及内部矩形/圆环，符合台盆柜俯视符号，盥洗区上下文支持。"
+          },
+          {
+            "group_id": "F034",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "71A",
+              "71C",
+              "73E"
+            ],
+            "reason": "仅一个大矩形加侧边小圆点，缺少可辨识的卫生洁具内描线，不能确认为sanitary，保持未知。"
+          },
+          {
+            "group_id": "F035",
+            "kind": "toilet",
+            "confidence": 0.9,
+            "evidence_entity_ids": [
+              "B24",
+              "B28",
+              "B2D"
+            ],
+            "reason": "清晰的水箱矩形加椭圆便体轮廓，坐便器符号特征明确，卫生间上下文支持。"
+          }
+        ]
+      },
+      "elapsed_seconds": 10.487,
+      "furniture_batch": 3
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 38748,
+        "completion_tokens": 929,
+        "total_tokens": 39677,
+        "prompt_tokens_details": {
+          "cached_tokens": 38528
+        },
+        "prompt_cache_hit_tokens": 38528,
+        "prompt_cache_miss_tokens": 220
+      },
+      "estimated_usd": 0.0014119679999999998,
+      "estimated_usd_low": 0.0007059839999999999,
+      "estimated_usd_high": 0.0014119679999999998,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "e2550ba2-09f8-4009-938b-45747d8a8e71",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F002",
+            "kind": "washbasin",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "549",
+              "54E",
+              "54F",
+              "550",
+              "551",
+              "552",
+              "554",
+              "555"
+            ],
+            "reason": "矩形台面内凹盥洗盆轮廓、边缘起线及圆孔，与卫生间成组出现；但外形偏大，缺明确盆口，保留盥洗盆低置信。"
+          },
+          {
+            "group_id": "F004",
+            "kind": "washbasin",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "7BD",
+              "C8F",
+              "C92",
+              "CD9",
+              "D22",
+              "D25"
+            ],
+            "reason": "方形外框内可见多层同心圆排水口与漏斗状盆体轮廓，盥洗区成组布置，与台盆样式一致。"
+          },
+          {
+            "group_id": "F005",
+            "kind": "washbasin",
+            "confidence": 0.75,
+            "evidence_entity_ids": [
+              "7FA",
+              "7FD",
+              "7FE",
+              "7FF",
+              "C9A",
+              "C9B",
+              "CE4",
+              "CE5"
+            ],
+            "reason": "菱形外框内有大椭圆盆体与圆孔，侧边矩形为龙头/配件，属旋转布置的盆具；轮廓重复成组。"
+          },
+          {
+            "group_id": "F006",
+            "kind": "washbasin",
+            "confidence": 0.75,
+            "evidence_entity_ids": [
+              "7FD",
+              "7FE",
+              "7FF",
+              "800",
+              "C6B",
+              "C6C",
+              "CB6",
+              "CB7"
+            ],
+            "reason": "与F005同源菱形符号，椭圆盆体、圆孔及侧向龙头小圆，成组镜像布置，判为盥洗盆。"
+          },
+          {
+            "group_id": "F011",
+            "kind": "washbasin",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "7C0",
+              "7C1",
+              "7E2",
+              "7E3",
+              "CDC"
+            ],
+            "reason": "与F004同为$lib2d$00000380，同心圆排水口与漏斗盆体轮廓清晰，盥洗区布置。"
+          },
+          {
+            "group_id": "F016",
+            "kind": "washbasin",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "549",
+              "54E",
+              "54F",
+              "550",
+              "551",
+              "552",
+              "71F"
+            ],
+            "reason": "矩形台面内含内凹盆形与圆孔，另有分隔线，疑似台盆；外框过大且内部线较杂，保留低置信。"
+          },
+          {
+            "group_id": "F017",
+            "kind": "toilet",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "57D",
+              "580",
+              "581",
+              "582",
+              "583",
+              "584",
+              "585"
+            ],
+            "reason": "外框内椭圆盆体加圆形排水/座圈，后方矩形水箱贴合墙面，为典型坐便器侧视轮廓。"
+          },
+          {
+            "group_id": "F019",
+            "kind": "washbasin",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "549",
+              "54E",
+              "54F",
+              "550",
+              "551",
+              "552",
+              "554",
+              "555"
+            ],
+            "reason": "与F016同源，内凹盆形与圆孔可见，但外框偏大且重复线多，维持低置信台盆。"
+          },
+          {
+            "group_id": "F028",
+            "kind": "toilet",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "111D",
+              "580",
+              "581",
+              "582",
+              "583",
+              "6F0"
+            ],
+            "reason": "与F017同源t2，椭圆便体加圆孔与矩形水箱，坐便器轮廓明确。"
+          },
+          {
+            "group_id": "F031",
+            "kind": "washbasin",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "694",
+              "699",
+              "69A",
+              "69B",
+              "6E9"
+            ],
+            "reason": "圆角矩形台面，内有矩形盆槽与旋钮小圆及细矩形标记，可判为台盆；缺少典型圆排水口，置信中等偏低。"
+          },
+          {
+            "group_id": "F034",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "71A",
+              "71B",
+              "71C",
+              "73E"
+            ],
+            "reason": "仅见大矩形外框与左侧一小圆，内部无盆体、座圈或水箱等洁具特征，不足以判定为卫浴器具。"
+          },
+          {
+            "group_id": "F035",
+            "kind": "toilet",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "B24",
+              "B28",
+              "B2A",
+              "B2B",
+              "B2C",
+              "B2D"
+            ],
+            "reason": "前部椭圆便体、后部圆角矩形水箱的组合轮廓，为坐便器平面符号。"
+          }
+        ]
+      },
+      "elapsed_seconds": 5.952,
+      "furniture_batch": 3
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 44914,
+        "completion_tokens": 1060,
+        "total_tokens": 45974,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 44658
+      },
+      "estimated_usd": 0.014670935999999999,
+      "estimated_usd_low": 0.0073354679999999995,
+      "estimated_usd_high": 0.014670935999999999,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "19883853-f0a1-4bce-a9c7-1fc0464cb119",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F036",
+            "kind": "toilet",
+            "confidence": 0.9,
+            "evidence_entity_ids": [
+              "B28",
+              "B2A",
+              "B2B",
+              "B2C",
+              "B2D",
+              "B30"
+            ],
+            "reason": "平面轮廓为椭圆便器+后部水箱矩形，比例500×700，位于卫生间，符合坐便器符号，非普通矩形。"
+          },
+          {
+            "group_id": "F037",
+            "kind": "washbasin",
+            "confidence": 0.88,
+            "evidence_entity_ids": [
+              "7C0",
+              "7E2",
+              "7E3",
+              "7E4",
+              "7EB",
+              "B35"
+            ],
+            "reason": "矩形台面内出现椭圆盆体及多重同心圆排水口/龙头，内弧线为盆沿，符合洗手盆符号。"
+          },
+          {
+            "group_id": "F063",
+            "kind": "washbasin",
+            "confidence": 0.88,
+            "evidence_entity_ids": [
+              "1101",
+              "FCE",
+              "FCF",
+              "FD0",
+              "FD2",
+              "FDD"
+            ],
+            "reason": "矩形台面一侧带弧形盆口与内部椭圆盆体、圆形排水，盥洗区，典型洗手盆轮廓。"
+          },
+          {
+            "group_id": "F064",
+            "kind": "washbasin",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "100A",
+              "54E",
+              "54F",
+              "550",
+              "551",
+              "56E"
+            ],
+            "reason": "大矩形台面内嵌圆角矩形盆体、双侧龙头圆孔与内部排水弧线，多件重复，符合台盆组合。"
+          },
+          {
+            "group_id": "F065",
+            "kind": "washbasin",
+            "confidence": 0.88,
+            "evidence_entity_ids": [
+              "FC9",
+              "FCE",
+              "FCF",
+              "FD0",
+              "FD2",
+              "FDD"
+            ],
+            "reason": "矩形台面配外凸弧形盆沿及内部椭圆盆体与排水圆，卫生间内，属洗手盆。"
+          },
+          {
+            "group_id": "F066",
+            "kind": "toilet",
+            "confidence": 0.9,
+            "evidence_entity_ids": [
+              "109A",
+              "580",
+              "581",
+              "582",
+              "591",
+              "FF3"
+            ],
+            "reason": "矩形水箱加椭圆便器轮廓，500×700标准坐便尺寸，两件重复，卫生间内。"
+          },
+          {
+            "group_id": "F068",
+            "kind": "washbasin",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "1070",
+              "1071",
+              "1072",
+              "1073",
+              "1074",
+              "7FD",
+              "7FE",
+              "7FF"
+            ],
+            "reason": "菱形台面内有大椭圆盆体与小圆排水，边缘弧形起翘，重复5件，符合洗手盆。"
+          },
+          {
+            "group_id": "F069",
+            "kind": "washbasin",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "107C",
+              "54E",
+              "54F",
+              "550",
+              "551",
+              "56E"
+            ],
+            "reason": "矩形台面内嵌圆角矩形盆体，两侧双线为台沿，内部椭圆与排水圆，属台盆。"
+          },
+          {
+            "group_id": "F070",
+            "kind": "washbasin",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "107D",
+              "107E",
+              "7FD",
+              "7FE",
+              "7FF",
+              "800"
+            ],
+            "reason": "菱形台面、椭圆盆体及圆形排水，含小矩形配件，重复2件，判定洗手盆。"
+          },
+          {
+            "group_id": "F071",
+            "kind": "washbasin",
+            "confidence": 0.88,
+            "evidence_entity_ids": [
+              "10AA",
+              "FCE",
+              "FCF",
+              "FD0",
+              "FD2",
+              "FDD"
+            ],
+            "reason": "与F063同源块，矩形台面加弧形外凸盆沿、椭圆盆体与排水圆，卫生间内，属洗手盆。"
+          },
+          {
+            "group_id": "F073",
+            "kind": "washbasin",
+            "confidence": 0.88,
+            "evidence_entity_ids": [
+              "10B6",
+              "10B7",
+              "FCE",
+              "FCF",
+              "FD0",
+              "FDD"
+            ],
+            "reason": "同源$plan$00001610，弧形外凸盆口加矩形台面与内部椭圆、排水孔，盥洗区重复2件。"
+          },
+          {
+            "group_id": "F074",
+            "kind": "washbasin",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "10C2",
+              "10C3",
+              "10D1",
+              "10D2",
+              "10DF",
+              "7FD"
+            ],
+            "reason": "菱形台面内椭圆盆体、排水圆及小矩形配件，重复6件，盥洗区布置，判断为洗手盆。"
+          }
+        ]
+      },
+      "elapsed_seconds": 7.082,
+      "furniture_batch": 4
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19134,
+        "completion_tokens": 437,
+        "total_tokens": 19571,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 18878
+      },
+      "estimated_usd": 0.006189335999999999,
+      "estimated_usd_low": 0.0030946679999999996,
+      "estimated_usd_high": 0.006189335999999999,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "cc9950cf-f221-405d-86e1-6e3a0095504e",
+      "finish_reason": "stop",
+      "status": "failed",
+      "error_type": "ValueError",
+      "validation_error": "Furniture evidence must belong to its source group",
+      "rejected_response": {
+        "groups": [
+          {
+            "group_id": "F075",
+            "kind": "washbasin",
+            "confidence": 0.62,
+            "evidence_entity_ids": [
+              "10C7",
+              "54E",
+              "550",
+              "55E",
+              "570"
+            ],
+            "reason": "源室名“盥洗区”，图为矩形台面内含内凹洗手盆轮廓，右侧有龙头圆点；但该块更像带台面的洗手台组合，矩形外框太大，不宜直接定为独立洗手盆，保留/报告为洗手盆类但需复核。"
+          },
+          {
+            "group_id": "F076",
+            "kind": "washbasin",
+            "confidence": 0.78,
+            "evidence_entity_ids": [
+              "10E4",
+              "FCE",
+              "FD2",
+              "FD9",
+              "FDB"
+            ],
+            "reason": "源室名“卫生间”，图中为上半矩形台+下方弧形成盆并带排水圆，典型台盆正投影；建议保持washbasin。"
+          },
+          {
+            "group_id": "F077",
+            "kind": "washbasin",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "112D",
+              "112F",
+              "FCE",
+              "FD3",
+              "FDC"
+            ],
+            "reason": "源室名“盥洗区”，符号呈台盆弧形成盆加排水圆，且附近已识别同类洗手盆，支持washbasin判断。"
+          },
+          {
+            "group_id": "F080",
+            "kind": "unknown",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "7FD",
+              "800",
+              "BF4",
+              "BF5"
+            ],
+            "reason": "源室名为未命名空间，轮廓为菱形加中央椭圆/圆及小圆，可能是台盆或洁具，但外框和内部组合异形，不能仅凭轮廓确定为washbasin，保持unknown。"
+          },
+          {
+            "group_id": "F082",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "100B",
+              "100F",
+              "1014"
+            ],
+            "reason": "源名称为“toliet”，但图形为正方形内双线框、对角交叉线及中心圆，更像地漏/检修口或方形设备符号，与常见坐便器/洗手盆图形不符；源类型washbasin不被视觉支持，建议unknown。"
+          }
+        ]
+      },
+      "elapsed_seconds": 4.138,
+      "furniture_batch": 5
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19177,
+        "completion_tokens": 428,
+        "total_tokens": 19605,
+        "prompt_tokens_details": {
+          "cached_tokens": 18944
+        },
+        "prompt_cache_hit_tokens": 18944,
+        "prompt_cache_miss_tokens": 233
+      },
+      "estimated_usd": 0.000697164,
+      "estimated_usd_low": 0.000348582,
+      "estimated_usd_high": 0.000697164,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "fc994bdc-c32a-4a45-a9ac-2d472ddb77ae",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F075",
+            "kind": "washbasin",
+            "confidence": 0.9,
+            "evidence_entity_ids": [
+              "10C7",
+              "54E",
+              "54F",
+              "550",
+              "551",
+              "552",
+              "554"
+            ],
+            "reason": "矩形台面内含椭圆盆体与龙头小圆点，另有一条竖向隔断线，符合洗手盆实体符号的典型内轮廓与边缘收口，与盥洗区上下文一致。"
+          },
+          {
+            "group_id": "F076",
+            "kind": "washbasin",
+            "confidence": 0.9,
+            "evidence_entity_ids": [
+              "10E4",
+              "FCE",
+              "FCF",
+              "FD0",
+              "FD2",
+              "FD3"
+            ],
+            "reason": "扇形外轮廓中央为圆弧盆体，带龙头小圆与盆底排水小圆，外缘呈靠墙平边，是典型洗手盆俯视符号，且位于卫生间旁。"
+          },
+          {
+            "group_id": "F077",
+            "kind": "washbasin",
+            "confidence": 0.9,
+            "evidence_entity_ids": [
+              "112D",
+              "112F",
+              "FCE",
+              "FCF",
+              "FD0",
+              "FD3"
+            ],
+            "reason": "与F076同族轮廓，中央圆弧盆体加排水小圆与两侧龙头点，外缘曲线对称，重复出现在盥洗区，判为洗手盆。"
+          },
+          {
+            "group_id": "F080",
+            "kind": "washbasin",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "7FD",
+              "7FE",
+              "7FF",
+              "800",
+              "801",
+              "802"
+            ],
+            "reason": "菱形台面内有椭圆盆体与侧置龙头圆点，盆体向一角开启，另有抽屉线，具备洗手盆内盆与龙头结构，周围有多个同类实例。"
+          },
+          {
+            "group_id": "F082",
+            "kind": "unknown",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "100B",
+              "100C",
+              "100D",
+              "100E"
+            ],
+            "reason": "双层方框加对角交叉线与中心小圆，仅为通用方形盆/槽符号，缺乏便器或洗手盆的决定性内盆与龙头笔画，源名toliet不可信，故保留unknown。"
+          }
+        ]
+      },
+      "elapsed_seconds": 3.807,
+      "furniture_batch": 5
+    }
+  ],
+  "geometry_from_llm": false,
+  "prompt_version": "furniture-v4",
+  "prompt_sha256": "a66031c5aa65803ef2bc1bb51695bf82de77efa743576438982ecac2c9bb406a",
+  "group_count": 82,
+  "inferred_type_min_confidence": 0.7,
+  "confidence_is_calibrated": false,
+  "review_group_count": 65,
+  "retained_known_group_count": 17,
+  "adoption_rejections": [],
+  "adopted_type_changes": [],
+  "completed_group_count": 65
+}

@@ -1,0 +1,3898 @@
+{
+  "status": "success",
+  "stage": "drawing_intake",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "drawing_intake",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 25938,
+        "completion_tokens": 812,
+        "total_tokens": 26750,
+        "prompt_tokens_details": {
+          "cached_tokens": 25728
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 730
+        },
+        "prompt_cache_hit_tokens": 25728,
+        "prompt_cache_miss_tokens": 210
+      },
+      "estimated_usd": 0.001191768,
+      "estimated_usd_low": 0.000595884,
+      "estimated_usd_high": 0.001191768,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "20e02323-769b-4883-857b-61731e8a01b5",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 1,
+      "tool_events": [
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "title_plan_1"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "title_plan_1",
+            "title": "首层平面图",
+            "title_uid": "tch/A9A8",
+            "bounds_mm": [
+              67438.98958021932,
+              -75379.16130420018,
+              110691.8453828984,
+              -37072.2476584207
+            ],
+            "image_file": "intake_views/plan_view_001.png"
+          }
+        },
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "title_plan_2"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "title_plan_2",
+            "title": "首层平面图",
+            "title_uid": "tch/AA1A",
+            "bounds_mm": [
+              110691.8453828984,
+              -75379.16130420018,
+              182639.45199351944,
+              -37072.2476584207
+            ],
+            "image_file": "intake_views/plan_view_002.png"
+          }
+        }
+      ],
+      "elapsed_seconds": 6.624
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 28647,
+        "completion_tokens": 2025,
+        "total_tokens": 30672,
+        "prompt_tokens_details": {
+          "cached_tokens": 26624
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1883
+        },
+        "prompt_cache_hit_tokens": 26624,
+        "prompt_cache_miss_tokens": 2023
+      },
+      "estimated_usd": 0.0031966440000000002,
+      "estimated_usd_low": 0.0015983220000000001,
+      "estimated_usd_high": 0.0031966440000000002,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "00c957b2-637f-475c-961a-b270b1cce04d",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 2,
+      "tool_events": [
+        {
+          "name": "inspect_source_group",
+          "arguments": {
+            "group_id": "S0009"
+          },
+          "status": "success",
+          "result": {
+            "group": {
+              "group_id": "S0009",
+              "source_file": "05_客房别墅A.dxf",
+              "layer": "WINDOW",
+              "type": "LWPOLYLINE",
+              "source_class": "TCH_OPENING",
+              "source_family": "",
+              "count": 5,
+              "role_policy": "semantic_prior",
+              "locked_role": "unknown",
+              "samples": [
+                {
+                  "uid": "tch/AACD",
+                  "entity_id": "AACD",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      90411.58226987056,
+                      -41272.2476584207,
+                      300.0
+                    ],
+                    [
+                      89311.58226987047,
+                      -41272.2476584207,
+                      300.0
+                    ],
+                    [
+                      89311.58226987047,
+                      -41472.2476584207,
+                      300.0
+                    ],
+                    [
+                      90411.58226987056,
+                      -41472.2476584207,
+                      300.0
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "tch/AAEA",
+                  "entity_id": "AAEA",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      89311.58226986595,
+                      -41272.24765842038,
+                      300.0
+                    ],
+                    [
+                      89311.58226986595,
+                      -40372.24765842012,
+                      300.0
+                    ],
+                    [
+                      89111.58226986595,
+                      -40372.24765842012,
+                      300.0
+                    ],
+                    [
+                      89111.58226986595,
+                      -41272.24765842038,
+                      300.0
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "tch/AC09",
+                  "entity_id": "AC09",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      178239.45199351906,
+                      -53072.2476584207,
+                      300.0
+                    ],
+                    [
+                      177339.45199351906,
+                      -53072.2476584207,
+                      300.0
+                    ],
+                    [
+                      177339.45199351906,
+                      -53272.2476584207,
+                      300.0
+                    ],
+                    [
+                      178239.45199351906,
+                      -53272.2476584207,
+                      300.0
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "tch/ACA9",
+                  "entity_id": "ACA9",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      178139.4519935242,
+                      -41272.2476584207,
+                      300.0
+                    ],
+                    [
+                      177039.4519935241,
+                      -41272.2476584207,
+                      300.0
+                    ],
+                    [
+                      177039.4519935241,
+                      -41472.2476584207,
+                      300.0
+                    ],
+                    [
+                      178139.4519935242,
+                      -41472.2476584207,
+                      300.0
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                }
+              ],
+              "samples_truncated": true
+            },
+            "entities": [
+              {
+                "uid": "tch/AACD",
+                "entity_id": "AACD",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    90411.58226987056,
+                    -41272.2476584207,
+                    300.0
+                  ],
+                  [
+                    89311.58226987047,
+                    -41272.2476584207,
+                    300.0
+                  ],
+                  [
+                    89311.58226987047,
+                    -41472.2476584207,
+                    300.0
+                  ],
+                  [
+                    90411.58226987056,
+                    -41472.2476584207,
+                    300.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/AAEA",
+                "entity_id": "AAEA",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    89311.58226986595,
+                    -41272.24765842038,
+                    300.0
+                  ],
+                  [
+                    89311.58226986595,
+                    -40372.24765842012,
+                    300.0
+                  ],
+                  [
+                    89111.58226986595,
+                    -40372.24765842012,
+                    300.0
+                  ],
+                  [
+                    89111.58226986595,
+                    -41272.24765842038,
+                    300.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/AC09",
+                "entity_id": "AC09",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    178239.45199351906,
+                    -53072.2476584207,
+                    300.0
+                  ],
+                  [
+                    177339.45199351906,
+                    -53072.2476584207,
+                    300.0
+                  ],
+                  [
+                    177339.45199351906,
+                    -53272.2476584207,
+                    300.0
+                  ],
+                  [
+                    178239.45199351906,
+                    -53272.2476584207,
+                    300.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/ACA9",
+                "entity_id": "ACA9",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    178139.4519935242,
+                    -41272.2476584207,
+                    300.0
+                  ],
+                  [
+                    177039.4519935241,
+                    -41272.2476584207,
+                    300.0
+                  ],
+                  [
+                    177039.4519935241,
+                    -41472.2476584207,
+                    300.0
+                  ],
+                  [
+                    178139.4519935242,
+                    -41472.2476584207,
+                    300.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/ACBE",
+                "entity_id": "ACBE",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    177039.45199351961,
+                    -41272.24765842038,
+                    300.0
+                  ],
+                  [
+                    177039.45199351961,
+                    -40372.24765842012,
+                    300.0
+                  ],
+                  [
+                    176839.45199351961,
+                    -40372.24765842012,
+                    300.0
+                  ],
+                  [
+                    176839.45199351961,
+                    -41272.24765842038,
+                    300.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              }
+            ],
+            "total_entities": 5,
+            "next_offset": null,
+            "truncated": false
+          }
+        },
+        {
+          "name": "inspect_source_group",
+          "arguments": {
+            "group_id": "S0023"
+          },
+          "status": "success",
+          "result": {
+            "group": {
+              "group_id": "S0023",
+              "source_file": "05_客房别墅A.dxf",
+              "layer": "面积",
+              "type": "LWPOLYLINE",
+              "source_class": null,
+              "source_family": null,
+              "count": 7,
+              "role_policy": "semantic_prior",
+              "locked_role": null,
+              "samples": [
+                {
+                  "uid": "B820",
+                  "entity_id": "B820",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      86011.58226986582,
+                      -38272.24765842073,
+                      0.0
+                    ],
+                    [
+                      81711.58226986567,
+                      -38272.24765842073,
+                      0.0
+                    ],
+                    [
+                      81711.58226986567,
+                      -29372.24765842091,
+                      0.0
+                    ],
+                    [
+                      87511.5822698747,
+                      -24972.2476584207,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "B834",
+                  "entity_id": "B834",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      173739.4519935195,
+                      -38272.24765842073,
+                      0.0
+                    ],
+                    [
+                      169439.4519935193,
+                      -38272.24765842073,
+                      0.0
+                    ],
+                    [
+                      169439.4519935193,
+                      -29372.24765842091,
+                      0.0
+                    ],
+                    [
+                      175239.4519935283,
+                      -24972.2476584207,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "B835",
+                  "entity_id": "B835",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      151439.4519935195,
+                      -26272.24765842073,
+                      0.0
+                    ],
+                    [
+                      160239.4519935194,
+                      -26272.24765842073,
+                      0.0
+                    ],
+                    [
+                      160239.4519935194,
+                      -20472.24765842075,
+                      0.0
+                    ],
+                    [
+                      151439.4519935195,
+                      -20472.24765842075,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "B836",
+                  "entity_id": "B836",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      144639.4519935195,
+                      -38272.2476584207,
+                      0.0
+                    ],
+                    [
+                      140939.4519935189,
+                      -38272.2476584207,
+                      0.0
+                    ],
+                    [
+                      140939.4519935189,
+                      -29472.24765842073,
+                      0.0
+                    ],
+                    [
+                      144639.4519935195,
+                      -29472.24765842073,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                }
+              ],
+              "samples_truncated": true
+            },
+            "entities": [
+              {
+                "uid": "B820",
+                "entity_id": "B820",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    86011.58226986582,
+                    -38272.24765842073,
+                    0.0
+                  ],
+                  [
+                    81711.58226986567,
+                    -38272.24765842073,
+                    0.0
+                  ],
+                  [
+                    81711.58226986567,
+                    -29372.24765842091,
+                    0.0
+                  ],
+                  [
+                    87511.5822698747,
+                    -24972.2476584207,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "B834",
+                "entity_id": "B834",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    173739.4519935195,
+                    -38272.24765842073,
+                    0.0
+                  ],
+                  [
+                    169439.4519935193,
+                    -38272.24765842073,
+                    0.0
+                  ],
+                  [
+                    169439.4519935193,
+                    -29372.24765842091,
+                    0.0
+                  ],
+                  [
+                    175239.4519935283,
+                    -24972.2476584207,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "B835",
+                "entity_id": "B835",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    151439.4519935195,
+                    -26272.24765842073,
+                    0.0
+                  ],
+                  [
+                    160239.4519935194,
+                    -26272.24765842073,
+                    0.0
+                  ],
+                  [
+                    160239.4519935194,
+                    -20472.24765842075,
+                    0.0
+                  ],
+                  [
+                    151439.4519935195,
+                    -20472.24765842075,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "B836",
+                "entity_id": "B836",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    144639.4519935195,
+                    -38272.2476584207,
+                    0.0
+                  ],
+                  [
+                    140939.4519935189,
+                    -38272.2476584207,
+                    0.0
+                  ],
+                  [
+                    140939.4519935189,
+                    -29472.24765842073,
+                    0.0
+                  ],
+                  [
+                    144639.4519935195,
+                    -29472.24765842073,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "B837",
+                "entity_id": "B837",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    140739.4519935195,
+                    -35472.24765841947,
+                    0.0
+                  ],
+                  [
+                    137939.4519935195,
+                    -35472.24765841947,
+                    0.0
+                  ],
+                  [
+                    137939.4519935195,
+                    -38272.24765842073,
+                    0.0
+                  ],
+                  [
+                    140739.4519935195,
+                    -38272.24765842073,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "B838",
+                "entity_id": "B838",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    169439.4519935194,
+                    -40972.24765842063,
+                    0.0
+                  ],
+                  [
+                    175239.4519935102,
+                    -40972.24765842063,
+                    0.0
+                  ],
+                  [
+                    175239.4519935102,
+                    -44272.24765841875,
+                    0.0
+                  ],
+                  [
+                    169439.4519935194,
+                    -44272.24765841875,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "B839",
+                "entity_id": "B839",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    169239.4519935195,
+                    -29472.24765842067,
+                    0.0
+                  ],
+                  [
+                    160439.4519935192,
+                    -29472.24765842067,
+                    0.0
+                  ],
+                  [
+                    160439.4519935192,
+                    -36172.2476584207,
+                    0.0
+                  ],
+                  [
+                    169239.4519935195,
+                    -36172.2476584207,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              }
+            ],
+            "total_entities": 7,
+            "next_offset": null,
+            "truncated": false
+          }
+        },
+        {
+          "name": "inspect_source_group",
+          "arguments": {
+            "group_id": "S0018"
+          },
+          "status": "success",
+          "result": {
+            "group": {
+              "group_id": "S0018",
+              "source_file": "05_客房别墅A.dxf",
+              "layer": "木地板",
+              "type": "LWPOLYLINE",
+              "source_class": null,
+              "source_family": null,
+              "count": 1,
+              "role_policy": "semantic_prior",
+              "locked_role": "slab",
+              "samples": [
+                {
+                  "uid": "AE84",
+                  "entity_id": "AE84",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      81511.58226986654,
+                      -39979.11753548774,
+                      0.0
+                    ],
+                    [
+                      80761.58226986584,
+                      -39972.24765842021,
+                      0.0
+                    ],
+                    [
+                      80761.58226986584,
+                      -38472.24765842021,
+                      0.0
+                    ],
+                    [
+                      81511.58226986654,
+                      -38479.11753548774,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                }
+              ],
+              "samples_truncated": false
+            },
+            "entities": [
+              {
+                "uid": "AE84",
+                "entity_id": "AE84",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    81511.58226986654,
+                    -39979.11753548774,
+                    0.0
+                  ],
+                  [
+                    80761.58226986584,
+                    -39972.24765842021,
+                    0.0
+                  ],
+                  [
+                    80761.58226986584,
+                    -38472.24765842021,
+                    0.0
+                  ],
+                  [
+                    81511.58226986654,
+                    -38479.11753548774,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              }
+            ],
+            "total_entities": 1,
+            "next_offset": null,
+            "truncated": false
+          }
+        },
+        {
+          "name": "inspect_source_group",
+          "arguments": {
+            "group_id": "S0001"
+          },
+          "status": "success",
+          "result": {
+            "group": {
+              "group_id": "S0001",
+              "source_file": "05_客房别墅A.dxf",
+              "layer": "0",
+              "type": "INSERT",
+              "source_class": null,
+              "source_family": null,
+              "count": 2,
+              "role_policy": "semantic_prior",
+              "locked_role": null,
+              "samples": [
+                {
+                  "uid": "AD2A",
+                  "entity_id": "AD2A",
+                  "type": "INSERT",
+                  "block_name": "$plan$00003719",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      171939.4519935197,
+                      -48472.24765842079,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "AD35",
+                  "entity_id": "AD35",
+                  "type": "INSERT",
+                  "block_name": "$plan$00002586",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      177617.51204138788,
+                      -54868.37785893114,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                }
+              ],
+              "samples_truncated": false
+            },
+            "entities": [
+              {
+                "uid": "AD2A",
+                "entity_id": "AD2A",
+                "type": "INSERT",
+                "block_name": "$plan$00003719",
+                "closed": null,
+                "points_mm": [
+                  [
+                    171939.4519935197,
+                    -48472.24765842079,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD35",
+                "entity_id": "AD35",
+                "type": "INSERT",
+                "block_name": "$plan$00002586",
+                "closed": null,
+                "points_mm": [
+                  [
+                    177617.51204138788,
+                    -54868.37785893114,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              }
+            ],
+            "total_entities": 2,
+            "next_offset": null,
+            "truncated": false
+          }
+        }
+      ],
+      "elapsed_seconds": 13.494
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 34921,
+        "completion_tokens": 378,
+        "total_tokens": 35299,
+        "prompt_tokens_details": {
+          "cached_tokens": 30592
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 304
+        },
+        "prompt_cache_hit_tokens": 30592,
+        "prompt_cache_miss_tokens": 4329
+      },
+      "estimated_usd": 0.0019358519999999998,
+      "estimated_usd_low": 0.0009679259999999999,
+      "estimated_usd_high": 0.0019358519999999998,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "18987f55-16a7-4074-a58a-3183ba98c6e5",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 3,
+      "tool_events": [
+        {
+          "name": "view_source_group",
+          "arguments": {
+            "group_id": "S0009"
+          },
+          "status": "success",
+          "result": {
+            "group_id": "S0009",
+            "entity_uid": "tch/AACD",
+            "bounds_mm": [
+              88311.58226987047,
+              -42472.2476584207,
+              91411.58226987056,
+              -40272.2476584207
+            ],
+            "image_file": "intake_views/source_view_007.png",
+            "note": "Source geometry only; bounds computed locally."
+          }
+        },
+        {
+          "name": "view_source_group",
+          "arguments": {
+            "group_id": "S0003"
+          },
+          "status": "success",
+          "result": {
+            "group_id": "S0003",
+            "entity_uid": "AE7F",
+            "bounds_mm": [
+              70951.58226986608,
+              -49032.247658434026,
+              83271.58226986884,
+              -36712.24765841258
+            ],
+            "image_file": "intake_views/source_view_008.png",
+            "note": "Source geometry only; bounds computed locally."
+          }
+        }
+      ],
+      "elapsed_seconds": 3.623
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 4,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 37194,
+        "completion_tokens": 1373,
+        "total_tokens": 38567,
+        "prompt_tokens_details": {
+          "cached_tokens": 35200
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1265
+        },
+        "prompt_cache_hit_tokens": 35200,
+        "prompt_cache_miss_tokens": 1994
+      },
+      "estimated_usd": 0.002457,
+      "estimated_usd_low": 0.0012285,
+      "estimated_usd_high": 0.002457,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "b5f49834-8a34-41d0-a356-3f93ce354e78",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 4,
+      "tool_events": [
+        {
+          "name": "inspect_source_group",
+          "arguments": {
+            "group_id": "S0014"
+          },
+          "status": "success",
+          "result": {
+            "group": {
+              "group_id": "S0014",
+              "source_file": "05_客房别墅A.dxf",
+              "layer": "fur",
+              "type": "INSERT",
+              "source_class": null,
+              "source_family": null,
+              "count": 25,
+              "role_policy": "semantic_prior",
+              "locked_role": "furniture",
+              "samples": [
+                {
+                  "uid": "AAB8",
+                  "entity_id": "AAB8",
+                  "type": "INSERT",
+                  "block_name": "$plan$00002566",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      92017.3594259252,
+                      -44272.24765842072,
+                      1e-08
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "AAE3",
+                  "entity_id": "AAE3",
+                  "type": "INSERT",
+                  "block_name": "$plan$00002609",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      92028.51868398466,
+                      -41261.36145500516,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "AAEC",
+                  "entity_id": "AAEC",
+                  "type": "INSERT",
+                  "block_name": "$plan$00003701",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      87711.58226986579,
+                      -40822.24765842012,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "AAF2",
+                  "entity_id": "AAF2",
+                  "type": "INSERT",
+                  "block_name": "$plan$00002433",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      87711.58226986593,
+                      -39672.24765841983,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                }
+              ],
+              "samples_truncated": true
+            },
+            "entities": [
+              {
+                "uid": "AAB8",
+                "entity_id": "AAB8",
+                "type": "INSERT",
+                "block_name": "$plan$00002566",
+                "closed": null,
+                "points_mm": [
+                  [
+                    92017.3594259252,
+                    -44272.24765842072,
+                    1e-08
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAE3",
+                "entity_id": "AAE3",
+                "type": "INSERT",
+                "block_name": "$plan$00002609",
+                "closed": null,
+                "points_mm": [
+                  [
+                    92028.51868398466,
+                    -41261.36145500516,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAEC",
+                "entity_id": "AAEC",
+                "type": "INSERT",
+                "block_name": "$plan$00003701",
+                "closed": null,
+                "points_mm": [
+                  [
+                    87711.58226986579,
+                    -40822.24765842012,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAF2",
+                "entity_id": "AAF2",
+                "type": "INSERT",
+                "block_name": "$plan$00002433",
+                "closed": null,
+                "points_mm": [
+                  [
+                    87711.58226986593,
+                    -39672.24765841983,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAF3",
+                "entity_id": "AAF3",
+                "type": "INSERT",
+                "block_name": "$plan$00002826",
+                "closed": null,
+                "points_mm": [
+                  [
+                    87711.58226986555,
+                    -42872.24765842175,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAF4",
+                "entity_id": "AAF4",
+                "type": "INSERT",
+                "block_name": "$plan$00003701",
+                "closed": null,
+                "points_mm": [
+                  [
+                    87711.58226986462,
+                    -41872.24765842024,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAF8",
+                "entity_id": "AAF8",
+                "type": "INSERT",
+                "block_name": "$plan$00002433",
+                "closed": null,
+                "points_mm": [
+                  [
+                    89911.58226986603,
+                    -42272.24765842101,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AC94",
+                "entity_id": "AC94",
+                "type": "INSERT",
+                "block_name": "$plan$00002566",
+                "closed": null,
+                "points_mm": [
+                  [
+                    179745.22914957884,
+                    -44272.24765842072,
+                    1e-08
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "ACB7",
+                "entity_id": "ACB7",
+                "type": "INSERT",
+                "block_name": "$plan$00002609",
+                "closed": null,
+                "points_mm": [
+                  [
+                    179756.3884076383,
+                    -41261.36145500516,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "ACC0",
+                "entity_id": "ACC0",
+                "type": "INSERT",
+                "block_name": "$plan$00003701",
+                "closed": null,
+                "points_mm": [
+                  [
+                    175439.45199351944,
+                    -40822.24765842012,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "ACC6",
+                "entity_id": "ACC6",
+                "type": "INSERT",
+                "block_name": "$plan$00002433",
+                "closed": null,
+                "points_mm": [
+                  [
+                    175439.4519935196,
+                    -39672.24765841983,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "ACC7",
+                "entity_id": "ACC7",
+                "type": "INSERT",
+                "block_name": "$plan$00002826",
+                "closed": null,
+                "points_mm": [
+                  [
+                    175439.4519935192,
+                    -42872.24765842175,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "ACC8",
+                "entity_id": "ACC8",
+                "type": "INSERT",
+                "block_name": "$plan$00003701",
+                "closed": null,
+                "points_mm": [
+                  [
+                    175439.45199351828,
+                    -41872.24765842024,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "ACCC",
+                "entity_id": "ACCC",
+                "type": "INSERT",
+                "block_name": "$plan$00002433",
+                "closed": null,
+                "points_mm": [
+                  [
+                    177639.45199351967,
+                    -42272.24765842101,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD18",
+                "entity_id": "AD18",
+                "type": "INSERT",
+                "block_name": "$plan$00002566",
+                "closed": null,
+                "points_mm": [
+                  [
+                    169439.4519935135,
+                    -54772.24765843197,
+                    1e-08
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD1B",
+                "entity_id": "AD1B",
+                "type": "INSERT",
+                "block_name": "$plan$00002609",
+                "closed": null,
+                "points_mm": [
+                  [
+                    175739.451993504,
+                    -54761.08840034993,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD1E",
+                "entity_id": "AD1E",
+                "type": "INSERT",
+                "block_name": "$plan$00002566",
+                "closed": null,
+                "points_mm": [
+                  [
+                    175789.4519935199,
+                    -53072.24765842055,
+                    1e-08
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD21",
+                "entity_id": "AD21",
+                "type": "INSERT",
+                "block_name": "$plan$00002826",
+                "closed": null,
+                "points_mm": [
+                  [
+                    175439.4519935295,
+                    -44922.247658420674,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD22",
+                "entity_id": "AD22",
+                "type": "INSERT",
+                "block_name": "$plan$00003701",
+                "closed": null,
+                "points_mm": [
+                  [
+                    175439.45199352058,
+                    -45872.24765841689,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD25",
+                "entity_id": "AD25",
+                "type": "INSERT",
+                "block_name": "$plan$00002609",
+                "closed": null,
+                "points_mm": [
+                  [
+                    170900.84667782826,
+                    -53072.24765842102,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              }
+            ],
+            "total_entities": 25,
+            "next_offset": 20,
+            "truncated": true
+          }
+        },
+        {
+          "name": "inspect_source_group",
+          "arguments": {
+            "group_id": "S0016"
+          },
+          "status": "success",
+          "result": {
+            "group": {
+              "group_id": "S0016",
+              "source_file": "05_客房别墅A.dxf",
+              "layer": "fur",
+              "type": "LWPOLYLINE",
+              "source_class": null,
+              "source_family": null,
+              "count": 49,
+              "role_policy": "semantic_prior",
+              "locked_role": "furniture",
+              "samples": [
+                {
+                  "uid": "AAE4",
+                  "entity_id": "AAE4",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      90611.58226986579,
+                      -39072.24765842079,
+                      0.0
+                    ],
+                    [
+                      93511.58226986579,
+                      -39072.24765842079,
+                      0.0
+                    ],
+                    [
+                      93511.58226986579,
+                      -38472.24765842075,
+                      0.0
+                    ],
+                    [
+                      90611.58226986579,
+                      -38472.24765842075,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "AAED",
+                  "entity_id": "AAED",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      87711.58226986579,
+                      -40372.24765841989,
+                      0.0
+                    ],
+                    [
+                      88144.48226986578,
+                      -40372.24765841989,
+                      0.0
+                    ],
+                    [
+                      88144.48226986578,
+                      -41272.24765842037,
+                      0.0
+                    ],
+                    [
+                      87711.58226986579,
+                      -41272.24765842037,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "AAF5",
+                  "entity_id": "AAF5",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      87711.58226986462,
+                      -41372.24765841872,
+                      0.0
+                    ],
+                    [
+                      88144.48226986462,
+                      -41372.24765841872,
+                      0.0
+                    ],
+                    [
+                      88144.48226986462,
+                      -42372.24765842175,
+                      0.0
+                    ],
+                    [
+                      87711.58226986462,
+                      -42372.24765842175,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "ACB8",
+                  "entity_id": "ACB8",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      178339.4519935194,
+                      -39072.24765842079,
+                      0.0
+                    ],
+                    [
+                      181239.4519935194,
+                      -39072.24765842079,
+                      0.0
+                    ],
+                    [
+                      181239.4519935194,
+                      -38472.24765842075,
+                      0.0
+                    ],
+                    [
+                      178339.4519935194,
+                      -38472.24765842075,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                }
+              ],
+              "samples_truncated": true
+            },
+            "entities": [
+              {
+                "uid": "AAE4",
+                "entity_id": "AAE4",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    90611.58226986579,
+                    -39072.24765842079,
+                    0.0
+                  ],
+                  [
+                    93511.58226986579,
+                    -39072.24765842079,
+                    0.0
+                  ],
+                  [
+                    93511.58226986579,
+                    -38472.24765842075,
+                    0.0
+                  ],
+                  [
+                    90611.58226986579,
+                    -38472.24765842075,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAED",
+                "entity_id": "AAED",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    87711.58226986579,
+                    -40372.24765841989,
+                    0.0
+                  ],
+                  [
+                    88144.48226986578,
+                    -40372.24765841989,
+                    0.0
+                  ],
+                  [
+                    88144.48226986578,
+                    -41272.24765842037,
+                    0.0
+                  ],
+                  [
+                    87711.58226986579,
+                    -41272.24765842037,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAF5",
+                "entity_id": "AAF5",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    87711.58226986462,
+                    -41372.24765841872,
+                    0.0
+                  ],
+                  [
+                    88144.48226986462,
+                    -41372.24765841872,
+                    0.0
+                  ],
+                  [
+                    88144.48226986462,
+                    -42372.24765842175,
+                    0.0
+                  ],
+                  [
+                    87711.58226986462,
+                    -42372.24765842175,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "ACB8",
+                "entity_id": "ACB8",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    178339.4519935194,
+                    -39072.24765842079,
+                    0.0
+                  ],
+                  [
+                    181239.4519935194,
+                    -39072.24765842079,
+                    0.0
+                  ],
+                  [
+                    181239.4519935194,
+                    -38472.24765842075,
+                    0.0
+                  ],
+                  [
+                    178339.4519935194,
+                    -38472.24765842075,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "ACC1",
+                "entity_id": "ACC1",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    175439.4519935194,
+                    -40372.24765841989,
+                    0.0
+                  ],
+                  [
+                    175872.3519935194,
+                    -40372.24765841989,
+                    0.0
+                  ],
+                  [
+                    175872.3519935194,
+                    -41272.24765842037,
+                    0.0
+                  ],
+                  [
+                    175439.4519935194,
+                    -41272.24765842037,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "ACC9",
+                "entity_id": "ACC9",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    175439.4519935183,
+                    -41372.24765841872,
+                    0.0
+                  ],
+                  [
+                    175872.3519935183,
+                    -41372.24765841872,
+                    0.0
+                  ],
+                  [
+                    175872.3519935183,
+                    -42372.24765842175,
+                    0.0
+                  ],
+                  [
+                    175439.4519935183,
+                    -42372.24765842175,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD1C",
+                "entity_id": "AD1C",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": false,
+                "points_mm": [
+                  [
+                    170488.9073639743,
+                    -55522.2476584282,
+                    0.0
+                  ],
+                  [
+                    170488.9073639764,
+                    -56122.2476584282,
+                    0.0
+                  ],
+                  [
+                    172499.4519935183,
+                    -56122.24765842118,
+                    0.0
+                  ],
+                  [
+                    172499.4519935088,
+                    -53422.24765842118,
+                    0.0
+                  ],
+                  [
+                    170488.9073639669,
+                    -53422.2476584282,
+                    0.0
+                  ],
+                  [
+                    170488.907363969,
+                    -54022.2476584282,
+                    0.0
+                  ]
+                ],
+                "point_count": 6,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD1D",
+                "entity_id": "AD1D",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": false,
+                "points_mm": [
+                  [
+                    170788.9073639743,
+                    -55522.24765842716,
+                    0.0
+                  ],
+                  [
+                    170788.9073639753,
+                    -55822.24765842716,
+                    0.0
+                  ],
+                  [
+                    172199.4519935172,
+                    -55822.24765842223,
+                    0.0
+                  ],
+                  [
+                    172199.4519935099,
+                    -53722.24765842223,
+                    0.0
+                  ],
+                  [
+                    170788.907363968,
+                    -53722.24765842716,
+                    0.0
+                  ],
+                  [
+                    170788.907363969,
+                    -54022.24765842716,
+                    0.0
+                  ]
+                ],
+                "point_count": 6,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD23",
+                "entity_id": "AD23",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    175439.4519935206,
+                    -46372.2476584184,
+                    0.0
+                  ],
+                  [
+                    175872.3519935206,
+                    -46372.24765841835,
+                    0.0
+                  ],
+                  [
+                    175872.3519935205,
+                    -45372.24765841532,
+                    0.0
+                  ],
+                  [
+                    175439.4519935205,
+                    -45372.24765841538,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD2E",
+                "entity_id": "AD2E",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    169439.4519935193,
+                    -50272.24765841136,
+                    0.0
+                  ],
+                  [
+                    169439.4519935193,
+                    -49839.34765841137,
+                    0.0
+                  ],
+                  [
+                    171039.4519935224,
+                    -49839.34765841143,
+                    0.0
+                  ],
+                  [
+                    171039.4519935223,
+                    -50272.24765841142,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD30",
+                "entity_id": "AD30",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    170239.4519935191,
+                    -47472.24765842142,
+                    0.0
+                  ],
+                  [
+                    170239.4519935193,
+                    -48422.24765842101,
+                    0.0
+                  ],
+                  [
+                    171839.4519935192,
+                    -48422.24765842072,
+                    0.0
+                  ],
+                  [
+                    171839.451993519,
+                    -47472.24765842113,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD31",
+                "entity_id": "AD31",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    170289.4519935191,
+                    -47522.24765842142,
+                    0.0
+                  ],
+                  [
+                    170289.4519935193,
+                    -48372.24765842101,
+                    0.0
+                  ],
+                  [
+                    171789.4519935192,
+                    -48372.24765842072,
+                    0.0
+                  ],
+                  [
+                    171789.4519935191,
+                    -47522.24765842113,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD32",
+                "entity_id": "AD32",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    176639.4519935195,
+                    -47272.24765842035,
+                    0.0
+                  ],
+                  [
+                    176639.4519935197,
+                    -46322.24765842076,
+                    0.0
+                  ],
+                  [
+                    178239.4519935196,
+                    -46322.24765842105,
+                    0.0
+                  ],
+                  [
+                    178239.4519935194,
+                    -47272.24765842065,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD33",
+                "entity_id": "AD33",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    176689.4519935195,
+                    -47222.24765842035,
+                    0.0
+                  ],
+                  [
+                    176689.4519935197,
+                    -46372.24765842076,
+                    0.0
+                  ],
+                  [
+                    178189.4519935196,
+                    -46372.24765842105,
+                    0.0
+                  ],
+                  [
+                    178189.4519935195,
+                    -47222.24765842065,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAB8/5A0",
+                "entity_id": "5A0",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    91267.3594259252,
+                    -44272.24765842072,
+                    1e-08
+                  ],
+                  [
+                    93367.3594259252,
+                    -44272.24765842072,
+                    1e-08
+                  ],
+                  [
+                    93367.3594259252,
+                    -43822.24765842072,
+                    1e-08
+                  ],
+                  [
+                    92767.3594259252,
+                    -43822.24765842072,
+                    1e-08
+                  ],
+                  [
+                    92767.3594259252,
+                    -42272.24765842072,
+                    1e-08
+                  ],
+                  [
+                    91267.3594259252,
+                    -42272.24765842072,
+                    1e-08
+                  ],
+                  [
+                    91267.3594259252,
+                    -43822.24765842072,
+                    1e-08
+                  ],
+                  [
+                    90667.3594259252,
+                    -43822.24765842072,
+                    1e-08
+                  ],
+                  [
+                    90667.3594259252,
+                    -44272.24765842072,
+                    1e-08
+                  ],
+                  [
+                    91267.3594259252,
+                    -44272.24765842072,
+                    1e-08
+                  ]
+                ],
+                "point_count": 10,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAB8/5BC",
+                "entity_id": "5BC",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": false,
+                "points_mm": [
+                  [
+                    92303.40891400447,
+                    -42791.810400403585,
+                    1e-08
+                  ],
+                  [
+                    92300.4819042784,
+                    -42792.404346426345,
+                    1e-08
+                  ],
+                  [
+                    92297.57154833291,
+                    -42793.072971869966,
+                    1e-08
+                  ],
+                  [
+                    92294.67927481064,
+                    -42793.8159291942,
+                    1e-08
+                  ],
+                  [
+                    92291.80651235419,
+                    -42794.63287085878,
+                    1e-08
+                  ],
+                  [
+                    92259.31035209041,
+                    -42804.517027226924,
+                    1e-08
+                  ],
+                  [
+                    92226.92377707508,
+                    -42814.75125714333,
+                    1e-08
+                  ],
+                  [
+                    92194.64961561144,
+                    -42825.334650031466,
+                    1e-08
+                  ],
+                  [
+                    92162.49069600274,
+                    -42836.26629531478,
+                    1e-08
+                  ],
+                  [
+                    92140.55551369471,
+                    -42843.91105193562,
+                    1e-08
+                  ],
+                  [
+                    92118.65553241863,
+                    -42851.65571055245,
+                    1e-08
+                  ],
+                  [
+                    92096.79109341797,
+                    -42859.500149612715,
+                    1e-08
+                  ],
+                  [
+                    92074.96253793618,
+                    -42867.44424756385,
+                    1e-08
+                  ],
+                  [
+                    92066.13910105058,
+                    -42870.73458967955,
+                    1e-08
+                  ],
+                  [
+                    92057.35351512338,
+                    -42874.12387555516,
+                    1e-08
+                  ],
+                  [
+                    92048.60661225377,
+                    -42877.611778796425,
+                    1e-08
+                  ],
+                  [
+                    92039.89922454093,
+                    -42881.1979730091,
+                    1e-08
+                  ],
+                  [
+                    92034.91181494958,
+                    -42883.49117724966,
+                    1e-08
+                  ],
+                  [
+                    92030.10088454794,
+                    -42886.120997810576,
+                    1e-08
+                  ],
+                  [
+                    92025.48342862049,
+                    -42889.07736522178,
+                    1e-08
+                  ],
+                  [
+                    92021.0764424517,
+                    -42892.35021001323,
+                    1e-08
+                  ],
+                  [
+                    92017.217021958,
+                    -42895.185607319196,
+                    1e-08
+                  ],
+                  [
+                    92013.15081261535,
+                    -42897.70121691553,
+                    1e-08
+                  ],
+                  [
+                    92008.89761229856,
+                    -42899.88585352711,
+                    1e-08
+                  ],
+                  [
+                    92004.47721888243,
+                    -42901.728331878796,
+                    1e-08
+                  ],
+                  [
+                    92000.90750996275,
+                    -42902.84046809538,
+                    1e-08
+                  ],
+                  [
+                    91997.25038932978,
+                    -42903.56664246484,
+                    1e-08
+                  ],
+                  [
+                    91993.53701481578,
+                    -42903.90236594884,
+                    1e-08
+                  ],
+                  [
+                    91989.798544253,
+                    -42903.84314950906,
+                    1e-08
+                  ],
+                  [
+                    91988.41706488948,
+                    -42903.520628729086,
+                    1e-08
+                  ],
+                  [
+                    91987.23411441855,
+                    -42902.79970126558,
+                    1e-08
+                  ],
+                  [
+                    91986.33089801318,
+                    -42901.749316407826,
+                    1e-08
+                  ],
+                  [
+                    91985.78862084636,
+                    -42900.43842344511,
+                    1e-08
+                  ],
+                  [
+                    91985.6321514056,
+                    -42898.600777225656,
+                    1e-08
+                  ],
+                  [
+                    91986.00256059179,
+                    -42896.83163675813,
+                    1e-08
+                  ],
+                  [
+                    91986.85988237328,
+                    -42895.24039186118,
+                    1e-08
+                  ],
+                  [
+                    91988.16415071838,
+                    -42893.93643235347,
+                    1e-08
+                  ],
+                  [
+                    91990.14507198737,
+                    -42892.1541681215,
+                    1e-08
+                  ],
+                  [
+                    91991.74474056129,
+                    -42890.05176071856,
+                    1e-08
+                  ],
+                  [
+                    91992.92604402734,
+                    -42887.688801016106,
+                    1e-08
+                  ],
+                  [
+                    91993.65186997272,
+                    -42885.124879885596,
+                    1e-08
+                  ],
+                  [
+                    91994.07611445806,
+                    -42882.575321933946,
+                    1e-08
+                  ],
+                  [
+                    91994.4146189693,
+                    -42880.013701787364,
+                    1e-08
+                  ],
+                  [
+                    91994.66713462387,
+                    -42877.44218104592,
+                    1e-08
+                  ],
+                  [
+                    91994.83341253923,
+                    -42874.86292130967,
+                    1e-08
+                  ],
+                  [
+                    91994.84479198296,
+                    -42873.70827598678,
+                    1e-08
+                  ],
+                  [
+                    91994.76917223254,
+                    -42872.5576950727,
+                    1e-08
+                  ],
+                  [
+                    91994.60706207911,
+                    -42871.41608433139,
+                    1e-08
+                  ],
+                  [
+                    91994.35897031381,
+                    -42870.28834952683,
+                    1e-08
+                  ],
+                  [
+                    91993.77567521209,
+                    -42868.26778424101,
+                    1e-08
+                  ],
+                  [
+                    91993.0857814936,
+                    -42866.28267369139,
+                    1e-08
+                  ],
+                  [
+                    91992.29088046878,
+                    -42864.337230400575,
+                    1e-08
+                  ],
+                  [
+                    91991.39256344807,
+                    -42862.43566689118,
+                    1e-08
+                  ],
+                  [
+                    91988.51019768493,
+                    -42856.858092229544,
+                    1e-08
+                  ],
+                  [
+                    91985.52905122902,
+                    -42851.33325112757,
+                    1e-08
+                  ],
+                  [
+                    91982.44984712152,
+                    -42845.86245543975,
+                    1e-08
+                  ],
+                  [
+                    91979.27330840357,
+                    -42840.44701702056,
+                    1e-08
+                  ],
+                  [
+                    91975.32811532324,
+                    -42834.134659918585,
+                    1e-08
+                  ],
+                  [
+                    91971.14519009345,
+                    -42827.98057282557,
+                    1e-08
+                  ],
+                  [
+                    91966.7292833074,
+                    -42821.99146448765,
+                    1e-08
+                  ],
+                  [
+                    91962.08514555825,
+                    -42816.174043650986,
+                    1e-08
+                  ],
+                  [
+                    91959.11894807493,
+                    -42812.37698524289,
+                    1e-08
+                  ],
+                  [
+                    91956.38604025696,
+                    -42808.41387066887,
+                    1e-08
+                  ],
+                  [
+                    91953.89335713375,
+                    -42804.29542519567,
+                    1e-08
+                  ]
+                ],
+                "point_count": 185,
+                "points_truncated": true,
+                "text": ""
+              },
+              {
+                "uid": "AAE3/B32",
+                "entity_id": "B32",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    93301.93759524809,
+                    -41101.64153960977,
+                    -0.0
+                  ],
+                  [
+                    92953.62822262349,
+                    -41101.64153960977,
+                    -0.0
+                  ],
+                  [
+                    92953.62822262349,
+                    -40725.46741717521,
+                    -0.0
+                  ],
+                  [
+                    93301.93759524809,
+                    -40725.46741717521,
+                    -0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAE3/B33",
+                "entity_id": "B33",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    93329.80234505805,
+                    -41129.50628941975,
+                    -0.0
+                  ],
+                  [
+                    92925.76347281353,
+                    -41129.50628941975,
+                    -0.0
+                  ],
+                  [
+                    92925.76347281352,
+                    -40697.60266736525,
+                    -0.0
+                  ],
+                  [
+                    93329.80234505805,
+                    -40697.60266736525,
+                    -0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAE3/B35",
+                "entity_id": "B35",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    93292.64934531142,
+                    -40697.60266736525,
+                    -0.0
+                  ],
+                  [
+                    92962.91647256014,
+                    -40697.60266736525,
+                    -0.0
+                  ],
+                  [
+                    92962.91647256014,
+                    -40665.09379258695,
+                    -0.0
+                  ],
+                  [
+                    93292.64934531142,
+                    -40665.09379258695,
+                    -0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAE3/B36",
+                "entity_id": "B36",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    90784.06732098943,
+                    -40697.60266736525,
+                    0.0
+                  ],
+                  [
+                    90784.06732098943,
+                    -40665.09379258695,
+                    0.0
+                  ],
+                  [
+                    91113.80019374071,
+                    -40665.09379258695,
+                    0.0
+                  ],
+                  [
+                    91113.80019374071,
+                    -40697.60266736525,
+                    0.0
+                  ],
+                  [
+                    91126.67848148312,
+                    -40697.60266736525,
+                    0.0
+                  ],
+                  [
+                    91126.67848148312,
+                    -40576.58064759037,
+                    0.0
+                  ],
+                  [
+                    91116.75480832101,
+                    -40577.465720442066,
+                    0.0
+                  ],
+                  [
+                    91106.85918243171,
+                    -40576.90826074853,
+                    0.0
+                  ],
+                  [
+                    91097.14761457077,
+                    -40574.9284570378,
+                    0.0
+                  ],
+                  [
+                    91087.7761154937,
+                    -40571.5464978379,
+                    0.0
+                  ],
+                  [
+                    91057.41624725479,
+                    -40564.86858662498,
+                    0.0
+                  ],
+                  [
+                    91026.80500375238,
+                    -40559.877218414535,
+                    0.0
+                  ],
+                  [
+                    90996.01218689399,
+                    -40556.57412488956,
+                    0.0
+                  ],
+                  [
+                    90965.10759858713,
+                    -40554.96103773305,
+                    0.0
+                  ],
+                  [
+                    90934.16104073933,
+                    -40555.039688628,
+                    0.0
+                  ],
+                  [
+                    90903.2423152581,
+                    -40556.8118092574,
+                    0.0
+                  ],
+                  [
+                    90872.42122405095,
+                    -40560.27913130426,
+                    0.0
+                  ],
+                  [
+                    90841.7675690254,
+                    -40565.44338645156,
+                    0.0
+                  ],
+                  [
+                    90825.08608589346,
+                    -40572.141651580394,
+                    0.0
+                  ],
+                  [
+                    90807.9044491623,
+                    -40576.6875350077,
+                    0.0
+                  ],
+                  [
+                    90790.4214734821,
+                    -40579.09004411889,
+                    0.0
+                  ],
+                  [
+                    90772.83597350305,
+                    -40579.358186299345,
+                    0.0
+                  ],
+                  [
+                    90755.34676387535,
+                    -40577.50096893445,
+                    0.0
+                  ],
+                  [
+                    90738.15265924919,
+                    -40573.52739940961,
+                    0.0
+                  ],
+                  [
+                    90721.45247427477,
+                    -40567.44648511021,
+                    0.0
+                  ],
+                  [
+                    90705.44502360228,
+                    -40559.26723342164,
+                    0.0
+                  ],
+                  [
+                    90690.56840358379,
+                    -40549.17640530684,
+                    0.0
+                  ],
+                  [
+                    90677.19725399952,
+                    -40537.46802985626,
+                    0.0
+                  ],
+                  [
+                    90665.43520464197,
+                    -40524.31201664654,
+                    0.0
+                  ],
+                  [
+                    90655.38588530356,
+                    -40509.878275254334,
+                    0.0
+                  ],
+                  [
+                    90647.1529257768,
+                    -40494.33671525629,
+                    0.0
+                  ],
+                  [
+                    90640.83995585413,
+                    -40477.85724622906,
+                    0.0
+                  ],
+                  [
+                    90636.55060532801,
+                    -40460.60977774929,
+                    0.0
+                  ],
+                  [
+                    90634.38850399092,
+                    -40442.76421939363,
+                    0.0
+                  ],
+                  [
+                    90625.15992265684,
+                    -40388.1169983527,
+                    0.0
+                  ],
+                  [
+                    90618.25918021637,
+                    -40333.152389359726,
+                    0.0
+                  ],
+                  [
+                    90613.69401122269,
+                    -40277.94471127017,
+                    0.0
+                  ],
+                  [
+                    90611.472150229,
+                    -40222.56828293951,
+                    0.0
+                  ],
+                  [
+                    90613.69401122266,
+                    -40167.19185461382,
+                    0.0
+                  ],
+                  [
+                    90618.25918021589,
+                    -40111.98417652921,
+                    0.0
+                  ],
+                  [
+                    90625.15992265548,
+                    -40057.01956754112,
+                    0.0
+                  ],
+                  [
+                    90634.38850398827,
+                    -40002.37234650501,
+                    0.0
+                  ],
+                  [
+                    90636.550605324,
+                    -39984.52678814865,
+                    0.0
+                  ],
+                  [
+                    90640.8399558489,
+                    -39967.27931966805,
+                    0.0
+                  ],
+                  [
+                    90647.15292577056,
+                    -39950.79985063988,
+                    0.0
+                  ],
+                  [
+                    90655.38588529648,
+                    -39935.25829064083,
+                    0.0
+                  ],
+                  [
+                    90665.43520463421,
+                    -39920.82454924755,
+                    0.0
+                  ],
+                  [
+                    90677.1972539913,
+                    -39907.66853603672,
+                    0.0
+                  ],
+                  [
+                    90690.56840357526,
+                    -39895.960160585004,
+                    0.0
+                  ],
+                  [
+                    90705.44502359364,
+                    -39885.86933246908,
+                    0.0
+                  ],
+                  [
+                    90721.45247426617,
+                    -39877.690080779445,
+                    0.0
+                  ],
+                  [
+                    90738.15265924079,
+                    -39871.60916647906,
+                    0.0
+                  ],
+                  [
+                    90755.34676386727,
+                    -39867.63559695334,
+                    0.0
+                  ],
+                  [
+                    90772.8359734954,
+                    -39865.77837958769,
+                    0.0
+                  ],
+                  [
+                    90790.42147347495,
+                    -39866.04652176749,
+                    0.0
+                  ],
+                  [
+                    90807.90444915574,
+                    -39868.44903087815,
+                    0.0
+                  ],
+                  [
+                    90825.08608588755,
+                    -39872.99491430508,
+                    0.0
+                  ],
+                  [
+                    90841.76756902016,
+                    -39879.69317943367,
+                    0.0
+                  ],
+                  [
+                    90872.42122404385,
+                    -39884.857434581136,
+                    0.0
+                  ],
+                  [
+                    90903.24231524915,
+                    -39888.32475662836,
+                    0.0
+                  ],
+                  [
+                    90934.16104072856,
+                    -39890.09687725833,
+                    0.0
+                  ],
+                  [
+                    90965.10759857458,
+                    -39890.17552815404,
+                    0.0
+                  ],
+                  [
+                    90996.0121868797,
+                    -39888.56244099848,
+                    0.0
+                  ],
+                  [
+                    91026.80500373642,
+                    -39885.25934747465,
+                    0.0
+                  ]
+                ],
+                "point_count": 245,
+                "points_truncated": true,
+                "text": ""
+              }
+            ],
+            "total_entities": 49,
+            "next_offset": 20,
+            "truncated": true
+          }
+        },
+        {
+          "name": "view_source_group",
+          "arguments": {
+            "group_id": "S0022"
+          },
+          "status": "success",
+          "result": {
+            "group_id": "S0022",
+            "entity_uid": "AAEC/578",
+            "bounds_mm": [
+              86804.76691549974,
+              -41798.912069935235,
+              88804.76691549974,
+              -39610.33682322983
+            ],
+            "image_file": "intake_views/source_view_011.png",
+            "note": "Source geometry only; bounds computed locally."
+          }
+        }
+      ],
+      "elapsed_seconds": 10.518
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 5,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 43917,
+        "completion_tokens": 3585,
+        "total_tokens": 47502,
+        "prompt_tokens_details": {
+          "cached_tokens": 27264
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1643
+        },
+        "prompt_cache_hit_tokens": 27264,
+        "prompt_cache_miss_tokens": 16653
+      },
+      "estimated_usd": 0.009461484000000001,
+      "estimated_usd_low": 0.0047307420000000005,
+      "estimated_usd_high": 0.009461484000000001,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "dec226d7-3961-4857-b95a-ccfe2d27d1bc",
+      "finish_reason": "stop",
+      "status": "failed",
+      "error_type": "ValidationError",
+      "validation_error": "Additional properties are not allowed ('type' was unexpected)\n\nFailed validating 'additionalProperties' in schema:\n    {'type': 'object',\n     'additionalProperties': False,\n     'required': ['summary', 'groups', 'concerns', 'regions', 'objects'],\n     'properties': {'summary': {'type': 'string', 'maxLength': 2000},\n                    'concerns': {'type': 'array',\n                                 'maxItems': 30,\n                                 'items': {'type': 'string',\n                      ",
+      "rejected_response": {
+        "type": "json_object",
+        "summary": "文件 05_客房别墅A.dxf 仅含两张图幅（title_plan_1、title_plan_2），标题均为“首层平面图”，属同一图纸文件内并列的两套客房单元平面（左侧为 COURTYARD/BEDROOM 5/LOGISTICS/STAFF ROOM，面积 1113.96；右侧为 BEDROOM 10/BEDROOM 11，面积 1006.97），并非上下楼层。二者共享同一建筑标题“客房别墅”（tch/2200），故均以该标题作为 building_ref，语义楼层序号同为 0（首层），并因标题重复标注楼层顺序不确定。原生 TCH_WALL（S0008）、TCH_COLUMN（S0004）、TCH_OPENING 普通窗（S0010）与普通门（S0011）几何为强证据，未作改判。可动作为：WINDOW 层中 source_family 为空的 5 个 TCH_OPENING 矩形（S0009，Z=300）与层内普通窗同构（厚约 200、长 900~1100），推定为窗；面积层 S0023 与 PUB_TEXT 为注记；木地板 S0018 为细小地板填充；层 0 的矩形 S0003 为庭院/房间轮廓线，不应视为填充墙；层 0 的 INSERT（S0001）为包含洁具圆形的家具/设备块参照。两图幅间需各自独立局部配准，不能互相叠加。",
+        "groups": [
+          {
+            "group_id": "S0009",
+            "role": "window",
+            "scope": "entities",
+            "confidence": 0.7,
+            "evidence_uids": [
+              "tch/AACD",
+              "tch/AAEA",
+              "tch/AC09",
+              "tch/ACA9",
+              "tch/ACBE"
+            ],
+            "reason": "位于 WINDOW 层、source_class 为 TCH_OPENING 但 source_family 为空，锁定角色为 unknown。实测其闭合矩形厚约 200、长 900~1100，与同层普通窗（S0010，厚 200）几何同构，且高度均为 Z=300，属于抬高窗台的开洞符号；缺口为该组无家族名与窗棂线，故仅以 entities 范围推定为窗，置信度中等。"
+          },
+          {
+            "group_id": "S0023",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.75,
+            "evidence_uids": [
+              "B820",
+              "B834",
+              "B835",
+              "B836"
+            ],
+            "reason": "图层名为“面积”，均为闭合四边形，尺寸与房间轮廓一致且跨两个图幅重复出现，与“本层面积：1113.96/1006.97”文字配合，判定为面积统计用注记多边形，不作为楼板或墙。"
+          },
+          {
+            "group_id": "S0018",
+            "role": "slab",
+            "scope": "group",
+            "confidence": 0.45,
+            "evidence_uids": [
+              "AE84"
+            ],
+            "reason": "图层“木地板”，仅 1 个闭合四边形，位于 BEDROOM 5 西侧墙内约 750×1500 的细狭区域，可能是木地板/门槛铺装面。尺寸远小于房间，是否为面层 slab 存在较大不确定性。"
+          },
+          {
+            "group_id": "S0003",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "AE7F"
+            ],
+            "reason": "层 0 的单个闭合四边形（约 8800×8800），与 COURTYARD 房间外轮廓及轴线重合，属庭院/房间轮廓线而非填充墙体；无墙厚与材质信息，保持 unknown，不送入墙体提取。"
+          },
+          {
+            "group_id": "S0001",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "AD2A",
+              "AD35"
+            ],
+            "reason": "层 0 的两个块参照，块内子实体含成组圆与短直线（S0020/S0017 位于 BEDROOM 11 卫生间处），形态属洁具/家具组合块，但插入点为单点、无图层语义，无法确认具体家具种类，故 furniture 且 kind=unknown。"
+          }
+        ],
+        "concerns": [
+          "两张图幅标题完全相同（均为“首层平面图”），且面积注记不同（1113.96 / 1006.97），无法从源标题判断是同一建筑的不同单元还是不同建筑的首层，floor_order=0 与 building_ref 均存在不确定性。",
+          "本文件未声明单位，按 mm 假定（import_quality 亦未验证）；所有尺寸推断基于该假定。",
+          "两图幅内容不同（左：COURTYARD/BEDROOM 5/LOGISTICS/STAFF ROOM；右：BEDROOM 10/BEDROOM 11），不可简单按相邻关系叠合，需各自独立几何配准。",
+          "建筑标题“客房别墅”（tch/2200）位于图幅之外左侧，未指明对应哪一张首层平面图，是否两图同属该建筑未确认。",
+          "S0012（fur 层 ARC 1525 个）、S0015、S0016 等家具层几何量极大且含块内子实体，未逐一核验，可能存在把设备/洁具误判为家具的情况。",
+          "洁具层（S0019~S0022）多数实体为块内子实体（带 AAF3/…、ACC7/… 路径），归并依赖块参照展开，若块被重复引用可能产生重复洁具。",
+          "WINDOW 层中 S0009 无 source_family，且整体抬高 300mm，不能排除为高窗、栏板或预留洞口的可能。",
+          "未发现屋顶、立面、剖面或详图类图元，无法为建筑提供更高层级的楼层关系。"
+        ],
+        "regions": [
+          {
+            "region_id": "title_plan_1",
+            "kind": "floor",
+            "building_ref": "tch/2200",
+            "floor_order": 0,
+            "confidence": 0.7,
+            "evidence_uids": [
+              "tch/A9A8",
+              "tch/B822",
+              "tch/C970",
+              "tch/C96A"
+            ],
+            "reason": "标题“首层平面图”（tch/A9A8）配合“本层面积：1113.96”与房间名 COURTYARD/BEDROOM 5/LOGISTICS/STAFF ROOM，判定为首层平面；楼层序号取 0。图幅内另有轴网、墙柱与门窗原生几何支持其为平面图。因与另一图幅标题重复，楼层顺序标注为不确定。"
+          },
+          {
+            "region_id": "title_plan_2",
+            "kind": "floor",
+            "building_ref": "tch/2200",
+            "floor_order": 0,
+            "confidence": 0.7,
+            "evidence_uids": [
+              "tch/AA1A",
+              "tch/B83B",
+              "tch/C980",
+              "tch/C982"
+            ],
+            "reason": "标题同为“首层平面图”（tch/AA1A），配“本层面积：1006.97”及 BEDROOM 10/BEDROOM 11 房间名，判定为首层平面，楼层序号取 0。与 title_plan_1 房间编号不同，属并列的另一套单元平面，不并入同一楼层叠合。"
+          }
+        ],
+        "objects": [
+          {
+            "object_id": "wc_fixture_bedroom5_1",
+            "role": "sanitary",
+            "kind": "unknown",
+            "source_uids": [
+              "AAF3/570",
+              "AAF3/571",
+              "AAF3/572",
+              "AAF3/573"
+            ],
+            "confidence": 0.45,
+            "reason": "洁具层块 AAF3 内的两条短竖线与两条弧线围成宽约 160、高约 340 的紧凑图形，位于 BEDROOM 5 卫生间内，形态与坐便器/蹲便器侧视符号相符；缺乏专用图层与文字，种类保持 unknown，仅归并为同一洁具对象。"
+          },
+          {
+            "object_id": "wc_fixture_bedroom11_1",
+            "role": "sanitary",
+            "kind": "unknown",
+            "source_uids": [
+              "ACC7/570",
+              "ACC7/571",
+              "ACC7/572",
+              "ACC7/573"
+            ],
+            "confidence": 0.45,
+            "reason": "与 BEDROOM 5 处洁具块（AAF3）几何完全同构的镜像副本，位于图幅 2 的 BEDROOM 11 卫生间区域，两条竖线加两条弧线的组合归并为单个洁具对象；具体器具类型无源文字支持，保持 unknown。"
+          },
+          {
+            "object_id": "nested_rect_bedroom11_1",
+            "role": "furniture",
+            "kind": "unknown",
+            "source_uids": [
+              "AD30",
+              "AD31"
+            ],
+            "confidence": 0.35,
+            "reason": "两个同心闭合四边形（约 1600×950 与 1500×850）位于 BEDROOM 11 内，属某件家具的外轮廓与内轮廓（床/柜类），需合并为一个源对象以免被子轮廓拆分；无图层或文字确认，种类保持 unknown。"
+          }
+        ]
+      },
+      "elapsed_seconds": 25.775
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 6,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 44057,
+        "completion_tokens": 6783,
+        "total_tokens": 50840,
+        "prompt_tokens_details": {
+          "cached_tokens": 43904
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3366
+        },
+        "prompt_cache_hit_tokens": 43904,
+        "prompt_cache_miss_tokens": 153
+      },
+      "estimated_usd": 0.008448923999999998,
+      "estimated_usd_low": 0.004224461999999999,
+      "estimated_usd_high": 0.008448923999999998,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "a7896eee-3361-4582-ae9f-87e3547061b9",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "summary": "本文件 05_客房别墅A.dxf 含两幅并排的平面图幅，标题均为「首层平面图」(tch/A9A8、tch/AA1A)，内容分别为 COURTYARD/BEDROOM 5/LOGISTICS/STAFF ROOM（本层面积 1113.96）与 BEDROOM 10/BEDROOM 11（本层面积 1006.97），因此按两个独立图幅区分类，未合并为同一 building_ref。墙体(WALL/TCH_WALL)、柱子(A-COLUMN/TCH_COLUMN)、门与窗(WINDOW/TCH_OPENING，普通门/普通窗)等原生几何明确，予以确认；家具(fur)、洁具(洁具)为大量块内视图实体，仅在少量可辨处给出对象；A-DOTE、面积 图层视为辅助/面积标注，不作为结构构件。两个区域均标「首层」，floor_order 取 1 但顺序存疑；几何配准由程序计算，本层不做任何坐标/尺寸推断。",
+        "concerns": [
+          "两幅图标题完全相同（首层平面图），但房间编号不同（BEDROOM 5 vs BEDROOM 10/11）、面积不同（1113.96 vs 1006.97），可能是同一建筑的不同单元/不同方案，故未合并为同一 building_ref，楼层顺序存疑。",
+          "唯一建筑标题「客房别墅」(tch/2200) 位于两图幅之外的远程坐标处，未能在任何图幅边界内定位，无法据此判断两图幅同属一栋。",
+          "源文件单位未声明，导入时假定 mm 且未验证，尺寸解读存在不确定性。",
+          "WINDOW 图层 S0009 的 5 个 TCH_OPENING 实体 source_family 为空且位于 Z=300，按矩形轮廓与所在墙位判为窗，置信度中等，可能实为高窗或门洞。",
+          "fur 与 洁具 图层实体多为块插入的展开子实体（UID 带 AAB8/、AAF3/、AD2A/ 前缀），块名无法读出家具语义，仅少量几何可判定类型，其余保持未知。",
+          "S0001 的两个 INSERT 位于 layer 0，其展开子实体却落在 洁具 图层，块层级与图层归属不一致，未作为结构构件处理。",
+          "面积 图层(S0023) 的闭合多段线为面积统计轮廓，与墙体内外边界不完全重合，不能当作墙体或板。",
+          "A-DOTE 图层的长直线疑为定位/辅助线，未确认其为轴网，未赋予结构角色。",
+          "两图幅分别含独立轴网与柱子阵列，是否需要真实叠层取决于其在同一建筑中的相对位置，本地尚未验证配准结果。"
+        ],
+        "groups": [
+          {
+            "group_id": "S0008",
+            "role": "wall",
+            "scope": "group",
+            "confidence": 0.93,
+            "evidence_uids": [
+              "tch/A90D",
+              "tch/A90E",
+              "tch/A90F",
+              "tch/A979"
+            ],
+            "reason": "图层 WALL、source_class=TCH_WALL 的闭合双线多段线（厚 200mm 的长条），轮廓即为墙体外皮与内皮，与原生命名一致，确认为墙。"
+          },
+          {
+            "group_id": "S0004",
+            "role": "column",
+            "scope": "group",
+            "confidence": 0.93,
+            "evidence_uids": [
+              "tch/DAF5",
+              "tch/DAF6",
+              "tch/DAF7",
+              "tch/DAF8"
+            ],
+            "reason": "图层 A-COLUMN、source_class=TCH_COLUMN，均为 600x600 闭合方形，散布于墙体交接与轴网交点，确认为柱。"
+          },
+          {
+            "group_id": "S0010",
+            "role": "window",
+            "scope": "group",
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/A8C9",
+              "tch/A98D",
+              "tch/A997"
+            ],
+            "reason": "图层 WINDOW、source_class=TCH_OPENING、source_family=普通窗，矩形轮廓嵌入墙体厚度方向，确认为窗。"
+          },
+          {
+            "group_id": "S0011",
+            "role": "door",
+            "scope": "group",
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/A910",
+              "tch/A980",
+              "tch/AABA"
+            ],
+            "reason": "图层 WINDOW、source_class=TCH_OPENING、source_family=普通门，洞口宽度 1000mm 左右并位于隔墙段，确认为门。"
+          },
+          {
+            "group_id": "S0009",
+            "role": "window",
+            "scope": "group",
+            "confidence": 0.66,
+            "evidence_uids": [
+              "tch/AACD",
+              "tch/AAEA",
+              "tch/AC09",
+              "tch/ACA9"
+            ],
+            "reason": "同一 WINDOW 图层的 5 个 TCH_OPENING 矩形（source_family 为空），Z=300，宽度 1100/1000、厚度 200，与相邻墙体共线，图形上属墙上洞口；无文字说明，故按窗处理但保持中等置信度。"
+          },
+          {
+            "group_id": "S0006",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.95,
+            "evidence_uids": [
+              "tch/A9A8",
+              "tch/AA1A"
+            ],
+            "reason": "图层 DIM_SYMB、source_class=TCH_DRAWINGNAME，文字为「首层平面图」，属图名标注，不参与建模。"
+          },
+          {
+            "group_id": "S0007",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.95,
+            "evidence_uids": [
+              "tch/B822",
+              "tch/B83B",
+              "tch/C95D",
+              "tch/C96A"
+            ],
+            "reason": "PUB_TEXT 图层文字（本层面积、MAIN ENTRANCE、BEDROOM、LOGISTICS、COURTYARD 等），为房间与面积标注。"
+          },
+          {
+            "group_id": "S0005",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.4,
+            "evidence_uids": [
+              "A8C2",
+              "A8C5",
+              "A8CE",
+              "A8CF"
+            ],
+            "reason": "A-DOTE 图层为贯穿全图的超长直线（竖向约 29m、横向约 31m），疑为辅助/定位线，无原生命名支持其为轴网或墙体，保持未知。"
+          },
+          {
+            "group_id": "S0023",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "B820",
+              "B834",
+              "B838",
+              "B839"
+            ],
+            "reason": "图层「面积」的闭合多段线为面积统计轮廓，边界常越出墙体并包含室外庭院，不能作为墙/板参与建模，暂标未知。"
+          },
+          {
+            "group_id": "S0018",
+            "role": "slab",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "AE84"
+            ],
+            "reason": "图层「木地板」单个闭合多段线，为贴墙的窄长条木地板面层区域，可视为地面板，但尺寸小且无厚度信息，置信度中等偏低的记录。"
+          },
+          {
+            "group_id": "S0014",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.7,
+            "evidence_uids": [
+              "AAB8",
+              "AAE3",
+              "AAF3",
+              "ACC7"
+            ],
+            "reason": "fur 图层块插入（$plan$ 系列），展开子实体含弧线/圆/多段线家具轮廓，确认属家具类，但按块插入组织、具体种类未逐件确定。"
+          },
+          {
+            "group_id": "S0015",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.7,
+            "evidence_uids": [
+              "AAF6",
+              "AAF7",
+              "ACCA",
+              "ACCB"
+            ],
+            "reason": "fur 图层的平行细直线对（间距约 50mm），为家具轮廓/软装叠加线，属家具图层，不构成墙体。"
+          },
+          {
+            "group_id": "S0016",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.7,
+            "evidence_uids": [
+              "AAE4",
+              "AAED",
+              "AD30",
+              "AD32"
+            ],
+            "reason": "fur 图层闭合多段线，含成对嵌套矩形（约 1600x950 的内外框，形似床/卧具）与长条矩形，属家具轮廓。"
+          },
+          {
+            "group_id": "S0012",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.7,
+            "evidence_uids": [
+              "AAB8/5B0",
+              "AAB8/5B2",
+              "AAB8/5B3",
+              "AAB8/5B4"
+            ],
+            "reason": "fur 图层大量圆弧（1525 个，多为块内家具的圆角与织物细节），确认属家具图形，未逐件分类。"
+          },
+          {
+            "group_id": "S0013",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.62,
+            "evidence_uids": [
+              "AAB8/5A3",
+              "AAB8/5AE",
+              "AAB8/6B4"
+            ],
+            "reason": "fur 图层圆（直径约 100-240mm），为家具块内部的圆桌/圆凳或装饰圆，属家具但类型不确定。"
+          },
+          {
+            "group_id": "S0021",
+            "role": "sanitary",
+            "scope": "group",
+            "confidence": 0.55,
+            "evidence_uids": [
+              "AAF3/570",
+              "AAF3/571",
+              "ACC7/570",
+              "ACC7/571"
+            ],
+            "reason": "图层「洁具」短直线，与同块的弧线组合成约 400x340 的卫生器具轮廓，判为洁具构件，具体种类未知。"
+          },
+          {
+            "group_id": "S0022",
+            "role": "sanitary",
+            "scope": "group",
+            "confidence": 0.55,
+            "evidence_uids": [
+              "AAEC/578",
+              "AAEC/579",
+              "AAEC/57A",
+              "AAEC/57B"
+            ],
+            "reason": "图层「洁具」多段线，形成 432x900 与 432x566 的嵌套轮廓，位于卫浴块内，判为洁具（如坐便器/洗手台）轮廓，类型未细判。"
+          },
+          {
+            "group_id": "S0019",
+            "role": "sanitary",
+            "scope": "group",
+            "confidence": 0.55,
+            "evidence_uids": [
+              "AAF3/572",
+              "AAF3/573",
+              "ACC7/572",
+              "ACC7/573"
+            ],
+            "reason": "图层「洁具」的双段圆弧，与同块直线拼成器具外形，属卫生洁具图形。"
+          },
+          {
+            "group_id": "S0020",
+            "role": "sanitary",
+            "scope": "group",
+            "confidence": 0.55,
+            "evidence_uids": [
+              "AD2A/471",
+              "AD2A/475",
+              "AD2A/47B",
+              "AD2A/47C"
+            ],
+            "reason": "图层「洁具」圆/椭圆簇（带偏心小圆），典型为洁具块内的旋钮/水箱细节，归为洁具类。"
+          },
+          {
+            "group_id": "S0001",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.45,
+            "evidence_uids": [
+              "AD2A",
+              "AD35"
+            ],
+            "reason": "layer 0 的两个块插入（$plan$00003719、$plan$00002586），其展开子实体落在 fur/洁具 图层，疑为家具/卫浴组合块，块名无语义，故置信度低。"
+          },
+          {
+            "group_id": "S0017",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.45,
+            "evidence_uids": [
+              "AD35/16C0"
+            ],
+            "reason": "fur 图层的单条折线（块 $plan$00002586 的子实体，长约 2m），为家具块内部线条，无法确定所属家具种类。"
+          }
+        ],
+        "regions": [
+          {
+            "region_id": "title_plan_1",
+            "kind": "floor",
+            "building_ref": "title_plan_1",
+            "floor_order": 1,
+            "confidence": 0.6,
+            "evidence_uids": [
+              "tch/A9A8",
+              "tch/B822",
+              "tch/C96A",
+              "tch/C970"
+            ],
+            "reason": "图名「首层平面图」，含 COURTYARD、BEDROOM 5、LOGISTICS、STAFF ROOM 与面积标注 1113.96，为平面楼层图；标题仅「首层」，其在本建筑中的层序因两幅同名图而存疑。"
+          },
+          {
+            "region_id": "title_plan_2",
+            "kind": "floor",
+            "building_ref": "title_plan_2",
+            "floor_order": 1,
+            "confidence": 0.6,
+            "evidence_uids": [
+              "tch/AA1A",
+              "tch/B83B",
+              "tch/C980",
+              "tch/C982"
+            ],
+            "reason": "图名同为「首层平面图」，内容为 BEDROOM 10、BEDROOM 11 与面积 1006.97，房间编号与图幅 1 不重叠，按另一独立图幅/单元登记，层序同样存疑。"
+          }
+        ],
+        "objects": [
+          {
+            "object_id": "obj_bed_plan2_a",
+            "role": "furniture",
+            "kind": "bed",
+            "source_uids": [
+              "AD30",
+              "AD31"
+            ],
+            "confidence": 0.5,
+            "reason": "两个同心闭合矩形（外 1600x950、内 1500x850）位于 BEDROOM 10 区域，形似床架与床垫轮廓，合并为一个源对象。"
+          },
+          {
+            "object_id": "obj_bed_plan2_b",
+            "role": "furniture",
+            "kind": "bed",
+            "source_uids": [
+              "AD32",
+              "AD33"
+            ],
+            "confidence": 0.5,
+            "reason": "同一图幅内另一对同心闭合矩形（外 1600x950、内 1500x850），形态与卧具一致，合并为一个源对象。"
+          },
+          {
+            "object_id": "obj_sanitary_plan1_a",
+            "role": "sanitary",
+            "kind": "washbasin",
+            "source_uids": [
+              "AAF3/570",
+              "AAF3/571",
+              "AAF3/572",
+              "AAF3/573"
+            ],
+            "confidence": 0.45,
+            "reason": "同一洁具块内的两直两弧拼成约 400x340 的器具外形，宜合并为单一器具对象；具体为洗手盆或坐便器不确定。"
+          },
+          {
+            "object_id": "obj_cabinet_plan1_a",
+            "role": "furniture",
+            "kind": "cabinet",
+            "source_uids": [
+              "AAE4"
+            ],
+            "confidence": 0.35,
+            "reason": "贴墙的 2900x600 闭合矩形，形态似长条柜/操作台，但无文字确认，种类置信度低。"
+          }
+        ]
+      },
+      "elapsed_seconds": 39.475
+    }
+  ],
+  "applied": [],
+  "skipped": [
+    {
+      "group_id": "S0008",
+      "role": "wall",
+      "scope": "group",
+      "confidence": 0.93,
+      "evidence_uids": [
+        "tch/A90D",
+        "tch/A90E",
+        "tch/A90F",
+        "tch/A979"
+      ],
+      "reason": "图层 WALL、source_class=TCH_WALL 的闭合双线多段线（厚 200mm 的长条），轮廓即为墙体外皮与内皮，与原生命名一致，确认为墙。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0004",
+      "role": "column",
+      "scope": "group",
+      "confidence": 0.93,
+      "evidence_uids": [
+        "tch/DAF5",
+        "tch/DAF6",
+        "tch/DAF7",
+        "tch/DAF8"
+      ],
+      "reason": "图层 A-COLUMN、source_class=TCH_COLUMN，均为 600x600 闭合方形，散布于墙体交接与轴网交点，确认为柱。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0010",
+      "role": "window",
+      "scope": "group",
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/A8C9",
+        "tch/A98D",
+        "tch/A997"
+      ],
+      "reason": "图层 WINDOW、source_class=TCH_OPENING、source_family=普通窗，矩形轮廓嵌入墙体厚度方向，确认为窗。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0011",
+      "role": "door",
+      "scope": "group",
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/A910",
+        "tch/A980",
+        "tch/AABA"
+      ],
+      "reason": "图层 WINDOW、source_class=TCH_OPENING、source_family=普通门，洞口宽度 1000mm 左右并位于隔墙段，确认为门。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0009",
+      "role": "window",
+      "scope": "group",
+      "confidence": 0.66,
+      "evidence_uids": [
+        "tch/AACD",
+        "tch/AAEA",
+        "tch/AC09",
+        "tch/ACA9"
+      ],
+      "reason": "同一 WINDOW 图层的 5 个 TCH_OPENING 矩形（source_family 为空），Z=300，宽度 1100/1000、厚度 200，与相邻墙体共线，图形上属墙上洞口；无文字说明，故按窗处理但保持中等置信度。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0006",
+      "role": "annotation",
+      "scope": "group",
+      "confidence": 0.95,
+      "evidence_uids": [
+        "tch/A9A8",
+        "tch/AA1A"
+      ],
+      "reason": "图层 DIM_SYMB、source_class=TCH_DRAWINGNAME，文字为「首层平面图」，属图名标注，不参与建模。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0007",
+      "role": "annotation",
+      "scope": "group",
+      "confidence": 0.95,
+      "evidence_uids": [
+        "tch/B822",
+        "tch/B83B",
+        "tch/C95D",
+        "tch/C96A"
+      ],
+      "reason": "PUB_TEXT 图层文字（本层面积、MAIN ENTRANCE、BEDROOM、LOGISTICS、COURTYARD 等），为房间与面积标注。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0005",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.4,
+      "evidence_uids": [
+        "A8C2",
+        "A8C5",
+        "A8CE",
+        "A8CF"
+      ],
+      "reason": "A-DOTE 图层为贯穿全图的超长直线（竖向约 29m、横向约 31m），疑为辅助/定位线，无原生命名支持其为轴网或墙体，保持未知。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0023",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.5,
+      "evidence_uids": [
+        "B820",
+        "B834",
+        "B838",
+        "B839"
+      ],
+      "reason": "图层「面积」的闭合多段线为面积统计轮廓，边界常越出墙体并包含室外庭院，不能作为墙/板参与建模，暂标未知。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0018",
+      "role": "slab",
+      "scope": "group",
+      "confidence": 0.5,
+      "evidence_uids": [
+        "AE84"
+      ],
+      "reason": "图层「木地板」单个闭合多段线，为贴墙的窄长条木地板面层区域，可视为地面板，但尺寸小且无厚度信息，置信度中等偏低的记录。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0014",
+      "role": "furniture",
+      "scope": "group",
+      "confidence": 0.7,
+      "evidence_uids": [
+        "AAB8",
+        "AAE3",
+        "AAF3",
+        "ACC7"
+      ],
+      "reason": "fur 图层块插入（$plan$ 系列），展开子实体含弧线/圆/多段线家具轮廓，确认属家具类，但按块插入组织、具体种类未逐件确定。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0015",
+      "role": "furniture",
+      "scope": "group",
+      "confidence": 0.7,
+      "evidence_uids": [
+        "AAF6",
+        "AAF7",
+        "ACCA",
+        "ACCB"
+      ],
+      "reason": "fur 图层的平行细直线对（间距约 50mm），为家具轮廓/软装叠加线，属家具图层，不构成墙体。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0016",
+      "role": "furniture",
+      "scope": "group",
+      "confidence": 0.7,
+      "evidence_uids": [
+        "AAE4",
+        "AAED",
+        "AD30",
+        "AD32"
+      ],
+      "reason": "fur 图层闭合多段线，含成对嵌套矩形（约 1600x950 的内外框，形似床/卧具）与长条矩形，属家具轮廓。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0012",
+      "role": "furniture",
+      "scope": "group",
+      "confidence": 0.7,
+      "evidence_uids": [
+        "AAB8/5B0",
+        "AAB8/5B2",
+        "AAB8/5B3",
+        "AAB8/5B4"
+      ],
+      "reason": "fur 图层大量圆弧（1525 个，多为块内家具的圆角与织物细节），确认属家具图形，未逐件分类。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0013",
+      "role": "furniture",
+      "scope": "group",
+      "confidence": 0.62,
+      "evidence_uids": [
+        "AAB8/5A3",
+        "AAB8/5AE",
+        "AAB8/6B4"
+      ],
+      "reason": "fur 图层圆（直径约 100-240mm），为家具块内部的圆桌/圆凳或装饰圆，属家具但类型不确定。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0021",
+      "role": "sanitary",
+      "scope": "group",
+      "confidence": 0.55,
+      "evidence_uids": [
+        "AAF3/570",
+        "AAF3/571",
+        "ACC7/570",
+        "ACC7/571"
+      ],
+      "reason": "图层「洁具」短直线，与同块的弧线组合成约 400x340 的卫生器具轮廓，判为洁具构件，具体种类未知。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0022",
+      "role": "sanitary",
+      "scope": "group",
+      "confidence": 0.55,
+      "evidence_uids": [
+        "AAEC/578",
+        "AAEC/579",
+        "AAEC/57A",
+        "AAEC/57B"
+      ],
+      "reason": "图层「洁具」多段线，形成 432x900 与 432x566 的嵌套轮廓，位于卫浴块内，判为洁具（如坐便器/洗手台）轮廓，类型未细判。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0019",
+      "role": "sanitary",
+      "scope": "group",
+      "confidence": 0.55,
+      "evidence_uids": [
+        "AAF3/572",
+        "AAF3/573",
+        "ACC7/572",
+        "ACC7/573"
+      ],
+      "reason": "图层「洁具」的双段圆弧，与同块直线拼成器具外形，属卫生洁具图形。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0020",
+      "role": "sanitary",
+      "scope": "group",
+      "confidence": 0.55,
+      "evidence_uids": [
+        "AD2A/471",
+        "AD2A/475",
+        "AD2A/47B",
+        "AD2A/47C"
+      ],
+      "reason": "图层「洁具」圆/椭圆簇（带偏心小圆），典型为洁具块内的旋钮/水箱细节，归为洁具类。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0001",
+      "role": "furniture",
+      "scope": "group",
+      "confidence": 0.45,
+      "evidence_uids": [
+        "AD2A",
+        "AD35"
+      ],
+      "reason": "layer 0 的两个块插入（$plan$00003719、$plan$00002586），其展开子实体落在 fur/洁具 图层，疑为家具/卫浴组合块，块名无语义，故置信度低。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0017",
+      "role": "furniture",
+      "scope": "group",
+      "confidence": 0.45,
+      "evidence_uids": [
+        "AD35/16C0"
+      ],
+      "reason": "fur 图层的单条折线（块 $plan$00002586 的子实体，长约 2m），为家具块内部线条，无法确定所属家具种类。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    }
+  ],
+  "geometry_from_llm": false,
+  "prompt_version": "drawing-intake-v3",
+  "prompt_sha256": "d2d91d218907db086f31ae923da767cb915259eec130c99061268002fde2b8f0",
+  "plan_decisions": [],
+  "plan_rejections": [
+    {
+      "region_id": "title_plan_1",
+      "kind": "floor",
+      "building_ref": "title_plan_1",
+      "floor_order": 1,
+      "confidence": 0.6,
+      "evidence_uids": [
+        "tch/A9A8",
+        "tch/B822",
+        "tch/C96A",
+        "tch/C970"
+      ],
+      "reason": "图名「首层平面图」，含 COURTYARD、BEDROOM 5、LOGISTICS、STAFF ROOM 与面积标注 1113.96，为平面楼层图；标题仅「首层」，其在本建筑中的层序因两幅同名图而存疑。",
+      "rejection": "UNCERTAIN_PLAN_ROLE"
+    },
+    {
+      "region_id": "title_plan_2",
+      "kind": "floor",
+      "building_ref": "title_plan_2",
+      "floor_order": 1,
+      "confidence": 0.6,
+      "evidence_uids": [
+        "tch/AA1A",
+        "tch/B83B",
+        "tch/C980",
+        "tch/C982"
+      ],
+      "reason": "图名同为「首层平面图」，内容为 BEDROOM 10、BEDROOM 11 与面积 1006.97，房间编号与图幅 1 不重叠，按另一独立图幅/单元登记，层序同样存疑。",
+      "rejection": "UNCERTAIN_PLAN_ROLE"
+    }
+  ],
+  "source_objects": [],
+  "summary": "本文件 05_客房别墅A.dxf 含两幅并排的平面图幅，标题均为「首层平面图」(tch/A9A8、tch/AA1A)，内容分别为 COURTYARD/BEDROOM 5/LOGISTICS/STAFF ROOM（本层面积 1113.96）与 BEDROOM 10/BEDROOM 11（本层面积 1006.97），因此按两个独立图幅区分类，未合并为同一 building_ref。墙体(WALL/TCH_WALL)、柱子(A-COLUMN/TCH_COLUMN)、门与窗(WINDOW/TCH_OPENING，普通门/普通窗)等原生几何明确，予以确认；家具(fur)、洁具(洁具)为大量块内视图实体，仅在少量可辨处给出对象；A-DOTE、面积 图层视为辅助/面积标注，不作为结构构件。两个区域均标「首层」，floor_order 取 1 但顺序存疑；几何配准由程序计算，本层不做任何坐标/尺寸推断。",
+  "concerns": [
+    "两幅图标题完全相同（首层平面图），但房间编号不同（BEDROOM 5 vs BEDROOM 10/11）、面积不同（1113.96 vs 1006.97），可能是同一建筑的不同单元/不同方案，故未合并为同一 building_ref，楼层顺序存疑。",
+    "唯一建筑标题「客房别墅」(tch/2200) 位于两图幅之外的远程坐标处，未能在任何图幅边界内定位，无法据此判断两图幅同属一栋。",
+    "源文件单位未声明，导入时假定 mm 且未验证，尺寸解读存在不确定性。",
+    "WINDOW 图层 S0009 的 5 个 TCH_OPENING 实体 source_family 为空且位于 Z=300，按矩形轮廓与所在墙位判为窗，置信度中等，可能实为高窗或门洞。",
+    "fur 与 洁具 图层实体多为块插入的展开子实体（UID 带 AAB8/、AAF3/、AD2A/ 前缀），块名无法读出家具语义，仅少量几何可判定类型，其余保持未知。",
+    "S0001 的两个 INSERT 位于 layer 0，其展开子实体却落在 洁具 图层，块层级与图层归属不一致，未作为结构构件处理。",
+    "面积 图层(S0023) 的闭合多段线为面积统计轮廓，与墙体内外边界不完全重合，不能当作墙体或板。",
+    "A-DOTE 图层的长直线疑为定位/辅助线，未确认其为轴网，未赋予结构角色。",
+    "两图幅分别含独立轴网与柱子阵列，是否需要真实叠层取决于其在同一建筑中的相对位置，本地尚未验证配准结果。"
+  ],
+  "tool_call_count": 11
+}

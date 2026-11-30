@@ -1,0 +1,2401 @@
+{
+  "status": "success",
+  "stage": "drawing_intake",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "drawing_intake",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 125115,
+        "completion_tokens": 266,
+        "total_tokens": 125381,
+        "prompt_tokens_details": {
+          "cached_tokens": 124928
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 172
+        },
+        "prompt_cache_hit_tokens": 124928,
+        "prompt_cache_miss_tokens": 187
+      },
+      "estimated_usd": 0.001124868,
+      "estimated_usd_low": 0.000562434,
+      "estimated_usd_high": 0.001124868,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "18cad2c0-43b9-4f09-b655-6a11d3956d5d",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 1,
+      "tool_events": [
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_1"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_1",
+            "title": "2#、3#机房层平面图",
+            "title_uid": "tch/AD2",
+            "bounds_mm": [
+              6259225.0,
+              434529.810953483,
+              6469225.0,
+              734529.810953483
+            ],
+            "image_file": "intake_views/plan_view_001.png"
+          }
+        },
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_7"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_7",
+            "title": "2#、3#、4#首层平面图",
+            "title_uid": "tch/AAE",
+            "bounds_mm": [
+              6259225.0,
+              -1365470.189046517,
+              6469225.0,
+              -1065470.189046517
+            ],
+            "image_file": "intake_views/plan_view_002.png"
+          }
+        }
+      ],
+      "elapsed_seconds": 3.571
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 127261,
+        "completion_tokens": 474,
+        "total_tokens": 127735,
+        "prompt_tokens_details": {
+          "cached_tokens": 125056
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 386
+        },
+        "prompt_cache_hit_tokens": 125056,
+        "prompt_cache_miss_tokens": 2205
+      },
+      "estimated_usd": 0.001980636,
+      "estimated_usd_low": 0.000990318,
+      "estimated_usd_high": 0.001980636,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "016fbfe0-b7f5-41b1-99de-c725509a9c65",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 2,
+      "tool_events": [
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_5_title_plan_1"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_5_title_plan_1",
+            "title": "三层平面图",
+            "title_uid": "tch/477",
+            "bounds_mm": [
+              6332518.982782914,
+              -725546.6471835712,
+              6413853.288992163,
+              -682983.4408249282
+            ],
+            "image_file": "intake_views/plan_view_003.png"
+          }
+        },
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_5_title_plan_2"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_5_title_plan_2",
+            "title": "2#、3#、4#三层平面图",
+            "title_uid": "tch/ACD",
+            "bounds_mm": [
+              6332518.982782914,
+              -745773.0303155258,
+              6413853.288992163,
+              -725546.6471835712
+            ],
+            "image_file": "intake_views/plan_view_004.png"
+          }
+        }
+      ],
+      "elapsed_seconds": 5.554
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 129641,
+        "completion_tokens": 496,
+        "total_tokens": 130137,
+        "prompt_tokens_details": {
+          "cached_tokens": 127616
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 418
+        },
+        "prompt_cache_hit_tokens": 127616,
+        "prompt_cache_miss_tokens": 2025
+      },
+      "estimated_usd": 0.001968396,
+      "estimated_usd_low": 0.000984198,
+      "estimated_usd_high": 0.001968396,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "13c1753d-6824-4bc2-b121-eaaea000f49e",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 3,
+      "tool_events": [
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_6"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_6",
+            "title": "2#、3#、4#二层平面图",
+            "title_uid": "tch/AAF",
+            "bounds_mm": [
+              6259225.0,
+              -1065470.189046517,
+              6469225.0,
+              -765470.189046517
+            ],
+            "image_file": "intake_views/plan_view_005.png"
+          }
+        },
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_2"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_2",
+            "title": "2#、3#六层平面图",
+            "title_uid": "tch/AD1",
+            "bounds_mm": [
+              6259225.0,
+              134529.810953483,
+              6469225.0,
+              434529.810953483
+            ],
+            "image_file": "intake_views/plan_view_006.png"
+          }
+        }
+      ],
+      "elapsed_seconds": 4.6
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 4,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 132028,
+        "completion_tokens": 1909,
+        "total_tokens": 133937,
+        "prompt_tokens_details": {
+          "cached_tokens": 130048
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1833
+        },
+        "prompt_cache_hit_tokens": 130048,
+        "prompt_cache_miss_tokens": 1980
+      },
+      "estimated_usd": 0.003665088,
+      "estimated_usd_low": 0.001832544,
+      "estimated_usd_high": 0.003665088,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "245a81a7-f674-4008-a602-b7544a1c9122",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 4,
+      "tool_events": [
+        {
+          "name": "inspect_source_group",
+          "arguments": {
+            "group_id": "S0012"
+          },
+          "status": "success",
+          "result": {
+            "group": {
+              "group_id": "S0012",
+              "source_file": "03_社区公服楼.dxf",
+              "layer": "A-DOOR-门窗",
+              "type": "LWPOLYLINE",
+              "source_class": "TCH_OPENING",
+              "source_family": "",
+              "count": 18,
+              "role_policy": "semantic_prior",
+              "locked_role": "unknown",
+              "samples": [
+                {
+                  "uid": "tch/61F",
+                  "entity_id": "61F",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      6353418.982782908,
+                      -988133.440825127,
+                      3.398011750654956e-08
+                    ],
+                    [
+                      6352418.982782641,
+                      -988133.440825127,
+                      3.398011750654956e-08
+                    ],
+                    [
+                      6352418.982782641,
+                      -988233.440825127,
+                      3.398011750654956e-08
+                    ],
+                    [
+                      6353418.982782908,
+                      -988233.440825127,
+                      3.398011750654956e-08
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "tch/7F6",
+                  "entity_id": "7F6",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      6350818.982783132,
+                      -687183.4408249082,
+                      3.398011750654956e-08
+                    ],
+                    [
+                      6350818.982783127,
+                      -688283.4408265362,
+                      3.398011750654956e-08
+                    ],
+                    [
+                      6350918.982783127,
+                      -688283.4408265366,
+                      3.398011750654956e-08
+                    ],
+                    [
+                      6350918.982783132,
+                      -687183.4408249087,
+                      3.398011750654956e-08
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "tch/7F8",
+                  "entity_id": "7F8",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      6348818.982783448,
+                      -687183.4408247916,
+                      3.398011750654956e-08
+                    ],
+                    [
+                      6348818.982783442,
+                      -688283.4408264195,
+                      3.398011750654956e-08
+                    ],
+                    [
+                      6348918.982783442,
+                      -688283.44082642,
+                      3.398011750654956e-08
+                    ],
+                    [
+                      6348918.982783448,
+                      -687183.440824792,
+                      3.398011750654956e-08
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "tch/80A",
+                  "entity_id": "80A",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      6345518.98661707,
+                      -689133.440824954,
+                      3.398011750654956e-08
+                    ],
+                    [
+                      6343918.984323317,
+                      -689133.440824954,
+                      3.398011750654956e-08
+                    ],
+                    [
+                      6343918.984323317,
+                      -689233.440824954,
+                      3.398011750654956e-08
+                    ],
+                    [
+                      6345518.98661707,
+                      -689233.440824954,
+                      3.398011750654956e-08
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                }
+              ],
+              "samples_truncated": true
+            },
+            "entities": [
+              {
+                "uid": "tch/61F",
+                "entity_id": "61F",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6353418.982782908,
+                    -988133.440825127,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6352418.982782641,
+                    -988133.440825127,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6352418.982782641,
+                    -988233.440825127,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6353418.982782908,
+                    -988233.440825127,
+                    3.398011750654956e-08
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/7F6",
+                "entity_id": "7F6",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6350818.982783132,
+                    -687183.4408249082,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6350818.982783127,
+                    -688283.4408265362,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6350918.982783127,
+                    -688283.4408265366,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6350918.982783132,
+                    -687183.4408249087,
+                    3.398011750654956e-08
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/7F8",
+                "entity_id": "7F8",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6348818.982783448,
+                    -687183.4408247916,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6348818.982783442,
+                    -688283.4408264195,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6348918.982783442,
+                    -688283.44082642,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6348918.982783448,
+                    -687183.440824792,
+                    3.398011750654956e-08
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/80A",
+                "entity_id": "80A",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6345518.98661707,
+                    -689133.440824954,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6343918.984323317,
+                    -689133.440824954,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6343918.984323317,
+                    -689233.440824954,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6345518.98661707,
+                    -689233.440824954,
+                    3.398011750654956e-08
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/C96",
+                "entity_id": "C96",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6350818.982783132,
+                    -387183.44082490815,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6350818.982783127,
+                    -388283.4408265361,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6350918.982783127,
+                    -388283.4408265367,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6350918.982783132,
+                    -387183.4408249087,
+                    3.398011750654956e-08
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/C98",
+                "entity_id": "C98",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6348818.982783448,
+                    -387183.4408247915,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6348818.982783442,
+                    -388283.44082641945,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6348918.982783442,
+                    -388283.44082642003,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6348918.982783448,
+                    -387183.4408247921,
+                    3.398011750654956e-08
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/CA0",
+                "entity_id": "CA0",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6345518.98661707,
+                    -389133.44082495396,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6343918.984323317,
+                    -389133.44082495396,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6343918.984323317,
+                    -389233.44082495396,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6345518.98661707,
+                    -389233.44082495396,
+                    3.398011750654956e-08
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/CE0",
+                "entity_id": "CE0",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6350818.982783133,
+                    -87183.44082490815,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6350818.982783128,
+                    -88283.4408265361,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6350918.982783128,
+                    -88283.44082653668,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6350918.982783133,
+                    -87183.44082490873,
+                    3.398011750654956e-08
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/CE2",
+                "entity_id": "CE2",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6348818.982783449,
+                    -87183.4408247915,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6348818.982783443,
+                    -88283.44082641945,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6348918.982783443,
+                    -88283.44082642003,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6348918.982783449,
+                    -87183.44082479208,
+                    3.398011750654956e-08
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/CEA",
+                "entity_id": "CEA",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6345518.986617071,
+                    -89133.44082495396,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6343918.984323318,
+                    -89133.44082495396,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6343918.984323318,
+                    -89233.44082495396,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6345518.986617071,
+                    -89233.44082495396,
+                    3.398011750654956e-08
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/D29",
+                "entity_id": "D29",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6350818.982783133,
+                    212816.55917509185,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6350818.982783128,
+                    211716.5591734639,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6350918.982783128,
+                    211716.55917346332,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6350918.982783133,
+                    212816.55917509127,
+                    3.398011750654956e-08
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/D2B",
+                "entity_id": "D2B",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6348818.982783449,
+                    212816.55917520853,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6348818.982783443,
+                    211716.55917358058,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6348918.982783443,
+                    211716.55917358,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6348918.982783449,
+                    212816.55917520795,
+                    3.398011750654956e-08
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/D33",
+                "entity_id": "D33",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6345518.986617071,
+                    210866.55917504604,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6343918.984323318,
+                    210866.55917504604,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6343918.984323318,
+                    210766.55917504604,
+                    3.398011750654956e-08
+                  ],
+                  [
+                    6345518.986617071,
+                    210766.55917504604,
+                    3.398011750654956e-08
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/FAA",
+                "entity_id": "FAA",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6323395.994385883,
+                    -1312692.9824964867,
+                    0.0
+                  ],
+                  [
+                    6323770.235429358,
+                    -1310932.3168151665,
+                    0.0
+                  ],
+                  [
+                    6323672.420669284,
+                    -1310911.5256460847,
+                    0.0
+                  ],
+                  [
+                    6323298.179625809,
+                    -1312672.191327405,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/FAB",
+                "entity_id": "FAB",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6353518.982783111,
+                    -1310383.4408250372,
+                    0.0
+                  ],
+                  [
+                    6353518.982783111,
+                    -1312183.4408249268,
+                    0.0
+                  ],
+                  [
+                    6353618.982783111,
+                    -1312183.4408249268,
+                    0.0
+                  ],
+                  [
+                    6353618.982783111,
+                    -1310383.4408250372,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/FB7",
+                "entity_id": "FB7",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6340968.98278309,
+                    -1307283.440824893,
+                    0.0
+                  ],
+                  [
+                    6340968.982783094,
+                    -1308483.440824893,
+                    0.0
+                  ],
+                  [
+                    6341068.982783094,
+                    -1308483.4408248926,
+                    0.0
+                  ],
+                  [
+                    6341068.98278309,
+                    -1307283.4408248926,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/1077",
+                "entity_id": "1077",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6345868.982783069,
+                    -1309483.44082509,
+                    0.0
+                  ],
+                  [
+                    6345868.982783073,
+                    -1310683.44082509,
+                    0.0
+                  ],
+                  [
+                    6345968.982783073,
+                    -1310683.4408250896,
+                    0.0
+                  ],
+                  [
+                    6345968.982783069,
+                    -1309483.4408250896,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "tch/10C9",
+                "entity_id": "10C9",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6333568.982783213,
+                    -1307283.4408249108,
+                    0.0
+                  ],
+                  [
+                    6333568.982783217,
+                    -1308483.4408249108,
+                    0.0
+                  ],
+                  [
+                    6333668.982783217,
+                    -1308483.4408249103,
+                    0.0
+                  ],
+                  [
+                    6333668.982783213,
+                    -1307283.4408249103,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              }
+            ],
+            "total_entities": 18,
+            "next_offset": null,
+            "truncated": false
+          }
+        },
+        {
+          "name": "inspect_source_group",
+          "arguments": {
+            "group_id": "S0050"
+          },
+          "status": "success",
+          "result": {
+            "group": {
+              "group_id": "S0050",
+              "source_file": "03_社区公服楼.dxf",
+              "layer": "FUR1",
+              "type": "LWPOLYLINE",
+              "source_class": "TCH_WALL",
+              "source_family": null,
+              "count": 84,
+              "role_policy": "native_explicit",
+              "locked_role": "wall",
+              "samples": [
+                {
+                  "uid": "C51/781",
+                  "entity_id": "781",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      6349806.482783167,
+                      -684183.4408250763,
+                      0.0
+                    ],
+                    [
+                      6349806.482783164,
+                      -685383.4408250747,
+                      0.0
+                    ],
+                    [
+                      6349831.482783164,
+                      -685383.4408250747,
+                      0.0
+                    ],
+                    [
+                      6349831.482783167,
+                      -684183.4408250763,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "C52/781",
+                  "entity_id": "781",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      6350706.482783167,
+                      -684183.4408250763,
+                      0.0
+                    ],
+                    [
+                      6350706.482783164,
+                      -685383.4408250747,
+                      0.0
+                    ],
+                    [
+                      6350731.482783164,
+                      -685383.4408250747,
+                      0.0
+                    ],
+                    [
+                      6350731.482783167,
+                      -684183.4408250763,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "CA9/781",
+                  "entity_id": "781",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      6349806.482783167,
+                      -384183.4408250763,
+                      0.0
+                    ],
+                    [
+                      6349806.482783164,
+                      -385383.4408250747,
+                      0.0
+                    ],
+                    [
+                      6349831.482783164,
+                      -385383.44082507474,
+                      0.0
+                    ],
+                    [
+                      6349831.482783167,
+                      -384183.44082507637,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "CAA/781",
+                  "entity_id": "781",
+                  "type": "LWPOLYLINE",
+                  "block_name": null,
+                  "closed": true,
+                  "points_mm": [
+                    [
+                      6350706.482783167,
+                      -384183.4408250763,
+                      0.0
+                    ],
+                    [
+                      6350706.482783164,
+                      -385383.4408250747,
+                      0.0
+                    ],
+                    [
+                      6350731.482783164,
+                      -385383.44082507474,
+                      0.0
+                    ],
+                    [
+                      6350731.482783167,
+                      -384183.44082507637,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 4,
+                  "points_truncated": false,
+                  "text": ""
+                }
+              ],
+              "samples_truncated": true
+            },
+            "entities": [
+              {
+                "uid": "C51/781",
+                "entity_id": "781",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6349806.482783167,
+                    -684183.4408250763,
+                    0.0
+                  ],
+                  [
+                    6349806.482783164,
+                    -685383.4408250747,
+                    0.0
+                  ],
+                  [
+                    6349831.482783164,
+                    -685383.4408250747,
+                    0.0
+                  ],
+                  [
+                    6349831.482783167,
+                    -684183.4408250763,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "C52/781",
+                "entity_id": "781",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6350706.482783167,
+                    -684183.4408250763,
+                    0.0
+                  ],
+                  [
+                    6350706.482783164,
+                    -685383.4408250747,
+                    0.0
+                  ],
+                  [
+                    6350731.482783164,
+                    -685383.4408250747,
+                    0.0
+                  ],
+                  [
+                    6350731.482783167,
+                    -684183.4408250763,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "CA9/781",
+                "entity_id": "781",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6349806.482783167,
+                    -384183.4408250763,
+                    0.0
+                  ],
+                  [
+                    6349806.482783164,
+                    -385383.4408250747,
+                    0.0
+                  ],
+                  [
+                    6349831.482783164,
+                    -385383.44082507474,
+                    0.0
+                  ],
+                  [
+                    6349831.482783167,
+                    -384183.44082507637,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "CAA/781",
+                "entity_id": "781",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6350706.482783167,
+                    -384183.4408250763,
+                    0.0
+                  ],
+                  [
+                    6350706.482783164,
+                    -385383.4408250747,
+                    0.0
+                  ],
+                  [
+                    6350731.482783164,
+                    -385383.44082507474,
+                    0.0
+                  ],
+                  [
+                    6350731.482783167,
+                    -384183.44082507637,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "CF3/781",
+                "entity_id": "781",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6349806.482783168,
+                    -84183.44082507628,
+                    0.0
+                  ],
+                  [
+                    6349806.482783165,
+                    -85383.44082507465,
+                    0.0
+                  ],
+                  [
+                    6349831.482783165,
+                    -85383.44082507471,
+                    0.0
+                  ],
+                  [
+                    6349831.482783168,
+                    -84183.44082507634,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "CF4/781",
+                "entity_id": "781",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6350706.482783168,
+                    -84183.44082507628,
+                    0.0
+                  ],
+                  [
+                    6350706.482783165,
+                    -85383.44082507465,
+                    0.0
+                  ],
+                  [
+                    6350731.482783165,
+                    -85383.44082507471,
+                    0.0
+                  ],
+                  [
+                    6350731.482783168,
+                    -84183.44082507634,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "D3C/781",
+                "entity_id": "781",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6349806.482783168,
+                    215816.55917492372,
+                    0.0
+                  ],
+                  [
+                    6349806.482783165,
+                    214616.55917492535,
+                    0.0
+                  ],
+                  [
+                    6349831.482783165,
+                    214616.5591749253,
+                    0.0
+                  ],
+                  [
+                    6349831.482783168,
+                    215816.55917492366,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "D3D/781",
+                "entity_id": "781",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6350706.482783168,
+                    215816.55917492372,
+                    0.0
+                  ],
+                  [
+                    6350706.482783165,
+                    214616.55917492535,
+                    0.0
+                  ],
+                  [
+                    6350731.482783165,
+                    214616.5591749253,
+                    0.0
+                  ],
+                  [
+                    6350731.482783168,
+                    215816.55917492366,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "C51/785",
+                "entity_id": "785",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6348906.482783167,
+                    -684183.4408250747,
+                    0.0
+                  ],
+                  [
+                    6348906.482783164,
+                    -685383.440825073,
+                    0.0
+                  ],
+                  [
+                    6348931.482783164,
+                    -685383.440825073,
+                    0.0
+                  ],
+                  [
+                    6348931.482783167,
+                    -684183.4408250747,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "C52/785",
+                "entity_id": "785",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6349806.482783167,
+                    -684183.4408250747,
+                    0.0
+                  ],
+                  [
+                    6349806.482783164,
+                    -685383.440825073,
+                    0.0
+                  ],
+                  [
+                    6349831.482783164,
+                    -685383.440825073,
+                    0.0
+                  ],
+                  [
+                    6349831.482783167,
+                    -684183.4408250747,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "CA9/785",
+                "entity_id": "785",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6348906.482783167,
+                    -384183.4408250747,
+                    0.0
+                  ],
+                  [
+                    6348906.482783164,
+                    -385383.44082507305,
+                    0.0
+                  ],
+                  [
+                    6348931.482783164,
+                    -385383.44082507305,
+                    0.0
+                  ],
+                  [
+                    6348931.482783167,
+                    -384183.44082507474,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "CAA/785",
+                "entity_id": "785",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6349806.482783167,
+                    -384183.4408250747,
+                    0.0
+                  ],
+                  [
+                    6349806.482783164,
+                    -385383.44082507305,
+                    0.0
+                  ],
+                  [
+                    6349831.482783164,
+                    -385383.44082507305,
+                    0.0
+                  ],
+                  [
+                    6349831.482783167,
+                    -384183.44082507474,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "CF3/785",
+                "entity_id": "785",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6348906.482783168,
+                    -84183.44082507465,
+                    0.0
+                  ],
+                  [
+                    6348906.482783165,
+                    -85383.44082507302,
+                    0.0
+                  ],
+                  [
+                    6348931.482783165,
+                    -85383.44082507308,
+                    0.0
+                  ],
+                  [
+                    6348931.482783168,
+                    -84183.44082507471,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "CF4/785",
+                "entity_id": "785",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6349806.482783168,
+                    -84183.44082507465,
+                    0.0
+                  ],
+                  [
+                    6349806.482783165,
+                    -85383.44082507302,
+                    0.0
+                  ],
+                  [
+                    6349831.482783165,
+                    -85383.44082507308,
+                    0.0
+                  ],
+                  [
+                    6349831.482783168,
+                    -84183.44082507471,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "D3C/785",
+                "entity_id": "785",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6348906.482783168,
+                    215816.55917492535,
+                    0.0
+                  ],
+                  [
+                    6348906.482783165,
+                    214616.55917492698,
+                    0.0
+                  ],
+                  [
+                    6348931.482783165,
+                    214616.55917492692,
+                    0.0
+                  ],
+                  [
+                    6348931.482783168,
+                    215816.5591749253,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "D3D/785",
+                "entity_id": "785",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6349806.482783168,
+                    215816.55917492535,
+                    0.0
+                  ],
+                  [
+                    6349806.482783165,
+                    214616.55917492698,
+                    0.0
+                  ],
+                  [
+                    6349831.482783165,
+                    214616.55917492692,
+                    0.0
+                  ],
+                  [
+                    6349831.482783168,
+                    215816.5591749253,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "C51/786",
+                "entity_id": "786",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6349818.982783164,
+                    -685370.9408250747,
+                    0.0
+                  ],
+                  [
+                    6348918.982783164,
+                    -685370.9408250728,
+                    0.0
+                  ],
+                  [
+                    6348918.982783164,
+                    -685395.9408250728,
+                    0.0
+                  ],
+                  [
+                    6349818.982783164,
+                    -685395.9408250747,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "C52/786",
+                "entity_id": "786",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6350718.982783164,
+                    -685370.9408250747,
+                    0.0
+                  ],
+                  [
+                    6349818.982783164,
+                    -685370.9408250728,
+                    0.0
+                  ],
+                  [
+                    6349818.982783164,
+                    -685395.9408250728,
+                    0.0
+                  ],
+                  [
+                    6350718.982783164,
+                    -685395.9408250747,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "CA9/786",
+                "entity_id": "786",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6349818.982783164,
+                    -385370.9408250747,
+                    0.0
+                  ],
+                  [
+                    6348918.982783164,
+                    -385370.9408250728,
+                    0.0
+                  ],
+                  [
+                    6348918.982783164,
+                    -385395.9408250728,
+                    0.0
+                  ],
+                  [
+                    6349818.982783164,
+                    -385395.9408250747,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "CAA/786",
+                "entity_id": "786",
+                "type": "LWPOLYLINE",
+                "block_name": null,
+                "closed": true,
+                "points_mm": [
+                  [
+                    6350718.982783164,
+                    -385370.9408250747,
+                    0.0
+                  ],
+                  [
+                    6349818.982783164,
+                    -385370.9408250728,
+                    0.0
+                  ],
+                  [
+                    6349818.982783164,
+                    -385395.9408250728,
+                    0.0
+                  ],
+                  [
+                    6350718.982783164,
+                    -385395.9408250747,
+                    0.0
+                  ]
+                ],
+                "point_count": 4,
+                "points_truncated": false,
+                "text": ""
+              }
+            ],
+            "total_entities": 84,
+            "next_offset": 20,
+            "truncated": true
+          }
+        }
+      ],
+      "elapsed_seconds": 12.199
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 5,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 138505,
+        "completion_tokens": 6360,
+        "total_tokens": 144865,
+        "prompt_tokens_details": {
+          "cached_tokens": 124416
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2504
+        },
+        "prompt_cache_hit_tokens": 124416,
+        "prompt_cache_miss_tokens": 14089
+      },
+      "estimated_usd": 0.012605195999999999,
+      "estimated_usd_low": 0.0063025979999999995,
+      "estimated_usd_high": 0.012605195999999999,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "01fc5305-1924-4598-b51b-6c77073488b9",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "summary": "本文件为03_社区公服楼.dxf，图面由8个已切分平面区域组成，标题显示为2#、3#、4#社区公服楼的一套楼层平面（首层、二层、三层、四层、五层、六层、机房层），另有一个独立的“三层平面图”(plan_5_title_plan_1)，其内容图上另标“4#”，与“2#、3#、4#三层平面图”并存，属同框内的另一张图，需单独对待。按标题可建立一条以plan_7为首层锚点的楼层序列：plan_7(首层,0)→plan_6(二层,1)→plan_5_title_plan_2(三层,2)→plan_4(四层,3)→plan_3(五层,4)→plan_2(六层,5)→plan_1(机房层,6)；但注意plan_2至plan_4标题仅含2#、3#，plan_1标题亦仅2#、3#，而plan_6、plan_7与plan_5_title_plan_2标题含4#，因此各层建筑组成不完全一致，机房层与顶部几层是否同属一栋尚不确定。墙、柱、门、窗分别落在A-WALL-填充墙(TCH_WALL)、A-COLUMN(TCH_COLUMN)、A-DOOR-门窗(TCH_OPENING 普通门/普通窗)等原生图层，几何与图层语义一致，予以确认；但A-DOOR-门窗中TCH_OPENING空族的18个薄矩形难以判定为门或窗，FUR1图层的TCH_WALL厚度仅25mm，疑为栏板/装饰隔断而非承重墙，均标为不确定。所有坐标/尺寸由程序计算，本回复未提供任何数值推断。",
+        "groups": [
+          {
+            "group_id": "S0030",
+            "role": "wall",
+            "scope": "group",
+            "confidence": 0.88,
+            "evidence_uids": [
+              "tch/4D",
+              "tch/57",
+              "tch/58",
+              "tch/59"
+            ],
+            "reason": "图层A-WALL-填充墙，source_class=TCH_WALL，闭合矩形长条（如tch/4D为3518~6349716?即沿轴线的细长闭合带、厚约200mm），为原生墙对象，与图层语义一致，确认墙体。"
+          },
+          {
+            "group_id": "S0008",
+            "role": "column",
+            "scope": "group",
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/140",
+              "tch/141",
+              "tch/142",
+              "tch/143"
+            ],
+            "reason": "图层A-COLUMN，source_class=TCH_COLUMN，均为600x600闭合矩形且按轴网规律排布，确认结构柱。"
+          },
+          {
+            "group_id": "S0013",
+            "role": "window",
+            "scope": "group",
+            "confidence": 0.85,
+            "evidence_uids": [
+              "tch/222",
+              "tch/260",
+              "tch/269"
+            ],
+            "reason": "图层A-DOOR-门窗，source_class=TCH_OPENING，source_family=普通窗，位于外墙线的长条形开口轮廓，确认窗。"
+          },
+          {
+            "group_id": "S0014",
+            "role": "door",
+            "scope": "group",
+            "confidence": 0.85,
+            "evidence_uids": [
+              "tch/DB",
+              "tch/DC",
+              "tch/120"
+            ],
+            "reason": "同图层source_family=普通门，洞口宽度约1500mm的墙内缺口轮廓，与相邻墙段连续，确认门。"
+          },
+          {
+            "group_id": "S0012",
+            "role": "unknown",
+            "scope": "entities",
+            "confidence": 0.45,
+            "evidence_uids": [
+              "tch/61F",
+              "tch/7F6",
+              "tch/80A"
+            ],
+            "reason": "A-DOOR-门窗层中TCH_OPENING但source_family为空，几何为厚100mm、长1000~1200mm的薄闭合带，分布在多处内外墙线，既可能是窄窗/栏板也可能是洞口附属线，无文字标注，保持unknown。"
+          },
+          {
+            "group_id": "S0050",
+            "role": "wall",
+            "scope": "group",
+            "confidence": 0.4,
+            "evidence_uids": [
+              "C51/781",
+              "C51/785",
+              "C51/786",
+              "C52/786"
+            ],
+            "reason": "虽为source_class=TCH_WALL被锁定为wall，但图层名为FUR1且实体均为约25mm×1200mm的极薄条带（C51/781、C51/785等），与承重/填充墙厚度不符，疑为栏板、隔断或家具构件，故降置信度并按图层先验保留wall，需人工复核。"
+          },
+          {
+            "group_id": "S0049",
+            "role": "door",
+            "scope": "group",
+            "confidence": 0.55,
+            "evidence_uids": [
+              "C51/787",
+              "C52/787"
+            ],
+            "reason": "FUR1层source_class=TCH_OPENING、family=隔断门，为600x25mm薄矩形，符合隔断门扇轮廓，但图层名为FUR1且与S0050薄墙同组区域，判定保留门但置信度中等。"
+          },
+          {
+            "group_id": "S0079",
+            "role": "window",
+            "scope": "group",
+            "confidence": 0.6,
+            "evidence_uids": [
+              "4F0/5D7",
+              "4F0/5F6"
+            ],
+            "reason": "图层WINDOW，由外框LWPOLYLINE与对角线LINE(S0078)配合表达窗示意，图名与几何一致，判为窗；但该组非TCH原生对象，置信度中等。"
+          },
+          {
+            "group_id": "S0101",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "DD/E5",
+              "DD/E9",
+              "DD/ED",
+              "DD/EE"
+            ],
+            "reason": "图层“医疗设备-电”，624段圆弧+线段构成圆/圆环状成组符号（如DD/E5、DD/E9组成的双圆弧），属机电/医疗设备示意，不是室内家具或建筑构件，无法归入wall/door/window等，保持unknown。"
+          },
+          {
+            "group_id": "S0102",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "DD/EA",
+              "DD/EC",
+              "DD/EB"
+            ],
+            "reason": "与S0101同图层“医疗设备-电”的直线部分，矩形外框+引线，属设备符号辅助线，不作墙体或家具使用，保持unknown。"
+          }
+        ],
+        "concerns": [
+          "源文件未声明单位，import_quality仅以mm假设，实际比例未经验证。",
+          "文件无统一building heading，仅凭图名无法确证2#、3#、4#是否各自独立成栋；本计划仅按图名建立一条以plan_7为锚点的楼层序列。",
+          "plan_1(机房层)与plan_2(六层)、plan_3(五层)、plan_4(四层)标题只写“2#、3#”，而plan_6、plan_7、plan_5_title_plan_2标题含“4#”，各层建筑组成不一致，机房层是否与首层同属一栋存在不确定性。",
+          "plan_5_title_plan_1（“三层平面图”）与plan_5_title_plan_2（“2#、3#、4#三层平面图”）共用同一图框(19)，图中另见“4#”标注，判定为同框内的另一张图，不能与2#/3#/4#三层合并，仅单独登记。",
+          "视图显示多个区域内房间名称、人数、面积等技术文字高度重叠（如plan_7、plan_6、plan_2），文字可读性差，房间语义不宜据此细分。",
+          "A-DOOR-门窗层中TCH_OPENING空族18个薄矩形(S0012)无法确定性判为门或窗，未做强制分类。",
+          "FUR1层TCH_WALL(S0050)厚度仅约25mm，与墙体厚度不符，疑为栏板/隔断/家具线，未做高置信度改写，仅作降置信度保留并提示复核。",
+          "医疗设备-电层(S0101/S0102)含624段圆弧与336段线段，为设备符号而非家具，不可作为室内家具提取来源。",
+          "locked_source_inventory与source_groups清单被截断，未列出的组(如S0104-S0107“家具/洁具”)未逐一核实。",
+          "厕所层toliet含大量块引用(INSERT/ATTRIB)与小构件，隔板与洁具线混杂，单个洁具多边形合并仅按代表性样例给出，存在漏合或误合风险。"
+        ],
+        "regions": [
+          {
+            "region_id": "plan_7",
+            "kind": "floor",
+            "building_ref": "plan_7",
+            "floor_order": 0,
+            "confidence": 0.85,
+            "evidence_uids": [
+              "tch/AAE",
+              "17"
+            ],
+            "reason": "图名“2#、3#、4#首层平面图”，首层，作为该组楼层的共享锚点与楼层序列起点(0)。"
+          },
+          {
+            "region_id": "plan_6",
+            "kind": "floor",
+            "building_ref": "plan_7",
+            "floor_order": 1,
+            "confidence": 0.85,
+            "evidence_uids": [
+              "tch/AAF",
+              "18"
+            ],
+            "reason": "图名“2#、3#、4#二层平面图”，建筑组成与首层一致，紧接首层，楼层序1。"
+          },
+          {
+            "region_id": "plan_5_title_plan_2",
+            "kind": "floor",
+            "building_ref": "plan_7",
+            "floor_order": 2,
+            "confidence": 0.75,
+            "evidence_uids": [
+              "tch/ACD",
+              "19"
+            ],
+            "reason": "图名“2#、3#、4#三层平面图”，建筑组成与首层一致，楼层序2；与同框plan_5_title_plan_1区分登记。"
+          },
+          {
+            "region_id": "plan_4",
+            "kind": "floor",
+            "building_ref": "plan_7",
+            "floor_order": 3,
+            "confidence": 0.75,
+            "evidence_uids": [
+              "tch/ACE",
+              "1A"
+            ],
+            "reason": "图名“2#、3#四层平面图”，楼层序3；标题未含4#，但对位关系与首层对应，仍归入同一建筑序列并备注不确定性。"
+          },
+          {
+            "region_id": "plan_3",
+            "kind": "floor",
+            "building_ref": "plan_7",
+            "floor_order": 4,
+            "confidence": 0.75,
+            "evidence_uids": [
+              "tch/AD0",
+              "11"
+            ],
+            "reason": "图名“2#、3#五层平面图”，楼层序4；标题未含4#，同上备注。"
+          },
+          {
+            "region_id": "plan_2",
+            "kind": "floor",
+            "building_ref": "plan_7",
+            "floor_order": 5,
+            "confidence": 0.75,
+            "evidence_uids": [
+              "tch/AD1",
+              "16"
+            ],
+            "reason": "图名“2#、3#六层平面图”，楼层序5；标题未含4#，同上备注。"
+          },
+          {
+            "region_id": "plan_1",
+            "kind": "floor",
+            "building_ref": "plan_7",
+            "floor_order": 6,
+            "confidence": 0.6,
+            "evidence_uids": [
+              "tch/AD2",
+              "213"
+            ],
+            "reason": "图名“2#、3#机房层平面图”，位于最高层，按标题取楼层序6；但图上内容为局部小屋面/机房，且标题仅含2#、3#，与锚点建筑范围不同，置信度较低。"
+          },
+          {
+            "region_id": "plan_5_title_plan_1",
+            "kind": "floor",
+            "building_ref": "plan_5_title_plan_1",
+            "floor_order": 2,
+            "confidence": 0.5,
+            "evidence_uids": [
+              "tch/477",
+              "19"
+            ],
+            "reason": "图名“三层平面图”，与“2#、3#、4#三层平面图”同框(19)但标题不同，图中另标“4#”并含公疗康体、社区文化活动中心等房间，判为独立的单栋三层图，单独以自身为建筑参照，楼层序2；是否为4#楼三层尚不确定。"
+          }
+        ],
+        "objects": [
+          {
+            "object_id": "obj_toilet_stall_1",
+            "role": "sanitary",
+            "kind": "toilet",
+            "source_uids": [
+              "4F0/523/549/566",
+              "4F0/523/549/550",
+              "4F0/523/549/551",
+              "4F0/523/549/552",
+              "4F0/523/549/554"
+            ],
+            "confidence": 0.5,
+            "reason": "LVTRY_T层中同一坐标区(约6340218~6340355)内的便器圆弧(566)与水箱/隔板薄矩形(550、551)及盖板圆弧(552、554)在几何上围合为单个坐便器+隔板组合，合并为一个卫生器具对象。"
+          },
+          {
+            "object_id": "obj_floor_drain_1",
+            "role": "sanitary",
+            "kind": "sanitary",
+            "source_uids": [
+              "4F0/523/570/578"
+            ],
+            "confidence": 0.45,
+            "reason": "块“FLOR DRAIN”插入点处的同心圆(578)为地漏符号，单独作为卫生器具部件，类型无法再细分故kind=sanitary。"
+          },
+          {
+            "object_id": "obj_table_1",
+            "role": "furniture",
+            "kind": "table",
+            "source_uids": [
+              "4F0/4F5/502"
+            ],
+            "confidence": 0.55,
+            "reason": "FUR层250x250矩形(502)与相邻四椅圆心构成桌位，本对象仅取正方形桌面轮廓，椅子另立对象。"
+          },
+          {
+            "object_id": "obj_chair_1",
+            "role": "furniture",
+            "kind": "chair",
+            "source_uids": [
+              "4F0/4F5/503"
+            ],
+            "confidence": 0.55,
+            "reason": "FUR层圆形(503)半径一致且等距环绕桌位，符合座椅符号，单独成对象。"
+          },
+          {
+            "object_id": "obj_chair_2",
+            "role": "furniture",
+            "kind": "chair",
+            "source_uids": [
+              "4F0/4F5/508"
+            ],
+            "confidence": 0.55,
+            "reason": "与obj_chair_1同规格圆形座椅符号，位于另一桌位，单独成对象。"
+          },
+          {
+            "object_id": "obj_chair_3",
+            "role": "furniture",
+            "kind": "chair",
+            "source_uids": [
+              "4F0/4F5/50D"
+            ],
+            "confidence": 0.55,
+            "reason": "同规格圆形座椅符号，单独成对象。"
+          },
+          {
+            "object_id": "obj_window_grp_1",
+            "role": "window",
+            "kind": "unknown",
+            "source_uids": [
+              "tch/269",
+              "tch/26A"
+            ],
+            "confidence": 0.6,
+            "reason": "A-DOOR-门窗层TCH_OPENING普通窗，两条同宽闭合薄矩形沿同一外墙线相邻布置，合并为一个窗洞对象以便整体建窗。"
+          },
+          {
+            "object_id": "obj_door_grp_1",
+            "role": "door",
+            "kind": "unknown",
+            "source_uids": [
+              "tch/DB",
+              "tch/DC"
+            ],
+            "confidence": 0.6,
+            "reason": "同一外墙线上的相邻TCH_OPENING普通门洞口轮廓，程式化洞口规则可能分开处理，故合并为一个门对象。"
+          }
+        ]
+      },
+      "elapsed_seconds": 36.075
+    }
+  ],
+  "applied": [],
+  "skipped": [
+    {
+      "group_id": "S0030",
+      "role": "wall",
+      "scope": "group",
+      "confidence": 0.88,
+      "evidence_uids": [
+        "tch/4D",
+        "tch/57",
+        "tch/58",
+        "tch/59"
+      ],
+      "reason": "图层A-WALL-填充墙，source_class=TCH_WALL，闭合矩形长条（如tch/4D为3518~6349716?即沿轴线的细长闭合带、厚约200mm），为原生墙对象，与图层语义一致，确认墙体。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0008",
+      "role": "column",
+      "scope": "group",
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/140",
+        "tch/141",
+        "tch/142",
+        "tch/143"
+      ],
+      "reason": "图层A-COLUMN，source_class=TCH_COLUMN，均为600x600闭合矩形且按轴网规律排布，确认结构柱。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0013",
+      "role": "window",
+      "scope": "group",
+      "confidence": 0.85,
+      "evidence_uids": [
+        "tch/222",
+        "tch/260",
+        "tch/269"
+      ],
+      "reason": "图层A-DOOR-门窗，source_class=TCH_OPENING，source_family=普通窗，位于外墙线的长条形开口轮廓，确认窗。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0014",
+      "role": "door",
+      "scope": "group",
+      "confidence": 0.85,
+      "evidence_uids": [
+        "tch/DB",
+        "tch/DC",
+        "tch/120"
+      ],
+      "reason": "同图层source_family=普通门，洞口宽度约1500mm的墙内缺口轮廓，与相邻墙段连续，确认门。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0012",
+      "role": "unknown",
+      "scope": "entities",
+      "confidence": 0.45,
+      "evidence_uids": [
+        "tch/61F",
+        "tch/7F6",
+        "tch/80A"
+      ],
+      "reason": "A-DOOR-门窗层中TCH_OPENING但source_family为空，几何为厚100mm、长1000~1200mm的薄闭合带，分布在多处内外墙线，既可能是窄窗/栏板也可能是洞口附属线，无文字标注，保持unknown。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0050",
+      "role": "wall",
+      "scope": "group",
+      "confidence": 0.4,
+      "evidence_uids": [
+        "C51/781",
+        "C51/785",
+        "C51/786",
+        "C52/786"
+      ],
+      "reason": "虽为source_class=TCH_WALL被锁定为wall，但图层名为FUR1且实体均为约25mm×1200mm的极薄条带（C51/781、C51/785等），与承重/填充墙厚度不符，疑为栏板、隔断或家具构件，故降置信度并按图层先验保留wall，需人工复核。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0049",
+      "role": "door",
+      "scope": "group",
+      "confidence": 0.55,
+      "evidence_uids": [
+        "C51/787",
+        "C52/787"
+      ],
+      "reason": "FUR1层source_class=TCH_OPENING、family=隔断门，为600x25mm薄矩形，符合隔断门扇轮廓，但图层名为FUR1且与S0050薄墙同组区域，判定保留门但置信度中等。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0079",
+      "role": "window",
+      "scope": "group",
+      "confidence": 0.6,
+      "evidence_uids": [
+        "4F0/5D7",
+        "4F0/5F6"
+      ],
+      "reason": "图层WINDOW，由外框LWPOLYLINE与对角线LINE(S0078)配合表达窗示意，图名与几何一致，判为窗；但该组非TCH原生对象，置信度中等。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0101",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.5,
+      "evidence_uids": [
+        "DD/E5",
+        "DD/E9",
+        "DD/ED",
+        "DD/EE"
+      ],
+      "reason": "图层“医疗设备-电”，624段圆弧+线段构成圆/圆环状成组符号（如DD/E5、DD/E9组成的双圆弧），属机电/医疗设备示意，不是室内家具或建筑构件，无法归入wall/door/window等，保持unknown。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0102",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.5,
+      "evidence_uids": [
+        "DD/EA",
+        "DD/EC",
+        "DD/EB"
+      ],
+      "reason": "与S0101同图层“医疗设备-电”的直线部分，矩形外框+引线，属设备符号辅助线，不作墙体或家具使用，保持unknown。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    }
+  ],
+  "geometry_from_llm": false,
+  "prompt_version": "drawing-intake-v3",
+  "prompt_sha256": "d2d91d218907db086f31ae923da767cb915259eec130c99061268002fde2b8f0",
+  "plan_decisions": [],
+  "plan_rejections": [
+    {
+      "region_id": "plan_7",
+      "kind": "floor",
+      "building_ref": "plan_7",
+      "floor_order": 0,
+      "confidence": 0.85,
+      "evidence_uids": [
+        "tch/AAE",
+        "17"
+      ],
+      "reason": "图名“2#、3#、4#首层平面图”，首层，作为该组楼层的共享锚点与楼层序列起点(0)。",
+      "rejection": "EXPLICIT_SOURCE_FLOOR_ORDER_CONFLICT"
+    },
+    {
+      "region_id": "plan_6",
+      "kind": "floor",
+      "building_ref": "plan_7",
+      "floor_order": 1,
+      "confidence": 0.85,
+      "evidence_uids": [
+        "tch/AAF",
+        "18"
+      ],
+      "reason": "图名“2#、3#、4#二层平面图”，建筑组成与首层一致，紧接首层，楼层序1。",
+      "rejection": "EXPLICIT_SOURCE_FLOOR_ORDER_CONFLICT"
+    },
+    {
+      "region_id": "plan_5_title_plan_2",
+      "kind": "floor",
+      "building_ref": "plan_7",
+      "floor_order": 2,
+      "confidence": 0.75,
+      "evidence_uids": [
+        "tch/ACD",
+        "19"
+      ],
+      "reason": "图名“2#、3#、4#三层平面图”，建筑组成与首层一致，楼层序2；与同框plan_5_title_plan_1区分登记。",
+      "rejection": "EXPLICIT_SOURCE_FLOOR_ORDER_CONFLICT"
+    },
+    {
+      "region_id": "plan_4",
+      "kind": "floor",
+      "building_ref": "plan_7",
+      "floor_order": 3,
+      "confidence": 0.75,
+      "evidence_uids": [
+        "tch/ACE",
+        "1A"
+      ],
+      "reason": "图名“2#、3#四层平面图”，楼层序3；标题未含4#，但对位关系与首层对应，仍归入同一建筑序列并备注不确定性。",
+      "rejection": "EXPLICIT_SOURCE_FLOOR_ORDER_CONFLICT"
+    },
+    {
+      "region_id": "plan_3",
+      "kind": "floor",
+      "building_ref": "plan_7",
+      "floor_order": 4,
+      "confidence": 0.75,
+      "evidence_uids": [
+        "tch/AD0",
+        "11"
+      ],
+      "reason": "图名“2#、3#五层平面图”，楼层序4；标题未含4#，同上备注。",
+      "rejection": "EXPLICIT_SOURCE_FLOOR_ORDER_CONFLICT"
+    },
+    {
+      "region_id": "plan_2",
+      "kind": "floor",
+      "building_ref": "plan_7",
+      "floor_order": 5,
+      "confidence": 0.75,
+      "evidence_uids": [
+        "tch/AD1",
+        "16"
+      ],
+      "reason": "图名“2#、3#六层平面图”，楼层序5；标题未含4#，同上备注。",
+      "rejection": "EXPLICIT_SOURCE_FLOOR_ORDER_CONFLICT"
+    },
+    {
+      "region_id": "plan_1",
+      "kind": "floor",
+      "building_ref": "plan_7",
+      "floor_order": 6,
+      "confidence": 0.6,
+      "evidence_uids": [
+        "tch/AD2",
+        "213"
+      ],
+      "reason": "图名“2#、3#机房层平面图”，位于最高层，按标题取楼层序6；但图上内容为局部小屋面/机房，且标题仅含2#、3#，与锚点建筑范围不同，置信度较低。",
+      "rejection": "UNCERTAIN_PLAN_ROLE"
+    },
+    {
+      "region_id": "plan_5_title_plan_1",
+      "kind": "floor",
+      "building_ref": "plan_5_title_plan_1",
+      "floor_order": 2,
+      "confidence": 0.5,
+      "evidence_uids": [
+        "tch/477",
+        "19"
+      ],
+      "reason": "图名“三层平面图”，与“2#、3#、4#三层平面图”同框(19)但标题不同，图中另标“4#”并含公疗康体、社区文化活动中心等房间，判为独立的单栋三层图，单独以自身为建筑参照，楼层序2；是否为4#楼三层尚不确定。",
+      "rejection": "EXPLICIT_SOURCE_FLOOR_ORDER_CONFLICT"
+    }
+  ],
+  "source_objects": [],
+  "summary": "本文件为03_社区公服楼.dxf，图面由8个已切分平面区域组成，标题显示为2#、3#、4#社区公服楼的一套楼层平面（首层、二层、三层、四层、五层、六层、机房层），另有一个独立的“三层平面图”(plan_5_title_plan_1)，其内容图上另标“4#”，与“2#、3#、4#三层平面图”并存，属同框内的另一张图，需单独对待。按标题可建立一条以plan_7为首层锚点的楼层序列：plan_7(首层,0)→plan_6(二层,1)→plan_5_title_plan_2(三层,2)→plan_4(四层,3)→plan_3(五层,4)→plan_2(六层,5)→plan_1(机房层,6)；但注意plan_2至plan_4标题仅含2#、3#，plan_1标题亦仅2#、3#，而plan_6、plan_7与plan_5_title_plan_2标题含4#，因此各层建筑组成不完全一致，机房层与顶部几层是否同属一栋尚不确定。墙、柱、门、窗分别落在A-WALL-填充墙(TCH_WALL)、A-COLUMN(TCH_COLUMN)、A-DOOR-门窗(TCH_OPENING 普通门/普通窗)等原生图层，几何与图层语义一致，予以确认；但A-DOOR-门窗中TCH_OPENING空族的18个薄矩形难以判定为门或窗，FUR1图层的TCH_WALL厚度仅25mm，疑为栏板/装饰隔断而非承重墙，均标为不确定。所有坐标/尺寸由程序计算，本回复未提供任何数值推断。",
+  "concerns": [
+    "源文件未声明单位，import_quality仅以mm假设，实际比例未经验证。",
+    "文件无统一building heading，仅凭图名无法确证2#、3#、4#是否各自独立成栋；本计划仅按图名建立一条以plan_7为锚点的楼层序列。",
+    "plan_1(机房层)与plan_2(六层)、plan_3(五层)、plan_4(四层)标题只写“2#、3#”，而plan_6、plan_7、plan_5_title_plan_2标题含“4#”，各层建筑组成不一致，机房层是否与首层同属一栋存在不确定性。",
+    "plan_5_title_plan_1（“三层平面图”）与plan_5_title_plan_2（“2#、3#、4#三层平面图”）共用同一图框(19)，图中另见“4#”标注，判定为同框内的另一张图，不能与2#/3#/4#三层合并，仅单独登记。",
+    "视图显示多个区域内房间名称、人数、面积等技术文字高度重叠（如plan_7、plan_6、plan_2），文字可读性差，房间语义不宜据此细分。",
+    "A-DOOR-门窗层中TCH_OPENING空族18个薄矩形(S0012)无法确定性判为门或窗，未做强制分类。",
+    "FUR1层TCH_WALL(S0050)厚度仅约25mm，与墙体厚度不符，疑为栏板/隔断/家具线，未做高置信度改写，仅作降置信度保留并提示复核。",
+    "医疗设备-电层(S0101/S0102)含624段圆弧与336段线段，为设备符号而非家具，不可作为室内家具提取来源。",
+    "locked_source_inventory与source_groups清单被截断，未列出的组(如S0104-S0107“家具/洁具”)未逐一核实。",
+    "厕所层toliet含大量块引用(INSERT/ATTRIB)与小构件，隔板与洁具线混杂，单个洁具多边形合并仅按代表性样例给出，存在漏合或误合风险。"
+  ],
+  "tool_call_count": 8
+}

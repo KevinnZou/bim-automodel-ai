@@ -1,0 +1,1809 @@
+{
+  "status": "success",
+  "stage": "drawing_intake",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "drawing_intake",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 105846,
+        "completion_tokens": 153,
+        "total_tokens": 105999,
+        "prompt_tokens_details": {
+          "cached_tokens": 105600
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 60
+        },
+        "prompt_cache_hit_tokens": 105600,
+        "prompt_cache_miss_tokens": 246
+      },
+      "estimated_usd": 0.000891,
+      "estimated_usd_low": 0.0004455,
+      "estimated_usd_high": 0.000891,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "ac12e2e3-7dcc-4d61-a69d-b6d811249573",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 1,
+      "tool_events": [
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_1"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_1",
+            "title": "首层平面图",
+            "title_uid": "tch/15B",
+            "bounds_mm": [
+              245459.8422709275,
+              -63313.65629079585,
+              369200.8618200404,
+              27833.3876294309
+            ],
+            "image_file": "intake_views/plan_view_001.png"
+          }
+        },
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_2"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_2",
+            "title": "二层平面图",
+            "title_uid": "tch/15C",
+            "bounds_mm": [
+              364034.9735163226,
+              -70619.69832034073,
+              487775.99306543556,
+              20527.345599886015
+            ],
+            "image_file": "intake_views/plan_view_002.png"
+          }
+        }
+      ],
+      "elapsed_seconds": 2.976
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 107876,
+        "completion_tokens": 94,
+        "total_tokens": 107970,
+        "prompt_tokens_details": {
+          "cached_tokens": 105728
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        },
+        "prompt_cache_hit_tokens": 105728,
+        "prompt_cache_miss_tokens": 2148
+      },
+      "estimated_usd": 0.001391568,
+      "estimated_usd_low": 0.000695784,
+      "estimated_usd_high": 0.001391568,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "fbff300c-c380-4dc5-838f-59946a868dbc",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 2,
+      "tool_events": [
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_3"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_3",
+            "title": "三层平面图",
+            "title_uid": "tch/15D",
+            "bounds_mm": [
+              482610.1047617178,
+              -77925.74034988541,
+              606351.1243108308,
+              13221.303570341319
+            ],
+            "image_file": "intake_views/plan_view_003.png"
+          }
+        },
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_4"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_4",
+            "title": "屋顶层平面图",
+            "title_uid": "tch/15E",
+            "bounds_mm": [
+              601185.236007113,
+              -85231.78237943046,
+              724926.255556226,
+              5915.261540796295
+            ],
+            "image_file": "intake_views/plan_view_004.png"
+          }
+        }
+      ],
+      "elapsed_seconds": 1.998
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 109858,
+        "completion_tokens": 88,
+        "total_tokens": 109946,
+        "prompt_tokens_details": {
+          "cached_tokens": 107904
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 10
+        },
+        "prompt_cache_hit_tokens": 107904,
+        "prompt_cache_miss_tokens": 1954
+      },
+      "estimated_usd": 0.0013392239999999998,
+      "estimated_usd_low": 0.0006696119999999999,
+      "estimated_usd_high": 0.0013392239999999998,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "356d53f5-92df-436c-b001-c9edabd0b792",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 3,
+      "tool_events": [
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_5"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_5",
+            "title": null,
+            "title_uid": null,
+            "bounds_mm": [
+              719760.3672525084,
+              -92537.8244089744,
+              843501.3868016214,
+              -1390.7804887476523
+            ],
+            "image_file": "intake_views/plan_view_005.png"
+          }
+        },
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_6"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_6",
+            "title": "南立面图",
+            "title_uid": "tch/167",
+            "bounds_mm": [
+              225026.6230384835,
+              -201295.6274131299,
+              348767.6425875964,
+              -110148.5834929033
+            ],
+            "image_file": "intake_views/plan_view_006.png"
+          }
+        }
+      ],
+      "elapsed_seconds": 2.134
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 4,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 111827,
+        "completion_tokens": 319,
+        "total_tokens": 112146,
+        "prompt_tokens_details": {
+          "cached_tokens": 109824
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 241
+        },
+        "prompt_cache_hit_tokens": 109824,
+        "prompt_cache_miss_tokens": 2003
+      },
+      "estimated_usd": 0.001642644,
+      "estimated_usd_low": 0.000821322,
+      "estimated_usd_high": 0.001642644,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "f560b72c-fdc2-4a81-a177-0e93ec1edb33",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 4,
+      "tool_events": [
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_7"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_7",
+            "title": "东立面图",
+            "title_uid": "tch/187",
+            "bounds_mm": [
+              343601.7542838787,
+              -208601.6694426748,
+              467342.7738329917,
+              -117454.6255224482
+            ],
+            "image_file": "intake_views/plan_view_007.png"
+          }
+        },
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "plan_8"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "plan_8",
+            "title": "1-1剖面图",
+            "title_uid": "tch/18D",
+            "bounds_mm": [
+              462176.8855292739,
+              -215907.7114722187,
+              585917.9050783869,
+              -124760.6675519921
+            ],
+            "image_file": "intake_views/plan_view_008.png"
+          }
+        }
+      ],
+      "elapsed_seconds": 5.098
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 5,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 113211,
+        "completion_tokens": 3995,
+        "total_tokens": 117206,
+        "prompt_tokens_details": {
+          "cached_tokens": 105088
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 105088,
+        "prompt_cache_miss_tokens": 8123
+      },
+      "estimated_usd": 0.007861428,
+      "estimated_usd_low": 0.003930714,
+      "estimated_usd_high": 0.007861428,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "8f22e85c-2ad5-4c92-98b1-008cf27cd5f5",
+      "finish_reason": "stop",
+      "status": "failed",
+      "error_type": "ValueError",
+      "validation_error": "Evidence must belong to the same source group: S0027; invalid UIDs=['tch/27']; valid examples=['tch/E2A5', 'tch/E2A6', 'tch/E2A9']. Use inspect_source_group for further valid UIDs; do not copy UIDs from another group.",
+      "rejected_response": {
+        "summary": "本文件为一所幼儿园的首层、二层、三层、屋顶层平面图，加上总平面（图幅5）及南/东立面图、1-1剖面图。四个层平面标题清晰（首层/二层/三层/屋顶层平面图），按标题顺序构成同一栋楼的楼层序列 0..3，建筑锚点用 plan_1 首层平面图。平面中墙体、柱、门窗多数来自原生 TCH 对象（TCH_WALL/TCH_COLUMN/TCH_OPENING），予以确认；WINDOW 层中 source_family 为空的一批 TCH_OPENING（S0089）角色不明确，仅保留为 unknown。A-家具 中混入了少量 TCH_WALL（S0039）与门角色（S0038），按实体级修正证据不足，仅提出关注。家具以房间内成组桌椅/洁具为主，本次仅给出少量高置信的独立对象组合，其余保持不确定。",
+        "groups": [
+          {
+            "group_id": "S0028",
+            "role": "wall",
+            "scope": "group",
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/27",
+              "tch/30",
+              "tch/14D",
+              "tch/11D"
+            ],
+            "reason": "原生 TCH_WALL 类填充墙多段闭合矩形轮廓，与墙体图层语义一致，予以确认。"
+          },
+          {
+            "group_id": "S0084",
+            "role": "wall",
+            "scope": "group",
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/F5B",
+              "tch/F7F",
+              "tch/F80",
+              "tch/F81"
+            ],
+            "reason": "WALL 图层上的 TCH_WALL 矩形段，位于剖面/平面区域内，属墙体原生几何。"
+          },
+          {
+            "group_id": "S0050",
+            "role": "column",
+            "scope": "group",
+            "confidence": 0.88,
+            "evidence_uids": [
+              "tch/F55",
+              "tch/F59",
+              "tch/F5A",
+              "tch/F78"
+            ],
+            "reason": "COLUMN 图层 TCH_COLUMN 小矩形轮廓，尺寸短小符合柱截面，确认为柱。"
+          },
+          {
+            "group_id": "S0049",
+            "role": "column",
+            "scope": "group",
+            "confidence": 0.75,
+            "evidence_uids": [
+              "E422/E7DA/E7DF",
+              "E422/E7DA/E7E0",
+              "E422/E7E2/E7DF"
+            ],
+            "reason": "COLUMN 图层上的成对同心圆，符合圆形柱截面画法，但非 TCH_COLUMN 原生类，置信中等。"
+          },
+          {
+            "group_id": "S0019",
+            "role": "door",
+            "scope": "group",
+            "confidence": 0.88,
+            "evidence_uids": [
+              "tch/31B",
+              "tch/3CC",
+              "tch/3DB",
+              "tch/3E1"
+            ],
+            "reason": "A-DOOR-门窗 图层，source_family 标注为普通门的 TCH_OPENING 轮廓，确认为门。"
+          },
+          {
+            "group_id": "S0090",
+            "role": "window",
+            "scope": "group",
+            "confidence": 0.88,
+            "evidence_uids": [
+              "tch/2D5",
+              "tch/31A",
+              "tch/3C9",
+              "tch/3CA"
+            ],
+            "reason": "WINDOW 图层上 source_family=普通窗 的 TCH_OPENING 闭合轮廓，确认为窗。"
+          },
+          {
+            "group_id": "S0087",
+            "role": "window",
+            "scope": "group",
+            "confidence": 0.6,
+            "evidence_uids": [
+              "183D/18DE",
+              "183D/18DF",
+              "183D/18E0",
+              "183D/18E1"
+            ],
+            "reason": "WINDOW 图层普通 LINE 数量极大，多为窗图例与开启线，作为窗的语义先验保留但证据强度弱。"
+          },
+          {
+            "group_id": "S0091",
+            "role": "window",
+            "scope": "group",
+            "confidence": 0.55,
+            "evidence_uids": [
+              "183D/184A",
+              "183D/18FA",
+              "183D/197A",
+              "183D/1982"
+            ],
+            "reason": "WINDOW 图层 POLYLINE 多段折线（含大量重复点），疑为幕墙/窗分格线，保留窗角色但不确定性较高。"
+          },
+          {
+            "group_id": "S0089",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.35,
+            "evidence_uids": [
+              "tch/486",
+              "tch/4AC",
+              "tch/4B1",
+              "tch/4B4"
+            ],
+            "reason": "TCH_OPENING 但 source_family 为空，尺寸与门窗轮廓相近却无法区分门/窗，保持 unknown。"
+          },
+          {
+            "group_id": "S0027",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.4,
+            "evidence_uids": [
+              "tch/27"
+            ],
+            "reason": "A-WALL-填充墙 中少量被标为幕墙的图元，无实际幕墙几何证据支撑，不确认幕墙。"
+          },
+          {
+            "group_id": "S0039",
+            "role": "wall",
+            "scope": "entities",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "tch/67A",
+              "tch/67B",
+              "tch/692",
+              "tch/693"
+            ],
+            "reason": "位于 A-家具 图层却标注 TCH_WALL 的窄长矩形，可能是固定家具/隔断；无实体级复核前不确认墙，仅记录。"
+          },
+          {
+            "group_id": "S0038",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.35,
+            "evidence_uids": [
+              "tch/27"
+            ],
+            "reason": "A-家具 图层中 6 个被标为门的轮廓，缺少可核实的门扇/开启弧证据，暂不确认。"
+          },
+          {
+            "group_id": "S0035",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "3C",
+              "47",
+              "48",
+              "49"
+            ],
+            "reason": "A-家具 中块插入（43433 等），多为桌椅组合块，语义上属家具，但块名不可解读，需逐个确认。"
+          },
+          {
+            "group_id": "S0011",
+            "role": "sanitary",
+            "scope": "group",
+            "confidence": 0.7,
+            "evidence_uids": [
+              "13E",
+              "146",
+              "14A",
+              "14C"
+            ],
+            "reason": "01I-FF-卫生 洁具 图层 TOILET-P20 块，位于男卫/女卫房间内，判定为卫生洁具。"
+          },
+          {
+            "group_id": "S0009",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.4,
+            "evidence_uids": [
+              "6E8/6EE",
+              "6E8/6EF",
+              "6E8/6F2",
+              "92E/935"
+            ],
+            "reason": "卫生洁具图层的大量 ARC，既可能是洁具也可能是开启弧/剖面弧线，无法逐一定位，不确认。"
+          },
+          {
+            "group_id": "S0094",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.35,
+            "evidence_uids": [
+              "812/818",
+              "812/819",
+              "812/81A",
+              "812/81B"
+            ],
+            "reason": "fur 图层仅 21 条 LINE，片段零散不足以组成可识别家具。"
+          },
+          {
+            "group_id": "S0031",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.55,
+            "evidence_uids": [
+              "396/39C",
+              "396/39D",
+              "396/39E",
+              "396/39F"
+            ],
+            "reason": "A-家具 图层 ARC，与同处 396 块的圆与直线共同构成座椅/桌类符号，作为家具先验保留。"
+          },
+          {
+            "group_id": "S0069",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "69D/6A2",
+              "69D/6A6",
+              "69D/6A8",
+              "69D/6AB"
+            ],
+            "reason": "LVTRY 图层圆弧组合，形似家具/装饰构件，语义不明，仅按家具先验保留。"
+          },
+          {
+            "group_id": "S0079",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.45,
+            "evidence_uids": [
+              "38F",
+              "65D",
+              "F20",
+              "F21"
+            ],
+            "reason": "RAIL 图层折线在总图及平面中多为栏杆示意/边界线，非建模主体，按注释处理。"
+          },
+          {
+            "group_id": "S0096",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.6,
+            "evidence_uids": [
+              "F89",
+              "F8C",
+              "F8E",
+              "F91"
+            ],
+            "reason": "剖面看线图层，位于立面/剖面图幅范围内，属二维表达线，不计入建模构件。"
+          },
+          {
+            "group_id": "S0098",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.55,
+            "evidence_uids": [
+              "183D/1E8D",
+              "183D/2634",
+              "183D/263C",
+              "183D/26CE"
+            ],
+            "reason": "剖面看线 POLYLINE，标注点大量为 0,0 占位，属剖面表达线，非实体构件。"
+          },
+          {
+            "group_id": "S0097",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.55,
+            "evidence_uids": [
+              "F66",
+              "F68",
+              "F69",
+              "F6A"
+            ],
+            "reason": "剖面看线 LWPOLYLINE，短线段，属立面/剖面二维表达。"
+          },
+          {
+            "group_id": "S0021",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "E422/E427",
+              "E422/E428",
+              "E422/E429",
+              "E422/E42A"
+            ],
+            "reason": "A-DOTE 图层短线段，属点划线/装饰表达，不作为构件。"
+          },
+          {
+            "group_id": "S0022",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "F4D",
+              "F51",
+              "F52",
+              "F53"
+            ],
+            "reason": "A-DOTE 图层长平行线，疑为剖面图填充/示意线，按注释处理。"
+          },
+          {
+            "group_id": "S0067",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "1B4/2C5",
+              "1B4/2C6",
+              "1B4/2D1",
+              "1B4/1E1/1E4"
+            ],
+            "reason": "LSCP-ROAD 图层的道路/场地线条，属总图景观表达，不是建筑构件。"
+          },
+          {
+            "group_id": "S0068",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "1B4/1BB",
+              "1B4/1BF",
+              "1B4/1CD",
+              "1B4/1CE:hatch0"
+            ],
+            "reason": "LSCP-ROAD 闭合多边形（含填充），为场地道路/绿化轮廓，属总图表达。"
+          },
+          {
+            "group_id": "S0065",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "1B4/1E1/1EC",
+              "1B4/26A/1EC",
+              "1B4/26B/1EC",
+              "1B4/26C/1EC"
+            ],
+            "reason": "LSCP-ROAD 图层圆形，直径约 4900，属总图树木/景观点符号，非建筑构件。"
+          },
+          {
+            "group_id": "S0066",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "1B4/1E1",
+              "1B4/26A",
+              "1B4/26B",
+              "1B4/26C"
+            ],
+            "reason": "$plan$00004031 块插入，与上述圆形树符号同心重合，确认为景观图块。"
+          },
+          {
+            "group_id": "S0082",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.45,
+            "evidence_uids": [
+              "847",
+              "848",
+              "849",
+              "84A"
+            ],
+            "reason": "SURFACE 图层小闭合多边形，尺寸约 200mm，疑为铺装/面砖示意，不确认构。"
+          },
+          {
+            "group_id": "S0004",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.3,
+            "evidence_uids": [
+              "36",
+              "121/125",
+              "121/12D",
+              "121/133"
+            ],
+            "reason": "0 图层 690 条 LWPOLYLINE 混杂多图幅内容，无法统一归类。"
+          },
+          {
+            "group_id": "S0005",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.3,
+            "evidence_uids": [
+              "183D/1842",
+              "183D/1B00",
+              "183D/1B35",
+              "183D/1EAB"
+            ],
+            "reason": "0 图层 POLYLINE 混杂直线/短折线，含重复点，来源不明，保持 unknown。"
+          },
+          {
+            "group_id": "S0013",
+            "role": "sanitary",
+            "scope": "group",
+            "confidence": 0.6,
+            "evidence_uids": [
+              "13E/143",
+              "13E/144",
+              "146/143",
+              "146/144"
+            ],
+            "reason": "卫生洁具图层闭合多边形，与 TOILET-P20 块同心，属坐便器/洁具轮廓。"
+          },
+          {
+            "group_id": "S0012",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.35,
+            "evidence_uids": [
+              "6E8/6ED",
+              "6E8/6F0",
+              "92E/931",
+              "92E/932"
+            ],
+            "reason": "卫生洁具图层的零散 LINE，无法独立归为具体洁具。"
+          }
+        ],
+        "concerns": [
+          "图幅5（plan_5）为总平面图但无标题文字，且其中含大量 1F/2F/3F 与 H= 标注，属总图表达，不应作为楼层参与叠合。",
+          "南/东立面图与1-1剖面图图幅内出现灰色大面积平行线簇（疑为填充或错误导入影像），影响立面/剖面几何可读性。",
+          "WINDOW 图层共 5943 条 LINE 与 473 条 POLYLINE，可能包含窗图例、开启线、幕墙分格及重复点，无法逐一定位确认为窗。",
+          "S0089 为 TCH_OPENING 但 source_family 为空，无法区分门和窗，未强行归类。",
+          "A-家具 图层混入 16 个 TCH_WALL 与 6 个门角色轮廓，疑为固定家具或隔断；未做实体级修正。",
+          "A-家具 中存在块插入坐标远大于图面范围（如 858357,317645），疑为块基点异常，需核对。",
+          "无楼栋标题文字（building_headings 为空），四层平面共用 plan_1 作为建筑锚点，楼层顺序依赖标题文字。",
+          "单位按 mm 假定但源文件未声明，存在比例风险。"
+        ],
+        "regions": [
+          {
+            "region_id": "plan_1",
+            "kind": "floor",
+            "building_ref": "plan_1",
+            "floor_order": 0,
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/15B",
+              "E422/E481"
+            ],
+            "reason": "标题文字为“首层平面图”，图框 E481 完整，作为本楼首层与建筑锚点。"
+          },
+          {
+            "region_id": "plan_2",
+            "kind": "floor",
+            "building_ref": "plan_1",
+            "floor_order": 1,
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/15C",
+              "E482"
+            ],
+            "reason": "标题“二层平面图”，与首层同楼，按标题顺序为第二层。"
+          },
+          {
+            "region_id": "plan_3",
+            "kind": "floor",
+            "building_ref": "plan_1",
+            "floor_order": 2,
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/15D",
+              "E483"
+            ],
+            "reason": "标题“三层平面图”，房间布置与二层对应，楼层序号 2。"
+          },
+          {
+            "region_id": "plan_4",
+            "kind": "roof",
+            "building_ref": "plan_1",
+            "floor_order": 3,
+            "confidence": 0.8,
+            "evidence_uids": [
+              "tch/15E",
+              "E484"
+            ],
+            "reason": "标题“屋顶层平面图”，为屋面层，按序列置于顶层。"
+          },
+          {
+            "region_id": "plan_5",
+            "kind": "elevation",
+            "building_ref": null,
+            "floor_order": null,
+            "confidence": 0.4,
+            "evidence_uids": [
+              "E485"
+            ],
+            "reason": "无标题，内容为总平面/场地布置（1F/2F/3F 与 H= 标注、跑道、停车位），与楼层平面不同性质，暂归未知类别的场地总图。"
+          },
+          {
+            "region_id": "plan_6",
+            "kind": "elevation",
+            "building_ref": "plan_1",
+            "floor_order": null,
+            "confidence": 0.85,
+            "evidence_uids": [
+              "tch/167",
+              "163"
+            ],
+            "reason": "标题“南立面图”，立面类图幅，与同一幼儿园建筑对应。"
+          },
+          {
+            "region_id": "plan_7",
+            "kind": "elevation",
+            "building_ref": "plan_1",
+            "floor_order": null,
+            "confidence": 0.85,
+            "evidence_uids": [
+              "tch/187",
+              "185"
+            ],
+            "reason": "标题“东立面图”，立面类图幅。"
+          },
+          {
+            "region_id": "plan_8",
+            "kind": "section",
+            "building_ref": "plan_1",
+            "floor_order": null,
+            "confidence": 0.85,
+            "evidence_uids": [
+              "tch/18D",
+              "18A"
+            ],
+            "reason": "标题“1-1剖面图”，剖面类图幅。"
+          }
+        ],
+        "objects": [
+          {
+            "object_id": "obj_wall_col_S0084_F5B",
+            "role": "wall",
+            "kind": "unknown",
+            "source_uids": [
+              "tch/F5B"
+            ],
+            "confidence": 0.85,
+            "reason": "单个 TCH_WALL 闭合矩形段，剖面图内墙段轮廓。"
+          },
+          {
+            "object_id": "obj_door_tch31B",
+            "role": "door",
+            "kind": "unknown",
+            "source_uids": [
+              "tch/31B"
+            ],
+            "confidence": 0.8,
+            "reason": "普通门 TCH_OPENING 闭合矩形轮廓，位于首层墙体开口处。"
+          },
+          {
+            "object_id": "obj_window_tch2D5",
+            "role": "window",
+            "kind": "unknown",
+            "source_uids": [
+              "tch/2D5"
+            ],
+            "confidence": 0.8,
+            "reason": "普通窗 TCH_OPENING 轮廓，作为单个窗洞口对象。"
+          },
+          {
+            "object_id": "obj_column_tchF55",
+            "role": "column",
+            "kind": "unknown",
+            "source_uids": [
+              "tch/F55"
+            ],
+            "confidence": 0.8,
+            "reason": "TCH_COLUMN 小矩形轮廓，构成一根柱截面。"
+          },
+          {
+            "object_id": "obj_wc_13E",
+            "role": "sanitary",
+            "kind": "toilet",
+            "source_uids": [
+              "13E",
+              "13E/143",
+              "13E/144"
+            ],
+            "confidence": 0.6,
+            "reason": "TOILET-P20 插入及其轮廓多边形与圆弧，组成坐便器符号（男卫内）。"
+          },
+          {
+            "object_id": "obj_wc_146",
+            "role": "sanitary",
+            "kind": "toilet",
+            "source_uids": [
+              "146",
+              "146/143",
+              "146/144"
+            ],
+            "confidence": 0.6,
+            "reason": "TOILET-P20 块及其轮廓，位于同一卫生间，为另一具坐便器。"
+          }
+        ]
+      },
+      "elapsed_seconds": 20.987
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 6,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 113311,
+        "completion_tokens": 7524,
+        "total_tokens": 120835,
+        "prompt_tokens_details": {
+          "cached_tokens": 113152
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3383
+        },
+        "prompt_cache_hit_tokens": 113152,
+        "prompt_cache_miss_tokens": 159
+      },
+      "estimated_usd": 0.009755412,
+      "estimated_usd_low": 0.004877706,
+      "estimated_usd_high": 0.009755412,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "d927feee-2f29-44d1-8300-697b1188e2cd",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "summary": "本次为 02_幼儿园.dxf 的全专业图纸语义归档计划，未进行任何建模。图纸包含 4 个平面/屋顶层（首层、二层、三层、屋顶层）、1 个无标题的场地总平面（含 1F/2F/3F 层数与 H= 高度标注）、2 个立面区（南/北立面同处一区、东/西立面同处一区）与 1 个 1-1 剖面区。源标题均为“平面图/立面图/剖面图”，无建筑单体标题（building_headings 为空），因此以首层平面图 plan_1 作为同一建筑的共享锚点，按源标题“首层→二层→三层→屋顶层”给出语义层序（floor_order 仅为语义序号，非标高）。源图中原生 TCH_WALL 填充墙、TCH_COLUMN 柱、TCH_OPENING 门/窗为强证据，基本与图层命名一致，予以确认；同时发现 A-家具 图层混入 TCH_WALL 墙与门图元、WINDOW 图层混入大量立/剖面窗线、A-家具 混入卫生洁具等跨类混用情况，均以 concerns 记录，未擅自改写为其他建筑构件类型。对象仅给出少量可由本地规则漏合并的成组几何（洁具轮廓、桌椅多段线组合、门窗开洞轮廓），坐标与尺寸全部交由本地程序计算。",
+        "groups": [
+          {
+            "group_id": "S0028",
+            "role": "wall",
+            "scope": "group",
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/27",
+              "tch/30",
+              "tch/14D"
+            ],
+            "reason": "A-WALL-填充墙 图层为原生 TCH_WALL 闭合 4 点多段线（薄长条），与图层命名一致，确认为墙体；不做类型改写。"
+          },
+          {
+            "group_id": "S0084",
+            "role": "wall",
+            "scope": "group",
+            "confidence": 0.85,
+            "evidence_uids": [
+              "tch/F5B",
+              "tch/F7F",
+              "tch/F80",
+              "tch/F81"
+            ],
+            "reason": "WALL 图层为原生 TCH_WALL 闭合多段线，长条状薄壁，确认墙体；其坐标位于剖面区，属剖面被剖墙体。"
+          },
+          {
+            "group_id": "S0050",
+            "role": "column",
+            "scope": "group",
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/F55",
+              "tch/F59",
+              "tch/F5A",
+              "tch/F78"
+            ],
+            "reason": "COLUMN 图层为原生 TCH_COLUMN 闭合矩形（约数百毫米见方），确认柱；不改写。"
+          },
+          {
+            "group_id": "S0049",
+            "role": "column",
+            "scope": "group",
+            "confidence": 0.8,
+            "evidence_uids": [
+              "E422/E7DA/E7DF",
+              "E422/E7E2/E7DF"
+            ],
+            "reason": "COLUMN 图层中的圆形（位于 AXIS 块 rar 内），与同层矩形柱同层，判为圆柱；仅按图层先验确认，样本坐标位于平面区。"
+          },
+          {
+            "group_id": "S0019",
+            "role": "door",
+            "scope": "group",
+            "confidence": 0.85,
+            "evidence_uids": [
+              "tch/31B",
+              "tch/3CC",
+              "tch/3DB",
+              "tch/3E1"
+            ],
+            "reason": "A-DOOR-门窗 图层，source_class=TCH_OPENING、族为“普通门”，闭合四点开洞轮廓，确认为门洞。"
+          },
+          {
+            "group_id": "S0090",
+            "role": "window",
+            "scope": "group",
+            "confidence": 0.85,
+            "evidence_uids": [
+              "tch/2D5",
+              "tch/31A",
+              "tch/3C9"
+            ],
+            "reason": "WINDOW 图层，source_class=TCH_OPENING、族为“普通窗”，闭合四点轮廓且带 900 标高，确认为窗洞。"
+          },
+          {
+            "group_id": "S0089",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "tch/486",
+              "tch/4AC",
+              "tch/4B1"
+            ],
+            "reason": "WINDOW 图层上的 TCH_OPENING，但 source_family 为空，虽外形为开洞轮廓，无法确证门或窗，保持未知待人工判定。"
+          },
+          {
+            "group_id": "S0087",
+            "role": "window",
+            "scope": "group",
+            "confidence": 0.55,
+            "evidence_uids": [
+              "183D/18DE",
+              "183D/18DF",
+              "183D/18E0"
+            ],
+            "reason": "WINDOW 图层 LINE 海量（5943 条），描窗框细线；该层同时覆盖立面/剖面窗样与平面窗，非单一平面开洞，仅有图层先验，可信度中等。"
+          },
+          {
+            "group_id": "S0088",
+            "role": "window",
+            "scope": "group",
+            "confidence": 0.55,
+            "evidence_uids": [
+              "401/41E/421",
+              "401/41E/422",
+              "401/41E/423"
+            ],
+            "reason": "WINDOW 图层 LWPOLYLINE 短线段集合，成组构成窗框/开启线，按图层先验作窗处理。"
+          },
+          {
+            "group_id": "S0091",
+            "role": "window",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "183D/184A",
+              "183D/18FA",
+              "183D/197A"
+            ],
+            "reason": "WINDOW 图层 POLYLINE 长串点，混合窗框线与构造线，按图层先验判为窗，但含大量非开洞墨线，需人工复核。"
+          },
+          {
+            "group_id": "S0037",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.7,
+            "evidence_uids": [
+              "3C/43",
+              "47/43",
+              "48/43"
+            ],
+            "reason": "A-家具 图层闭合四点多段线，成排重复的矩形组合，符合桌椅/家具平面；为混合图层，仅按实体组确认家具。"
+          },
+          {
+            "group_id": "S0036",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.65,
+            "evidence_uids": [
+              "3C/44",
+              "3C/45",
+              "47/44"
+            ],
+            "reason": "A-家具 图层 LINE，多为家具块内轮廓细线，与 S0037 多段线配套；确认家具而非建筑构件。"
+          },
+          {
+            "group_id": "S0035",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.65,
+            "evidence_uids": [
+              "3C",
+              "47",
+              "48"
+            ],
+            "reason": "A-家具 图层 INSERT（块 43433 等），成排布置的家具块，作为家具确认；块内墨线由对象层面合并。"
+          },
+          {
+            "group_id": "S0011",
+            "role": "sanitary",
+            "scope": "group",
+            "confidence": 0.8,
+            "evidence_uids": [
+              "13E",
+              "146",
+              "14A",
+              "14C"
+            ],
+            "reason": "01I-FF-卫生 洁具 图层 INSERT，块名 TOILET-P20，成排布置，确认为坐便器等洁具。"
+          },
+          {
+            "group_id": "S0013",
+            "role": "sanitary",
+            "scope": "group",
+            "confidence": 0.75,
+            "evidence_uids": [
+              "13E/143",
+              "13E/144",
+              "146/143"
+            ],
+            "reason": "卫生洁具图层闭合多段线，为洁具块内轮廓（内外双线），与 S0011 插入点对应，确认洁具几何。"
+          },
+          {
+            "group_id": "S0009",
+            "role": "sanitary",
+            "scope": "group",
+            "confidence": 0.6,
+            "evidence_uids": [
+              "6E8/6EE",
+              "6E8/6EF",
+              "6E8/6F2",
+              "92E/935"
+            ],
+            "reason": "卫生洁具图层 ARC，构成洁具圆弧轮廓（便器/盆），按图层先验作洁具；图层命名含“洁具”非“家具”，宜归为 sanitary。"
+          },
+          {
+            "group_id": "S0008",
+            "role": "wall",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "1B4/1B7",
+              "1B4/1BE",
+              "1B4/26D"
+            ],
+            "reason": "0-围墙 图层长折线，疑为场地围墙/红线侧界墙，与室内墙体不同；仅为围护线，是否有厚度由本地几何校验决定。"
+          },
+          {
+            "group_id": "S0026",
+            "role": "wall",
+            "scope": "group",
+            "confidence": 0.55,
+            "evidence_uids": [
+              "401/418",
+              "401/41A",
+              "401/41B",
+              "401/41C"
+            ],
+            "reason": "A-WALL-BLOK 图层短线段组合，围合小尺度洞口/墙垛，疑为墙块补充线；图层先验为墙但非原生 TCH_WALL，保守确认。"
+          },
+          {
+            "group_id": "S0082",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.45,
+            "evidence_uids": [
+              "847",
+              "848",
+              "849"
+            ],
+            "reason": "SURFACE 图层小闭合四边形，成排重复，可能是铺装块或家具/设备底座，缺文字与构件语义，保持未知。"
+          },
+          {
+            "group_id": "S0042",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.6,
+            "evidence_uids": [
+              "64A",
+              "64D",
+              "64E"
+            ],
+            "reason": "A-面积-建筑 图层闭合多边形及填充，是面积计算/标注范围，不应作为实体楼板，判为注释性几何。"
+          },
+          {
+            "group_id": "S0079",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.6,
+            "evidence_uids": [
+              "38F",
+              "65D",
+              "F20"
+            ],
+            "reason": "RAIL 图层栏杆/扶手多段线，源类为栏杆，输出枚举无栏杆项，故保持 unknown 不作墙/门处理。"
+          }
+        ],
+        "concerns": [
+          "building_headings 为空，各层与立面/剖面是否属同一建筑只能依据源标题与图面内容推断；本计划以首层平面图 plan_1 作为共享锚点，请核对是否确为同一单体。",
+          "plan_5 无标题（title_entity 为 null），图面为带 1F/2F/3F 与 H=xx 标注的场地总体示意（含 30m 跑道、幼儿园主/次入口等），无法归为某一层平面，已按 unknown 处理，请人工确认其图别（疑为总平面/建筑高度示意）。",
+          "plan_6 区域内同时出现“南立面图”与“北立面图”，plan_7 区域内同时出现“东立面图”与“西立面图”，标题仅取其一，存在同一图幅内多图并列的情况；按其中一个立面归档可能遗漏另一立面。",
+          "A-家具 图层混入 source_class=TCH_WALL 的墙体（S0039，16 个）与 source_class 为门的图元（S0038，6 个），说明图层命名不可信；本计划未对这些实体做类型改写，需要逐实体核对。",
+          "WINDOW 图层数量巨大（LINE 5943、POLYLINE 473、LWPOLYLINE 635），其中包含立面与剖面中的窗样线、幕墙分格线，以及平面窗洞；不宜整体视为平面窗，建议按所属图区分别提取。",
+          "S0027(A-WALL-填充墙 非 TCH_WALL 的 3 个多段线)、S0029(A-WALL-玻璃幕墙 3 个)与 S0030(A-WALL-砖墙 1 个)数量极少且来源类混杂，未做确认，避免把幕墙/幕墙线误处理为实墙。",
+          "S0089 为 WINDOW 图层上的 TCH_OPENING 但 source_family 为空，无法判定门或窗，保持 unknown。",
+          "S0032(A-家具 ATTDEF)与 S0033(ATTRIB)属块定义/属性文本，不是实体家具几何，不应参与家具提取。",
+          "图形中存在大量图外散点几何（如 A-家具 中坐标约 8.5e5/3.2e5 的块、块 rar 内圆位于 3.3e5 附近），与平面区域坐标范围不一致，需确认是否为图库/图例或旧版本残留。",
+          "结构建议图层(S0105/S0106)内为隔振基础、隔振墙及“此种梁布置有较大问题…”等设计意见文字与图像，属设计说明/建议，不是可建的墙梁实体，未纳入构件组。",
+          "单位来源未声明（unit_assumptions 中为 assumed_unit=mm，verified=false），所有尺寸换算仍待本地校验，本计划不提供任何数值。",
+          "立面与剖面区（plan_6/plan_7/plan_8）内的窗、柱、墙与平面图同图层同块名，跨图区堆叠时必须依赖各自图幅范围与几何配准，否则易把立面窗当作平面窗。"
+        ],
+        "regions": [
+          {
+            "region_id": "plan_1",
+            "kind": "floor",
+            "building_ref": "plan_1",
+            "floor_order": 1,
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/15B"
+            ],
+            "reason": "源标题为“首层平面图”，图面含门厅、晨检空间、托儿班、乳儿班、厨房备餐等功能与 P1–P13 编号，为首层建筑平面。无单体标题，以本区自身作为同建筑共享锚点。"
+          },
+          {
+            "region_id": "plan_2",
+            "kind": "floor",
+            "building_ref": "plan_1",
+            "floor_order": 2,
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/15C"
+            ],
+            "reason": "源标题“二层平面图”，图面含多功能活动室、上空、幼儿活动用房及“注：二层、三层室内公共空间靠窗设栏杆扶手H=900mm”，与首层同一轮廓但功能上移，层序 2。"
+          },
+          {
+            "region_id": "plan_3",
+            "kind": "floor",
+            "building_ref": "plan_1",
+            "floor_order": 3,
+            "confidence": 0.85,
+            "evidence_uids": [
+              "tch/15D"
+            ],
+            "reason": "源标题“三层平面图”，图面出现“多功能活动室上空”“屋顶平台/活动场地”等，符合顶层平面，层序 3；与二层平面轮廓一致，判为同一建筑。"
+          },
+          {
+            "region_id": "plan_4",
+            "kind": "roof",
+            "building_ref": "plan_1",
+            "floor_order": 4,
+            "confidence": 0.8,
+            "evidence_uids": [
+              "tch/15E"
+            ],
+            "reason": "源标题“屋顶层平面图”，图面仅存屋面构架与 P1–P3、P11、P12 屋面分区线及“幼儿园次入口”标注，无房间功能，判为屋面层，按语义置于三层之上。"
+          },
+          {
+            "region_id": "plan_5",
+            "kind": "unknown",
+            "building_ref": null,
+            "floor_order": null,
+            "confidence": 0.4,
+            "evidence_uids": [
+              "191",
+              "192",
+              "199",
+              "1A6"
+            ],
+            "reason": "无源标题（title_uid 为 null）；图面为整场地轮廓，标注 1F/2F/3F 与 H=5.95m/10.15m/13.35m/15.25m 等，并含 30m 跑道、幼儿园主入口/托幼入口、班级活动场地，属总平面或建筑高度示意，不能确定为某一楼层平面。"
+          },
+          {
+            "region_id": "plan_6",
+            "kind": "elevation",
+            "building_ref": "plan_1",
+            "floor_order": null,
+            "confidence": 0.8,
+            "evidence_uids": [
+              "tch/167"
+            ],
+            "reason": "源标题“南立面图”，图面为带地面线、立面窗格与图例（深灰色铝板/浅蓝色涂料/金属网装饰外皮）的立面视图；注意同区另见“北立面图”。"
+          },
+          {
+            "region_id": "plan_7",
+            "kind": "elevation",
+            "building_ref": "plan_1",
+            "floor_order": null,
+            "confidence": 0.8,
+            "evidence_uids": [
+              "tch/187"
+            ],
+            "reason": "源标题“东立面图”，图面为立面窗格与材料图例的立面视图；同区下方另见“西立面图”。"
+          },
+          {
+            "region_id": "plan_8",
+            "kind": "section",
+            "building_ref": "plan_1",
+            "floor_order": null,
+            "confidence": 0.85,
+            "evidence_uids": [
+              "tch/18D"
+            ],
+            "reason": "源标题“1-1剖面图”，图面为剖切建筑并标注综合报告厅、厨房、副食库、走廊、光盒子、幼儿活动用房、班级活动场地，属剖面图。"
+          }
+        ],
+        "objects": [
+          {
+            "object_id": "obj_toilet_13E",
+            "role": "sanitary",
+            "kind": "toilet",
+            "source_uids": [
+              "13E",
+              "13E/143",
+              "13E/144"
+            ],
+            "confidence": 0.7,
+            "reason": "TOILET-P20 插入与其块内双轮廓多段线，构成同一坐便器图形，合并为一个洁具对象；坐标由本地计算。"
+          },
+          {
+            "object_id": "obj_toilet_146",
+            "role": "sanitary",
+            "kind": "toilet",
+            "source_uids": [
+              "146",
+              "146/143",
+              "146/144"
+            ],
+            "confidence": 0.7,
+            "reason": "另一处 TOILET-P20 插入及其块内轮廓线，为独立洁具，单独成对象。"
+          },
+          {
+            "object_id": "obj_basin_6E8",
+            "role": "sanitary",
+            "kind": "washbasin",
+            "source_uids": [
+              "6E8/6EE",
+              "6E8/6EF",
+              "6E8/6F2",
+              "6E8/6ED",
+              "6E8/6F0"
+            ],
+            "confidence": 0.5,
+            "reason": "卫生洁具图层的三段圆弧加两条边线围成同一盆/便器轮廓，本地按块拆分会漏合并，故显式合并；具体洁具种类不确定，取 washbasin 并标中等置信。"
+          },
+          {
+            "object_id": "obj_desk_3C",
+            "role": "furniture",
+            "kind": "table",
+            "source_uids": [
+              "3C/43",
+              "3C/44",
+              "3C/45"
+            ],
+            "confidence": 0.55,
+            "reason": "同一家具块 43433 内的闭合四点多段线与两条斜线构成桌面/椅位组合，合并为一个家具体；仅为单件家具，不并入整排或整室。"
+          },
+          {
+            "object_id": "obj_desk_47",
+            "role": "furniture",
+            "kind": "table",
+            "source_uids": [
+              "47/43",
+              "47/44",
+              "47/45"
+            ],
+            "confidence": 0.55,
+            "reason": "相邻另一家具块实例，同样由多段线加斜线构成，独立成一对象，避免与 3C 合并成大块。"
+          },
+          {
+            "object_id": "obj_door_31B",
+            "role": "door",
+            "kind": "unknown",
+            "source_uids": [
+              "tch/31B"
+            ],
+            "confidence": 0.7,
+            "reason": "TCH_OPENING 普通门的闭合四点开洞轮廓本身就是完整门洞对象，显式登记，便于后续生成门洞。"
+          },
+          {
+            "object_id": "obj_window_2D5",
+            "role": "window",
+            "kind": "unknown",
+            "source_uids": [
+              "tch/2D5"
+            ],
+            "confidence": 0.7,
+            "reason": "TCH_OPENING 普通窗的闭合四点轮廓，含 900 窗台标高，作为单个窗洞对象。"
+          }
+        ]
+      },
+      "elapsed_seconds": 44.518
+    }
+  ],
+  "applied": [],
+  "skipped": [
+    {
+      "group_id": "S0028",
+      "role": "wall",
+      "scope": "group",
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/27",
+        "tch/30",
+        "tch/14D"
+      ],
+      "reason": "A-WALL-填充墙 图层为原生 TCH_WALL 闭合 4 点多段线（薄长条），与图层命名一致，确认为墙体；不做类型改写。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0084",
+      "role": "wall",
+      "scope": "group",
+      "confidence": 0.85,
+      "evidence_uids": [
+        "tch/F5B",
+        "tch/F7F",
+        "tch/F80",
+        "tch/F81"
+      ],
+      "reason": "WALL 图层为原生 TCH_WALL 闭合多段线，长条状薄壁，确认墙体；其坐标位于剖面区，属剖面被剖墙体。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0050",
+      "role": "column",
+      "scope": "group",
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/F55",
+        "tch/F59",
+        "tch/F5A",
+        "tch/F78"
+      ],
+      "reason": "COLUMN 图层为原生 TCH_COLUMN 闭合矩形（约数百毫米见方），确认柱；不改写。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0049",
+      "role": "column",
+      "scope": "group",
+      "confidence": 0.8,
+      "evidence_uids": [
+        "E422/E7DA/E7DF",
+        "E422/E7E2/E7DF"
+      ],
+      "reason": "COLUMN 图层中的圆形（位于 AXIS 块 rar 内），与同层矩形柱同层，判为圆柱；仅按图层先验确认，样本坐标位于平面区。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0019",
+      "role": "door",
+      "scope": "group",
+      "confidence": 0.85,
+      "evidence_uids": [
+        "tch/31B",
+        "tch/3CC",
+        "tch/3DB",
+        "tch/3E1"
+      ],
+      "reason": "A-DOOR-门窗 图层，source_class=TCH_OPENING、族为“普通门”，闭合四点开洞轮廓，确认为门洞。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0090",
+      "role": "window",
+      "scope": "group",
+      "confidence": 0.85,
+      "evidence_uids": [
+        "tch/2D5",
+        "tch/31A",
+        "tch/3C9"
+      ],
+      "reason": "WINDOW 图层，source_class=TCH_OPENING、族为“普通窗”，闭合四点轮廓且带 900 标高，确认为窗洞。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0089",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.5,
+      "evidence_uids": [
+        "tch/486",
+        "tch/4AC",
+        "tch/4B1"
+      ],
+      "reason": "WINDOW 图层上的 TCH_OPENING，但 source_family 为空，虽外形为开洞轮廓，无法确证门或窗，保持未知待人工判定。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0087",
+      "role": "window",
+      "scope": "group",
+      "confidence": 0.55,
+      "evidence_uids": [
+        "183D/18DE",
+        "183D/18DF",
+        "183D/18E0"
+      ],
+      "reason": "WINDOW 图层 LINE 海量（5943 条），描窗框细线；该层同时覆盖立面/剖面窗样与平面窗，非单一平面开洞，仅有图层先验，可信度中等。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0088",
+      "role": "window",
+      "scope": "group",
+      "confidence": 0.55,
+      "evidence_uids": [
+        "401/41E/421",
+        "401/41E/422",
+        "401/41E/423"
+      ],
+      "reason": "WINDOW 图层 LWPOLYLINE 短线段集合，成组构成窗框/开启线，按图层先验作窗处理。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0091",
+      "role": "window",
+      "scope": "group",
+      "confidence": 0.5,
+      "evidence_uids": [
+        "183D/184A",
+        "183D/18FA",
+        "183D/197A"
+      ],
+      "reason": "WINDOW 图层 POLYLINE 长串点，混合窗框线与构造线，按图层先验判为窗，但含大量非开洞墨线，需人工复核。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0037",
+      "role": "furniture",
+      "scope": "group",
+      "confidence": 0.7,
+      "evidence_uids": [
+        "3C/43",
+        "47/43",
+        "48/43"
+      ],
+      "reason": "A-家具 图层闭合四点多段线，成排重复的矩形组合，符合桌椅/家具平面；为混合图层，仅按实体组确认家具。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0036",
+      "role": "furniture",
+      "scope": "group",
+      "confidence": 0.65,
+      "evidence_uids": [
+        "3C/44",
+        "3C/45",
+        "47/44"
+      ],
+      "reason": "A-家具 图层 LINE，多为家具块内轮廓细线，与 S0037 多段线配套；确认家具而非建筑构件。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0035",
+      "role": "furniture",
+      "scope": "group",
+      "confidence": 0.65,
+      "evidence_uids": [
+        "3C",
+        "47",
+        "48"
+      ],
+      "reason": "A-家具 图层 INSERT（块 43433 等），成排布置的家具块，作为家具确认；块内墨线由对象层面合并。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0011",
+      "role": "sanitary",
+      "scope": "group",
+      "confidence": 0.8,
+      "evidence_uids": [
+        "13E",
+        "146",
+        "14A",
+        "14C"
+      ],
+      "reason": "01I-FF-卫生 洁具 图层 INSERT，块名 TOILET-P20，成排布置，确认为坐便器等洁具。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0013",
+      "role": "sanitary",
+      "scope": "group",
+      "confidence": 0.75,
+      "evidence_uids": [
+        "13E/143",
+        "13E/144",
+        "146/143"
+      ],
+      "reason": "卫生洁具图层闭合多段线，为洁具块内轮廓（内外双线），与 S0011 插入点对应，确认洁具几何。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0009",
+      "role": "sanitary",
+      "scope": "group",
+      "confidence": 0.6,
+      "evidence_uids": [
+        "6E8/6EE",
+        "6E8/6EF",
+        "6E8/6F2",
+        "92E/935"
+      ],
+      "reason": "卫生洁具图层 ARC，构成洁具圆弧轮廓（便器/盆），按图层先验作洁具；图层命名含“洁具”非“家具”，宜归为 sanitary。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0008",
+      "role": "wall",
+      "scope": "group",
+      "confidence": 0.5,
+      "evidence_uids": [
+        "1B4/1B7",
+        "1B4/1BE",
+        "1B4/26D"
+      ],
+      "reason": "0-围墙 图层长折线，疑为场地围墙/红线侧界墙，与室内墙体不同；仅为围护线，是否有厚度由本地几何校验决定。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0026",
+      "role": "wall",
+      "scope": "group",
+      "confidence": 0.55,
+      "evidence_uids": [
+        "401/418",
+        "401/41A",
+        "401/41B",
+        "401/41C"
+      ],
+      "reason": "A-WALL-BLOK 图层短线段组合，围合小尺度洞口/墙垛，疑为墙块补充线；图层先验为墙但非原生 TCH_WALL，保守确认。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0082",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.45,
+      "evidence_uids": [
+        "847",
+        "848",
+        "849"
+      ],
+      "reason": "SURFACE 图层小闭合四边形，成排重复，可能是铺装块或家具/设备底座，缺文字与构件语义，保持未知。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0042",
+      "role": "annotation",
+      "scope": "group",
+      "confidence": 0.6,
+      "evidence_uids": [
+        "64A",
+        "64D",
+        "64E"
+      ],
+      "reason": "A-面积-建筑 图层闭合多边形及填充，是面积计算/标注范围，不应作为实体楼板，判为注释性几何。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0079",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.6,
+      "evidence_uids": [
+        "38F",
+        "65D",
+        "F20"
+      ],
+      "reason": "RAIL 图层栏杆/扶手多段线，源类为栏杆，输出枚举无栏杆项，故保持 unknown 不作墙/门处理。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    }
+  ],
+  "geometry_from_llm": false,
+  "prompt_version": "drawing-intake-v3",
+  "prompt_sha256": "d2d91d218907db086f31ae923da767cb915259eec130c99061268002fde2b8f0",
+  "plan_decisions": [
+    {
+      "region_id": "plan_1",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 1,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/15B"
+      ],
+      "reason": "源标题为“首层平面图”，图面含门厅、晨检空间、托儿班、乳儿班、厨房备餐等功能与 P1–P13 编号，为首层建筑平面。无单体标题，以本区自身作为同建筑共享锚点。"
+    },
+    {
+      "region_id": "plan_2",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 2,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/15C"
+      ],
+      "reason": "源标题“二层平面图”，图面含多功能活动室、上空、幼儿活动用房及“注：二层、三层室内公共空间靠窗设栏杆扶手H=900mm”，与首层同一轮廓但功能上移，层序 2。"
+    },
+    {
+      "region_id": "plan_3",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 3,
+      "confidence": 0.85,
+      "evidence_uids": [
+        "tch/15D"
+      ],
+      "reason": "源标题“三层平面图”，图面出现“多功能活动室上空”“屋顶平台/活动场地”等，符合顶层平面，层序 3；与二层平面轮廓一致，判为同一建筑。"
+    },
+    {
+      "region_id": "plan_4",
+      "kind": "roof",
+      "building_ref": "plan_1",
+      "floor_order": 4,
+      "confidence": 0.8,
+      "evidence_uids": [
+        "tch/15E"
+      ],
+      "reason": "源标题“屋顶层平面图”，图面仅存屋面构架与 P1–P3、P11、P12 屋面分区线及“幼儿园次入口”标注，无房间功能，判为屋面层，按语义置于三层之上。"
+    },
+    {
+      "region_id": "plan_6",
+      "kind": "elevation",
+      "building_ref": "plan_1",
+      "floor_order": null,
+      "confidence": 0.8,
+      "evidence_uids": [
+        "tch/167"
+      ],
+      "reason": "源标题“南立面图”，图面为带地面线、立面窗格与图例（深灰色铝板/浅蓝色涂料/金属网装饰外皮）的立面视图；注意同区另见“北立面图”。"
+    },
+    {
+      "region_id": "plan_7",
+      "kind": "elevation",
+      "building_ref": "plan_1",
+      "floor_order": null,
+      "confidence": 0.8,
+      "evidence_uids": [
+        "tch/187"
+      ],
+      "reason": "源标题“东立面图”，图面为立面窗格与材料图例的立面视图；同区下方另见“西立面图”。"
+    },
+    {
+      "region_id": "plan_8",
+      "kind": "section",
+      "building_ref": "plan_1",
+      "floor_order": null,
+      "confidence": 0.85,
+      "evidence_uids": [
+        "tch/18D"
+      ],
+      "reason": "源标题“1-1剖面图”，图面为剖切建筑并标注综合报告厅、厨房、副食库、走廊、光盒子、幼儿活动用房、班级活动场地，属剖面图。"
+    }
+  ],
+  "plan_rejections": [
+    {
+      "region_id": "plan_5",
+      "kind": "unknown",
+      "building_ref": null,
+      "floor_order": null,
+      "confidence": 0.4,
+      "evidence_uids": [
+        "191",
+        "192",
+        "199",
+        "1A6"
+      ],
+      "reason": "无源标题（title_uid 为 null）；图面为整场地轮廓，标注 1F/2F/3F 与 H=5.95m/10.15m/13.35m/15.25m 等，并含 30m 跑道、幼儿园主入口/托幼入口、班级活动场地，属总平面或建筑高度示意，不能确定为某一楼层平面。",
+      "rejection": "UNCERTAIN_PLAN_ROLE"
+    }
+  ],
+  "source_objects": [],
+  "summary": "本次为 02_幼儿园.dxf 的全专业图纸语义归档计划，未进行任何建模。图纸包含 4 个平面/屋顶层（首层、二层、三层、屋顶层）、1 个无标题的场地总平面（含 1F/2F/3F 层数与 H= 高度标注）、2 个立面区（南/北立面同处一区、东/西立面同处一区）与 1 个 1-1 剖面区。源标题均为“平面图/立面图/剖面图”，无建筑单体标题（building_headings 为空），因此以首层平面图 plan_1 作为同一建筑的共享锚点，按源标题“首层→二层→三层→屋顶层”给出语义层序（floor_order 仅为语义序号，非标高）。源图中原生 TCH_WALL 填充墙、TCH_COLUMN 柱、TCH_OPENING 门/窗为强证据，基本与图层命名一致，予以确认；同时发现 A-家具 图层混入 TCH_WALL 墙与门图元、WINDOW 图层混入大量立/剖面窗线、A-家具 混入卫生洁具等跨类混用情况，均以 concerns 记录，未擅自改写为其他建筑构件类型。对象仅给出少量可由本地规则漏合并的成组几何（洁具轮廓、桌椅多段线组合、门窗开洞轮廓），坐标与尺寸全部交由本地程序计算。",
+  "concerns": [
+    "building_headings 为空，各层与立面/剖面是否属同一建筑只能依据源标题与图面内容推断；本计划以首层平面图 plan_1 作为共享锚点，请核对是否确为同一单体。",
+    "plan_5 无标题（title_entity 为 null），图面为带 1F/2F/3F 与 H=xx 标注的场地总体示意（含 30m 跑道、幼儿园主/次入口等），无法归为某一层平面，已按 unknown 处理，请人工确认其图别（疑为总平面/建筑高度示意）。",
+    "plan_6 区域内同时出现“南立面图”与“北立面图”，plan_7 区域内同时出现“东立面图”与“西立面图”，标题仅取其一，存在同一图幅内多图并列的情况；按其中一个立面归档可能遗漏另一立面。",
+    "A-家具 图层混入 source_class=TCH_WALL 的墙体（S0039，16 个）与 source_class 为门的图元（S0038，6 个），说明图层命名不可信；本计划未对这些实体做类型改写，需要逐实体核对。",
+    "WINDOW 图层数量巨大（LINE 5943、POLYLINE 473、LWPOLYLINE 635），其中包含立面与剖面中的窗样线、幕墙分格线，以及平面窗洞；不宜整体视为平面窗，建议按所属图区分别提取。",
+    "S0027(A-WALL-填充墙 非 TCH_WALL 的 3 个多段线)、S0029(A-WALL-玻璃幕墙 3 个)与 S0030(A-WALL-砖墙 1 个)数量极少且来源类混杂，未做确认，避免把幕墙/幕墙线误处理为实墙。",
+    "S0089 为 WINDOW 图层上的 TCH_OPENING 但 source_family 为空，无法判定门或窗，保持 unknown。",
+    "S0032(A-家具 ATTDEF)与 S0033(ATTRIB)属块定义/属性文本，不是实体家具几何，不应参与家具提取。",
+    "图形中存在大量图外散点几何（如 A-家具 中坐标约 8.5e5/3.2e5 的块、块 rar 内圆位于 3.3e5 附近），与平面区域坐标范围不一致，需确认是否为图库/图例或旧版本残留。",
+    "结构建议图层(S0105/S0106)内为隔振基础、隔振墙及“此种梁布置有较大问题…”等设计意见文字与图像，属设计说明/建议，不是可建的墙梁实体，未纳入构件组。",
+    "单位来源未声明（unit_assumptions 中为 assumed_unit=mm，verified=false），所有尺寸换算仍待本地校验，本计划不提供任何数值。",
+    "立面与剖面区（plan_6/plan_7/plan_8）内的窗、柱、墙与平面图同图层同块名，跨图区堆叠时必须依赖各自图幅范围与几何配准，否则易把立面窗当作平面窗。"
+  ],
+  "tool_call_count": 8
+}

@@ -1,0 +1,292 @@
+{
+  "case_id": "05_客房别墅A",
+  "source_sha256": "dd08a9d7ed5ad0c76e071c320e75b78a1f3245510370702cb207517f8e912752",
+  "model": "deepseek-flash",
+  "endpoint": "https://api.deepseek.com",
+  "rules": {
+    "status": "completed",
+    "validation_passed": true,
+    "architecture": 152,
+    "furniture": 40,
+    "spaces": 19,
+    "buildings": 1,
+    "storeys": 2,
+    "furniture_types": {
+      "unknown": 36,
+      "toilet": 4
+    },
+    "reviewed_building_components": 0,
+    "reviewed_furniture": 0,
+    "ai_typed_furniture": 0,
+    "intake_evidenced_items": 0,
+    "effective_actions": {
+      "plan_decisions": [],
+      "plan_grouping_applied": false,
+      "source_objects_proposed": 0,
+      "source_objects_adopted": 0,
+      "building_category_changes": [],
+      "furniture_type_changes": []
+    },
+    "stages": {
+      "furniture_semantics": "not_run"
+    },
+    "llm_status": "not_requested",
+    "api_attempts": 0,
+    "api_successes": 0,
+    "api_http_successes": 0,
+    "tool_calls": 0,
+    "failed_calls": [],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "estimated_usd_upper": 0,
+    "fallback_events": [],
+    "export_errors": [],
+    "elapsed_seconds": 27.298,
+    "ifc_sha256": "62ee35a2162bfc19bb20eb0d6764dd26570a3fd6826a1787c4d48b355de1d903"
+  },
+  "fusion": {
+    "status": "completed",
+    "validation_passed": true,
+    "architecture": 152,
+    "furniture": 40,
+    "spaces": 19,
+    "buildings": 1,
+    "storeys": 2,
+    "furniture_types": {
+      "unknown": 36,
+      "toilet": 4
+    },
+    "reviewed_building_components": 125,
+    "reviewed_furniture": 21,
+    "ai_typed_furniture": 0,
+    "intake_evidenced_items": 0,
+    "effective_actions": {
+      "plan_decisions": [],
+      "plan_grouping_applied": false,
+      "source_objects_proposed": 0,
+      "source_objects_adopted": 0,
+      "building_category_changes": [],
+      "furniture_type_changes": []
+    },
+    "stages": {
+      "drawing_intake": "success",
+      "drawing_understanding": "success",
+      "furniture_semantics": "failed_or_partial"
+    },
+    "llm_status": "failed_or_partial",
+    "api_attempts": 12,
+    "api_successes": 3,
+    "api_http_successes": 10,
+    "tool_calls": 18,
+    "failed_calls": [
+      {
+        "stage": "architectural_source_understanding",
+        "http_status": 200,
+        "error_type": "ValueError",
+        "validation_error": "Unknown issue evidence",
+        "failure_hint": null
+      },
+      {
+        "stage": "furniture_semantics",
+        "http_status": 402,
+        "error_type": "HTTPError",
+        "validation_error": null,
+        "failure_hint": "Account balance or payment required."
+      },
+      {
+        "stage": "furniture_semantics",
+        "http_status": 402,
+        "error_type": "HTTPError",
+        "validation_error": null,
+        "failure_hint": "Account balance or payment required."
+      }
+    ],
+    "prompt_tokens": 226824,
+    "completion_tokens": 12226,
+    "estimated_usd_upper": 0.048924864,
+    "fallback_events": [],
+    "export_errors": [],
+    "elapsed_seconds": 123.753,
+    "ifc_sha256": "a92f54339fb778ce8453c4623d157cc1d6a8b3afe61468769e89edb6cedd1875"
+  },
+  "differences": {
+    "added_building_ids": [],
+    "removed_building_ids": [],
+    "changed_building_geometry_ids": [],
+    "added_furniture_ids": [],
+    "removed_furniture_ids": [],
+    "furniture_type_changes": []
+  },
+  "intake": {
+    "status": "success",
+    "stage": "drawing_intake",
+    "model": "deepseek-flash",
+    "applied": [],
+    "skipped": [
+      {
+        "group_id": "S0008",
+        "role": "wall",
+        "scope": "group",
+        "confidence": 0.92,
+        "evidence_uids": [
+          "tch/A90D",
+          "tch/A90F",
+          "tch/A979"
+        ],
+        "reason": "WALL 层 TCH_WALL 闭合多段线，宽约 200mm 的矩形条带，沿房间边界连续分布，图形与墙位一致，确认原生墙，无需改判。",
+        "skip_reason": "source_role_locked_or_no_supported_geometry"
+      },
+      {
+        "group_id": "S0004",
+        "role": "column",
+        "scope": "group",
+        "confidence": 0.9,
+        "evidence_uids": [
+          "tch/DAF5",
+          "tch/DAF6",
+          "tch/DAF7",
+          "tch/DAF8"
+        ],
+        "reason": "A-COLUMN 层 TCH_COLUMN，均为 600×600 闭合矩形且位于轴线交点，与平面柱位一致，确认为柱。",
+        "skip_reason": "source_role_locked_or_no_supported_geometry"
+      },
+      {
+        "group_id": "S0021",
+        "role": "sanitary",
+        "scope": "entities",
+        "confidence": 0.8,
+        "evidence_uids": [
+          "AAF3/570",
+          "AAF3/571",
+          "ACC7/570",
+          "ACC7/571"
+        ],
+        "reason": "图层名'洁具'被锁定为通用 furniture。局部源视图显示 AAF3/570、AAF3/571 为坐便器水箱/座体轮廓（成对短竖线），属卫生洁具而非家具。该组为混合的洁具线画（坐便器、台盆等），需按实体细分，故 scope=entities，认定为 sanitary。",
+        "skip_reason": "source_role_locked_or_no_supported_geometry"
+      },
+      {
+        "group_id": "S0019",
+        "role": "sanitary",
+        "scope": "entities",
+        "confidence": 0.78,
+        "evidence_uids": [
+          "AAF3/572",
+          "AAF3/573",
+          "ACC7/572",
+          "ACC7/573"
+        ],
+        "reason": "'洁具'层圆弧，与 S0021 对应实体的成对圆弧构成坐便器座圈/便器轮廓，属洁具而非普通家具；混合组按实体确认。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0022",
+        "role": "sanitary",
+        "scope": "entities",
+        "confidence": 0.78,
+        "evidence_uids": [
+          "AAEC/57B",
+          "AAF3/56F",
+          "ACC7/56F"
+        ],
+        "reason": "'洁具'层多段线，AAF3/56F 为带圆弧的封闭便器外形，AAEC/57B 为台盆/台板矩形，属洁具组合件；混合组故 scope=entities。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0009",
+        "role": "unknown",
+        "scope": "group",
+        "confidence": 0.42,
+        "evidence_uids": [
+          "tch/AACD",
+          "tch/AAEA",
+          "tch/AC09",
+          "tch/ACA9",
+          "tch/ACBE"
+        ],
+        "reason": "WINDOW 层 TCH_OPENING 但 source_family 为空，共 5 条 1100×200 / 800×200 细长闭合矩形且位于 z=300 高程，紧贴墙线，像是未标注类型的洞口（门/窗/壁龛等）。局部视图中未见开启弧或窗扇分格，无法判定门或窗，保持 unknown，不作改正。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0003",
+        "role": "unknown",
+        "scope": "group",
+        "confidence": 0.5,
+        "evidence_uids": [
+          "AE7F"
+        ],
+        "reason": "0 层单条闭合多段线（约 8800×8800），范围正对 COURTYARD 文字，应是院落/房间边界轮廓线，既非填充墙体也非楼板实体，不宜按墙或板建模，标为 unknown。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0018",
+        "role": "slab",
+        "scope": "group",
+        "confidence": 0.45,
+        "evidence_uids": [
+          "AE84"
+        ],
+        "reason": "'木地板'层仅一条约 750×1500 的闭合多段线，紧邻外墙内侧，更像地面做法/门槛或局部木地板面层示意，而非结构楼板；按语义先验保留 slab 但置信度低，建模时需人工复核。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      },
+      {
+        "group_id": "S0001",
+        "role": "sanitary",
+        "scope": "group",
+        "confidence": 0.5,
+        "evidence_uids": [
+          "AD2A",
+          "AD35"
+        ],
+        "reason": "0 层两个块插入（$plan$00003719、$plan$00002586），位于图幅2的卫浴间区域；局部视图显示块内为坐便器、浴缸/淋浴等洁具图元组合，判为整块洁具组；由于未逐块展开核对，置信度中等。",
+        "skip_reason": "uncertain_or_nonmodel_geometry"
+      }
+    ],
+    "geometry_from_llm": false,
+    "prompt_version": "drawing-intake-v3",
+    "prompt_sha256": "d2d91d218907db086f31ae923da767cb915259eec130c99061268002fde2b8f0",
+    "plan_decisions": [],
+    "plan_rejections": [
+      {
+        "region_id": "title_plan_1",
+        "kind": "floor",
+        "building_ref": "tch/2200",
+        "floor_order": 1,
+        "confidence": 0.62,
+        "evidence_uids": [
+          "tch/A9A8",
+          "tch/B822",
+          "tch/C96A",
+          "tch/C970"
+        ],
+        "reason": "标题「首层平面图」位于图幅1下方，含本层面积 1113.96 与 COURTYARD/BEDROOM 5/LOGISTICS/STAFF ROOM 等房间，判为首层平面。与图幅2标题重复但房间编号、面积不同，视为同项目下另一栋/另一单元的独立首层图，故 floor_order 给 1 但对相互拼接关系不确定。",
+        "rejection": "UNCERTAIN_PLAN_ROLE"
+      },
+      {
+        "region_id": "title_plan_2",
+        "kind": "floor",
+        "building_ref": "tch/2200",
+        "floor_order": 1,
+        "confidence": 0.58,
+        "evidence_uids": [
+          "tch/AA1A",
+          "tch/B83B",
+          "tch/C980",
+          "tch/C982"
+        ],
+        "reason": "标题同为「首层平面图」，含本层面积 1006.97 与 BEDROOM 10、BEDROOM 11 及卫浴家具，判为首层平面。标题重复导致楼层语义需上下文支持，故置信度略低，且不与图幅1 合并叠层。",
+        "rejection": "UNCERTAIN_PLAN_ROLE"
+      }
+    ],
+    "source_objects": [],
+    "summary": "已核对整体图纸与两个图幅。源文件中建筑标题为「客房别墅」，存在两个图幅，标题均为「首层平面图」（tch/A9A8、tch/AA1A），分别标注本层面积 1113.96 与 1006.97；图幅1含 COURTYARD、BEDROOM 5、LOGISTICS、STAFF ROOM，图幅2含 BEDROOM 10、BEDROOM 11 及多处卫浴与卧室家具。因此判断两图幅均为同一别墅项目的首层平面（floor_order=1），但因标题重复、房间编号（BEDROOM 5 与 BEDROOM 10/11）不同、面积不同，二者属于不同建筑/单元的独立图纸，楼层顺序与相互拼接关系不能确认，仅作平行首层处理。原生图层证据：WALL(TCH_WALL)、A-COLUMN(TCH_COLUMN)、WINDOW(TCH_OPENING 普通门/普通窗) 与图形一致，予以确认；WINDOW 层中 source_family 为空的 5 条 TCH_OPENING（高程 z=300）无文字与开启符号可判，保持 unknown；'洁具' 层虽被锁为 furniture，但局部视图显示为坐便器、台盆等洁具轮廓，属于角色细化而非几何改判，故以 scope=entities 统合到 sanitary；木地板层仅一条极小闭合多段线，疑为地面做法/门槛示意，不作结构板。",
+    "concerns": [
+      "两个图幅标题均为「首层平面图」，房间编号（BEDROOM 5 / BEDROOM 10、11）与本层面积（1113.96 / 1006.97）不同，难以确定是同一别墅的两个不同单元/栋号，还是同一栋的分区图；楼层顺序与是否可叠合均不确定。",
+      "源文件单位未声明（unit_assumptions 标记 missing_declaration），按 mm 假设，需在建模前确认。",
+      "WINDOW 层存在 5 条 source_family 为空的 TCH_OPENING（z=300），无法区分门、窗或壁龛，未作角色改正。",
+      "'洁具'层被锁定为通用 furniture，实际为坐便器/台盆等洁具；本次按实体细化，未收到逐件展开与几何校验，个别图元（如 AD2A、AD35 块内组合）仍为整块判断。",
+      "图幅1 中 x≈72711~81511 的院落区仅有一条闭合多段线，缺乏墙体/铺装信息，COURTYARD 范围是否参与建筑面积或仅室外空间不明。",
+      "本次工具预算耗尽，未能逐一查看 S0014 家具块插入与 S0012/S0015 大量家具线画的内部构成，相关家具未逐一成组输出。"
+    ],
+    "tool_call_count": 12
+  }
+}

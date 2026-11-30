@@ -1,0 +1,223 @@
+{
+  "stage": "furniture_semantics",
+  "status": "success",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 6503,
+        "completion_tokens": 155,
+        "total_tokens": 6658,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 6119
+      },
+      "estimated_usd": 0.0020240040000000003,
+      "estimated_usd_low": 0.0010120020000000001,
+      "estimated_usd_high": 0.0020240040000000003,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "45ca2cc3-a49c-434c-b8c7-b9aec3769995",
+      "finish_reason": "stop",
+      "status": "failed",
+      "error_type": "ValueError",
+      "validation_error": "Furniture evidence must belong to its source group",
+      "rejected_response": {
+        "groups": [
+          {
+            "group_id": "F001",
+            "kind": "washbasin",
+            "confidence": 0.92,
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "465",
+              "466",
+              "47A8",
+              "D7A8"
+            ],
+            "reason": "矩形台面内并排两个椭圆盆体，各带中心十字与龙头线条，为双盆洗手台；本地猜测unknown改为washbasin。"
+          },
+          {
+            "group_id": "F002",
+            "kind": "toilet",
+            "confidence": 0.93,
+            "evidence_entity_ids": [
+              "56F",
+              "570",
+              "571",
+              "572",
+              "D9E0"
+            ],
+            "reason": "后部圆角水箱矩形+前部椭圆/尖圆坐便轮廓，侧视为典型坐便器，位于卫生间；保留toilet。"
+          }
+        ]
+      },
+      "elapsed_seconds": 2.092,
+      "furniture_batch": 0
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 6546,
+        "completion_tokens": 166,
+        "total_tokens": 6712,
+        "prompt_tokens_details": {
+          "cached_tokens": 6400
+        },
+        "prompt_cache_hit_tokens": 6400,
+        "prompt_cache_miss_tokens": 146
+      },
+      "estimated_usd": 0.00028139999999999996,
+      "estimated_usd_low": 0.00014069999999999998,
+      "estimated_usd_high": 0.00028139999999999996,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "d4acae30-73a3-4c08-98b8-d385e553e32f",
+      "finish_reason": "stop",
+      "status": "failed",
+      "error_type": "ValueError",
+      "validation_error": "Furniture evidence must belong to its source group",
+      "rejected_response": {
+        "groups": [
+          {
+            "group_id": "F001",
+            "kind": "washbasin",
+            "confidence": 0.92,
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "465",
+              "491",
+              "57C",
+              "D7A8"
+            ],
+            "reason": "600×1800长条台面内含两个带龙头和排水口的椭圆盆形，两盆重复对称布置，属于双盆洗手台；虽名为未命名空间，但图形明确为卫生洁具而非桌柜。"
+          },
+          {
+            "group_id": "F002",
+            "kind": "toilet",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "56F",
+              "570",
+              "571",
+              "D9E0"
+            ],
+            "reason": "弯折水箱矩形与前方椭圆坐便轮廓相接，源房间为卫生间，两件重复同向布置，坐便器符号清晰。"
+          }
+        ]
+      },
+      "elapsed_seconds": 3.073,
+      "furniture_batch": 0
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 6588,
+        "completion_tokens": 198,
+        "total_tokens": 6786,
+        "prompt_tokens_details": {
+          "cached_tokens": 6400
+        },
+        "prompt_cache_hit_tokens": 6400,
+        "prompt_cache_miss_tokens": 188
+      },
+      "estimated_usd": 0.0003324,
+      "estimated_usd_low": 0.0001662,
+      "estimated_usd_high": 0.0003324,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "423598f9-9d6b-4978-9a50-97646b7c8304",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F001",
+            "kind": "washbasin",
+            "confidence": 0.86,
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "464",
+              "465",
+              "466",
+              "467",
+              "468",
+              "469",
+              "D7A8"
+            ],
+            "reason": "矩形台面内有两个带龙头和排水圆点的椭圆盆体，左右对称重复排列，符合双盆洗手台，源类型未锁定，采用洗手盆类型。"
+          },
+          {
+            "group_id": "F002",
+            "kind": "toilet",
+            "confidence": 0.9,
+            "evidence_entity_ids": [
+              "56F",
+              "570",
+              "571",
+              "572",
+              "573",
+              "D9E0"
+            ],
+            "reason": "带水箱的圆角矩形加椭圆坐便体，箭头形盆口轮廓，符合坐便器正投影，源房间为卫生间，保留原toilet判断。"
+          }
+        ]
+      },
+      "elapsed_seconds": 2.27,
+      "furniture_batch": 0
+    }
+  ],
+  "geometry_from_llm": false,
+  "prompt_version": "furniture-v4",
+  "prompt_sha256": "a66031c5aa65803ef2bc1bb51695bf82de77efa743576438982ecac2c9bb406a",
+  "group_count": 2,
+  "inferred_type_min_confidence": 0.7,
+  "confidence_is_calibrated": false,
+  "review_group_count": 2,
+  "retained_known_group_count": 0,
+  "adoption_rejections": [],
+  "adopted_type_changes": [
+    {
+      "component_id": "furniture:d6a92f304f1ca0",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "461",
+        "463",
+        "464",
+        "465",
+        "466",
+        "467",
+        "468",
+        "469",
+        "D7A8"
+      ],
+      "reason": "矩形台面内有两个带龙头和排水圆点的椭圆盆体，左右对称重复排列，符合双盆洗手台，源类型未锁定，采用洗手盆类型。"
+    }
+  ],
+  "completed_group_count": 2
+}

@@ -1,0 +1,23 @@
+{
+  "plan_decisions": [],
+  "plan_grouping_applied": false,
+  "source_objects_proposed": 0,
+  "source_objects_adopted": 0,
+  "building_category_changes": [],
+  "furniture_type_changes": [
+    {
+      "component_id": "furniture:d6a92f304f1ca0",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "461",
+        "463",
+        "46C",
+        "D7A8",
+        "480",
+        "483"
+      ],
+      "reason": "可见矩形台面内并排两个椭圆盆体轮廓，各带中央龙头/下水小圆，属双盆洗手台；源类型未锁定，按图形判为washbasin。"
+    }
+  ]
+}

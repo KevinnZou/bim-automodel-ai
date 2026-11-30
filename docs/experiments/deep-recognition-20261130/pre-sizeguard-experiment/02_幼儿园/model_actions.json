@@ -1,0 +1,125 @@
+{
+  "plan_decisions": [
+    {
+      "region_id": "plan_1",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 1,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/15B",
+        "31",
+        "33"
+      ],
+      "reason": "图名实体 tch/15B 文字为“首层平面图”，图内可见幼儿活动用房、门厅、厨房、30m 跑道等首层房间名，判为首层平面，楼层序 1。"
+    },
+    {
+      "region_id": "plan_2",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 2,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/15C",
+        "5D4",
+        "5C3"
+      ],
+      "reason": "图名 tch/15C 为“二层平面图”，内容含多功能活动室上空、幼儿活动用房、备餐等，与首层同构，判为二层，楼层序 2。"
+    },
+    {
+      "region_id": "plan_3",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 3,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/15D",
+        "5DF"
+      ],
+      "reason": "图名 tch/15D 为“三层平面图”，内容含教具制作室、幼儿活动用房、屋顶平台等，判为三层，楼层序 3。"
+    },
+    {
+      "region_id": "plan_4",
+      "kind": "roof",
+      "building_ref": "plan_1",
+      "floor_order": 4,
+      "confidence": 0.8,
+      "evidence_uids": [
+        "tch/15E",
+        "5E3"
+      ],
+      "reason": "图名 tch/15E 为“屋顶层平面图”，图面仅见六边形屋面分格与 P1/P2/P3/P11/P12 编号，无室内家具与房间名，判为屋顶层。"
+    }
+  ],
+  "plan_grouping_applied": false,
+  "source_objects_proposed": 0,
+  "source_objects_adopted": 0,
+  "building_category_changes": [],
+  "furniture_type_changes": [
+    {
+      "component_id": "furniture:253f9e711ec80d",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "87",
+        "88",
+        "89"
+      ],
+      "reason": "整体为座椅平面：主靠背/座面条带加平行短划线表示软包分格，另有轮廓相近的扶手/侧板构件；与邻近已知chair布置一致。"
+    },
+    {
+      "component_id": "furniture:27a4e25d5dc2f3",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86"
+      ],
+      "reason": "同一座椅符号旋转放置：条带分格+平行短线，比例990×1430接近座椅；邻近已知chair。"
+    },
+    {
+      "component_id": "furniture:322eef7f2d5732",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85"
+      ],
+      "reason": "与F062同款座椅符号，仅旋转方向不同；条带与分格线可见，邻近已知chair。"
+    },
+    {
+      "component_id": "furniture:dc28ac98c3c18e",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85"
+      ],
+      "reason": "同款座椅平面符号旋转后出现，条带分格清晰；邻近已知chair。"
+    }
+  ]
+}

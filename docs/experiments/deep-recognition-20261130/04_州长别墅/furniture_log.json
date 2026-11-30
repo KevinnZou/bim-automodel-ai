@@ -1,0 +1,2789 @@
+{
+  "stage": "furniture_semantics",
+  "status": "success",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 27981,
+        "completion_tokens": 888,
+        "total_tokens": 28869,
+        "prompt_tokens_details": {
+          "cached_tokens": 27776
+        },
+        "prompt_cache_hit_tokens": 27776,
+        "prompt_cache_miss_tokens": 205
+      },
+      "estimated_usd": 0.0012937559999999999,
+      "estimated_usd_low": 0.0006468779999999999,
+      "estimated_usd_high": 0.0012937559999999999,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "5ae9370d-2d27-4e9f-b93e-70615bb6f573",
+      "finish_reason": "stop",
+      "status": "failed",
+      "error_type": "ValueError",
+      "validation_error": "Furniture evidence must belong to its source group",
+      "rejected_response": {
+        "groups": [
+          {
+            "group_id": "F001",
+            "kind": "washbasin",
+            "confidence": 0.72,
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "46A",
+              "46B",
+              "47C",
+              "47D"
+            ],
+            "reason": "长方形台面上并列两个椭圆盆体，带龙头十字线；但当前图像中未见明显洗手盆外框，且房间名未知，证据不足以达到新增类型阈值，暂列unknown更稳妥。"
+          },
+          {
+            "group_id": "F002",
+            "kind": "unknown",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "6CE",
+              "6CF",
+              "6D0",
+              "8A",
+              "A01"
+            ],
+            "reason": "细长矩形内一端带圆角与端部圆点，形态接近浴缸或淋浴底盘，但缺乏排水/龙头等明确特征，不作确定判定。"
+          },
+          {
+            "group_id": "F003",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "4EE",
+              "4EF",
+              "4F0",
+              "88A3",
+              "A7A"
+            ],
+            "reason": "弓形/拱形轮廓加内部内凹线，房间为卫生间，可能为小便器或挂盆，但外轮廓不像标准洁具，证据不足。"
+          },
+          {
+            "group_id": "F005",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "575",
+              "578",
+              "579",
+              "886E",
+              "A09"
+            ],
+            "reason": "矩形外框内含内嵌矩形与小竖条，类似淋浴底盘或台面，缺乏洁具特征，无法确定类型。"
+          },
+          {
+            "group_id": "F006",
+            "kind": "cabinet",
+            "confidence": 0.68,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433",
+              "434",
+              "437",
+              "A0A"
+            ],
+            "reason": "长条矩形被等分竖向线段分割为三格，符合柜体分格平面表达；但无门扇/拉手细节，未达新增类型阈值。"
+          },
+          {
+            "group_id": "F007",
+            "kind": "cabinet",
+            "confidence": 0.68,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433",
+              "435",
+              "437",
+              "A1A"
+            ],
+            "reason": "与F006同源块，等分竖线分格的长条矩形，判断为柜体但证据一般。"
+          },
+          {
+            "group_id": "F008",
+            "kind": "cabinet",
+            "confidence": 0.66,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433",
+              "436",
+              "437",
+              "A1C"
+            ],
+            "reason": "窄长矩形被横向分隔线分段，符合柜/搁架平面图，但分段线也可为墙段，暂不确定。"
+          },
+          {
+            "group_id": "F009",
+            "kind": "washbasin",
+            "confidence": 0.74,
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "46A",
+              "46B",
+              "47C",
+              "47D"
+            ],
+            "reason": "矩形台面上并列两个椭圆盆体并带龙头十字，典型双盆洗手台；房间名未知，未达新增阈值。"
+          },
+          {
+            "group_id": "F010",
+            "kind": "unknown",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "846",
+              "847",
+              "848",
+              "849",
+              "84A",
+              "A23"
+            ],
+            "reason": "方形内四分之一圆弧加同心圆点，类似淋浴房或马桶座圈示意，但圆点位于角部更像地漏/检查口，不能确认为洁具。"
+          },
+          {
+            "group_id": "F011",
+            "kind": "washbasin",
+            "confidence": 0.74,
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "46A",
+              "46B",
+              "47C",
+              "47D"
+            ],
+            "reason": "与F009同源块：双椭圆盆加龙头十字的长台面，属双盆洗手台；房间为卫生间但无锁定类型，保持unknown更稳妥。"
+          },
+          {
+            "group_id": "F012",
+            "kind": "unknown",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "846",
+              "847",
+              "848",
+              "849",
+              "84A",
+              "A3F"
+            ],
+            "reason": "同F010的方形四分之一圆弧加角部圆点符号，无法确认是淋浴房还是地漏。"
+          },
+          {
+            "group_id": "F013",
+            "kind": "cabinet",
+            "confidence": 0.66,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433",
+              "436",
+              "437",
+              "A40"
+            ],
+            "reason": "与F006同源的三等分竖线长条矩形，倾向柜体，但缺乏其他细节支撑。"
+          }
+        ]
+      },
+      "elapsed_seconds": 6.331,
+      "furniture_batch": 0
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 28024,
+        "completion_tokens": 768,
+        "total_tokens": 28792,
+        "prompt_tokens_details": {
+          "cached_tokens": 27776
+        },
+        "prompt_cache_hit_tokens": 27776,
+        "prompt_cache_miss_tokens": 248
+      },
+      "estimated_usd": 0.001162656,
+      "estimated_usd_low": 0.000581328,
+      "estimated_usd_high": 0.001162656,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "a2190d02-db9d-433c-8e4d-a2b27c5e1b5c",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F001",
+            "kind": "washbasin",
+            "confidence": 0.9,
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "46A",
+              "479",
+              "A00"
+            ],
+            "reason": "长条矩形台盆柜内含两个带龙头十字的椭圆盆形轮廓，为双盆洗手台；室内卫生间语境支持。"
+          },
+          {
+            "group_id": "F002",
+            "kind": "equipment",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "6CE",
+              "6D0",
+              "6D5",
+              "A01"
+            ],
+            "reason": "窄长圆角矩形仅顶部有小圆点，缺乏明确洁具笔触，暂归设备/未知，不建议定为家具。"
+          },
+          {
+            "group_id": "F003",
+            "kind": "urinal",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "4EE",
+              "4F0",
+              "4F8",
+              "A06"
+            ],
+            "reason": "三件重复出现，外形为拱顶竖圆角面板，卫生间房间内，符合小便器平面符号。"
+          },
+          {
+            "group_id": "F005",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "575",
+              "579",
+              "57B",
+              "A09"
+            ],
+            "reason": "矩形内嵌套矩形与短竖条，无明确坐便/盆类特征，无法确定家具类型，保持未知。"
+          },
+          {
+            "group_id": "F006",
+            "kind": "cabinet",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "431",
+              "433",
+              "437",
+              "A0A"
+            ],
+            "reason": "细长矩形被竖向分隔线划分为三段，为柜体/台面类，但无明确水槽或家具笔触，置信有限。"
+          },
+          {
+            "group_id": "F007",
+            "kind": "cabinet",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "431",
+              "433",
+              "437",
+              "A1A"
+            ],
+            "reason": "与F006同源同形，三段竖分隔长条，倾向柜体，证据不足以细分具体功能。"
+          },
+          {
+            "group_id": "F008",
+            "kind": "cabinet",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "431",
+              "434",
+              "A1C",
+              "A21"
+            ],
+            "reason": "竖向矩形由多条横线分成多格，似柜/搁架；无家具内部笔触，保持较低置信。"
+          },
+          {
+            "group_id": "F009",
+            "kind": "washbasin",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "46A",
+              "479",
+              "A22"
+            ],
+            "reason": "长条台面内两个带龙头的椭圆盆轮廓，为双盆洗手台，与F001同源符号。"
+          },
+          {
+            "group_id": "F010",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "846",
+              "84A",
+              "851",
+              "A23"
+            ],
+            "reason": "弧形四分之一圆轮廓加端部小圆，可能为淋浴房或隔断，非明确家具，保持未知。"
+          },
+          {
+            "group_id": "F011",
+            "kind": "washbasin",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "46A",
+              "479",
+              "A3B"
+            ],
+            "reason": "横向长条内两个带龙头椭圆盆，为双盆洗手台，卫生间语境支持。"
+          },
+          {
+            "group_id": "F012",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "846",
+              "84A",
+              "851",
+              "A3F"
+            ],
+            "reason": "与F010同形的弧形角件，疑似淋浴/隔断，无家具笔触，保持未知。"
+          },
+          {
+            "group_id": "F013",
+            "kind": "cabinet",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "431",
+              "433",
+              "437",
+              "A40"
+            ],
+            "reason": "与F006/F007相同的三段竖分长长条，倾向柜体，证据一般。"
+          }
+        ]
+      },
+      "elapsed_seconds": 5.249,
+      "furniture_batch": 0
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19604,
+        "completion_tokens": 710,
+        "total_tokens": 20314,
+        "prompt_tokens_details": {
+          "cached_tokens": 19456
+        },
+        "prompt_cache_hit_tokens": 19456,
+        "prompt_cache_miss_tokens": 148
+      },
+      "estimated_usd": 0.001013136,
+      "estimated_usd_low": 0.000506568,
+      "estimated_usd_high": 0.001013136,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "47083580-a318-4269-bbd9-e2fac0bb218e",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F014",
+            "kind": "unknown",
+            "confidence": 0.7,
+            "evidence_entity_ids": [
+              "868",
+              "869",
+              "86A"
+            ],
+            "reason": "图块内为不规则轮廓、椭圆及两处圆形组合图案，不符合已知家具图形，属复合未知图形。"
+          },
+          {
+            "group_id": "F015",
+            "kind": "cabinet",
+            "confidence": 0.82,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433"
+            ],
+            "reason": "600×2100细长矩形，两端及中部有横向分隔线，呈窄柜/储物柜分格特征，成对布置。"
+          },
+          {
+            "group_id": "F016",
+            "kind": "washbasin",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "4EE",
+              "4EF",
+              "4F0"
+            ],
+            "reason": "前缘弧形盆体加内嵌椭圆盆边，位于卫生间，成对紧邻布置，符合台式洗手盆符号。"
+          },
+          {
+            "group_id": "F017",
+            "kind": "unknown",
+            "confidence": 0.7,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433"
+            ],
+            "reason": "仅矩形外框与等距横分隔线，未见洁具或家具特征细节，无法确证类型。"
+          },
+          {
+            "group_id": "F018",
+            "kind": "unknown",
+            "confidence": 0.7,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433"
+            ],
+            "reason": "长矩形被两条内部竖线分为三段，缺乏可识别的家具内部图形，暂无法确证。"
+          },
+          {
+            "group_id": "F019",
+            "kind": "unknown",
+            "confidence": 0.7,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "3A16"
+            ],
+            "reason": "600×1500矩形，仅见上下横向分隔线，无洁具或柜体细部，不能确认类型。"
+          },
+          {
+            "group_id": "F020",
+            "kind": "unknown",
+            "confidence": 0.7,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "41CD"
+            ],
+            "reason": "细长矩形分格，结构与F015相似但缺少配证，维持未知。"
+          },
+          {
+            "group_id": "F021",
+            "kind": "urinal",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "45E",
+              "461",
+              "463"
+            ],
+            "reason": "外框内为两个上下排列的蛋形立式单元，前端带冲洗/出水小圆与连接短线，符合壁挂小便器符号。"
+          },
+          {
+            "group_id": "F022",
+            "kind": "washbasin",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "4EB",
+              "4EE",
+              "4EF"
+            ],
+            "reason": "弧形盆体加内嵌盆沿，位于卫生间，与F016同一类洗手盆符号。"
+          },
+          {
+            "group_id": "F023",
+            "kind": "cabinet",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "578",
+              "579",
+              "57A"
+            ],
+            "reason": "矩形外框内含一个略小的内框矩形及一侧把手短线，为标准单门柜/储物柜符号。"
+          },
+          {
+            "group_id": "F024",
+            "kind": "washbasin",
+            "confidence": 0.88,
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "464"
+            ],
+            "reason": "长台面外框内并列两个椭圆盆，配龙头圆点，位于卫生间，为双盆洗手台。"
+          },
+          {
+            "group_id": "F025",
+            "kind": "cabinet",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "578",
+              "579",
+              "57A"
+            ],
+            "reason": "矩形内框加底边短把手，与F023同型，为单门柜类符号。"
+          }
+        ]
+      },
+      "elapsed_seconds": 6.743,
+      "furniture_batch": 1
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 42760,
+        "completion_tokens": 811,
+        "total_tokens": 43571,
+        "prompt_tokens_details": {
+          "cached_tokens": 42624
+        },
+        "prompt_cache_hit_tokens": 42624,
+        "prompt_cache_miss_tokens": 136
+      },
+      "estimated_usd": 0.001269744,
+      "estimated_usd_low": 0.000634872,
+      "estimated_usd_high": 0.001269744,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "1c9aedf0-d242-48a8-bbaa-0f90f260e90b",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F026",
+            "kind": "unknown",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "431",
+              "C08"
+            ],
+            "reason": "卧室中600×1600长条矩形，内有竖向分段线，无座面/靠背或明确柜体分格，无法区分长凳、柜体或隔断，保留未知。"
+          },
+          {
+            "group_id": "F027",
+            "kind": "unknown",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "431",
+              "C09"
+            ],
+            "reason": "与F026同符号，内部竖线仅为分格，缺乏家具特征笔画，不强行归类。"
+          },
+          {
+            "group_id": "F028",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "431",
+              "C12"
+            ],
+            "reason": "2500×600细长条，仅横向分段线，可能是柜体或隔断，笔画不足以确认类型。"
+          },
+          {
+            "group_id": "F029",
+            "kind": "sofa",
+            "confidence": 0.7,
+            "evidence_entity_ids": [
+              "C15",
+              "C18",
+              "C19"
+            ],
+            "reason": "方形外框内一侧有弧形靠背轮廓和同心弧线，形似单人沙发/扶手椅，但外形近似方凳，把握中等。"
+          },
+          {
+            "group_id": "F030",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "88E2",
+              "D9C",
+              "D9D"
+            ],
+            "reason": "卫生间内1000×1700异形轮廓配内部弧线，类似淋浴盆或浴缸示意，但无排水/龙头等明确洁具笔画，不指派卫生器具。"
+          },
+          {
+            "group_id": "F031",
+            "kind": "sofa",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "76",
+              "77",
+              "7A",
+              "7B"
+            ],
+            "reason": "四角对称布置的座垫与靠背线条组成U形围合，中央有方形茶几，为典型沙发组俯视符号。"
+          },
+          {
+            "group_id": "F032",
+            "kind": "sofa",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "76",
+              "77",
+              "7A",
+              "7B"
+            ],
+            "reason": "与F031同款沙发组符号，四角座垫、靠背及中央茶几重复排布，位于客厅，支持沙发组判断。"
+          },
+          {
+            "group_id": "F033",
+            "kind": "table",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "9A1",
+              "9A2"
+            ],
+            "reason": "餐桌区大椭圆桌面配内部平行细线（桌沿/台面示意），位于DININGROOM，符合餐桌符号。"
+          },
+          {
+            "group_id": "F034",
+            "kind": "table",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "9A1",
+              "9A2"
+            ],
+            "reason": "会议室同款椭圆桌符号，内圈平行线表示台面，房间为MEETING，支持会议桌/餐桌。"
+          },
+          {
+            "group_id": "F035",
+            "kind": "cabinet",
+            "confidence": 0.75,
+            "evidence_entity_ids": [
+              "32E6"
+            ],
+            "reason": "厨房内U形/L形连续台面轮廓，带转角折线，属橱柜/厨房操作台符号；仅外轮廓，置信中等。"
+          },
+          {
+            "group_id": "F036",
+            "kind": "unknown",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "B2E",
+              "B2F",
+              "B30"
+            ],
+            "reason": "卧室内由矩形床体、圆形床头灯/边几、斜置单椅等多个源对象组成的复合符号，笔画不统一，无法拆分归为单一类型，保留未知。"
+          },
+          {
+            "group_id": "F037",
+            "kind": "bed",
+            "confidence": 0.75,
+            "evidence_entity_ids": [
+              "59C",
+              "59D",
+              "59E"
+            ],
+            "reason": "2000×2700外框一端有两处圆形枕/床头元素，另一端为床尾区域并配枕形折线，形似双人床加床头柜组合，但复合度较高，置信中等。"
+          }
+        ]
+      },
+      "elapsed_seconds": 5.813,
+      "furniture_batch": 2
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 41639,
+        "completion_tokens": 1059,
+        "total_tokens": 42698,
+        "prompt_tokens_details": {
+          "cached_tokens": 41472
+        },
+        "prompt_cache_hit_tokens": 41472,
+        "prompt_cache_miss_tokens": 167
+      },
+      "estimated_usd": 0.001569732,
+      "estimated_usd_low": 0.000784866,
+      "estimated_usd_high": 0.001569732,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "8e31dec6-0b4b-4b6b-bd6f-08268c77e82c",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F038",
+            "kind": "bed",
+            "confidence": 0.92,
+            "evidence_entity_ids": [
+              "59C",
+              "5A0",
+              "5A1",
+              "5BB",
+              "5BC"
+            ],
+            "reason": "双人床符号：矩形床垫外框+两个枕头+两侧床头柜带圆形装饰（台灯），被子折角与褶皱线为典型床图形，2000x2700符合双人床。"
+          },
+          {
+            "group_id": "F039",
+            "kind": "bed",
+            "confidence": 0.92,
+            "evidence_entity_ids": [
+              "59C",
+              "5A0",
+              "5A1",
+              "5BB",
+              "5BC"
+            ],
+            "reason": "与F038同款双人床符号：床垫矩形、双枕头、两侧床头柜圆形台灯及被角褶皱，布置于卧室。"
+          },
+          {
+            "group_id": "F040",
+            "kind": "bed",
+            "confidence": 0.92,
+            "evidence_entity_ids": [
+              "59C",
+              "5A0",
+              "5A1",
+              "5BB",
+              "5BC"
+            ],
+            "reason": "同款双人床符号旋转90度：床垫矩形+双枕头+两侧带圆形台灯的床头柜，被角折线清晰。"
+          },
+          {
+            "group_id": "F041",
+            "kind": "chair",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "EFB",
+              "EFC",
+              "F04",
+              "F08",
+              "F0A"
+            ],
+            "reason": "弧形座面外轮廓+一端密排线条（靠背/软包绗缝）+圆润座部，为单人休闲椅/扶手椅符号；轮廓由圆弧与直线段组合，非矩形桌。"
+          },
+          {
+            "group_id": "F042",
+            "kind": "cabinet",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433",
+              "435",
+              "437"
+            ],
+            "reason": "细长矩形600x3500仅有三道横向分隔线，符合高柜/衣柜或储物柜的平面表达，但缺少门扇开启线等细节，证据偏弱。"
+          },
+          {
+            "group_id": "F043",
+            "kind": "cabinet",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433",
+              "435",
+              "437"
+            ],
+            "reason": "与F042同款细长矩形带横向分隔线，位于卧室，倾向衣柜/储物柜，但仅有矩形分隔线，不足以排除其他细长家具。"
+          },
+          {
+            "group_id": "F044",
+            "kind": "table",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "AA1",
+              "AA5",
+              "AAF",
+              "AF3",
+              "B19"
+            ],
+            "reason": "中央大矩形台面+四侧各伸出两块小矩形（椅子/座位），为餐桌/会议桌带座椅组合符号，中央矩形为桌。"
+          },
+          {
+            "group_id": "F045",
+            "kind": "sofa",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "4E3",
+              "4E4",
+              "4E5",
+              "4E6"
+            ],
+            "reason": "弧形长条座体，两端圆头靠背，内弧为座面外弧为靠背，典型弧形沙发/长椅符号，3050x980符合多人沙发。"
+          },
+          {
+            "group_id": "F046",
+            "kind": "sofa",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "4E3",
+              "4E4",
+              "4E5",
+              "4E6"
+            ],
+            "reason": "与F045同款弧形沙发符号，圆端扶手+弧形座面与靠背线，唯方向相反。"
+          },
+          {
+            "group_id": "F047",
+            "kind": "cabinet",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "C14"
+            ],
+            "reason": "仅一个600x2500闭合矩形，无内部线条，可能是柜体或门板轮廓，仅凭矩形不能确定家具，置信度低。"
+          },
+          {
+            "group_id": "F048",
+            "kind": "sofa",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "76C",
+              "772",
+              "77E",
+              "7B4",
+              "7FF"
+            ],
+            "reason": "斜置的椭圆弧外轮廓+一端坐垫/靠背分隔弧线+角落装饰线，为斜置单人/双人沙发（躺椅）符号，与F049同款。"
+          },
+          {
+            "group_id": "F049",
+            "kind": "sofa",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "76C",
+              "772",
+              "77E",
+              "7B4",
+              "7FF"
+            ],
+            "reason": "与F048同款斜置弧形沙发符号：椭圆座面外框、内部坐垫分隔弧、端部靠背线及角落纹理。"
+          }
+        ]
+      },
+      "elapsed_seconds": 7.126,
+      "furniture_batch": 3
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 17888,
+        "completion_tokens": 806,
+        "total_tokens": 18694,
+        "prompt_tokens_details": {
+          "cached_tokens": 17664
+        },
+        "prompt_cache_hit_tokens": 17664,
+        "prompt_cache_miss_tokens": 224
+      },
+      "estimated_usd": 0.001140384,
+      "estimated_usd_low": 0.000570192,
+      "estimated_usd_high": 0.001140384,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "7ebe432d-9bb9-49d1-bdd7-836ff8e44733",
+      "finish_reason": "stop",
+      "status": "failed",
+      "error_type": "ValueError",
+      "validation_error": "Furniture evidence must belong to its source group",
+      "rejected_response": {
+        "groups": [
+          {
+            "group_id": "F050",
+            "kind": "table",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "32B9"
+            ],
+            "reason": "大圆外轮廓，周围可见围绕的独立方块；为圆桌与其周边座位的复合符号，中心圆符合餐桌布置，但座位属相邻组未并入。"
+          },
+          {
+            "group_id": "F051",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "A30",
+              "A31"
+            ],
+            "reason": "双线矩形内框，无门扇开启弧形、洁具内部图形或其它可辨识特征，与F052同形，不足以判定为柜或洁具。"
+          },
+          {
+            "group_id": "F052",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "A26",
+              "A27"
+            ],
+            "reason": "双线矩形符号，仅有内框线，缺少排水/洁具细节；不凭纯矩形推定为家具或卫生器具。"
+          },
+          {
+            "group_id": "F053",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "A35",
+              "A36",
+              "A37"
+            ],
+            "reason": "狭长矩形内画交叉对角线，为通用占位符号，无洁具/设备特有笔画，邻近虽有马桶也不足以改判。"
+          },
+          {
+            "group_id": "F054",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "A10",
+              "A12",
+              "A13"
+            ],
+            "reason": "矩形内交叉对角线，为通用未定义块符号；无家具轮廓或重复排列特征，不能推定为桌或设备。"
+          },
+          {
+            "group_id": "F055",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "A32"
+            ],
+            "reason": "内外双线矩形，无开启弧、面板分隔或设备线条，仅凭矩形不能判定为柜体。"
+          },
+          {
+            "group_id": "F056",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "A11",
+              "A14",
+              "A15"
+            ],
+            "reason": "矩形加交叉对角线，通用符号；无椅背/座面或柜门特征，保持未知。"
+          },
+          {
+            "group_id": "F057",
+            "kind": "sofa",
+            "confidence": 0.82,
+            "evidence_entity_ids": [
+              "6F3",
+              "6F4",
+              "6F5",
+              "6F6",
+              "6F7",
+              "6F8",
+              "700",
+              "720",
+              "733",
+              "750"
+            ],
+            "reason": "外轮廓呈弧形围合，内部有靠背/扶手分块及带状填充排线，整体一体式软体座具形态；两处同形并按角度相对布置，符合沙发组合特征。"
+          },
+          {
+            "group_id": "F058",
+            "kind": "sofa",
+            "confidence": 0.82,
+            "evidence_entity_ids": [
+              "6F3",
+              "6F4",
+              "6F5",
+              "6F6",
+              "6F7",
+              "6F8",
+              "700",
+              "720",
+              "733",
+              "750"
+            ],
+            "reason": "与F057同源同形，圆润围合外框、内部分段靠背和排线填充清晰，为软沙发符号，与邻近F061成组布置。"
+          },
+          {
+            "group_id": "F059",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "EFE"
+            ],
+            "reason": "单一倾斜矩形薄片，无支撑、座面或设备笔画，无法判定具体类型。"
+          },
+          {
+            "group_id": "F060",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "76D",
+              "770"
+            ],
+            "reason": "一大一小两个圆以弧线相连的复合图形，可能是树池/植物组合或灯柱基座，但无法确认属家具，保持未知。"
+          },
+          {
+            "group_id": "F061",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "76D",
+              "770"
+            ],
+            "reason": "与F060同形的双圆连体轮廓，缺少可辨识的家具或洁具内部笔画，不足以归类。"
+          }
+        ]
+      },
+      "elapsed_seconds": 6.03,
+      "furniture_batch": 4
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 17931,
+        "completion_tokens": 682,
+        "total_tokens": 18613,
+        "prompt_tokens_details": {
+          "cached_tokens": 17792
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 17792,
+        "prompt_cache_miss_tokens": 139
+      },
+      "estimated_usd": 0.0009668519999999999,
+      "estimated_usd_low": 0.00048342599999999996,
+      "estimated_usd_high": 0.0009668519999999999,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "a2388b1c-2083-474e-b860-aa84724c279d",
+      "finish_reason": "stop",
+      "status": "failed",
+      "error_type": "ValueError",
+      "validation_error": "Furniture evidence must belong to its source group",
+      "rejected_response": {
+        "groups": [
+          {
+            "group_id": "F050",
+            "kind": "table",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "32B9",
+              "32C9"
+            ],
+            "reason": "圆形桌面外轮廓加周围8个圆角椅位，构成圆桌+座椅组合，按主体归为桌子。"
+          },
+          {
+            "group_id": "F051",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "A30",
+              "A31"
+            ],
+            "reason": "仅双线矩形，无内部特征或家具语义，与邻近扶手/踏步线相连，无法确认类型。"
+          },
+          {
+            "group_id": "F052",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "A26",
+              "A27"
+            ],
+            "reason": "双线矩形无内部构造，仅有轮廓，证据不足，保留未知。"
+          },
+          {
+            "group_id": "F053",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "A35",
+              "A36",
+              "A37"
+            ],
+            "reason": "细长矩形内两条对角线，属通用符号，无卫生间洁具特征，暂不判定。"
+          },
+          {
+            "group_id": "F054",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "A10",
+              "A12",
+              "A13"
+            ],
+            "reason": "矩形加交叉对角线为通用占位符号，缺乏家具语义证据。"
+          },
+          {
+            "group_id": "F055",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "A32"
+            ],
+            "reason": "单一空白矩形，无内部笔画，不足以推断任何家具。"
+          },
+          {
+            "group_id": "F056",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "A11",
+              "A14",
+              "A15"
+            ],
+            "reason": "矩形加交叉线，通用符号，无判别特征。"
+          },
+          {
+            "group_id": "F057",
+            "kind": "sofa",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "6F3",
+              "6F4",
+              "6F5",
+              "6F6",
+              "6F7",
+              "6F8",
+              "6F9"
+            ],
+            "reason": "多条弧线围合出座面与靠背，两侧及端部有阴影填充扶手/靠垫；两件同向重复，呈沙发形态。"
+          },
+          {
+            "group_id": "F058",
+            "kind": "sofa",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "6F3",
+              "6F4",
+              "6F5",
+              "6F6",
+              "6F7",
+              "6F8",
+              "6F9"
+            ],
+            "reason": "与F057同源轮廓，弧线座面加阴影填充侧翼，呈单人沙发/扶手椅形态。"
+          },
+          {
+            "group_id": "F059",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "EFE"
+            ],
+            "reason": "斜置矩形轮廓，无内部笔画，无法判定家具类型。"
+          },
+          {
+            "group_id": "F060",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "76D",
+              "770"
+            ],
+            "reason": "大小两圆相连的图形，内部有一条分割弧线，未见桌/椅/洁具特征，保持未知。"
+          },
+          {
+            "group_id": "F061",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "76D",
+              "770"
+            ],
+            "reason": "与F060相同的双圆符号，内部弧线为唯一细节，证据不足以归类。"
+          }
+        ]
+      },
+      "elapsed_seconds": 4.475,
+      "furniture_batch": 4
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 17973,
+        "completion_tokens": 682,
+        "total_tokens": 18655,
+        "prompt_tokens_details": {
+          "cached_tokens": 17792
+        },
+        "prompt_cache_hit_tokens": 17792,
+        "prompt_cache_miss_tokens": 181
+      },
+      "estimated_usd": 0.000979452,
+      "estimated_usd_low": 0.000489726,
+      "estimated_usd_high": 0.000979452,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "2446117b-0125-472a-b1b2-cdcf368e242b",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F050",
+            "kind": "table",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "32B9"
+            ],
+            "reason": "圆形桌面外轮廓，周围环绕多把座椅，是典型圆桌布置；矩形椅背可见。"
+          },
+          {
+            "group_id": "F051",
+            "kind": "cabinet",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "A30",
+              "A31"
+            ],
+            "reason": "卫生间内矩形轮廓，内部仅有平行内框线，缺乏坐便/洗手盆特征，仅凭矩形不足以判定具体洁具，倾向柜体但证据弱。"
+          },
+          {
+            "group_id": "F052",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "A26",
+              "A27"
+            ],
+            "reason": "未命名空间内双层矩形，无内部特征线，无法区分柜体或设备。"
+          },
+          {
+            "group_id": "F053",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "A35",
+              "A36",
+              "A37"
+            ],
+            "reason": "窄长矩形带对角交叉线，特征不明确；虽邻近坐便，但无明确属于本组的坐便轮廓。"
+          },
+          {
+            "group_id": "F054",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "A10",
+              "A12",
+              "A13"
+            ],
+            "reason": "矩形带交叉对角线，单凭矩形与交叉线不能确认家具类型。"
+          },
+          {
+            "group_id": "F055",
+            "kind": "cabinet",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "A32"
+            ],
+            "reason": "卫生间内单一矩形外框，无内部洁具线，倾向柜体但证据有限。"
+          },
+          {
+            "group_id": "F056",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "A11",
+              "A14",
+              "A15"
+            ],
+            "reason": "矩形带对角交叉线，无坐便/洗手盆特征，不能确认类型。"
+          },
+          {
+            "group_id": "F057",
+            "kind": "sofa",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "6F3",
+              "6F4",
+              "6F5",
+              "6F6",
+              "6F7",
+              "6F8"
+            ],
+            "reason": "弧形外轮廓带扶手、靠背分段和内部分格线，呈现沙发/休闲椅特征，两组相同图形成对布置。"
+          },
+          {
+            "group_id": "F058",
+            "kind": "sofa",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "6F3",
+              "6F4",
+              "6F5",
+              "7B8",
+              "7B9"
+            ],
+            "reason": "与F057同型的弧线扶手、靠背分段轮廓，判为沙发/休闲椅。"
+          },
+          {
+            "group_id": "F059",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "EFE"
+            ],
+            "reason": "斜置单一矩形仅有外框，缺乏家具特征线，不能确认类型。"
+          },
+          {
+            "group_id": "F060",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "76D",
+              "770"
+            ],
+            "reason": "两个相连圆/椭圆组合轮廓，无坐具或洁具细节，无法确认类型。"
+          },
+          {
+            "group_id": "F061",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "76D",
+              "770"
+            ],
+            "reason": "与F060相同的双圆组合轮廓，无明确家具特征。"
+          }
+        ]
+      },
+      "elapsed_seconds": 4.61,
+      "furniture_batch": 4
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19781,
+        "completion_tokens": 1027,
+        "total_tokens": 20808,
+        "prompt_tokens_details": {
+          "cached_tokens": 19584
+        },
+        "prompt_cache_hit_tokens": 19584,
+        "prompt_cache_miss_tokens": 197
+      },
+      "estimated_usd": 0.001409004,
+      "estimated_usd_low": 0.000704502,
+      "estimated_usd_high": 0.001409004,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "162473e7-6a88-4718-820a-b759abd75a61",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F062",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "32BC",
+              "32BD",
+              "32C1",
+              "32C2",
+              "32C3",
+              "32C4"
+            ],
+            "reason": "闭合轮廓为带一边弧形边的旋转方形，类似圆角/弧形靠背符号；仅凭矩形加弧线不足以判定为椅、桌或洁具，按未知处理。"
+          },
+          {
+            "group_id": "F063",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "32BB",
+              "32C0"
+            ],
+            "reason": "与F062同族的旋转弧边轮廓，局部无内部功能构件特征，无法区分为家具体，保持未知。"
+          },
+          {
+            "group_id": "F064",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "32B6",
+              "32B7",
+              "32B8",
+              "32BA",
+              "32BE",
+              "32BF",
+              "32C5",
+              "32C6"
+            ],
+            "reason": "近似圆角矩形加一条侧边弧线分隔，缺少腿、座面或靠背等家具特征笔画，仅凭外形不能判定家具类型。"
+          },
+          {
+            "group_id": "F065",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "995",
+              "996",
+              "99F",
+              "9A0",
+              "9A4",
+              "9A5",
+              "9A7",
+              "9AA"
+            ],
+            "reason": "一方形叠加半月形弧轮廓，属于复合图形，无法拆分为可支持的单一构件，按未知处理。"
+          },
+          {
+            "group_id": "F066",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "991",
+              "993",
+              "995",
+              "996",
+              "99F",
+              "9A0",
+              "9A3",
+              "9A4",
+              "9A5",
+              "9A6",
+              "9A7",
+              "9AA"
+            ],
+            "reason": "圆/弧形与方形复合轮廓，在MEETING房间中无内部座面或桌面笔画支持，证据不足，保持未知。"
+          },
+          {
+            "group_id": "F067",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "98D",
+              "98E",
+              "98F",
+              "990",
+              "991",
+              "992",
+              "993",
+              "994",
+              "9A3",
+              "9A6"
+            ],
+            "reason": "旋转矩形带弧形边，与F062/F063族形态一致，缺少明确家具细部，无法归类。"
+          },
+          {
+            "group_id": "F068",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "98D",
+              "98E",
+              "98F",
+              "990",
+              "992",
+              "994"
+            ],
+            "reason": "方形与弧段的复合轮廓，未显示可识别的家具内部结构，判定为未知。"
+          },
+          {
+            "group_id": "F069",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "98B",
+              "98C",
+              "999",
+              "99A",
+              "99B",
+              "99C",
+              "99D",
+              "99E",
+              "9A8",
+              "9A9"
+            ],
+            "reason": "带弧边的旋转方形，线条为简单轮廓，无座面/靠背/腿等区分特征，保持未知。"
+          },
+          {
+            "group_id": "F070",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "98B",
+              "98C",
+              "999",
+              "99A",
+              "99C",
+              "99D",
+              "9A8",
+              "9A9"
+            ],
+            "reason": "与F067/F069同族弧形边方形符号，缺乏家具功能笔画，证据不足以赋予具体类型。"
+          },
+          {
+            "group_id": "F071",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "997",
+              "998"
+            ],
+            "reason": "旋转方形加弧段轮廓，单独出现且无内部构件，归类为未知。"
+          },
+          {
+            "group_id": "F072",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "997",
+              "998"
+            ],
+            "reason": "近似F071的镜像弧边轮廓，无法与明确家具符号对应，保持未知。"
+          },
+          {
+            "group_id": "F073",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "99B",
+              "99E"
+            ],
+            "reason": "半圆靠背加矩形主体的复合符号，但缺少座面分格等卫浴/家具特征，无法确认为洁具或座椅，按未知处理。"
+          }
+        ]
+      },
+      "elapsed_seconds": 5.854,
+      "furniture_batch": 5
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 12669,
+        "completion_tokens": 821,
+        "total_tokens": 13490,
+        "prompt_tokens_details": {
+          "cached_tokens": 12416
+        },
+        "prompt_cache_hit_tokens": 12416,
+        "prompt_cache_miss_tokens": 253
+      },
+      "estimated_usd": 0.001135596,
+      "estimated_usd_low": 0.000567798,
+      "estimated_usd_high": 0.001135596,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "3368c01e-3b50-4937-a93d-b06f38df54a6",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F074",
+            "kind": "unknown",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "B32",
+              "B33",
+              "BE2"
+            ],
+            "reason": "卧室内正方形外框内含圆形的符号，周围有弧形笔画连至邻近墙体/家具；单凭方框加圆不能判定为椅子或桌子，圆形也可能是净空圈，暂标为unknown。"
+          },
+          {
+            "group_id": "F075",
+            "kind": "unknown",
+            "confidence": 0.7,
+            "evidence_entity_ids": [
+              "71D",
+              "729",
+              "7B1",
+              "7B6"
+            ],
+            "reason": "第二张图显示为带斜向剖面线的不规则弧形/人形轮廓（似座椅旁的人物剖面或装饰构件），由多条独立曲线组合且无法分离为受支持的家具对象，按规则保留unknown。"
+          },
+          {
+            "group_id": "F076",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "4A2",
+              "4AA",
+              "4C1",
+              "4C6"
+            ],
+            "reason": "可见长边带圆角矩形、短边有若干平行短线（似脚或把手），缺乏足够独特的家具内部笔画；不能仅凭矩形加短线确认为床或柜，保留unknown。"
+          },
+          {
+            "group_id": "F077",
+            "kind": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "4A1",
+              "4A3",
+              "4C9",
+              "4CA"
+            ],
+            "reason": "与F076近乎相同的镜像符号（矩形加一排短线），属于同一未知类型，缺乏可辨认的家具特征，保留unknown。"
+          },
+          {
+            "group_id": "F078",
+            "kind": "unknown",
+            "confidence": 0.45,
+            "evidence_entity_ids": [
+              "416",
+              "418",
+              "420",
+              "422"
+            ],
+            "reason": "细长条矩形（约330×2340mm），内部仅有分隔线；细长条可能是隔断、台面或柜体，单凭外形无法确定，保留unknown。"
+          },
+          {
+            "group_id": "F079",
+            "kind": "unknown",
+            "confidence": 0.45,
+            "evidence_entity_ids": [
+              "416",
+              "418",
+              "422",
+              "429",
+              "42A"
+            ],
+            "reason": "约500×530mm的近乎正方形轮廓，仅有一条内部分隔线；缺乏家具特征笔画，普通矩形不能直接判为椅子或桌，保留unknown。"
+          },
+          {
+            "group_id": "F080",
+            "kind": "unknown",
+            "confidence": 0.45,
+            "evidence_entity_ids": [
+              "416",
+              "418",
+              "420",
+              "421"
+            ],
+            "reason": "与F079近似的正方形轮廓，内部有一条竖线；笔画简单且无独特特征，保留unknown。"
+          },
+          {
+            "group_id": "F081",
+            "kind": "unknown",
+            "confidence": 0.45,
+            "evidence_entity_ids": [
+              "416",
+              "42B",
+              "42C"
+            ],
+            "reason": "240×340mm矩形，内部只有两条横线；尺寸与分隔线也不足以确定是座椅或小柜，保留unknown。"
+          },
+          {
+            "group_id": "F082",
+            "kind": "unknown",
+            "confidence": 0.45,
+            "evidence_entity_ids": [
+              "416",
+              "417",
+              "41F"
+            ],
+            "reason": "与F081尺寸相同的矩形，仅两条横线，处于客餐厅成组布置中但外形特征不足，保留unknown。"
+          },
+          {
+            "group_id": "F083",
+            "kind": "unknown",
+            "confidence": 0.45,
+            "evidence_entity_ids": [
+              "416",
+              "423",
+              "424"
+            ],
+            "reason": "210×340mm细长矩形，仅横线分隔，无靠背或扶手等座椅特征，保留unknown。"
+          },
+          {
+            "group_id": "F084",
+            "kind": "unknown",
+            "confidence": 0.45,
+            "evidence_entity_ids": [
+              "416",
+              "41E",
+              "41F"
+            ],
+            "reason": "与F083同尺寸的细长矩形，仅两条横线，无法分离出受支持的家具特征，保留unknown。"
+          },
+          {
+            "group_id": "F085",
+            "kind": "unknown",
+            "confidence": 0.45,
+            "evidence_entity_ids": [
+              "416",
+              "423",
+              "42C"
+            ],
+            "reason": "210×340mm矩形，内部笔画简单，与其他同组矩形重复排列但仍缺乏独特家具特征，保留unknown。"
+          }
+        ]
+      },
+      "elapsed_seconds": 5.606,
+      "furniture_batch": 6
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 16788,
+        "completion_tokens": 871,
+        "total_tokens": 17659,
+        "prompt_tokens_details": {
+          "cached_tokens": 16640
+        },
+        "prompt_cache_hit_tokens": 16640,
+        "prompt_cache_miss_tokens": 148
+      },
+      "estimated_usd": 0.0011894400000000002,
+      "estimated_usd_low": 0.0005947200000000001,
+      "estimated_usd_high": 0.0011894400000000002,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "689a3b36-2558-42a8-a190-d97137a79827",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F086",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "416",
+              "41D",
+              "41E"
+            ],
+            "reason": "仅为分隔线构成的长矩形条块，无家具内部笔画，不能凭矩形判定。"
+          },
+          {
+            "group_id": "F087",
+            "kind": "chair",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "4A2",
+              "4A7",
+              "4AA",
+              "4C1",
+              "4C6"
+            ],
+            "reason": "一侧带靠背框与轮状/扶手细节的座面轮廓，但侧向结构可多种解释，置信不足。"
+          },
+          {
+            "group_id": "F088",
+            "kind": "chair",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "4A1",
+              "4A3",
+              "4C9",
+              "4CA",
+              "4DF"
+            ],
+            "reason": "与F087镜像同款，含靠背框和扶手线条，但仍非独特性笔画。"
+          },
+          {
+            "group_id": "F089",
+            "kind": "chair",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "AA4",
+              "AA7",
+              "ABB",
+              "ABC",
+              "AE9",
+              "AEA"
+            ],
+            "reason": "上方带凹口的圆角矩形、两侧延伸短条，形似带扶手座椅，但无锁定类型。"
+          },
+          {
+            "group_id": "F090",
+            "kind": "chair",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "AA8",
+              "AAB",
+              "AD7",
+              "B05",
+              "B06",
+              "B11"
+            ],
+            "reason": "与F089同款转置，圆角座面加扶手延伸线，仍不确定。"
+          },
+          {
+            "group_id": "F091",
+            "kind": "cabinet",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "431",
+              "434",
+              "436"
+            ],
+            "reason": "细长矩形被横线分割成多个格段，符合柜体分格线，但仅有闭合线与横线。"
+          },
+          {
+            "group_id": "F092",
+            "kind": "cabinet",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433"
+            ],
+            "reason": "同F091的更短矩形分格条，可能为柜类构件，证据单一。"
+          },
+          {
+            "group_id": "F093",
+            "kind": "cabinet",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "431",
+              "435",
+              "437"
+            ],
+            "reason": "同F092的矩形分格条，横向分隔线支持柜体，但缺乏独特性。"
+          },
+          {
+            "group_id": "F094",
+            "kind": "bed",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "B39",
+              "B3C",
+              "B3E",
+              "B40",
+              "B4A"
+            ],
+            "reason": "中央十字分隔加外围多边形轮廓，似床俯视，但多边形外形不典型，不能确认。"
+          },
+          {
+            "group_id": "F095",
+            "kind": "cabinet",
+            "confidence": 0.7,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433",
+              "88C7"
+            ],
+            "reason": "3000×600长矩形，含多条横向分格线和端部细线，符合柜体/柜列。"
+          },
+          {
+            "group_id": "F096",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "88CA",
+              "C18",
+              "C19",
+              "C1F"
+            ],
+            "reason": "圆端加长椭圆轮廓，无明确家具部件，不可确定为洁具或家具。"
+          },
+          {
+            "group_id": "F097",
+            "kind": "cabinet",
+            "confidence": 0.7,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433",
+              "D3AB"
+            ],
+            "reason": "900×600矩形含多条等距横线，符合多格柜体，来源为同一图块。"
+          }
+        ]
+      },
+      "elapsed_seconds": 19.122,
+      "furniture_batch": 7
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 38609,
+        "completion_tokens": 879,
+        "total_tokens": 39488,
+        "prompt_tokens_details": {
+          "cached_tokens": 38400
+        },
+        "prompt_cache_hit_tokens": 38400,
+        "prompt_cache_miss_tokens": 209
+      },
+      "estimated_usd": 0.0013479000000000002,
+      "estimated_usd_low": 0.0006739500000000001,
+      "estimated_usd_high": 0.0013479000000000002,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "dc853802-35b7-4280-b30a-be43c8e2404a",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F098",
+            "kind": "sofa",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "76",
+              "77",
+              "78",
+              "79",
+              "7A",
+              "7B",
+              "7C",
+              "7D",
+              "7E",
+              "7F",
+              "80"
+            ],
+            "reason": "可见两组带分格的长条软包座面(上下对置)与右侧两个圆角单人座，中间方几，构成沙发布置；VIDEO ROOM房间语境支持。"
+          },
+          {
+            "group_id": "F099",
+            "kind": "bed",
+            "confidence": 0.82,
+            "evidence_entity_ids": [
+              "36CD",
+              "36CE",
+              "36CF",
+              "36D0",
+              "36D1",
+              "36D2"
+            ],
+            "reason": "可见大块床面轮廓、顶部带枕位的小矩形、侧边圆凳及地毯斜线交叉纹，符合床+床头柜/坐凳组合；LIVING ROOM语境可作休息卧具。"
+          },
+          {
+            "group_id": "F100",
+            "kind": "bed",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "B2E",
+              "B2F",
+              "B30",
+              "B31",
+              "B3A",
+              "B41",
+              "B42"
+            ],
+            "reason": "内部有枕位圆角矩形、床侧曲线扶手与床头柜弧线，且有两个圆凳，整体为床组轮廓。"
+          },
+          {
+            "group_id": "F101",
+            "kind": "bed",
+            "confidence": 0.84,
+            "evidence_entity_ids": [
+              "59C",
+              "59D",
+              "59E",
+              "59F",
+              "5A0",
+              "5A1",
+              "5A2"
+            ],
+            "reason": "大矩形床面内有斜置枕头形线，右侧两个带十字圆的床头柜，典型双人床组符号。"
+          },
+          {
+            "group_id": "F102",
+            "kind": "cabinet",
+            "confidence": 0.62,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433",
+              "434",
+              "435",
+              "436",
+              "437"
+            ],
+            "reason": "仅细长矩形被横线分格，无更多内部分隔或设备特征，BAR内可能为储物柜或吧台柜，证据不足宜保守。"
+          },
+          {
+            "group_id": "F103",
+            "kind": "cabinet",
+            "confidence": 0.65,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433",
+              "434",
+              "435",
+              "436",
+              "437"
+            ],
+            "reason": "长条矩形由两条竖向分隔线分为三段，符合柜类靠墙布置；无其他家具特征。"
+          },
+          {
+            "group_id": "F104",
+            "kind": "cabinet",
+            "confidence": 0.62,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433",
+              "434",
+              "435",
+              "436",
+              "437"
+            ],
+            "reason": "与F103同族的细长分格矩形，作为柜体较为合理，但内部分隔细节有限。"
+          },
+          {
+            "group_id": "F105",
+            "kind": "table",
+            "confidence": 0.88,
+            "evidence_entity_ids": [
+              "AA1",
+              "AA5",
+              "AA6",
+              "AAC",
+              "AAD",
+              "AAE"
+            ],
+            "reason": "中央大矩形台面，两侧各两个带靠背弧线的座椅符号，明确的桌+四椅组合。"
+          },
+          {
+            "group_id": "F106",
+            "kind": "cabinet",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "88C9"
+            ],
+            "reason": "单一细长矩形无内部分隔，仅能判为靠墙柜/高柜，识别证据弱。"
+          },
+          {
+            "group_id": "F107",
+            "kind": "equipment",
+            "confidence": 0.6,
+            "evidence_entity_ids": [
+              "36E0",
+              "36E1",
+              "36E3",
+              "36E4",
+              "36E8",
+              "36E9",
+              "36EA",
+              "36EB"
+            ],
+            "reason": "长条外框内两端各有一个带十字圆，中间圆标与连线，非典型家具，疑为设备/控制台或特殊台面。"
+          },
+          {
+            "group_id": "F108",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "C6CB"
+            ],
+            "reason": "仅一个细长矩形，无内部笔画或重复结构，不能判定为家具类型。"
+          },
+          {
+            "group_id": "F109",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "B32",
+              "B33",
+              "BE2"
+            ],
+            "reason": "方框内仅有圆形和偏移内框，可能是预留洞/井道或圆形家具，缺乏足够特征，保持未知。"
+          }
+        ]
+      },
+      "elapsed_seconds": 6.468,
+      "furniture_batch": 8
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 13298,
+        "completion_tokens": 613,
+        "total_tokens": 13911,
+        "prompt_tokens_details": {
+          "cached_tokens": 13056
+        },
+        "prompt_cache_hit_tokens": 13056,
+        "prompt_cache_miss_tokens": 242
+      },
+      "estimated_usd": 0.000886536,
+      "estimated_usd_low": 0.000443268,
+      "estimated_usd_high": 0.000886536,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "df53724a-0374-4fb8-baba-9176b1863de9",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F110",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "AA4",
+              "AA7",
+              "ABB",
+              "AC4",
+              "ADF"
+            ],
+            "reason": "轮廓为带四个短突起的圆角矩形，内部多为侧封板线条，缺少可辨识的家具内部结构，仅凭矩形不能定性。"
+          },
+          {
+            "group_id": "F111",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "AA8",
+              "AAB",
+              "AD7",
+              "AD8",
+              "B05"
+            ],
+            "reason": "与F110同构的圆角矩形加短突起，内部仅有侧板线，无可识别特征，无法确定类型。"
+          },
+          {
+            "group_id": "F112",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "416",
+              "418",
+              "420",
+              "422"
+            ],
+            "reason": "极窄长条形（330x1610mm），仅有长边和端部短线，无家具细节；可能是隔断或帘幕，证据不足。"
+          },
+          {
+            "group_id": "F113",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "416",
+              "418",
+              "422",
+              "429",
+              "42A"
+            ],
+            "reason": "纯矩形加中线，无内部结构，且与F112/F114相邻，可能只是隔断片，不能据此判定家具。"
+          },
+          {
+            "group_id": "F114",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "416",
+              "418",
+              "420",
+              "421"
+            ],
+            "reason": "与F113几乎相同的矩形加中线，缺乏可辨识特征，维持未知。"
+          },
+          {
+            "group_id": "F115",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "416",
+              "42B"
+            ],
+            "reason": "仅矩形轮廓和重复底线，无家具内部线，无法分类。"
+          },
+          {
+            "group_id": "F116",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "B39",
+              "B3C",
+              "B3D",
+              "B3E",
+              "B40",
+              "B49"
+            ],
+            "reason": "外切多边形加内部十字线和矩形，属复合符号，无法拆分为受支持的对象，判为未知。"
+          },
+          {
+            "group_id": "F004",
+            "kind": "toilet",
+            "confidence": 0.92,
+            "evidence_entity_ids": [
+              "56C",
+              "56F",
+              "570",
+              "571",
+              "D20",
+              "9CC"
+            ],
+            "reason": "座便器典型符号：后部矩形水箱加前部椭圆便器及座圈轮廓，11个重复实例位于卫生间，支撑类型判断。"
+          }
+        ]
+      },
+      "elapsed_seconds": 3.983,
+      "furniture_batch": 9
+    }
+  ],
+  "geometry_from_llm": false,
+  "prompt_version": "furniture-v4",
+  "prompt_sha256": "a66031c5aa65803ef2bc1bb51695bf82de77efa743576438982ecac2c9bb406a",
+  "group_count": 116,
+  "inferred_type_min_confidence": 0.7,
+  "confidence_is_calibrated": false,
+  "review_group_count": 116,
+  "retained_known_group_count": 0,
+  "adoption_rejections": [
+    {
+      "component_id": "furniture:8419a730627c2b",
+      "reason": "PLAIN_OUTLINE_WITHOUT_DISTINCTIVE_SOURCE_DETAIL",
+      "proposed_kind": "table"
+    }
+  ],
+  "adopted_type_changes": [
+    {
+      "component_id": "furniture:8f80f75910753f",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "461",
+        "463",
+        "46A",
+        "479",
+        "A00"
+      ],
+      "reason": "长条矩形台盆柜内含两个带龙头十字的椭圆盆形轮廓，为双盆洗手台；室内卫生间语境支持。"
+    },
+    {
+      "component_id": "furniture:baaefec84a6ab0",
+      "before": "unknown",
+      "after": "urinal",
+      "evidence_entity_ids": [
+        "4EE",
+        "4F0",
+        "4F8",
+        "A06"
+      ],
+      "reason": "三件重复出现，外形为拱顶竖圆角面板，卫生间房间内，符合小便器平面符号。"
+    },
+    {
+      "component_id": "furniture:56ef8aa2db0e96",
+      "before": "unknown",
+      "after": "urinal",
+      "evidence_entity_ids": [
+        "4EE",
+        "4F0",
+        "4F8",
+        "A06"
+      ],
+      "reason": "三件重复出现，外形为拱顶竖圆角面板，卫生间房间内，符合小便器平面符号。"
+    },
+    {
+      "component_id": "furniture:fee47b2f15ac8b",
+      "before": "unknown",
+      "after": "urinal",
+      "evidence_entity_ids": [
+        "4EE",
+        "4F0",
+        "4F8",
+        "A06"
+      ],
+      "reason": "三件重复出现，外形为拱顶竖圆角面板，卫生间房间内，符合小便器平面符号。"
+    },
+    {
+      "component_id": "furniture:a67c9099cd4970",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "461",
+        "463",
+        "46A",
+        "479",
+        "A22"
+      ],
+      "reason": "长条台面内两个带龙头的椭圆盆轮廓，为双盆洗手台，与F001同源符号。"
+    },
+    {
+      "component_id": "furniture:a4cc5c442a3fac",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "461",
+        "463",
+        "46A",
+        "479",
+        "A3B"
+      ],
+      "reason": "横向长条内两个带龙头椭圆盆，为双盆洗手台，卫生间语境支持。"
+    },
+    {
+      "component_id": "furniture:78fabac4a26a6f",
+      "before": "unknown",
+      "after": "cabinet",
+      "evidence_entity_ids": [
+        "431",
+        "432",
+        "433"
+      ],
+      "reason": "600×2100细长矩形，两端及中部有横向分隔线，呈窄柜/储物柜分格特征，成对布置。"
+    },
+    {
+      "component_id": "furniture:2d2b5432f8544e",
+      "before": "unknown",
+      "after": "cabinet",
+      "evidence_entity_ids": [
+        "431",
+        "432",
+        "433"
+      ],
+      "reason": "600×2100细长矩形，两端及中部有横向分隔线，呈窄柜/储物柜分格特征，成对布置。"
+    },
+    {
+      "component_id": "furniture:bef8f932003b3a",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "4EE",
+        "4EF",
+        "4F0"
+      ],
+      "reason": "前缘弧形盆体加内嵌椭圆盆边，位于卫生间，成对紧邻布置，符合台式洗手盆符号。"
+    },
+    {
+      "component_id": "furniture:572fef7ffc182e",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "4EE",
+        "4EF",
+        "4F0"
+      ],
+      "reason": "前缘弧形盆体加内嵌椭圆盆边，位于卫生间，成对紧邻布置，符合台式洗手盆符号。"
+    },
+    {
+      "component_id": "furniture:9ba83dc9a6c272",
+      "before": "unknown",
+      "after": "urinal",
+      "evidence_entity_ids": [
+        "45E",
+        "461",
+        "463"
+      ],
+      "reason": "外框内为两个上下排列的蛋形立式单元，前端带冲洗/出水小圆与连接短线，符合壁挂小便器符号。"
+    },
+    {
+      "component_id": "furniture:fb1b6460184486",
+      "before": "unknown",
+      "after": "urinal",
+      "evidence_entity_ids": [
+        "45E",
+        "461",
+        "463"
+      ],
+      "reason": "外框内为两个上下排列的蛋形立式单元，前端带冲洗/出水小圆与连接短线，符合壁挂小便器符号。"
+    },
+    {
+      "component_id": "furniture:13ef06b89ad93e",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "4EB",
+        "4EE",
+        "4EF"
+      ],
+      "reason": "弧形盆体加内嵌盆沿，位于卫生间，与F016同一类洗手盆符号。"
+    },
+    {
+      "component_id": "furniture:dfc85ecc459cb8",
+      "before": "unknown",
+      "after": "cabinet",
+      "evidence_entity_ids": [
+        "578",
+        "579",
+        "57A"
+      ],
+      "reason": "矩形外框内含一个略小的内框矩形及一侧把手短线，为标准单门柜/储物柜符号。"
+    },
+    {
+      "component_id": "furniture:78080a12dd8726",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "461",
+        "463",
+        "464"
+      ],
+      "reason": "长台面外框内并列两个椭圆盆，配龙头圆点，位于卫生间，为双盆洗手台。"
+    },
+    {
+      "component_id": "furniture:e4ba0da74bf4c2",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "461",
+        "463",
+        "464"
+      ],
+      "reason": "长台面外框内并列两个椭圆盆，配龙头圆点，位于卫生间，为双盆洗手台。"
+    },
+    {
+      "component_id": "furniture:c7d816c05dc0ce",
+      "before": "unknown",
+      "after": "cabinet",
+      "evidence_entity_ids": [
+        "578",
+        "579",
+        "57A"
+      ],
+      "reason": "矩形内框加底边短把手，与F023同型，为单门柜类符号。"
+    },
+    {
+      "component_id": "furniture:3054c8cf0b73fb",
+      "before": "unknown",
+      "after": "cabinet",
+      "evidence_entity_ids": [
+        "578",
+        "579",
+        "57A"
+      ],
+      "reason": "矩形内框加底边短把手，与F023同型，为单门柜类符号。"
+    },
+    {
+      "component_id": "furniture:ddea6376f4aa07",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "76",
+        "77",
+        "7A",
+        "7B"
+      ],
+      "reason": "四角对称布置的座垫与靠背线条组成U形围合，中央有方形茶几，为典型沙发组俯视符号。"
+    },
+    {
+      "component_id": "furniture:c7a6ca1cf2c2ad",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "76",
+        "77",
+        "7A",
+        "7B"
+      ],
+      "reason": "与F031同款沙发组符号，四角座垫、靠背及中央茶几重复排布，位于客厅，支持沙发组判断。"
+    },
+    {
+      "component_id": "furniture:eba52b10a264ae",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "9A1",
+        "9A2"
+      ],
+      "reason": "餐桌区大椭圆桌面配内部平行细线（桌沿/台面示意），位于DININGROOM，符合餐桌符号。"
+    },
+    {
+      "component_id": "furniture:035540ec1e21b2",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "9A1",
+        "9A2"
+      ],
+      "reason": "会议室同款椭圆桌符号，内圈平行线表示台面，房间为MEETING，支持会议桌/餐桌。"
+    },
+    {
+      "component_id": "furniture:4eb52deae87ff6",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "5A0",
+        "5A1",
+        "5BB",
+        "5BC"
+      ],
+      "reason": "双人床符号：矩形床垫外框+两个枕头+两侧床头柜带圆形装饰（台灯），被子折角与褶皱线为典型床图形，2000x2700符合双人床。"
+    },
+    {
+      "component_id": "furniture:f5b07b67147a52",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "5A0",
+        "5A1",
+        "5BB",
+        "5BC"
+      ],
+      "reason": "与F038同款双人床符号：床垫矩形、双枕头、两侧床头柜圆形台灯及被角褶皱，布置于卧室。"
+    },
+    {
+      "component_id": "furniture:f61fad93c31896",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "5A0",
+        "5A1",
+        "5BB",
+        "5BC"
+      ],
+      "reason": "同款双人床符号旋转90度：床垫矩形+双枕头+两侧带圆形台灯的床头柜，被角折线清晰。"
+    },
+    {
+      "component_id": "furniture:9b5566da885b07",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "EFB",
+        "EFC",
+        "F04",
+        "F08",
+        "F0A"
+      ],
+      "reason": "弧形座面外轮廓+一端密排线条（靠背/软包绗缝）+圆润座部，为单人休闲椅/扶手椅符号；轮廓由圆弧与直线段组合，非矩形桌。"
+    },
+    {
+      "component_id": "furniture:2eb53a41387c15",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "AA1",
+        "AA5",
+        "AAF",
+        "AF3",
+        "B19"
+      ],
+      "reason": "中央大矩形台面+四侧各伸出两块小矩形（椅子/座位），为餐桌/会议桌带座椅组合符号，中央矩形为桌。"
+    },
+    {
+      "component_id": "furniture:0d5f8c59e1fa06",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "4E3",
+        "4E4",
+        "4E5",
+        "4E6"
+      ],
+      "reason": "弧形长条座体，两端圆头靠背，内弧为座面外弧为靠背，典型弧形沙发/长椅符号，3050x980符合多人沙发。"
+    },
+    {
+      "component_id": "furniture:c7b4ad23d8221b",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "4E3",
+        "4E4",
+        "4E5",
+        "4E6"
+      ],
+      "reason": "与F045同款弧形沙发符号，圆端扶手+弧形座面与靠背线，唯方向相反。"
+    },
+    {
+      "component_id": "furniture:8accc8d696bfbe",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "76C",
+        "772",
+        "77E",
+        "7B4",
+        "7FF"
+      ],
+      "reason": "斜置的椭圆弧外轮廓+一端坐垫/靠背分隔弧线+角落装饰线，为斜置单人/双人沙发（躺椅）符号，与F049同款。"
+    },
+    {
+      "component_id": "furniture:727e86b52a3b99",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "76C",
+        "772",
+        "77E",
+        "7B4",
+        "7FF"
+      ],
+      "reason": "与F048同款斜置弧形沙发符号：椭圆座面外框、内部坐垫分隔弧、端部靠背线及角落纹理。"
+    },
+    {
+      "component_id": "furniture:bebe30d9691abc",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "6F3",
+        "6F4",
+        "6F5",
+        "6F6",
+        "6F7",
+        "6F8"
+      ],
+      "reason": "弧形外轮廓带扶手、靠背分段和内部分格线，呈现沙发/休闲椅特征，两组相同图形成对布置。"
+    },
+    {
+      "component_id": "furniture:71dbc560908ff5",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "6F3",
+        "6F4",
+        "6F5",
+        "6F6",
+        "6F7",
+        "6F8"
+      ],
+      "reason": "弧形外轮廓带扶手、靠背分段和内部分格线，呈现沙发/休闲椅特征，两组相同图形成对布置。"
+    },
+    {
+      "component_id": "furniture:7b4be8c7f5c3a8",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "6F3",
+        "6F4",
+        "6F5",
+        "7B8",
+        "7B9"
+      ],
+      "reason": "与F057同型的弧线扶手、靠背分段轮廓，判为沙发/休闲椅。"
+    },
+    {
+      "component_id": "furniture:fa34c561abc68e",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "76",
+        "77",
+        "78",
+        "79",
+        "7A",
+        "7B",
+        "7C",
+        "7D",
+        "7E",
+        "7F",
+        "80"
+      ],
+      "reason": "可见两组带分格的长条软包座面(上下对置)与右侧两个圆角单人座，中间方几，构成沙发布置；VIDEO ROOM房间语境支持。"
+    },
+    {
+      "component_id": "furniture:d857174d9f6abb",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "36CD",
+        "36CE",
+        "36CF",
+        "36D0",
+        "36D1",
+        "36D2"
+      ],
+      "reason": "可见大块床面轮廓、顶部带枕位的小矩形、侧边圆凳及地毯斜线交叉纹，符合床+床头柜/坐凳组合；LIVING ROOM语境可作休息卧具。"
+    },
+    {
+      "component_id": "furniture:7ea949f8fc5dc6",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "B2E",
+        "B2F",
+        "B30",
+        "B31",
+        "B3A",
+        "B41",
+        "B42"
+      ],
+      "reason": "内部有枕位圆角矩形、床侧曲线扶手与床头柜弧线，且有两个圆凳，整体为床组轮廓。"
+    },
+    {
+      "component_id": "furniture:3be6e9f2e90ec8",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "59D",
+        "59E",
+        "59F",
+        "5A0",
+        "5A1",
+        "5A2"
+      ],
+      "reason": "大矩形床面内有斜置枕头形线，右侧两个带十字圆的床头柜，典型双人床组符号。"
+    },
+    {
+      "component_id": "furniture:907efe99504788",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "AA1",
+        "AA5",
+        "AA6",
+        "AAC",
+        "AAD",
+        "AAE"
+      ],
+      "reason": "中央大矩形台面，两侧各两个带靠背弧线的座椅符号，明确的桌+四椅组合。"
+    }
+  ],
+  "completed_group_count": 116
+}

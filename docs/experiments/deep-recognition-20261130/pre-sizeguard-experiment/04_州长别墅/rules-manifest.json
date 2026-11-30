@@ -1,0 +1,1076 @@
+{
+  "run_id": "20261130_151935_90f3860e",
+  "created_at": "2026-11-30T15:19:36.213795+08:00",
+  "mode": "rules",
+  "classroom": true,
+  "allow_cloud": false,
+  "unit_override": null,
+  "architectural_demo_options": {
+    "enabled": true,
+    "wall_height_mm": 3000,
+    "split_independent_plans": true
+  },
+  "python": "3.12.14",
+  "git_commit": "fb8792ef359caa33ad34ff8eeb73c1b7f17d8110",
+  "git_dirty": true,
+  "code_hashes": {
+    "src/bim_automodel/__init__.py": "a93bd0c60e8eb8bdfa249e223613694909f07c83f7f150fc37c16c41a7503062",
+    "src/bim_automodel/architectural.py": "764c9ebb4945dbc7811e114093dc4a20b3636ef6257bd858c130d8123fede721",
+    "src/bim_automodel/architectural_ai.py": "eabe7093d40da7f48ffe093ab7f21938b36036f5b46e750a609f95db4174a8e3",
+    "src/bim_automodel/building_connections.py": "d7f4832abe50f484463d5355462a90179e76e41ae3996cacd71ccfc9328034b9",
+    "src/bim_automodel/building_groups.py": "06db633f45048f58d129e6e1a091d11927b9cd52406d9bd82e397bee04c89e5d",
+    "src/bim_automodel/cad.py": "4b2bf2a1c0a83e7572b1e9066a0e472fa838888911f92ef0b9d3fa9b78043c2f",
+    "src/bim_automodel/candidates.py": "42764aa07caaf03ff7d862d44e991c744432bd5b201eaf21faa26bdc565458e1",
+    "src/bim_automodel/classroom.py": "5eab0373e9adec7649523f9c53f9a3e73da9786a16c099460bbe04e4c9f1465b",
+    "src/bim_automodel/cli.py": "e8f5d2cf7e77007c40cc4cb878bdcd295a6b52503629f2415ba3427d1df865cc",
+    "src/bim_automodel/common.py": "4a5916a8687afe5e091159823f7f7f9ddea2195d9cee73f143c1af564e2ad15c",
+    "src/bim_automodel/comparison.py": "98936f88484ca303f309e05215f193b454cbb9c9d2106b283c5e7165b4041e16",
+    "src/bim_automodel/costs.py": "1373dce13603dc0098717ff6477dcd794fc3e26e9df5ad0caf8f425ebc764b47",
+    "src/bim_automodel/drawing_intake.py": "24f7f6b8f724538a882ea01117ba89d0c25394772036c0528924c00943c13eac",
+    "src/bim_automodel/dwg.py": "0d16ea3c4032dd62634f9b4464febec915496781ce0d1bad40a0f4ab43f3d738",
+    "src/bim_automodel/evaluation.py": "2e2729110ab115d616984b1cfdcd5890355250966a74b7dae6b039c258876179",
+    "src/bim_automodel/extended_building.py": "77fd5a9c6e82521d525fbe2ece73673825b5b51525ee4471ea22c22cf3a878ac",
+    "src/bim_automodel/failure_catalog.py": "a1d24d3d63bc78361e6c7f050b00b6e6402cce01ce79818e7579da832942e374",
+    "src/bim_automodel/furniture.py": "4f04d236efae6333317d60e767e44c08c5ee17e4c66ec61879555d5bb52fe102",
+    "src/bim_automodel/furniture_assemblies.py": "c2ee4c751fabe69459c1aed4df4f64c5568f76e33b2f64a83b3f6d7b1658c205",
+    "src/bim_automodel/furniture_details.py": "6948d4a4a8b9e5f5b75ead9c5273692691c4fceef2968b20de8141d23595d735",
+    "src/bim_automodel/furniture_refinement.py": "fb8aaaa2443e364da8e250868e619d51d63ae76b90c3f6a0ebc9f15ead9053c0",
+    "src/bim_automodel/furniture_shapes.py": "6de1ac323f16c54f2ec00e4ea8c3eab0f5eb71bcd88fc1789c25b74a8a75f0f2",
+    "src/bim_automodel/human.py": "c553c75c3199049183109ec804487ad22a6afb25a1adfeb222a38f99b0ed4d1e",
+    "src/bim_automodel/ifc_export.py": "c3e93316abbd2f80f104b57f5b05a847d678c2169f9d6fc7d47c9c56459d1316",
+    "src/bim_automodel/import_quality.py": "2d401fbcd59d0e673f7b69c70405a94a0a10939e8326f5d888c554521e129dcc",
+    "src/bim_automodel/ingestion.py": "44369f4a117855ccdf927e490b72e568f05b7245ca0de42e855cef5aa3d6864d",
+    "src/bim_automodel/inspection.py": "7d45343d08356b3a7ef2e2f3e2e8de8f758ab1258bf56e11d39062640fba1d18",
+    "src/bim_automodel/interior.py": "1ad25042c5cfbddca6bfc04d3054969134ddebee6016b38e83922bfd2a7e4142",
+    "src/bim_automodel/interior_context.py": "aedb89166a22d6678a817b206bad9934c16f85e850b169d458608e04262d05dd",
+    "src/bim_automodel/level_context.py": "030dee89d01e05df18fbe165fe75da26758cd24c1f86e450015d3ce3cf908398",
+    "src/bim_automodel/llm.py": "241491ac50953b342d38ef501bfe7a4d8ae040932ae15d4dc670535bc4579450",
+    "src/bim_automodel/llm_config.py": "9edb5eb2843bb4f214477a4e4817b91363a4bbbd6b57f401fa3f525d0d784ced",
+    "src/bim_automodel/local_credentials.py": "53f96c9feeecbf131c30c12a118cab79172234e29d2169732eb69df6fe7ea020",
+    "src/bim_automodel/model_query.py": "f0eb277def69cccf6e433e0ca466e43691faa26a4e2fe58aaf4a776760239d25",
+    "src/bim_automodel/opening_schedule.py": "a57ccae790bb5a429ba2bd67bf1cf6a657c8edbb11819c0b6d71e8f803785d08",
+    "src/bim_automodel/pdf_auto.py": "5d78ed7e0c077139ec65797ee8b014c551c55487b37b4ffc6b83cb8f5b3f76f3",
+    "src/bim_automodel/pipeline.py": "be5c523ddbffe908036b564b5cbbd7513f48a412b580fe194bfae654bd7006b7",
+    "src/bim_automodel/plan_exports.py": "64a99d37446f0040802e9d6470eacede365c6d3018e8343fdfefc322d818a633",
+    "src/bim_automodel/plan_outlines.py": "bc0a1deb67a915b51b15603b2971125f1350ee66990be810f9cde4db8b207f0a",
+    "src/bim_automodel/plan_semantics.py": "29db1e7ec4a9c5750f2a1776e51607df324f3f6175cdbb41cee9a5c174ceb232",
+    "src/bim_automodel/plan_symbols.py": "844d45729392852299bbc3b2a3c1bd560fbe3a60a4b5b0ce64452ff359eaf77f",
+    "src/bim_automodel/portable_cad.py": "802116e55e38549b524ebced905cda2272e0cbca7616be62110c81d8d69eec62",
+    "src/bim_automodel/preview.py": "aebed4836d2c31b0c2faa7059f85cc5d11b239988c903d130aa5508303f6da7c",
+    "src/bim_automodel/recognition.py": "2464fd145a3aa21692dca69d195ca2e624a66eefad34c8adaccade3b939c4546",
+    "src/bim_automodel/roof_surfaces.py": "6f5dddb51ab0e4f7c727624c6ee604052b3a8802d519e7a5412569aa991ca079",
+    "src/bim_automodel/sanitary.py": "9f014af9ec48b42b64a7367963564c2d722341cbf43aacfb6d7fba3a4f330c71",
+    "src/bim_automodel/schedules.py": "8b1180dfc873d8f79324d4d26762011a7f65b94df92a640b6e79f17835addeb7",
+    "src/bim_automodel/source_comparison.py": "feeb5d8fa46932da162fbe45c5a3746bb1e2a62179841bbd52d9646c523f83f0",
+    "src/bim_automodel/source_tools.py": "f6b8d761d8fe8fc0703ef49d21532af910bbaf8c11760475dc96de3f7b5f1474",
+    "src/bim_automodel/submission.py": "0b5fcd2505aff31177add4559e6dd4109813511d70e300662e95a7337cc58a05",
+    "src/bim_automodel/symbol_library.py": "8ce69ad492bef6e45073fe089eb966de5e9599d84f659ebde03c4b5fcc28d978",
+    "src/bim_automodel/tianzheng.py": "5c02ae44c6f9796a78b0e09c4051a753e8c942f2b8ce040f6d6118da26ca9336",
+    "src/bim_automodel/tianzheng_cipher.py": "21dd7db8e2577f7b37cc0750b454d583e367503998ccb73ce970abafd4cb7872",
+    "src/bim_automodel/tianzheng_extra.py": "ac6d684df3fc57202d5be62a9b44a630da1a9b5fa42a59b07e938090f985d339",
+    "src/bim_automodel/understanding.py": "7bac313222e6978f8109f39bf731a59d0d0bbfac0960f8291d8dd2f0f92fc0e0",
+    "src/bim_automodel/validation.py": "3ff145619295db644cf90402f7a5ee91bb5cc16959f1950a1e1f9e012f3c7d1a",
+    "src/bim_automodel/vertical_annotations.py": "670cd79421199cd24fd2367dd39c4fbd53b9a78b632a4ca9f0cdd00ee6502065",
+    "src/bim_automodel/visual_evidence.py": "ba8cefee3ce36c4dd55d7c0ef19d964e2e242c3e2c3231349c51705e985c3c1c"
+  },
+  "dependencies": {
+    "ezdxf": "1.4.3",
+    "ifcopenshell": "0.9.0.post1",
+    "ifctester": "0.9.0",
+    "shapely": "2.2.0"
+  },
+  "config_sha256": "55aee2399e54d7ef51c90f3bd2f26714ea304a98ffa10970076e66a646d868f2",
+  "evaluation_sha256": "b964e83ae795e5dc9944c225ea570043caf928f76ae902a7073eb2ccb12b056e",
+  "prompt_sha256": "a7471a220827fbd13dc8136e2c75a2556ee20c40468945a2a2444a4ea2b932b2",
+  "understanding_prompt_sha256": "a8aa78b594d331c5d1612a03baca4b32e81b798589a7b8329affcff051c94aa9",
+  "cases": [
+    {
+      "case_id": "04_州长别墅",
+      "source_file": "04_州长别墅.dxf",
+      "status": "completed",
+      "error": null,
+      "dataset_kind": "user_supplied_unverified",
+      "predicted_count": 336,
+      "ifc_count": 331,
+      "unresolved_count": 34,
+      "llm_status": "not_requested",
+      "input_sha256": "e36b0a09dab05f94800db34048df133e3c47dfddeb3f430ba75a1740baa1469e",
+      "recognition_quality": {
+        "status": "no_critical_class_loss_detected",
+        "missing_source_classes": [],
+        "source_class_counts": {
+          "TCH_WALL": 295,
+          "TCH_OPENING": 146,
+          "TCH_BLOCK_INSERT": 116,
+          "TCH_TEXT": 42,
+          "TCH_AXIS_LABEL": 12,
+          "TCH_DIMENSION2": 48,
+          "TCH_DRAWINGNAME": 6,
+          "TCH_ELEVATION": 6,
+          "TCH_ARROW": 1,
+          "TCH_RECTSTAIR": 2,
+          "TCH_COLUMN": 57
+        },
+        "recovered_class_counts": {
+          "TCH_WALL": 241,
+          "TCH_OPENING": 123,
+          "TCH_TEXT": 38,
+          "TCH_DRAWINGNAME": 6,
+          "TCH_COLUMN": 57,
+          "TCH_RECTSTAIR": 2,
+          "TCH_BLOCK_INSERT": 116
+        },
+        "modeled_categories": {
+          "wall": 189,
+          "window": 34,
+          "door": 25,
+          "unknown": 29,
+          "column": 20,
+          "railing": 4,
+          "slab": 2,
+          "roof": 1,
+          "beam": 27
+        },
+        "unrecovered_custom_object_count": 0,
+        "note": "Class-loss diagnostic only. Valid IFC geometry and recovered object counts do not measure recognition accuracy or completeness."
+      },
+      "entity_count": 5788,
+      "categories": {
+        "wall": 189,
+        "window": 36,
+        "door": 25,
+        "unknown": 32,
+        "column": 20,
+        "railing": 4,
+        "slab": 2,
+        "roof": 1,
+        "beam": 27
+      },
+      "topology_edges": 605,
+      "unit_assumptions": [
+        {
+          "source_file": "20190820别墅平面2.dwg",
+          "assumed_unit": "mm",
+          "reason": "missing_declaration",
+          "verified": false
+        }
+      ],
+      "interior_summary": {
+        "space_count": 56,
+        "named_space_count": 10,
+        "source_name_count": 10,
+        "door_connection_counts": {
+          "one_side": 5,
+          "two_spaces": 20
+        },
+        "excluded_region_count": 0,
+        "unassociated_label_count": 1,
+        "context_named_space_count": 11,
+        "partition_compartment_count": 0,
+        "exported_count": 56
+      },
+      "furniture_summary": {
+        "count": 165,
+        "types": {
+          "unknown": 154,
+          "toilet": 11
+        },
+        "unclassified_count": 154,
+        "associated_space_count": 160,
+        "unsupported_count": 4,
+        "rejected_count": 2,
+        "vertical_dimensions_verified": false,
+        "candidate_budget_reached": false,
+        "candidate_budget_rejected_attempts": 0,
+        "type_basis_counts": {
+          "unclassified_source_symbol": 154,
+          "sanitary_geometry_inference_requires_review": 11
+        },
+        "exported_count": 165
+      },
+      "intake_status": "not_requested",
+      "understanding_status": "not_requested",
+      "building_completion_summary": {
+        "count": 34,
+        "categories": {
+          "railing": 4,
+          "slab": 2,
+          "roof": 1,
+          "beam": 27
+        },
+        "inferred_count": 30,
+        "source_based_count": 4
+      },
+      "split_plans": [
+        {
+          "region_id": "building_1",
+          "label": "州长别墅",
+          "storey_id": null,
+          "storey_ids": [
+            "州长别墅 · 1层",
+            "州长别墅 · 2层"
+          ],
+          "bounds_mm": [
+            45911.582269865816,
+            59064.12852146895,
+            170439.45199351944,
+            98643.18554997956
+          ],
+          "ifc_file": "plans/plan_01/model.ifc",
+          "preview_file": "plans/plan_01/source.png",
+          "component_count": 331,
+          "furniture_count": 165,
+          "space_count": 56,
+          "validation_passed": true,
+          "export_errors": []
+        }
+      ],
+      "annotation_summary": {
+        "accepted_count": 0,
+        "applied_field_count": 0,
+        "conflict_count": 0,
+        "contextual_floor_count": 0,
+        "full_height_reconciliation_count": 0,
+        "changed_floor_count": 0,
+        "source_symbols_requiring_review": 0
+      },
+      "building_connection_summary": {
+        "stair_count": 0,
+        "step_top_mismatch_count": 0,
+        "unique_stack_count": 0,
+        "plate_conflict_count": 0,
+        "source_beam_conflict_count": 0
+      },
+      "source_comparison_summary": {
+        "floor_count": 2,
+        "report": "source-ifc-comparison.json"
+      },
+      "inferred_component_count": 30,
+      "validation_passed": true,
+      "ids_pass_rate": 1.0,
+      "geometry_numeric_evidence_ratio": 0.9573560767590619,
+      "warnings": [
+        "PORTABLE_SOURCE_DXF: parsed source geometry/attributes; curves use source sampling. Original DWG remains the authoritative source."
+      ],
+      "excluded_candidate_count": 0,
+      "fallback_events": [],
+      "export_errors": [],
+      "reference_only": false,
+      "modeling_profile": "source_architectural",
+      "architectural_demo": {
+        "profile": "source_architectural",
+        "parameters": {
+          "wall_height_mm": 3000.0,
+          "column_height_mm": 3000.0,
+          "beam_height_mm": 500.0,
+          "slab_height_mm": 150.0,
+          "door_height_mm": 2100.0,
+          "window_height_mm": 1500.0,
+          "window_sill_mm": 900.0
+        },
+        "selected_region": {
+          "region_id": "independent_plans",
+          "label": "多栋建筑（逐栋建模）",
+          "bounds": null,
+          "frame_entity_ids": [],
+          "title_entity_id": null,
+          "architectural_entity_count": 302
+        },
+        "available_regions": [
+          {
+            "region_id": "independent_plans",
+            "label": "多栋建筑（逐栋建模）",
+            "bounds": null,
+            "frame_entity_ids": [],
+            "title_entity_id": null,
+            "architectural_entity_count": 302
+          },
+          {
+            "region_id": "title_plan_1",
+            "label": "首层平面图",
+            "original_title": "首层平面图",
+            "bounds": [
+              45911.582269865816,
+              59064.12852146895,
+              110691.8453828984,
+              98643.18554997956
+            ],
+            "boundary_mm": [
+              [
+                110691.8453828984,
+                59064.12852146895
+              ],
+              [
+                110691.8453828984,
+                98643.18554997956
+              ],
+              [
+                45911.582269865816,
+                98643.18554997956
+              ],
+              [
+                45911.582269865816,
+                59064.12852146895
+              ],
+              [
+                110691.8453828984,
+                59064.12852146895
+              ]
+            ],
+            "title_entity_id": "1D16",
+            "frame_entity_ids": [],
+            "partition_basis": "positioned_titles_without_frames",
+            "architectural_entity_count": 214,
+            "model_storey_id": "州长别墅 · 1层"
+          },
+          {
+            "region_id": "title_plan_2",
+            "label": "二层平面图",
+            "original_title": "二层平面图",
+            "bounds": [
+              110691.8453828984,
+              59064.12852146895,
+              170439.45199351944,
+              98643.18554997956
+            ],
+            "boundary_mm": [
+              [
+                170439.45199351944,
+                59064.12852146895
+              ],
+              [
+                170439.45199351944,
+                98643.18554997956
+              ],
+              [
+                110691.8453828984,
+                98643.18554997956
+              ],
+              [
+                110691.8453828984,
+                59064.12852146895
+              ],
+              [
+                170439.45199351944,
+                59064.12852146895
+              ]
+            ],
+            "title_entity_id": "4418",
+            "frame_entity_ids": [],
+            "partition_basis": "positioned_titles_without_frames",
+            "architectural_entity_count": 88,
+            "model_storey_id": "州长别墅 · 2层"
+          }
+        ],
+        "ignored_regions": [],
+        "rejected_source_entities": [],
+        "component_counts": {
+          "wall": 189,
+          "window": 36,
+          "door": 25,
+          "unknown": 32,
+          "column": 20,
+          "railing": 4,
+          "slab": 2,
+          "roof": 1,
+          "beam": 27
+        },
+        "verified": false,
+        "custom_object_recovery": {
+          "source_class_counts": {
+            "TCH_WALL": 295,
+            "TCH_OPENING": 146,
+            "TCH_BLOCK_INSERT": 116,
+            "TCH_TEXT": 42,
+            "TCH_AXIS_LABEL": 12,
+            "TCH_DIMENSION2": 48,
+            "TCH_DRAWINGNAME": 6,
+            "TCH_ELEVATION": 6,
+            "TCH_ARROW": 1,
+            "TCH_RECTSTAIR": 2,
+            "TCH_COLUMN": 57
+          },
+          "recovered_class_counts": {
+            "TCH_WALL": 241,
+            "TCH_OPENING": 123,
+            "TCH_TEXT": 38,
+            "TCH_DRAWINGNAME": 6,
+            "TCH_COLUMN": 57,
+            "TCH_RECTSTAIR": 2,
+            "TCH_BLOCK_INSERT": 116
+          }
+        },
+        "note": "Source architectural components retained; source roof/stair/railing additions and explicitly inferred floor/beam completion are separately archived in building_completion.json. Inferred structure and vertical parameters are unverified.",
+        "independent_plans": true,
+        "storeys": [
+          {
+            "label": "州长别墅 · 1层",
+            "region_id": "title_plan_1",
+            "elevation_mm": 0.0,
+            "alignment": {
+              "translation_mm": [
+                0.0,
+                0.0
+              ],
+              "reference_plan": true,
+              "verified": false
+            },
+            "independent_plan": false,
+            "building_id": "building_1",
+            "height_mm": 4200.0,
+            "original_title": "首层平面图",
+            "floor_order_inferred": false,
+            "elevation_verified": false,
+            "old_elevation_mm": 0.0,
+            "height_verified": false,
+            "height_inferred": false,
+            "height_evidence": []
+          },
+          {
+            "label": "州长别墅 · 2层",
+            "region_id": "title_plan_2",
+            "elevation_mm": 4200.0,
+            "alignment": {
+              "translation_mm": [
+                -87727.86972365365,
+                0.0
+              ],
+              "matched_walls": 47,
+              "source_entity_pairs": [
+                [
+                  [
+                    "61"
+                  ],
+                  [
+                    "884E"
+                  ]
+                ],
+                [
+                  [
+                    "40D"
+                  ],
+                  [
+                    "8852"
+                  ]
+                ],
+                [
+                  [
+                    "43A"
+                  ],
+                  [
+                    "8857"
+                  ]
+                ],
+                [
+                  [
+                    "496"
+                  ],
+                  [
+                    "885E"
+                  ]
+                ],
+                [
+                  [
+                    "A6B"
+                  ],
+                  [
+                    "8898"
+                  ]
+                ],
+                [
+                  [
+                    "A71"
+                  ],
+                  [
+                    "889C"
+                  ]
+                ],
+                [
+                  [
+                    "A74"
+                  ],
+                  [
+                    "889E"
+                  ]
+                ],
+                [
+                  [
+                    "A99"
+                  ],
+                  [
+                    "88A8"
+                  ]
+                ],
+                [
+                  [
+                    "A9B"
+                  ],
+                  [
+                    "88AA"
+                  ]
+                ],
+                [
+                  [
+                    "A9C"
+                  ],
+                  [
+                    "88AB"
+                  ]
+                ],
+                [
+                  [
+                    "BFA"
+                  ],
+                  [
+                    "88B0"
+                  ]
+                ],
+                [
+                  [
+                    "BFB"
+                  ],
+                  [
+                    "88B1"
+                  ]
+                ],
+                [
+                  [
+                    "BFC"
+                  ],
+                  [
+                    "88B2"
+                  ]
+                ],
+                [
+                  [
+                    "BFE"
+                  ],
+                  [
+                    "88B4"
+                  ]
+                ],
+                [
+                  [
+                    "C00"
+                  ],
+                  [
+                    "88B6"
+                  ]
+                ],
+                [
+                  [
+                    "C01"
+                  ],
+                  [
+                    "88B7"
+                  ]
+                ],
+                [
+                  [
+                    "C0C"
+                  ],
+                  [
+                    "88C0"
+                  ]
+                ],
+                [
+                  [
+                    "C0E"
+                  ],
+                  [
+                    "88C1"
+                  ]
+                ],
+                [
+                  [
+                    "C0F"
+                  ],
+                  [
+                    "88C3"
+                  ]
+                ],
+                [
+                  [
+                    "C10"
+                  ],
+                  [
+                    "88C5"
+                  ]
+                ],
+                [
+                  [
+                    "C22"
+                  ],
+                  [
+                    "88CC"
+                  ]
+                ],
+                [
+                  [
+                    "C29"
+                  ],
+                  [
+                    "88D3"
+                  ]
+                ],
+                [
+                  [
+                    "C2A"
+                  ],
+                  [
+                    "88D4"
+                  ]
+                ],
+                [
+                  [
+                    "C2C"
+                  ],
+                  [
+                    "88D6"
+                  ]
+                ],
+                [
+                  [
+                    "C2F"
+                  ],
+                  [
+                    "88D9"
+                  ]
+                ],
+                [
+                  [
+                    "C30"
+                  ],
+                  [
+                    "88DA"
+                  ]
+                ],
+                [
+                  [
+                    "CC9"
+                  ],
+                  [
+                    "88DD"
+                  ]
+                ],
+                [
+                  [
+                    "1028"
+                  ],
+                  [
+                    "88EB"
+                  ]
+                ],
+                [
+                  [
+                    "102A"
+                  ],
+                  [
+                    "88EC"
+                  ]
+                ],
+                [
+                  [
+                    "3247"
+                  ],
+                  [
+                    "8931"
+                  ]
+                ],
+                [
+                  [
+                    "327E"
+                  ],
+                  [
+                    "8937"
+                  ]
+                ],
+                [
+                  [
+                    "62FC"
+                  ],
+                  [
+                    "8938"
+                  ]
+                ],
+                [
+                  [
+                    "3C80"
+                  ],
+                  [
+                    "8970"
+                  ]
+                ],
+                [
+                  [
+                    "3C81"
+                  ],
+                  [
+                    "8971"
+                  ]
+                ],
+                [
+                  [
+                    "40DD"
+                  ],
+                  [
+                    "8979"
+                  ]
+                ],
+                [
+                  [
+                    "628F"
+                  ],
+                  [
+                    "89B3"
+                  ]
+                ],
+                [
+                  [
+                    "6293"
+                  ],
+                  [
+                    "89B6"
+                  ]
+                ],
+                [
+                  [
+                    "6294"
+                  ],
+                  [
+                    "89B7"
+                  ]
+                ],
+                [
+                  [
+                    "62F3"
+                  ],
+                  [
+                    "89BD"
+                  ]
+                ],
+                [
+                  [
+                    "62FD"
+                  ],
+                  [
+                    "89C2"
+                  ]
+                ],
+                [
+                  [
+                    "62FF"
+                  ],
+                  [
+                    "89C4"
+                  ]
+                ],
+                [
+                  [
+                    "6314"
+                  ],
+                  [
+                    "89C6"
+                  ]
+                ],
+                [
+                  [
+                    "6316"
+                  ],
+                  [
+                    "89C8"
+                  ]
+                ],
+                [
+                  [
+                    "631C"
+                  ],
+                  [
+                    "89CC"
+                  ]
+                ],
+                [
+                  [
+                    "6795"
+                  ],
+                  [
+                    "89E8"
+                  ]
+                ],
+                [
+                  [
+                    "3281"
+                  ],
+                  [
+                    "C6C3"
+                  ]
+                ],
+                [
+                  [
+                    "631D"
+                  ],
+                  [
+                    "C6C4"
+                  ]
+                ]
+              ],
+              "method": "unique repeated wall shapes distributed in two axes",
+              "verified": false
+            },
+            "independent_plan": false,
+            "building_id": "building_1",
+            "height_mm": 4200.0,
+            "original_title": "二层平面图",
+            "floor_order_inferred": false,
+            "elevation_verified": false,
+            "old_elevation_mm": 4200.0,
+            "height_verified": false,
+            "height_inferred": false,
+            "height_evidence": []
+          }
+        ],
+        "all_independent_plans": true,
+        "buildings": [
+          {
+            "region_id": "building_1",
+            "label": "州长别墅",
+            "model_storey_ids": [
+              "州长别墅 · 1层",
+              "州长别墅 · 2层"
+            ],
+            "source_region_ids": [
+              "title_plan_1",
+              "title_plan_2"
+            ],
+            "heading_entity_id": "1DEB",
+            "bounds": [
+              45911.582269865816,
+              59064.12852146895,
+              170439.45199351944,
+              98643.18554997956
+            ],
+            "floor_order_inferred": false
+          }
+        ],
+        "independent_buildings": true,
+        "annotation_parameters": {
+          "州长别墅 · 1层": {},
+          "州长别墅 · 2层": {}
+        },
+        "full_height_reconciliation": [],
+        "completion_spans": {
+          "州长别墅 · 1层": {
+            "height_mm": 4200.0,
+            "default_height_mm": 4200.0,
+            "source_component_ids": [
+              "04_州长别墅:tch-61",
+              "04_州长别墅:tch-40D",
+              "04_州长别墅:tch-43A",
+              "04_州长别墅:tch-44F",
+              "04_州长别墅:tch-496",
+              "04_州长别墅:tch-A6B",
+              "04_州长别墅:tch-A71",
+              "04_州长别墅:tch-A74",
+              "04_州长别墅:tch-A99",
+              "04_州长别墅:tch-A9B",
+              "04_州长别墅:tch-A9C",
+              "04_州长别墅:tch-BFA",
+              "04_州长别墅:tch-BFB",
+              "04_州长别墅:tch-BFC",
+              "04_州长别墅:tch-BFE",
+              "04_州长别墅:tch-C00",
+              "04_州长别墅:tch-C01",
+              "04_州长别墅:tch-C04",
+              "04_州长别墅:tch-C05",
+              "04_州长别墅:tch-C06",
+              "04_州长别墅:tch-C07",
+              "04_州长别墅:tch-C0C",
+              "04_州长别墅:tch-C0E",
+              "04_州长别墅:tch-C0F",
+              "04_州长别墅:tch-C10",
+              "04_州长别墅:tch-C21",
+              "04_州长别墅:tch-C22",
+              "04_州长别墅:tch-C29",
+              "04_州长别墅:tch-C2A",
+              "04_州长别墅:tch-C2C",
+              "04_州长别墅:tch-C2F",
+              "04_州长别墅:tch-C30",
+              "04_州长别墅:tch-CC9",
+              "04_州长别墅:tch-1028",
+              "04_州长别墅:tch-102A",
+              "04_州长别墅:tch-1108",
+              "04_州长别墅:tch-1182",
+              "04_州长别墅:tch-3247",
+              "04_州长别墅:tch-327E",
+              "04_州长别墅:tch-3281",
+              "04_州长别墅:tch-32E1",
+              "04_州长别墅:tch-3889",
+              "04_州长别墅:tch-388B",
+              "04_州长别墅:tch-3A0C",
+              "04_州长别墅:tch-3C80",
+              "04_州长别墅:tch-3C81",
+              "04_州长别墅:tch-40C9",
+              "04_州长别墅:tch-40D7",
+              "04_州长别墅:tch-40DD",
+              "04_州长别墅:tch-628F",
+              "04_州长别墅:tch-6293",
+              "04_州长别墅:tch-6294",
+              "04_州长别墅:tch-62EB",
+              "04_州长别墅:tch-62F0",
+              "04_州长别墅:tch-62F1",
+              "04_州长别墅:tch-62F3",
+              "04_州长别墅:tch-62F7",
+              "04_州长别墅:tch-62FB",
+              "04_州长别墅:tch-62FC",
+              "04_州长别墅:tch-62FD",
+              "04_州长别墅:tch-62FF",
+              "04_州长别墅:tch-6314",
+              "04_州长别墅:tch-6315",
+              "04_州长别墅:tch-6316",
+              "04_州长别墅:tch-6319",
+              "04_州长别墅:tch-631B",
+              "04_州长别墅:tch-631C",
+              "04_州长别墅:tch-631D",
+              "04_州长别墅:tch-6376",
+              "04_州长别墅:tch-6378",
+              "04_州长别墅:tch-6426",
+              "04_州长别墅:tch-6427",
+              "04_州长别墅:tch-6428",
+              "04_州长别墅:tch-6429",
+              "04_州长别墅:tch-672A",
+              "04_州长别墅:tch-6795",
+              "04_州长别墅:tch-9D9-17b8f41c69",
+              "04_州长别墅:tch-9DA-0b505f73a8",
+              "04_州长别墅:tch-9DB-f320955e69",
+              "04_州长别墅:tch-9DD-4e521f64be",
+              "04_州长别墅:tch-9DE-a2f5a4b3a7",
+              "04_州长别墅:tch-9DF-595038e677",
+              "04_州长别墅:tch-9E0-df4d49985b",
+              "04_州长别墅:tch-9E2-8839e04cf7",
+              "04_州长别墅:tch-9E5-061ef09191",
+              "04_州长别墅:tch-9E6-e5212bb5c2",
+              "04_州长别墅:tch-9E9-5e3b7b02b3",
+              "04_州长别墅:tch-9EA-52a78ca2e7",
+              "04_州长别墅:tch-9EC-6ec43a87d6",
+              "04_州长别墅:tch-9EF-e2a1948c0f",
+              "04_州长别墅:tch-9F1-e36de4eaf2",
+              "04_州长别墅:tch-9F2-2cf1393f4b",
+              "04_州长别墅:tch-9F4-840234611c",
+              "04_州长别墅:tch-9F5-787edddfd1",
+              "04_州长别墅:tch-9F6-d01e1b8910",
+              "04_州长别墅:tch-9F8-19b1f69600",
+              "04_州长别墅:tch-9FA-dd01baee3a",
+              "04_州长别墅:tch-9FD-7e26f2c5df",
+              "04_州长别墅:tch-9FF-40f6e8bda2",
+              "04_州长别墅:tch-A02-30870facc3",
+              "04_州长别墅:tch-A03-c899c775c2",
+              "04_州长别墅:tch-A0B-2ce1f4cb9f",
+              "04_州长别墅:tch-A0C-43848e8c79",
+              "04_州长别墅:tch-A0D-ed3b6ca573",
+              "04_州长别墅:tch-A0F-fc8384aeac",
+              "04_州长别墅:tch-A1B-6d85a35674",
+              "04_州长别墅:tch-A1D-f448e86eba",
+              "04_州长别墅:tch-A1E-4c59d0ec1d",
+              "04_州长别墅:tch-A20-2704057593",
+              "04_州长别墅:tch-A28-dafb9fe189",
+              "04_州长别墅:tch-A2A-7076288e39",
+              "04_州长别墅:tch-A2C-0b15644e5f",
+              "04_州长别墅:tch-A2E-aee7c24fbb",
+              "04_州长别墅:tch-A2F-3f9dbdae57",
+              "04_州长别墅:tch-A33-7febe262ba",
+              "04_州长别墅:tch-A34-f106c23a42",
+              "04_州长别墅:tch-A39-505bb2b581",
+              "04_州长别墅:tch-A3A-93cf3be77d",
+              "04_州长别墅:tch-A42-7a641aa578",
+              "04_州长别墅:tch-A47-65dd10ecae",
+              "04_州长别墅:tch-A48-b5ff9a931f",
+              "04_州长别墅:tch-A49-565f2441b6",
+              "04_州长别墅:tch-A4A-e974eb6185",
+              "04_州长别墅:tch-A4C-ddef5034f6",
+              "04_州长别墅:tch-A54-3125675acb",
+              "04_州长别墅:tch-A55-281557caca",
+              "04_州长别墅:tch-A56-7d9d801df1",
+              "04_州长别墅:tch-A57-921871f00f",
+              "04_州长别墅:tch-A58-ed7d7f2d31"
+            ],
+            "basis": "dominant_source_wall_span_for_independent_plan_completion",
+            "verified": false
+          },
+          "州长别墅 · 2层": {
+            "height_mm": 4200.0,
+            "default_height_mm": 4200.0,
+            "source_component_ids": [
+              "04_州长别墅:tch-884E",
+              "04_州长别墅:tch-8852",
+              "04_州长别墅:tch-8857",
+              "04_州长别墅:tch-885B",
+              "04_州长别墅:tch-885E",
+              "04_州长别墅:tch-8898",
+              "04_州长别墅:tch-889C",
+              "04_州长别墅:tch-889E",
+              "04_州长别墅:tch-88A8",
+              "04_州长别墅:tch-88AA",
+              "04_州长别墅:tch-88AB",
+              "04_州长别墅:tch-88B0",
+              "04_州长别墅:tch-88B1",
+              "04_州长别墅:tch-88B2",
+              "04_州长别墅:tch-88B4",
+              "04_州长别墅:tch-88B6",
+              "04_州长别墅:tch-88B7",
+              "04_州长别墅:tch-88BC",
+              "04_州长别墅:tch-88C0",
+              "04_州长别墅:tch-88C1",
+              "04_州长别墅:tch-88C3",
+              "04_州长别墅:tch-88C5",
+              "04_州长别墅:tch-88CC",
+              "04_州长别墅:tch-88D3",
+              "04_州长别墅:tch-88D4",
+              "04_州长别墅:tch-88D6",
+              "04_州长别墅:tch-88D9",
+              "04_州长别墅:tch-88DA",
+              "04_州长别墅:tch-88DD",
+              "04_州长别墅:tch-88EB",
+              "04_州长别墅:tch-88EC",
+              "04_州长别墅:tch-88F4",
+              "04_州长别墅:tch-88F5",
+              "04_州长别墅:tch-8931",
+              "04_州长别墅:tch-8937",
+              "04_州长别墅:tch-8938",
+              "04_州长别墅:tch-896B",
+              "04_州长别墅:tch-8970",
+              "04_州长别墅:tch-8971",
+              "04_州长别墅:tch-8979",
+              "04_州长别墅:tch-89B3",
+              "04_州长别墅:tch-89B6",
+              "04_州长别墅:tch-89B7",
+              "04_州长别墅:tch-89BD",
+              "04_州长别墅:tch-89C2",
+              "04_州长别墅:tch-89C4",
+              "04_州长别墅:tch-89C6",
+              "04_州长别墅:tch-89C7",
+              "04_州长别墅:tch-89C8",
+              "04_州长别墅:tch-89CC",
+              "04_州长别墅:tch-89CF",
+              "04_州长别墅:tch-89D5",
+              "04_州长别墅:tch-89E8",
+              "04_州长别墅:tch-9E4D",
+              "04_州长别墅:tch-C6C3",
+              "04_州长别墅:tch-C6C4",
+              "04_州长别墅:tch-D39A",
+              "04_州长别墅:tch-D39B",
+              "04_州长别墅:tch-D39C",
+              "04_州长别墅:tch-D39D"
+            ],
+            "basis": "dominant_source_wall_span_for_independent_plan_completion",
+            "verified": false
+          }
+        },
+        "source_model_note": "Titled building groups registered by repeated source columns/walls. Repeated floor titles use inferred reading order; elevations remain explicit assumptions."
+      },
+      "limitation": "Source-derived classroom model. Missing vertical dimensions are explicit assumptions; neutral reference proxies do not certify architectural recognition.",
+      "elapsed_seconds": 80.25
+    }
+  ],
+  "elapsed_seconds": 80.254,
+  "formal_engineering_evaluation": false
+}

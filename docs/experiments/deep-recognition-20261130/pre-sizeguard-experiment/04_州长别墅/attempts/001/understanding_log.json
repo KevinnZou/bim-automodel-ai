@@ -1,0 +1,35 @@
+{
+  "status": "failed_or_partial",
+  "stage": "architectural_source_understanding",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 1,
+      "http_status": 402,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error_message": "402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions",
+      "failure_hint": "Account balance or payment required.",
+      "elapsed_seconds": 1.844,
+      "architecture_batch": 0
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 1,
+      "http_status": 402,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error_message": "402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions",
+      "failure_hint": "Account balance or payment required.",
+      "elapsed_seconds": 1.972,
+      "architecture_batch": 1
+    }
+  ],
+  "prompt_version": "architectural-source-v3",
+  "prompt_sha256": "435a9e65bc0adabf752f03460d5a8b7856f5df9473cb6cb89a80e17239a739f5",
+  "geometry_from_llm": false,
+  "cache_used": false,
+  "tool_call_count": 0,
+  "reason": "Model source review failed; source-derived geometry retained."
+}

@@ -1,0 +1,1780 @@
+{
+  "date": "2026-11-30",
+  "input_count": 6,
+  "actual_ifc_count": 12,
+  "all_ifc_schema_and_geometry_passed": true,
+  "paired_input_code_and_config_hashes_verified": true,
+  "source_baselines_unchanged": true,
+  "independent_accuracy_measured": false,
+  "manually_edited_predictions": false,
+  "all_storey_and_building_counts_preserved": true,
+  "relative_links_checked": 39,
+  "api_requests": 110,
+  "valid_json_answers": 52,
+  "estimated_usd_upper": 0.275786496,
+  "actual_category_type_changes": 87,
+  "actual_api_used_for_all_six": true,
+  "all_ai_stages_completed": true,
+  "tests": {
+    "full": "361 passed, 32 warnings in 172.45s",
+    "focused": "21 passed, 7 warnings in 6.02s (AI size safeguards and furniture)"
+  },
+  "billing_note": "Estimates from logged response usage, not an account bill. Includes the listed final six runs; interrupted development and pilots excluded.",
+  "including_archived_full_attempts_estimated_usd_upper": 1.001139402,
+  "ui": {
+    "actual_deep_result_checked": "01_邻里中心",
+    "exceptions": 0,
+    "action_count_and_download_present": true,
+    "method": "Streamlit AppTest; no claim of real browser download verification"
+  },
+  "cases": [
+    {
+      "case_id": "01_邻里中心",
+      "source_sha256": "441f770a54e733768fe140957f2f2f240d797a597d0573da7946a5dfdc18bc54",
+      "rules_ifc_sha256": "259448b5d1a923960f921538f486f41d2cf6724026c2ecc681f9a52693282aae",
+      "fusion_ifc_sha256": "ef0e0dc7fc92134076d988ed0a222f7b7e8987861ebd5e69c90c4b9c07a96483",
+      "stages": {
+        "drawing_intake": "success",
+        "drawing_understanding": "success",
+        "furniture_semantics": "success"
+      },
+      "effective_actions": {
+        "plan_decisions": [
+          {
+            "region_id": "plan_1",
+            "kind": "floor",
+            "building_ref": "plan_1",
+            "floor_order": 1,
+            "confidence": 0.95,
+            "evidence_uids": [
+              "F58/1E2E",
+              "850/855",
+              "tch/264"
+            ],
+            "reason": "标题文字“首层平面图”，位于图框区域 plan_1 内，同图幅含“标高 0”等首层标高标注与首层房间名称（大厅、党群服务中心等），按源标题语义定为第 1 层；无建筑标题，取本区域作为该建筑共享锚点。"
+          },
+          {
+            "region_id": "plan_2",
+            "kind": "floor",
+            "building_ref": "plan_1",
+            "floor_order": 2,
+            "confidence": 0.9,
+            "evidence_uids": [
+              "1E46/1E48",
+              "tch/267"
+            ],
+            "reason": "标题文字“二层平面图”，区域内标高标记为 4.350，房间为文化综合教室、提升型配建等上层功能，与首层标题并列且图签格式一致，判为同一建筑第 2 层；因无建筑标题，建筑锚点沿用 plan_1。"
+          },
+          {
+            "region_id": "plan_3",
+            "kind": "floor",
+            "building_ref": "plan_1",
+            "floor_order": 3,
+            "confidence": 0.88,
+            "evidence_uids": [
+              "1E60/1E62",
+              "tch/2E5"
+            ],
+            "reason": "标题文字“三层平面图”，区域含多功能厅、舞台、物业办公等顶层功能，标高标注 8.750/9.0，层序按源标题为第 3 层；图签块格式与一、二层一致，认定为同一建筑。"
+          },
+          {
+            "region_id": "plan_4",
+            "kind": "roof",
+            "building_ref": "plan_1",
+            "floor_order": null,
+            "confidence": 0.9,
+            "evidence_uids": [
+              "1E7A/1E7C",
+              "20E",
+              "tch/80C"
+            ],
+            "reason": "标题文字“屋顶平面图”，内容为屋脊标高 16.859/19.175/9.6、屋面排水说明与上人平台，属屋面图而非楼层平面，故 kind=roof 且不给楼层序号；仍归属同一建筑（锚点 plan_1）。"
+          }
+        ],
+        "plan_grouping_applied": false,
+        "source_objects_proposed": 0,
+        "source_objects_adopted": 0,
+        "building_category_changes": [],
+        "furniture_type_changes": [
+          {
+            "component_id": "furniture:7e670dc3aef57c",
+            "before": "unknown",
+            "after": "table",
+            "evidence_entity_ids": [
+              "34C",
+              "34D"
+            ],
+            "reason": "图1为5711x3498椭圆，图2为双层椭圆轮廓（外椭圆+内缩线），走道区常见椭圆会议桌/休闲桌，内部双线支持桌面边缘。"
+          }
+        ]
+      },
+      "paired_buildings": [
+        1,
+        1
+      ],
+      "paired_storeys": [
+        4,
+        4
+      ]
+    },
+    {
+      "case_id": "02_幼儿园",
+      "source_sha256": "5c26f80118c7520bcd5b7e3693d125318f3cddc040cb3ac492bdc374d6a7b65a",
+      "rules_ifc_sha256": "01c8fdc4c1e19ab6039789f1313da97dba6056bf92a7631fd982794c391dd04c",
+      "fusion_ifc_sha256": "39e7d464cda7a82a530ac2789610b29481f805567ed9efc4398f707734732f23",
+      "stages": {
+        "drawing_intake": "success",
+        "drawing_understanding": "success",
+        "furniture_semantics": "success"
+      },
+      "effective_actions": {
+        "plan_decisions": [
+          {
+            "region_id": "plan_1",
+            "kind": "floor",
+            "building_ref": "plan_1",
+            "floor_order": 1,
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/15B"
+            ],
+            "reason": "源标题为“首层平面图”，图面含门厅、晨检空间、托儿班、乳儿班、厨房备餐等功能与 P1–P13 编号，为首层建筑平面。无单体标题，以本区自身作为同建筑共享锚点。"
+          },
+          {
+            "region_id": "plan_2",
+            "kind": "floor",
+            "building_ref": "plan_1",
+            "floor_order": 2,
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/15C"
+            ],
+            "reason": "源标题“二层平面图”，图面含多功能活动室、上空、幼儿活动用房及“注：二层、三层室内公共空间靠窗设栏杆扶手H=900mm”，与首层同一轮廓但功能上移，层序 2。"
+          },
+          {
+            "region_id": "plan_3",
+            "kind": "floor",
+            "building_ref": "plan_1",
+            "floor_order": 3,
+            "confidence": 0.85,
+            "evidence_uids": [
+              "tch/15D"
+            ],
+            "reason": "源标题“三层平面图”，图面出现“多功能活动室上空”“屋顶平台/活动场地”等，符合顶层平面，层序 3；与二层平面轮廓一致，判为同一建筑。"
+          },
+          {
+            "region_id": "plan_4",
+            "kind": "roof",
+            "building_ref": "plan_1",
+            "floor_order": 4,
+            "confidence": 0.8,
+            "evidence_uids": [
+              "tch/15E"
+            ],
+            "reason": "源标题“屋顶层平面图”，图面仅存屋面构架与 P1–P3、P11、P12 屋面分区线及“幼儿园次入口”标注，无房间功能，判为屋面层，按语义置于三层之上。"
+          },
+          {
+            "region_id": "plan_6",
+            "kind": "elevation",
+            "building_ref": "plan_1",
+            "floor_order": null,
+            "confidence": 0.8,
+            "evidence_uids": [
+              "tch/167"
+            ],
+            "reason": "源标题“南立面图”，图面为带地面线、立面窗格与图例（深灰色铝板/浅蓝色涂料/金属网装饰外皮）的立面视图；注意同区另见“北立面图”。"
+          },
+          {
+            "region_id": "plan_7",
+            "kind": "elevation",
+            "building_ref": "plan_1",
+            "floor_order": null,
+            "confidence": 0.8,
+            "evidence_uids": [
+              "tch/187"
+            ],
+            "reason": "源标题“东立面图”，图面为立面窗格与材料图例的立面视图；同区下方另见“西立面图”。"
+          },
+          {
+            "region_id": "plan_8",
+            "kind": "section",
+            "building_ref": "plan_1",
+            "floor_order": null,
+            "confidence": 0.85,
+            "evidence_uids": [
+              "tch/18D"
+            ],
+            "reason": "源标题“1-1剖面图”，图面为剖切建筑并标注综合报告厅、厨房、副食库、走廊、光盒子、幼儿活动用房、班级活动场地，属剖面图。"
+          }
+        ],
+        "plan_grouping_applied": false,
+        "source_objects_proposed": 0,
+        "source_objects_adopted": 0,
+        "building_category_changes": [],
+        "furniture_type_changes": [
+          {
+            "component_id": "furniture:800ddea7baef17",
+            "before": "unknown",
+            "after": "table",
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "84",
+              "85",
+              "86",
+              "87",
+              "88"
+            ],
+            "reason": "矩形桌面轮廓内有多道平行密线形成条带，外框四边完整，符合长条桌/条桌的CAD画法；上下文未命名空间内附近仅有一把椅子，尺寸约1430×990mm与条桌相符。"
+          },
+          {
+            "component_id": "furniture:4706382f8414df",
+            "before": "unknown",
+            "after": "table",
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "84",
+              "85",
+              "86",
+              "87",
+              "88"
+            ],
+            "reason": "与F007同一源块符号，矩形外框加内部平行密线、中间长条带，为条桌/长桌；附近已知椅一把，支持桌类而非单体家具。"
+          },
+          {
+            "component_id": "furniture:4449360e558727",
+            "before": "unknown",
+            "after": "table",
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "84",
+              "85",
+              "86",
+              "87",
+              "88"
+            ],
+            "reason": "同样的矩形框+内部平行密纹条带结构，仅旋转角度不同，属条桌符号；内部条带为桌面/抽屉分格线。"
+          },
+          {
+            "component_id": "furniture:cdc0c219e4bbcb",
+            "before": "unknown",
+            "after": "table",
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "84",
+              "85",
+              "86",
+              "87",
+              "88"
+            ],
+            "reason": "同一源块的旋转副本，矩形轮廓与条带密线一致，判定为条桌/长桌。"
+          },
+          {
+            "component_id": "furniture:3777678a0fe27d",
+            "before": "unknown",
+            "after": "table",
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "84",
+              "85",
+              "86",
+              "87",
+              "88"
+            ],
+            "reason": "源块同为12PPIA01，矩形外框内平行线列条带，附近有已知椅，符合条桌布置。"
+          }
+        ]
+      },
+      "paired_buildings": [
+        1,
+        1
+      ],
+      "paired_storeys": [
+        3,
+        3
+      ]
+    },
+    {
+      "case_id": "03_社区公服楼",
+      "source_sha256": "eae4e5153a54a0019239d04e37a8df47d8ddfa08df199d6f73a9c298748dd8c2",
+      "rules_ifc_sha256": "d2cad5d8f11ac7db2d7eca98596546f37d90c01438f8a001e5d445d2b3a29734",
+      "fusion_ifc_sha256": "6638374647dac7abd36de70656340ee4cb7b2374d5c1ae1faf9c566985f3a750",
+      "stages": {
+        "drawing_intake": "success",
+        "drawing_understanding": "success",
+        "furniture_semantics": "success"
+      },
+      "effective_actions": {
+        "plan_decisions": [],
+        "plan_grouping_applied": false,
+        "source_objects_proposed": 0,
+        "source_objects_adopted": 0,
+        "building_category_changes": [],
+        "furniture_type_changes": [
+          {
+            "component_id": "furniture:b0a2d2a2383b0a",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "1000x2000矩形单元，一端有枕头状内框和斜角翻边线条，符合单人床俯视符号；多间房重复排列。"
+          },
+          {
+            "component_id": "furniture:d6a7c07202a436",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "1000x2000矩形单元，一端有枕头状内框和斜角翻边线条，符合单人床俯视符号；多间房重复排列。"
+          },
+          {
+            "component_id": "furniture:7e878d819ad8b8",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "1000x2000矩形单元，一端有枕头状内框和斜角翻边线条，符合单人床俯视符号；多间房重复排列。"
+          },
+          {
+            "component_id": "furniture:237f7ecccb869e",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "同F014镜像，一端枕头内框加斜角线条，尺寸1000x2000，为床符号。"
+          },
+          {
+            "component_id": "furniture:3835e976edcd1f",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "同F014镜像，一端枕头内框加斜角线条，尺寸1000x2000，为床符号。"
+          },
+          {
+            "component_id": "furniture:cb5c81b674b3cf",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "同F014镜像，一端枕头内框加斜角线条，尺寸1000x2000，为床符号。"
+          },
+          {
+            "component_id": "furniture:e9715b4c6e493c",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "与F014相同的床符号：枕头内框、斜角翻边，1000x2000。"
+          },
+          {
+            "component_id": "furniture:350c3cea9a5890",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "与F014相同的床符号：枕头内框、斜角翻边，1000x2000。"
+          },
+          {
+            "component_id": "furniture:3150e33d283bde",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "与F014相同的床符号：枕头内框、斜角翻边，1000x2000。"
+          },
+          {
+            "component_id": "furniture:10d03352129a9b",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "镜像床符号，枕头内框及斜角线条清晰，尺寸1000x2000。"
+          },
+          {
+            "component_id": "furniture:d0c06a581fc892",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "镜像床符号，枕头内框及斜角线条清晰，尺寸1000x2000。"
+          },
+          {
+            "component_id": "furniture:db65cf203dad65",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "镜像床符号，枕头内框及斜角线条清晰，尺寸1000x2000。"
+          },
+          {
+            "component_id": "furniture:a7ec8732b1e6e2",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "与F014一致的床符号，含枕头内框与斜角翻边线条。"
+          },
+          {
+            "component_id": "furniture:eb57fbd0dce598",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "与F014一致的床符号，含枕头内框与斜角翻边线条。"
+          },
+          {
+            "component_id": "furniture:dde2f24fd58ee6",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "与F014一致的床符号，含枕头内框与斜角翻边线条。"
+          },
+          {
+            "component_id": "furniture:47222b0b810c6b",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "镜像床符号，1000x2000，枕头内框和斜角线条典型。"
+          },
+          {
+            "component_id": "furniture:74f5ad1d572ac9",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "镜像床符号，1000x2000，枕头内框和斜角线条典型。"
+          },
+          {
+            "component_id": "furniture:2712c8bc094318",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "镜像床符号，1000x2000，枕头内框和斜角线条典型。"
+          },
+          {
+            "component_id": "furniture:b3113f62a8a6b0",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "与F014相同结构，床符号，1000x2000。"
+          },
+          {
+            "component_id": "furniture:6c4c78c2edb99e",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "与F014相同结构，床符号，1000x2000。"
+          },
+          {
+            "component_id": "furniture:eb605304da43e9",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "与F014相同结构，床符号，1000x2000。"
+          },
+          {
+            "component_id": "furniture:a58d364b3edcb7",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "镜像床符号，含枕头内框与斜角线条。"
+          },
+          {
+            "component_id": "furniture:6d82a5f6f114d8",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "镜像床符号，含枕头内框与斜角线条。"
+          },
+          {
+            "component_id": "furniture:91e8ab25dd1c56",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "镜像床符号，含枕头内框与斜角线条。"
+          },
+          {
+            "component_id": "furniture:e1d6f5bbbde7ba",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "位于多功能活动室，但轮廓与内框仍为床式符号，尺寸1000x2000；按可见墨迹归为床。"
+          },
+          {
+            "component_id": "furniture:1fb4c48f3d9645",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "位于多功能活动室，但轮廓与内框仍为床式符号，尺寸1000x2000；按可见墨迹归为床。"
+          },
+          {
+            "component_id": "furniture:f20cbebea8d719",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "位于多功能活动室，但轮廓与内框仍为床式符号，尺寸1000x2000；按可见墨迹归为床。"
+          },
+          {
+            "component_id": "furniture:248144eca0e088",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "镜像床符号，枕头内框清晰，尺寸1000x2000。"
+          },
+          {
+            "component_id": "furniture:d82ad405799551",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "镜像床符号，枕头内框清晰，尺寸1000x2000。"
+          },
+          {
+            "component_id": "furniture:134a816c04ffb5",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "50F",
+              "512",
+              "513",
+              "514",
+              "515",
+              "516",
+              "517",
+              "518",
+              "519",
+              "51A",
+              "51B",
+              "51D",
+              "51E"
+            ],
+            "reason": "镜像床符号，枕头内框清晰，尺寸1000x2000。"
+          },
+          {
+            "component_id": "furniture:8b2fd8308c784c",
+            "before": "unknown",
+            "after": "toilet",
+            "evidence_entity_ids": [
+              "F78",
+              "F7B",
+              "F7C"
+            ],
+            "reason": "圆角方形主体上方带小矩形水箱/盖板，附短管连接，是典型坐便器俯视符号，尺寸约380x480mm吻合；房间为未命名空间无法确认但图形特征明确。"
+          }
+        ]
+      },
+      "paired_buildings": [
+        1,
+        1
+      ],
+      "paired_storeys": [
+        7,
+        7
+      ]
+    },
+    {
+      "case_id": "04_州长别墅",
+      "source_sha256": "e36b0a09dab05f94800db34048df133e3c47dfddeb3f430ba75a1740baa1469e",
+      "rules_ifc_sha256": "edcd573f1495d2470a0a70f76ecd2cd687f447b7875fcce6e28130ffc97d8b01",
+      "fusion_ifc_sha256": "227cec6304132f787bd950b680b17e534604ed15b9a02803304ecef095931833",
+      "stages": {
+        "drawing_intake": "success",
+        "drawing_understanding": "success",
+        "furniture_semantics": "success"
+      },
+      "effective_actions": {
+        "plan_decisions": [
+          {
+            "region_id": "title_plan_1",
+            "kind": "floor",
+            "building_ref": "tch/1DEB",
+            "floor_order": 1,
+            "confidence": 0.92,
+            "evidence_uids": [
+              "tch/1D16",
+              "tch/1DEB",
+              "tch/B744"
+            ],
+            "reason": "源标题“首层平面图”（tch/1D16），同图有建筑标题“州长别墅”（tch/1DEB）及“本层面积：1190.39”，图面为完整一层平面（STUDY/MEETING/LOBBY/KITCHEN/客卧1-3），判为首层，楼层序号 1。"
+          },
+          {
+            "region_id": "title_plan_2",
+            "kind": "floor",
+            "building_ref": "tch/1DEB",
+            "floor_order": 2,
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/4418",
+              "tch/B7B1",
+              "tch/BE24"
+            ],
+            "reason": "源标题“二层平面图”（tch/4418），附“本层面积：939.81”，图面含 BEDROOM 6、BAR、VIDEO ROOM 及圆形楼梯，与首层同属“州长别墅”，楼层序号 2；标题与首层不重复，顺序明确。"
+          }
+        ],
+        "plan_grouping_applied": true,
+        "source_objects_proposed": 0,
+        "source_objects_adopted": 0,
+        "building_category_changes": [],
+        "furniture_type_changes": [
+          {
+            "component_id": "furniture:8f80f75910753f",
+            "before": "unknown",
+            "after": "washbasin",
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "46A",
+              "479",
+              "A00"
+            ],
+            "reason": "长条矩形台盆柜内含两个带龙头十字的椭圆盆形轮廓，为双盆洗手台；室内卫生间语境支持。"
+          },
+          {
+            "component_id": "furniture:baaefec84a6ab0",
+            "before": "unknown",
+            "after": "urinal",
+            "evidence_entity_ids": [
+              "4EE",
+              "4F0",
+              "4F8",
+              "A06"
+            ],
+            "reason": "三件重复出现，外形为拱顶竖圆角面板，卫生间房间内，符合小便器平面符号。"
+          },
+          {
+            "component_id": "furniture:56ef8aa2db0e96",
+            "before": "unknown",
+            "after": "urinal",
+            "evidence_entity_ids": [
+              "4EE",
+              "4F0",
+              "4F8",
+              "A06"
+            ],
+            "reason": "三件重复出现，外形为拱顶竖圆角面板，卫生间房间内，符合小便器平面符号。"
+          },
+          {
+            "component_id": "furniture:fee47b2f15ac8b",
+            "before": "unknown",
+            "after": "urinal",
+            "evidence_entity_ids": [
+              "4EE",
+              "4F0",
+              "4F8",
+              "A06"
+            ],
+            "reason": "三件重复出现，外形为拱顶竖圆角面板，卫生间房间内，符合小便器平面符号。"
+          },
+          {
+            "component_id": "furniture:a67c9099cd4970",
+            "before": "unknown",
+            "after": "washbasin",
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "46A",
+              "479",
+              "A22"
+            ],
+            "reason": "长条台面内两个带龙头的椭圆盆轮廓，为双盆洗手台，与F001同源符号。"
+          },
+          {
+            "component_id": "furniture:a4cc5c442a3fac",
+            "before": "unknown",
+            "after": "washbasin",
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "46A",
+              "479",
+              "A3B"
+            ],
+            "reason": "横向长条内两个带龙头椭圆盆，为双盆洗手台，卫生间语境支持。"
+          },
+          {
+            "component_id": "furniture:78fabac4a26a6f",
+            "before": "unknown",
+            "after": "cabinet",
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433"
+            ],
+            "reason": "600×2100细长矩形，两端及中部有横向分隔线，呈窄柜/储物柜分格特征，成对布置。"
+          },
+          {
+            "component_id": "furniture:2d2b5432f8544e",
+            "before": "unknown",
+            "after": "cabinet",
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433"
+            ],
+            "reason": "600×2100细长矩形，两端及中部有横向分隔线，呈窄柜/储物柜分格特征，成对布置。"
+          },
+          {
+            "component_id": "furniture:bef8f932003b3a",
+            "before": "unknown",
+            "after": "washbasin",
+            "evidence_entity_ids": [
+              "4EE",
+              "4EF",
+              "4F0"
+            ],
+            "reason": "前缘弧形盆体加内嵌椭圆盆边，位于卫生间，成对紧邻布置，符合台式洗手盆符号。"
+          },
+          {
+            "component_id": "furniture:572fef7ffc182e",
+            "before": "unknown",
+            "after": "washbasin",
+            "evidence_entity_ids": [
+              "4EE",
+              "4EF",
+              "4F0"
+            ],
+            "reason": "前缘弧形盆体加内嵌椭圆盆边，位于卫生间，成对紧邻布置，符合台式洗手盆符号。"
+          },
+          {
+            "component_id": "furniture:9ba83dc9a6c272",
+            "before": "unknown",
+            "after": "urinal",
+            "evidence_entity_ids": [
+              "45E",
+              "461",
+              "463"
+            ],
+            "reason": "外框内为两个上下排列的蛋形立式单元，前端带冲洗/出水小圆与连接短线，符合壁挂小便器符号。"
+          },
+          {
+            "component_id": "furniture:fb1b6460184486",
+            "before": "unknown",
+            "after": "urinal",
+            "evidence_entity_ids": [
+              "45E",
+              "461",
+              "463"
+            ],
+            "reason": "外框内为两个上下排列的蛋形立式单元，前端带冲洗/出水小圆与连接短线，符合壁挂小便器符号。"
+          },
+          {
+            "component_id": "furniture:13ef06b89ad93e",
+            "before": "unknown",
+            "after": "washbasin",
+            "evidence_entity_ids": [
+              "4EB",
+              "4EE",
+              "4EF"
+            ],
+            "reason": "弧形盆体加内嵌盆沿，位于卫生间，与F016同一类洗手盆符号。"
+          },
+          {
+            "component_id": "furniture:dfc85ecc459cb8",
+            "before": "unknown",
+            "after": "cabinet",
+            "evidence_entity_ids": [
+              "578",
+              "579",
+              "57A"
+            ],
+            "reason": "矩形外框内含一个略小的内框矩形及一侧把手短线，为标准单门柜/储物柜符号。"
+          },
+          {
+            "component_id": "furniture:78080a12dd8726",
+            "before": "unknown",
+            "after": "washbasin",
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "464"
+            ],
+            "reason": "长台面外框内并列两个椭圆盆，配龙头圆点，位于卫生间，为双盆洗手台。"
+          },
+          {
+            "component_id": "furniture:e4ba0da74bf4c2",
+            "before": "unknown",
+            "after": "washbasin",
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "464"
+            ],
+            "reason": "长台面外框内并列两个椭圆盆，配龙头圆点，位于卫生间，为双盆洗手台。"
+          },
+          {
+            "component_id": "furniture:c7d816c05dc0ce",
+            "before": "unknown",
+            "after": "cabinet",
+            "evidence_entity_ids": [
+              "578",
+              "579",
+              "57A"
+            ],
+            "reason": "矩形内框加底边短把手，与F023同型，为单门柜类符号。"
+          },
+          {
+            "component_id": "furniture:3054c8cf0b73fb",
+            "before": "unknown",
+            "after": "cabinet",
+            "evidence_entity_ids": [
+              "578",
+              "579",
+              "57A"
+            ],
+            "reason": "矩形内框加底边短把手，与F023同型，为单门柜类符号。"
+          },
+          {
+            "component_id": "furniture:ddea6376f4aa07",
+            "before": "unknown",
+            "after": "sofa",
+            "evidence_entity_ids": [
+              "76",
+              "77",
+              "7A",
+              "7B"
+            ],
+            "reason": "四角对称布置的座垫与靠背线条组成U形围合，中央有方形茶几，为典型沙发组俯视符号。"
+          },
+          {
+            "component_id": "furniture:c7a6ca1cf2c2ad",
+            "before": "unknown",
+            "after": "sofa",
+            "evidence_entity_ids": [
+              "76",
+              "77",
+              "7A",
+              "7B"
+            ],
+            "reason": "与F031同款沙发组符号，四角座垫、靠背及中央茶几重复排布，位于客厅，支持沙发组判断。"
+          },
+          {
+            "component_id": "furniture:eba52b10a264ae",
+            "before": "unknown",
+            "after": "table",
+            "evidence_entity_ids": [
+              "9A1",
+              "9A2"
+            ],
+            "reason": "餐桌区大椭圆桌面配内部平行细线（桌沿/台面示意），位于DININGROOM，符合餐桌符号。"
+          },
+          {
+            "component_id": "furniture:035540ec1e21b2",
+            "before": "unknown",
+            "after": "table",
+            "evidence_entity_ids": [
+              "9A1",
+              "9A2"
+            ],
+            "reason": "会议室同款椭圆桌符号，内圈平行线表示台面，房间为MEETING，支持会议桌/餐桌。"
+          },
+          {
+            "component_id": "furniture:4eb52deae87ff6",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "59C",
+              "5A0",
+              "5A1",
+              "5BB",
+              "5BC"
+            ],
+            "reason": "双人床符号：矩形床垫外框+两个枕头+两侧床头柜带圆形装饰（台灯），被子折角与褶皱线为典型床图形，2000x2700符合双人床。"
+          },
+          {
+            "component_id": "furniture:f5b07b67147a52",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "59C",
+              "5A0",
+              "5A1",
+              "5BB",
+              "5BC"
+            ],
+            "reason": "与F038同款双人床符号：床垫矩形、双枕头、两侧床头柜圆形台灯及被角褶皱，布置于卧室。"
+          },
+          {
+            "component_id": "furniture:f61fad93c31896",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "59C",
+              "5A0",
+              "5A1",
+              "5BB",
+              "5BC"
+            ],
+            "reason": "同款双人床符号旋转90度：床垫矩形+双枕头+两侧带圆形台灯的床头柜，被角折线清晰。"
+          },
+          {
+            "component_id": "furniture:9b5566da885b07",
+            "before": "unknown",
+            "after": "chair",
+            "evidence_entity_ids": [
+              "EFB",
+              "EFC",
+              "F04",
+              "F08",
+              "F0A"
+            ],
+            "reason": "弧形座面外轮廓+一端密排线条（靠背/软包绗缝）+圆润座部，为单人休闲椅/扶手椅符号；轮廓由圆弧与直线段组合，非矩形桌。"
+          },
+          {
+            "component_id": "furniture:2eb53a41387c15",
+            "before": "unknown",
+            "after": "table",
+            "evidence_entity_ids": [
+              "AA1",
+              "AA5",
+              "AAF",
+              "AF3",
+              "B19"
+            ],
+            "reason": "中央大矩形台面+四侧各伸出两块小矩形（椅子/座位），为餐桌/会议桌带座椅组合符号，中央矩形为桌。"
+          },
+          {
+            "component_id": "furniture:0d5f8c59e1fa06",
+            "before": "unknown",
+            "after": "sofa",
+            "evidence_entity_ids": [
+              "4E3",
+              "4E4",
+              "4E5",
+              "4E6"
+            ],
+            "reason": "弧形长条座体，两端圆头靠背，内弧为座面外弧为靠背，典型弧形沙发/长椅符号，3050x980符合多人沙发。"
+          },
+          {
+            "component_id": "furniture:c7b4ad23d8221b",
+            "before": "unknown",
+            "after": "sofa",
+            "evidence_entity_ids": [
+              "4E3",
+              "4E4",
+              "4E5",
+              "4E6"
+            ],
+            "reason": "与F045同款弧形沙发符号，圆端扶手+弧形座面与靠背线，唯方向相反。"
+          },
+          {
+            "component_id": "furniture:8accc8d696bfbe",
+            "before": "unknown",
+            "after": "sofa",
+            "evidence_entity_ids": [
+              "76C",
+              "772",
+              "77E",
+              "7B4",
+              "7FF"
+            ],
+            "reason": "斜置的椭圆弧外轮廓+一端坐垫/靠背分隔弧线+角落装饰线，为斜置单人/双人沙发（躺椅）符号，与F049同款。"
+          },
+          {
+            "component_id": "furniture:727e86b52a3b99",
+            "before": "unknown",
+            "after": "sofa",
+            "evidence_entity_ids": [
+              "76C",
+              "772",
+              "77E",
+              "7B4",
+              "7FF"
+            ],
+            "reason": "与F048同款斜置弧形沙发符号：椭圆座面外框、内部坐垫分隔弧、端部靠背线及角落纹理。"
+          },
+          {
+            "component_id": "furniture:bebe30d9691abc",
+            "before": "unknown",
+            "after": "sofa",
+            "evidence_entity_ids": [
+              "6F3",
+              "6F4",
+              "6F5",
+              "6F6",
+              "6F7",
+              "6F8"
+            ],
+            "reason": "弧形外轮廓带扶手、靠背分段和内部分格线，呈现沙发/休闲椅特征，两组相同图形成对布置。"
+          },
+          {
+            "component_id": "furniture:71dbc560908ff5",
+            "before": "unknown",
+            "after": "sofa",
+            "evidence_entity_ids": [
+              "6F3",
+              "6F4",
+              "6F5",
+              "6F6",
+              "6F7",
+              "6F8"
+            ],
+            "reason": "弧形外轮廓带扶手、靠背分段和内部分格线，呈现沙发/休闲椅特征，两组相同图形成对布置。"
+          },
+          {
+            "component_id": "furniture:7b4be8c7f5c3a8",
+            "before": "unknown",
+            "after": "sofa",
+            "evidence_entity_ids": [
+              "6F3",
+              "6F4",
+              "6F5",
+              "7B8",
+              "7B9"
+            ],
+            "reason": "与F057同型的弧线扶手、靠背分段轮廓，判为沙发/休闲椅。"
+          },
+          {
+            "component_id": "furniture:fa34c561abc68e",
+            "before": "unknown",
+            "after": "sofa",
+            "evidence_entity_ids": [
+              "76",
+              "77",
+              "78",
+              "79",
+              "7A",
+              "7B",
+              "7C",
+              "7D",
+              "7E",
+              "7F",
+              "80"
+            ],
+            "reason": "可见两组带分格的长条软包座面(上下对置)与右侧两个圆角单人座，中间方几，构成沙发布置；VIDEO ROOM房间语境支持。"
+          },
+          {
+            "component_id": "furniture:d857174d9f6abb",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "36CD",
+              "36CE",
+              "36CF",
+              "36D0",
+              "36D1",
+              "36D2"
+            ],
+            "reason": "可见大块床面轮廓、顶部带枕位的小矩形、侧边圆凳及地毯斜线交叉纹，符合床+床头柜/坐凳组合；LIVING ROOM语境可作休息卧具。"
+          },
+          {
+            "component_id": "furniture:7ea949f8fc5dc6",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "B2E",
+              "B2F",
+              "B30",
+              "B31",
+              "B3A",
+              "B41",
+              "B42"
+            ],
+            "reason": "内部有枕位圆角矩形、床侧曲线扶手与床头柜弧线，且有两个圆凳，整体为床组轮廓。"
+          },
+          {
+            "component_id": "furniture:3be6e9f2e90ec8",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "59C",
+              "59D",
+              "59E",
+              "59F",
+              "5A0",
+              "5A1",
+              "5A2"
+            ],
+            "reason": "大矩形床面内有斜置枕头形线，右侧两个带十字圆的床头柜，典型双人床组符号。"
+          },
+          {
+            "component_id": "furniture:907efe99504788",
+            "before": "unknown",
+            "after": "table",
+            "evidence_entity_ids": [
+              "AA1",
+              "AA5",
+              "AA6",
+              "AAC",
+              "AAD",
+              "AAE"
+            ],
+            "reason": "中央大矩形台面，两侧各两个带靠背弧线的座椅符号，明确的桌+四椅组合。"
+          }
+        ]
+      },
+      "paired_buildings": [
+        1,
+        1
+      ],
+      "paired_storeys": [
+        2,
+        2
+      ]
+    },
+    {
+      "case_id": "05_客房别墅A",
+      "source_sha256": "dd08a9d7ed5ad0c76e071c320e75b78a1f3245510370702cb207517f8e912752",
+      "rules_ifc_sha256": "92f7a82c9ed6a5274cbfd6e24de440e93da47d18a35904e54b5dac482b40308b",
+      "fusion_ifc_sha256": "ba336034aa33a398a2a15357badcba6a28e179d8623021f59469c70bfef263ab",
+      "stages": {
+        "drawing_intake": "success",
+        "drawing_understanding": "success",
+        "furniture_semantics": "success"
+      },
+      "effective_actions": {
+        "plan_decisions": [],
+        "plan_grouping_applied": false,
+        "source_objects_proposed": 0,
+        "source_objects_adopted": 0,
+        "building_category_changes": [],
+        "furniture_type_changes": [
+          {
+            "component_id": "furniture:8a800e030de496",
+            "before": "unknown",
+            "after": "sofa",
+            "evidence_entity_ids": [
+              "B2E",
+              "B2F",
+              "B30",
+              "B31",
+              "B36",
+              "B37",
+              "B38",
+              "B3A",
+              "B3B",
+              "B41",
+              "B42",
+              "B44",
+              "B45",
+              "B46",
+              "B47",
+              "B48",
+              "B4B",
+              "B4D",
+              "B4E",
+              "B4F",
+              "B50",
+              "B51"
+            ],
+            "reason": "外轮廓呈两端外凸的扶手、中间连成一体，可见多处圆润坐垫/靠背笔画，为典型多人沙发组（含单人位与脚凳），体量2812×1892 mm与家具布置相符，故判为sofa。"
+          },
+          {
+            "component_id": "furniture:020de99af0b2ad",
+            "before": "unknown",
+            "after": "sofa",
+            "evidence_entity_ids": [
+              "B2E",
+              "B2F",
+              "B30",
+              "B31",
+              "B36",
+              "B37",
+              "B38",
+              "B3A",
+              "B3B",
+              "B41",
+              "B42",
+              "B44",
+              "B45",
+              "B46",
+              "B47",
+              "B48",
+              "B4B",
+              "B4D",
+              "B4E",
+              "B4F",
+              "B50",
+              "B51"
+            ],
+            "reason": "外轮廓呈两端外凸的扶手、中间连成一体，可见多处圆润坐垫/靠背笔画，为典型多人沙发组（含单人位与脚凳），体量2812×1892 mm与家具布置相符，故判为sofa。"
+          },
+          {
+            "component_id": "furniture:a482ca84a4b696",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "59C",
+              "59D",
+              "59E",
+              "59F",
+              "5A0",
+              "5A1",
+              "5A2",
+              "5A3",
+              "5A4",
+              "5A5",
+              "5A6",
+              "5A7",
+              "5A8",
+              "5A9"
+            ],
+            "reason": "矩形床区一角绘有枕头状褶皱笔画、床尾两侧各有一圆形小几/床头柜，并有被褥分界线，属典型床组符号；体量2000×2700 mm符合床铺尺度，判为bed。"
+          },
+          {
+            "component_id": "furniture:ae5d879338aea9",
+            "before": "unknown",
+            "after": "washbasin",
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "464",
+              "465",
+              "466",
+              "467",
+              "468",
+              "469",
+              "46A",
+              "46B",
+              "46C",
+              "46D",
+              "AD2A"
+            ],
+            "reason": "长台面内可见两个椭圆形盆体，每盆带龙头十字状小笔画，沿台面纵向成对排布，600×2000 mm符合双盆洗手台，判为washbasin。"
+          },
+          {
+            "component_id": "furniture:362ed81141fa39",
+            "before": "unknown",
+            "after": "equipment",
+            "evidence_entity_ids": [
+              "68D7",
+              "68D8",
+              "68D9",
+              "68DA",
+              "AD2F"
+            ],
+            "reason": "卫生间内细长矩形轮廓，一端为半圆，内部有细长中线与端部小圆点，属浴缸类洁具符号，非普通矩形。"
+          },
+          {
+            "component_id": "furniture:da08834b329265",
+            "before": "unknown",
+            "after": "equipment",
+            "evidence_entity_ids": [
+              "68D7",
+              "68D8",
+              "68D9",
+              "68DA",
+              "AD34"
+            ],
+            "reason": "与F015同款细长矩形+半圆端+内部中线和小圆，位于卫生间，判定为浴缸。"
+          },
+          {
+            "component_id": "furniture:61f80c6c54158f",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "B2E",
+              "B2F",
+              "B30",
+              "B31",
+              "B36",
+              "B37"
+            ],
+            "reason": "BEDROOM 11内大矩形床体，两侧带圆角床头/床尾枕状轮廓，床头处有斜置枕头方块图案，符合双人床符号。"
+          },
+          {
+            "component_id": "furniture:c0a48061b6de0e",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "59C",
+              "59D",
+              "59E",
+              "59F",
+              "5A0",
+              "5A1"
+            ],
+            "reason": "BEDROOM 11内大矩形床面，左侧为带圆角床头板并配有两只圆形床头灯/枕，床面上有斜置枕头块，符合双人床平面符号。"
+          },
+          {
+            "component_id": "furniture:9bb498a9983ab1",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "59C",
+              "59D",
+              "59E",
+              "59F",
+              "5A0",
+              "5A1"
+            ],
+            "reason": "未命名空间08内同款床符号：大矩形床面+圆角床头板+圆形床头灯+斜置枕头，确认为床。"
+          },
+          {
+            "component_id": "furniture:15c63dd4c2b2c5",
+            "before": "unknown",
+            "after": "bed",
+            "evidence_entity_ids": [
+              "59C",
+              "59D",
+              "59E",
+              "59F",
+              "5A0",
+              "5A1"
+            ],
+            "reason": "BEDROOM 10内同类床符号，矩形床体、床头圆角及枕头图案清晰，判定为床。"
+          }
+        ]
+      },
+      "paired_buildings": [
+        1,
+        1
+      ],
+      "paired_storeys": [
+        2,
+        2
+      ]
+    },
+    {
+      "case_id": "06_客房别墅B",
+      "source_sha256": "64e218e7c2a60ea3fb5a342a5ef32d76bd14bc75458492e13996a7db758483b0",
+      "rules_ifc_sha256": "930d9698aaa5c5fc40a86d3e52c57a2782c1a6286787bf1f637b5b5302891b6f",
+      "fusion_ifc_sha256": "adb370e4ff1c429e9d52559cb59ac5fa1af8503dfe03776256be70d6561c5b8d",
+      "stages": {
+        "drawing_intake": "success",
+        "drawing_understanding": "success",
+        "furniture_semantics": "success"
+      },
+      "effective_actions": {
+        "plan_decisions": [],
+        "plan_grouping_applied": false,
+        "source_objects_proposed": 0,
+        "source_objects_adopted": 0,
+        "building_category_changes": [],
+        "furniture_type_changes": [
+          {
+            "component_id": "furniture:d6a92f304f1ca0",
+            "before": "unknown",
+            "after": "washbasin",
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "46C",
+              "D7A8",
+              "480",
+              "483"
+            ],
+            "reason": "可见矩形台面内并排两个椭圆盆体轮廓，各带中央龙头/下水小圆，属双盆洗手台；源类型未锁定，按图形判为washbasin。"
+          }
+        ]
+      },
+      "paired_buildings": [
+        1,
+        1
+      ],
+      "paired_storeys": [
+        2,
+        2
+      ]
+    }
+  ]
+}

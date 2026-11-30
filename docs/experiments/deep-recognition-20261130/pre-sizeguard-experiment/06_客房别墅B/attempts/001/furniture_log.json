@@ -1,0 +1,29 @@
+{
+  "stage": "furniture_semantics",
+  "status": "failed_or_partial",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 402,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error_message": "402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions",
+      "failure_hint": "Account balance or payment required.",
+      "elapsed_seconds": 2.377,
+      "furniture_batch": 0
+    }
+  ],
+  "geometry_from_llm": false,
+  "prompt_version": "furniture-v4",
+  "prompt_sha256": "a66031c5aa65803ef2bc1bb51695bf82de77efa743576438982ecac2c9bb406a",
+  "group_count": 2,
+  "inferred_type_min_confidence": 0.7,
+  "confidence_is_calibrated": false,
+  "review_group_count": 2,
+  "retained_known_group_count": 0,
+  "adoption_rejections": [],
+  "adopted_type_changes": [],
+  "completed_group_count": 0
+}

@@ -1,0 +1,194 @@
+{
+  "plan_decisions": [],
+  "plan_grouping_applied": false,
+  "source_objects_proposed": 0,
+  "source_objects_adopted": 0,
+  "building_category_changes": [],
+  "furniture_type_changes": [
+    {
+      "component_id": "furniture:8a800e030de496",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "B2E",
+        "B2F",
+        "B30",
+        "B31",
+        "B36",
+        "B37",
+        "B38",
+        "B3A",
+        "B3B",
+        "B41",
+        "B42",
+        "B44",
+        "B45",
+        "B46",
+        "B47",
+        "B48",
+        "B4B",
+        "B4D",
+        "B4E",
+        "B4F",
+        "B50",
+        "B51"
+      ],
+      "reason": "外轮廓呈两端外凸的扶手、中间连成一体，可见多处圆润坐垫/靠背笔画，为典型多人沙发组（含单人位与脚凳），体量2812×1892 mm与家具布置相符，故判为sofa。"
+    },
+    {
+      "component_id": "furniture:020de99af0b2ad",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "B2E",
+        "B2F",
+        "B30",
+        "B31",
+        "B36",
+        "B37",
+        "B38",
+        "B3A",
+        "B3B",
+        "B41",
+        "B42",
+        "B44",
+        "B45",
+        "B46",
+        "B47",
+        "B48",
+        "B4B",
+        "B4D",
+        "B4E",
+        "B4F",
+        "B50",
+        "B51"
+      ],
+      "reason": "外轮廓呈两端外凸的扶手、中间连成一体，可见多处圆润坐垫/靠背笔画，为典型多人沙发组（含单人位与脚凳），体量2812×1892 mm与家具布置相符，故判为sofa。"
+    },
+    {
+      "component_id": "furniture:a482ca84a4b696",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "59D",
+        "59E",
+        "59F",
+        "5A0",
+        "5A1",
+        "5A2",
+        "5A3",
+        "5A4",
+        "5A5",
+        "5A6",
+        "5A7",
+        "5A8",
+        "5A9"
+      ],
+      "reason": "矩形床区一角绘有枕头状褶皱笔画、床尾两侧各有一圆形小几/床头柜，并有被褥分界线，属典型床组符号；体量2000×2700 mm符合床铺尺度，判为bed。"
+    },
+    {
+      "component_id": "furniture:ae5d879338aea9",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "461",
+        "463",
+        "464",
+        "465",
+        "466",
+        "467",
+        "468",
+        "469",
+        "46A",
+        "46B",
+        "46C",
+        "46D",
+        "AD2A"
+      ],
+      "reason": "长台面内可见两个椭圆形盆体，每盆带龙头十字状小笔画，沿台面纵向成对排布，600×2000 mm符合双盆洗手台，判为washbasin。"
+    },
+    {
+      "component_id": "furniture:362ed81141fa39",
+      "before": "unknown",
+      "after": "equipment",
+      "evidence_entity_ids": [
+        "68D7",
+        "68D8",
+        "68D9",
+        "68DA",
+        "AD2F"
+      ],
+      "reason": "卫生间内细长矩形轮廓，一端为半圆，内部有细长中线与端部小圆点，属浴缸类洁具符号，非普通矩形。"
+    },
+    {
+      "component_id": "furniture:da08834b329265",
+      "before": "unknown",
+      "after": "equipment",
+      "evidence_entity_ids": [
+        "68D7",
+        "68D8",
+        "68D9",
+        "68DA",
+        "AD34"
+      ],
+      "reason": "与F015同款细长矩形+半圆端+内部中线和小圆，位于卫生间，判定为浴缸。"
+    },
+    {
+      "component_id": "furniture:61f80c6c54158f",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "B2E",
+        "B2F",
+        "B30",
+        "B31",
+        "B36",
+        "B37"
+      ],
+      "reason": "BEDROOM 11内大矩形床体，两侧带圆角床头/床尾枕状轮廓，床头处有斜置枕头方块图案，符合双人床符号。"
+    },
+    {
+      "component_id": "furniture:c0a48061b6de0e",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "59D",
+        "59E",
+        "59F",
+        "5A0",
+        "5A1"
+      ],
+      "reason": "BEDROOM 11内大矩形床面，左侧为带圆角床头板并配有两只圆形床头灯/枕，床面上有斜置枕头块，符合双人床平面符号。"
+    },
+    {
+      "component_id": "furniture:9bb498a9983ab1",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "59D",
+        "59E",
+        "59F",
+        "5A0",
+        "5A1"
+      ],
+      "reason": "未命名空间08内同款床符号：大矩形床面+圆角床头板+圆形床头灯+斜置枕头，确认为床。"
+    },
+    {
+      "component_id": "furniture:15c63dd4c2b2c5",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "59D",
+        "59E",
+        "59F",
+        "5A0",
+        "5A1"
+      ],
+      "reason": "BEDROOM 10内同类床符号，矩形床体、床头圆角及枕头图案清晰，判定为床。"
+    }
+  ]
+}

@@ -1,0 +1,1190 @@
+{
+  "plan_decisions": [
+    {
+      "region_id": "title_plan_1",
+      "kind": "floor",
+      "building_ref": "tch/1DEB",
+      "floor_order": 1,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/1D16",
+        "tch/1DEB",
+        "tch/B744",
+        "tch/A7D"
+      ],
+      "reason": "标题『首层平面图』(tch/1D16)，其下方有『本层面积：1190.39』；图内房间标注为 STUDY/MEETING/LOBBY/LIVING ROOM/KITCHEN/客卧1–3/书房，属同一建筑『州长别墅』(tch/1DEB)，按标题语序定为第 1 层。"
+    },
+    {
+      "region_id": "title_plan_2",
+      "kind": "floor",
+      "building_ref": "tch/1DEB",
+      "floor_order": 2,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/4418",
+        "tch/1DEB",
+        "tch/B7B1",
+        "tch/BE24"
+      ],
+      "reason": "标题『二层平面图』(tch/4418)，其下『本层面积：939.81』；房间标注 BEDROOM 6/BAR/VIDEO ROOM/LIVING ROOM，与首层平面同一建筑，按标题语序定为第 2 层。"
+    }
+  ],
+  "plan_grouping_applied": true,
+  "source_objects_proposed": 0,
+  "source_objects_adopted": 0,
+  "building_category_changes": [],
+  "furniture_type_changes": [
+    {
+      "component_id": "furniture:8f80f75910753f",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "461",
+        "463",
+        "46A",
+        "A00"
+      ],
+      "reason": "竖向长条块内有两个椭圆盆形，带龙头十字与排水线，为双联洗手盆组；与原局部几何一致。"
+    },
+    {
+      "component_id": "furniture:a67c9099cd4970",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "461",
+        "466",
+        "467",
+        "A22"
+      ],
+      "reason": "横向长块内含两个带龙头十字的椭圆盆，为双盆洗手台，轮廓与内部笔画一致。"
+    },
+    {
+      "component_id": "furniture:a4cc5c442a3fac",
+      "before": "unknown",
+      "after": "washbasin",
+      "evidence_entity_ids": [
+        "461",
+        "470",
+        "471",
+        "A3B"
+      ],
+      "reason": "长矩形内两枚椭圆盆形并带十字龙头，与F001同类双盆洗手台，仅供水方向不同。"
+    },
+    {
+      "component_id": "furniture:eba52b10a264ae",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "9A1",
+        "9A2"
+      ],
+      "reason": "大圆角长圆形外轮廓，内部有同心内轮廓形成台面边沿，位于DININGROOM，符合餐桌平面符号（内外两圈边线）。"
+    },
+    {
+      "component_id": "furniture:035540ec1e21b2",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "9A1",
+        "9A2"
+      ],
+      "reason": "与F033相同的长圆双圈轮廓，位于MEETING会议空间，符合会议桌/餐桌符号，内圈为台面边线。"
+    },
+    {
+      "component_id": "furniture:4eb52deae87ff6",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "59D",
+        "5A0",
+        "5A4"
+      ],
+      "reason": "床头板、两枕头及被褥褶皱符号清晰，两侧有小台灯/床头柜，典型双人床平面符号。"
+    },
+    {
+      "component_id": "furniture:f5b07b67147a52",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "59D",
+        "5A0",
+        "5A4"
+      ],
+      "reason": "与F038同款双人床符号，床头板、枕头、被褥褶皱及双侧对称小件均可见。"
+    },
+    {
+      "component_id": "furniture:f61fad93c31896",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "5A0",
+        "5A4",
+        "5A8",
+        "5AA"
+      ],
+      "reason": "床头板、枕头与被褥褶皱构成床形，旋转90度布置，两侧附属小件对称，仍为双人床。"
+    },
+    {
+      "component_id": "furniture:2eb53a41387c15",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "AA1",
+        "AC0",
+        "AD0",
+        "AF3"
+      ],
+      "reason": "中央矩形桌面及四周四组椅子小符号，明确为四椅餐桌组合。"
+    },
+    {
+      "component_id": "furniture:0d5f8c59e1fa06",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "4E3",
+        "4E4",
+        "4E5",
+        "4E6"
+      ],
+      "reason": "弧形长条带两端圆形扶手，内侧双线表示座面与靠背，为弧形沙发。"
+    },
+    {
+      "component_id": "furniture:c7b4ad23d8221b",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "4E3",
+        "4E4",
+        "4E5",
+        "4E6"
+      ],
+      "reason": "与F045同款弧形沙发符号，两端圆头、内侧平行双线，方向相反布置。"
+    },
+    {
+      "component_id": "furniture:8accc8d696bfbe",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "76C",
+        "771",
+        "7BA",
+        "7FF"
+      ],
+      "reason": "椭圆弧形轮廓、多道座面分割线及两端填充靠枕，为弧形组合沙发符号。"
+    },
+    {
+      "component_id": "furniture:727e86b52a3b99",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "76C",
+        "771",
+        "7BA",
+        "7FF"
+      ],
+      "reason": "与F048同款椭圆弧形沙发，两端靠枕填充明显，座面分割线一致。"
+    },
+    {
+      "component_id": "furniture:bebe30d9691abc",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "6F3",
+        "6F4",
+        "6F5",
+        "6F6",
+        "6F7",
+        "6F8",
+        "6F9",
+        "6FA",
+        "6FB",
+        "704",
+        "705",
+        "706"
+      ],
+      "reason": "外轮廓为弧形包裹状，内部有靠背分段弧线与两侧扶手/坐垫分隔笔画，并有座面分块线，符合沙发平面符号；成组出现两件。"
+    },
+    {
+      "component_id": "furniture:71dbc560908ff5",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "6F3",
+        "6F4",
+        "6F5",
+        "6F6",
+        "6F7",
+        "6F8",
+        "6F9",
+        "6FA",
+        "6FB",
+        "704",
+        "705",
+        "706"
+      ],
+      "reason": "外轮廓为弧形包裹状，内部有靠背分段弧线与两侧扶手/坐垫分隔笔画，并有座面分块线，符合沙发平面符号；成组出现两件。"
+    },
+    {
+      "component_id": "furniture:7b4be8c7f5c3a8",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "6F3",
+        "6F4",
+        "6F5",
+        "6F6",
+        "6F7",
+        "7B8",
+        "7B9",
+        "7F9",
+        "7FA"
+      ],
+      "reason": "与F057同形反向布置，弧形靠背、两侧扶手及坐垫分缝笔画清晰，属沙发符号。"
+    },
+    {
+      "component_id": "furniture:285eb577f7e2d3",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "32BC",
+        "32BD",
+        "32C1",
+        "32C2",
+        "32C3",
+        "32C4"
+      ],
+      "reason": "菱形座面轮廓加一侧弧形椅背/扶手双线，是典型餐椅俯视符号；邻接F063/F064同类元素围合成组。"
+    },
+    {
+      "component_id": "furniture:b3005eb7492355",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "32BC",
+        "32BD",
+        "32C1",
+        "32C2",
+        "32C3",
+        "32C4"
+      ],
+      "reason": "菱形座面轮廓加一侧弧形椅背/扶手双线，是典型餐椅俯视符号；邻接F063/F064同类元素围合成组。"
+    },
+    {
+      "component_id": "furniture:6ea40c524029b9",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "32BC",
+        "32BD",
+        "32C1",
+        "32C2",
+        "32C3",
+        "32C4"
+      ],
+      "reason": "菱形座面轮廓加一侧弧形椅背/扶手双线，是典型餐椅俯视符号；邻接F063/F064同类元素围合成组。"
+    },
+    {
+      "component_id": "furniture:eac7be3d772eb2",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "32BB",
+        "32C0"
+      ],
+      "reason": "与F062同款菱形座面加单侧弧形靠背，仅朝向不同。"
+    },
+    {
+      "component_id": "furniture:cbc1f7114324dc",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "32B6",
+        "32B7",
+        "32B8",
+        "32BA",
+        "32BE",
+        "32BF",
+        "32C5",
+        "32C6"
+      ],
+      "reason": "方形座面加右侧弧形靠背双线，与F062/F063同组布置，判为无扶手椅。"
+    },
+    {
+      "component_id": "furniture:7d4b4734657264",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "32B6",
+        "32B7",
+        "32B8",
+        "32BA",
+        "32BE",
+        "32BF",
+        "32C5",
+        "32C6"
+      ],
+      "reason": "方形座面加右侧弧形靠背双线，与F062/F063同组布置，判为无扶手椅。"
+    },
+    {
+      "component_id": "furniture:1f82c2382cfe1c",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "32B6",
+        "32B7",
+        "32B8",
+        "32BA",
+        "32BE",
+        "32BF",
+        "32C5",
+        "32C6"
+      ],
+      "reason": "方形座面加右侧弧形靠背双线，与F062/F063同组布置，判为无扶手椅。"
+    },
+    {
+      "component_id": "furniture:47b77aeb01909b",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "32B6",
+        "32B7",
+        "32B8",
+        "32BA",
+        "32BE",
+        "32BF",
+        "32C5",
+        "32C6"
+      ],
+      "reason": "方形座面加右侧弧形靠背双线，与F062/F063同组布置，判为无扶手椅。"
+    },
+    {
+      "component_id": "furniture:6a0850cbba46c2",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "995",
+        "996",
+        "99F",
+        "9A0",
+        "9A4",
+        "9A5",
+        "9A7",
+        "9AA"
+      ],
+      "reason": "尖角座面加内侧圆弧靠背线，餐厅内成组布置，判为餐椅。"
+    },
+    {
+      "component_id": "furniture:83bf13317894a7",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "995",
+        "996",
+        "99F",
+        "9A0",
+        "9A4",
+        "9A5",
+        "9A7",
+        "9AA"
+      ],
+      "reason": "尖角座面加内侧圆弧靠背线，餐厅内成组布置，判为餐椅。"
+    },
+    {
+      "component_id": "furniture:1db6f73ded4f39",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "995",
+        "996",
+        "99F",
+        "9A0",
+        "9A4",
+        "9A5",
+        "9A7",
+        "9AA"
+      ],
+      "reason": "尖角座面加内侧圆弧靠背线，餐厅内成组布置，判为餐椅。"
+    },
+    {
+      "component_id": "furniture:11bd56fc84c06d",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "995",
+        "996",
+        "99F",
+        "9A0",
+        "9A4",
+        "9A5",
+        "9A7",
+        "9AA"
+      ],
+      "reason": "尖角座面加内侧圆弧靠背线，餐厅内成组布置，判为餐椅。"
+    },
+    {
+      "component_id": "furniture:34beb5c3883e21",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "991",
+        "993",
+        "995",
+        "996",
+        "99F",
+        "9A0",
+        "9A3",
+        "9A4",
+        "9A5",
+        "9A6",
+        "9A7",
+        "9AA"
+      ],
+      "reason": "弧形靠背加尖角座面，6件重复出现在会议室内，判为会议椅。"
+    },
+    {
+      "component_id": "furniture:1943e37568cf60",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "991",
+        "993",
+        "995",
+        "996",
+        "99F",
+        "9A0",
+        "9A3",
+        "9A4",
+        "9A5",
+        "9A6",
+        "9A7",
+        "9AA"
+      ],
+      "reason": "弧形靠背加尖角座面，6件重复出现在会议室内，判为会议椅。"
+    },
+    {
+      "component_id": "furniture:75b5193fee76ba",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "991",
+        "993",
+        "995",
+        "996",
+        "99F",
+        "9A0",
+        "9A3",
+        "9A4",
+        "9A5",
+        "9A6",
+        "9A7",
+        "9AA"
+      ],
+      "reason": "弧形靠背加尖角座面，6件重复出现在会议室内，判为会议椅。"
+    },
+    {
+      "component_id": "furniture:fb4231bff364b1",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "991",
+        "993",
+        "995",
+        "996",
+        "99F",
+        "9A0",
+        "9A3",
+        "9A4",
+        "9A5",
+        "9A6",
+        "9A7",
+        "9AA"
+      ],
+      "reason": "弧形靠背加尖角座面，6件重复出现在会议室内，判为会议椅。"
+    },
+    {
+      "component_id": "furniture:a4d767f99a8571",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "991",
+        "993",
+        "995",
+        "996",
+        "99F",
+        "9A0",
+        "9A3",
+        "9A4",
+        "9A5",
+        "9A6",
+        "9A7",
+        "9AA"
+      ],
+      "reason": "弧形靠背加尖角座面，6件重复出现在会议室内，判为会议椅。"
+    },
+    {
+      "component_id": "furniture:0721701cfa67a7",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "991",
+        "993",
+        "995",
+        "996",
+        "99F",
+        "9A0",
+        "9A3",
+        "9A4",
+        "9A5",
+        "9A6",
+        "9A7",
+        "9AA"
+      ],
+      "reason": "弧形靠背加尖角座面，6件重复出现在会议室内，判为会议椅。"
+    },
+    {
+      "component_id": "furniture:63a99b4304d8c2",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "98D",
+        "98E",
+        "98F",
+        "990",
+        "991",
+        "992",
+        "993",
+        "994",
+        "9A3",
+        "9A6"
+      ],
+      "reason": "矩形座面加内侧圆弧靠背，与餐椅同款，按餐厅邻接聚集判定。"
+    },
+    {
+      "component_id": "furniture:41fc76a65ea5da",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "98D",
+        "98E",
+        "98F",
+        "990",
+        "991",
+        "992",
+        "993",
+        "994",
+        "9A3",
+        "9A6"
+      ],
+      "reason": "矩形座面加内侧圆弧靠背，与餐椅同款，按餐厅邻接聚集判定。"
+    },
+    {
+      "component_id": "furniture:b427c74e7b26a1",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "98D",
+        "98E",
+        "98F",
+        "990",
+        "991",
+        "992",
+        "993",
+        "994",
+        "9A3",
+        "9A6"
+      ],
+      "reason": "矩形座面加内侧圆弧靠背，与餐椅同款，按餐厅邻接聚集判定。"
+    },
+    {
+      "component_id": "furniture:d83ab353a665a1",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "98D",
+        "98E",
+        "98F",
+        "990",
+        "991",
+        "992",
+        "993",
+        "994",
+        "9A3",
+        "9A6"
+      ],
+      "reason": "矩形座面加内侧圆弧靠背，与餐椅同款，按餐厅邻接聚集判定。"
+    },
+    {
+      "component_id": "furniture:e9d3b98b58b4ef",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "98D",
+        "98E",
+        "98F",
+        "990",
+        "991",
+        "992",
+        "993",
+        "994",
+        "9A3",
+        "9A6"
+      ],
+      "reason": "矩形座面加内侧圆弧靠背，与餐椅同款，按餐厅邻接聚集判定。"
+    },
+    {
+      "component_id": "furniture:89772e192c46ef",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "98D",
+        "98E",
+        "98F",
+        "990",
+        "992",
+        "994"
+      ],
+      "reason": "该组包含同款弧形靠背椅形，与F066/F069同室成组。"
+    },
+    {
+      "component_id": "furniture:c020bfe928d136",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "98D",
+        "98E",
+        "98F",
+        "990",
+        "992",
+        "994"
+      ],
+      "reason": "该组包含同款弧形靠背椅形，与F066/F069同室成组。"
+    },
+    {
+      "component_id": "furniture:944e2a2a9a25c8",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "98D",
+        "98E",
+        "98F",
+        "990",
+        "992",
+        "994"
+      ],
+      "reason": "该组包含同款弧形靠背椅形，与F066/F069同室成组。"
+    },
+    {
+      "component_id": "furniture:0b0960efdfbb9b",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "98B",
+        "98C",
+        "999",
+        "99A",
+        "99B",
+        "99C",
+        "99D",
+        "99E",
+        "9A8",
+        "9A9"
+      ],
+      "reason": "尖角座面加单侧圆弧靠背的内外双线，会议室成组，判为椅。"
+    },
+    {
+      "component_id": "furniture:920494a2d46122",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "98B",
+        "98C",
+        "999",
+        "99A",
+        "99B",
+        "99C",
+        "99D",
+        "99E",
+        "9A8",
+        "9A9"
+      ],
+      "reason": "尖角座面加单侧圆弧靠背的内外双线，会议室成组，判为椅。"
+    },
+    {
+      "component_id": "furniture:23216a595f2039",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "98B",
+        "98C",
+        "999",
+        "99A",
+        "99B",
+        "99C",
+        "99D",
+        "99E",
+        "9A8",
+        "9A9"
+      ],
+      "reason": "尖角座面加单侧圆弧靠背的内外双线，会议室成组，判为椅。"
+    },
+    {
+      "component_id": "furniture:50cd3d746ad2c2",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "98B",
+        "98C",
+        "999",
+        "99A",
+        "99B",
+        "99C",
+        "99D",
+        "99E",
+        "9A8",
+        "9A9"
+      ],
+      "reason": "尖角座面加单侧圆弧靠背的内外双线，会议室成组，判为椅。"
+    },
+    {
+      "component_id": "furniture:7df0b4c7fc2e49",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "98B",
+        "98C",
+        "999",
+        "99A",
+        "99B",
+        "99C",
+        "99D",
+        "99E",
+        "9A8",
+        "9A9"
+      ],
+      "reason": "尖角座面加单侧圆弧靠背的内外双线，会议室成组，判为椅。"
+    },
+    {
+      "component_id": "furniture:8b5785008fc049",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "98B",
+        "98C",
+        "999",
+        "99A",
+        "99C",
+        "99D",
+        "9A8",
+        "9A9"
+      ],
+      "reason": "与F067/F065同款椅形仅旋转，围绕餐桌/会议桌布置。"
+    },
+    {
+      "component_id": "furniture:af767450f24ccc",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "98B",
+        "98C",
+        "999",
+        "99A",
+        "99C",
+        "99D",
+        "9A8",
+        "9A9"
+      ],
+      "reason": "与F067/F065同款椅形仅旋转，围绕餐桌/会议桌布置。"
+    },
+    {
+      "component_id": "furniture:e056b85bd366cc",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "98B",
+        "98C",
+        "999",
+        "99A",
+        "99C",
+        "99D",
+        "9A8",
+        "9A9"
+      ],
+      "reason": "与F067/F065同款椅形仅旋转，围绕餐桌/会议桌布置。"
+    },
+    {
+      "component_id": "furniture:291c93c1c45408",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "98B",
+        "98C",
+        "999",
+        "99A",
+        "99C",
+        "99D",
+        "9A8",
+        "9A9"
+      ],
+      "reason": "与F067/F065同款椅形仅旋转，围绕餐桌/会议桌布置。"
+    },
+    {
+      "component_id": "furniture:85531973e48ac0",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "997",
+        "998"
+      ],
+      "reason": "弧形靠背加方正座面，与F067同组合围餐桌，判为椅。"
+    },
+    {
+      "component_id": "furniture:8cdeb529bb3385",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "997",
+        "998"
+      ],
+      "reason": "同款弧背椅符号，位于会议室桌旁。"
+    },
+    {
+      "component_id": "furniture:18a15401b7cd80",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "99B",
+        "99E"
+      ],
+      "reason": "直边座面加半圆靠背轮廓，餐厅内成组，判为椅。"
+    },
+    {
+      "component_id": "furniture:6694dee72d8ea1",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "4A2",
+        "4A7",
+        "4AA",
+        "4C1",
+        "4C2",
+        "4C6"
+      ],
+      "reason": "左侧床头板带多道横线，右侧为整片床垫矩形，整体呈床的典型平面（STUDY 内），两侧圆角床头笔画支持床位。"
+    },
+    {
+      "component_id": "furniture:088d0534c9ba88",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "4A1",
+        "4A3",
+        "4C9",
+        "4CA",
+        "4DF",
+        "4E2"
+      ],
+      "reason": "与F087同为STUDY成对布置，左端床头板多横线加右侧大矩形床垫，重复排布强化床位判断。"
+    },
+    {
+      "component_id": "furniture:7bab0f59e04572",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "AA4",
+        "AA7",
+        "ABB",
+        "ABC",
+        "ABD",
+        "ABE",
+        "AC4",
+        "ADF",
+        "AE3",
+        "AE4"
+      ],
+      "reason": "BEDROOM 1内，上缘两条平行床头板带圆角、下缘脚部弧线，标准双人床平面笔画。"
+    },
+    {
+      "component_id": "furniture:6d5b63194c6cd5",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "AA8",
+        "AAB",
+        "AD7",
+        "AD8",
+        "AD9",
+        "ADB",
+        "B05",
+        "B06",
+        "B07",
+        "B0D",
+        "B0E",
+        "B11"
+      ],
+      "reason": "与F089在同一卧室成对布置，上侧床头条线加下侧弧形床尾，床体轮廓与枕位笔画明显。"
+    },
+    {
+      "component_id": "furniture:58233011140e5e",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "B39",
+        "B3C",
+        "B3D",
+        "B3E",
+        "B3F",
+        "B40",
+        "B43",
+        "B49",
+        "B4A",
+        "B4C"
+      ],
+      "reason": "BEDROOM 1内，外部多边形折角床体、内部十字中线与矩形分区符合床垫/床架符号；侧边伸出的短线为床头或部件，整体按床处理。"
+    },
+    {
+      "component_id": "furniture:04095251220e63",
+      "before": "unknown",
+      "after": "cabinet",
+      "evidence_entity_ids": [
+        "431",
+        "432",
+        "433",
+        "434",
+        "435",
+        "436",
+        "437",
+        "88C7"
+      ],
+      "reason": "600宽长条块，内部多道横向分隔线与上下端封边线，呈典型衣柜/储物柜平面（未命名空间07），条纹明确支持柜类。"
+    },
+    {
+      "component_id": "furniture:170bfbdfed6f8a",
+      "before": "unknown",
+      "after": "cabinet",
+      "evidence_entity_ids": [
+        "431",
+        "432",
+        "433",
+        "434",
+        "435",
+        "436",
+        "437",
+        "D3AB"
+      ],
+      "reason": "与F095同一块系列，1500长、内部等距横分隔，为窄型柜/储物单元，笔画支持柜类。"
+    },
+    {
+      "component_id": "furniture:fa34c561abc68e",
+      "before": "unknown",
+      "after": "sofa",
+      "evidence_entity_ids": [
+        "76",
+        "77",
+        "78",
+        "79",
+        "7A",
+        "7B",
+        "7C",
+        "7D",
+        "7E",
+        "7F"
+      ],
+      "reason": "符号含两组带扶手的多人座沙发、两个单椅及中央方几，围绕地毯布置，属典型客厅/影音室沙发组，按沙发归类。"
+    },
+    {
+      "component_id": "furniture:d857174d9f6abb",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "36CD",
+        "36CE",
+        "36CF",
+        "36D0",
+        "36D1",
+        "36D2",
+        "36D3",
+        "36D4",
+        "36D5",
+        "36D6"
+      ],
+      "reason": "大矩形床体带上部枕头/床头线、下方两方凳与相邻圆形床边构件，外部地毯纹样围合，符合卧室床组表现。"
+    },
+    {
+      "component_id": "furniture:7ea949f8fc5dc6",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "B2E",
+        "B2F",
+        "B30",
+        "B31",
+        "B36",
+        "B37",
+        "B38",
+        "B3A",
+        "B3B",
+        "B41"
+      ],
+      "reason": "符号由大床垫矩形、上部床头/枕头曲线及两侧床头柜圆形构件组成，具明显床体轮廓。"
+    },
+    {
+      "component_id": "furniture:3be6e9f2e90ec8",
+      "before": "unknown",
+      "after": "bed",
+      "evidence_entity_ids": [
+        "59C",
+        "59D",
+        "59E",
+        "59F",
+        "5A0",
+        "5A1",
+        "5A2",
+        "5A3"
+      ],
+      "reason": "矩形床面内有枕头折线，右上角带圆形台灯床头柜，L形外轮廓为家具组，判定为床。"
+    },
+    {
+      "component_id": "furniture:100a5744a555b0",
+      "before": "unknown",
+      "after": "cabinet",
+      "evidence_entity_ids": [
+        "431",
+        "432",
+        "433",
+        "434",
+        "435",
+        "436",
+        "437"
+      ],
+      "reason": "细长矩形条带内有多道横向分隔线，呈柜体/搁架分段，位于BAR房间，判为柜类。"
+    },
+    {
+      "component_id": "furniture:2f4b8356bead54",
+      "before": "unknown",
+      "after": "cabinet",
+      "evidence_entity_ids": [
+        "431",
+        "432",
+        "433",
+        "434",
+        "435",
+        "436",
+        "437"
+      ],
+      "reason": "长条矩形被竖线分为三段，为柜体/台面分段符号，无其他家具特征，判为柜。"
+    },
+    {
+      "component_id": "furniture:c8c3ca788eec0b",
+      "before": "unknown",
+      "after": "cabinet",
+      "evidence_entity_ids": [
+        "431",
+        "432",
+        "433",
+        "434",
+        "435",
+        "436",
+        "437"
+      ],
+      "reason": "窄条矩形内含多道横线分段，符合柜/搁架单线表示。"
+    },
+    {
+      "component_id": "furniture:907efe99504788",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "AA1",
+        "AA5",
+        "AA6",
+        "AAC",
+        "AAD",
+        "AAE",
+        "AAF",
+        "AB0",
+        "AB1"
+      ],
+      "reason": "中央大矩形台面，两侧各有两个带扶手小方块椅，呈会议/长桌布局，判为桌。"
+    },
+    {
+      "component_id": "furniture:03915d53a014dd",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "36E0",
+        "36E1",
+        "36E3",
+        "36E4",
+        "36E8",
+        "36E9",
+        "36EA",
+        "36EB"
+      ],
+      "reason": "长矩形台面两端各有一个带十字线的圆形，符合餐桌两椅或两端灯位+桌面的家具组，判为桌。"
+    },
+    {
+      "component_id": "furniture:6caec845cc0923",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "B32",
+        "B33",
+        "BE2"
+      ],
+      "reason": "正方形外框内有内框与中央圆，属小方桌/茶几平面表示，置于未命名空间06。"
+    },
+    {
+      "component_id": "furniture:f330b58ecc8781",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "AA4",
+        "AA7",
+        "ABB",
+        "ABC",
+        "ABD",
+        "ABE",
+        "AC4",
+        "ADF",
+        "AE3",
+        "AE4",
+        "AE5",
+        "AE9",
+        "AEA",
+        "AEC",
+        "AEE",
+        "AEF",
+        "AF0",
+        "AF2"
+      ],
+      "reason": "俯视轮廓为近方形座面，上缘有弧形靠背/扶手突出块及两侧短肢，是典型座椅符号；接触表中与上排线相连，非轮椅圆或花盆。尺寸约400x417mm与座椅座面吻合。"
+    },
+    {
+      "component_id": "furniture:6cd918cc72c1c2",
+      "before": "unknown",
+      "after": "chair",
+      "evidence_entity_ids": [
+        "AA8",
+        "AAB",
+        "AD7",
+        "AD8",
+        "AD9",
+        "ADB",
+        "ADC",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B0D",
+        "B0E",
+        "B11",
+        "B15",
+        "B16",
+        "B17",
+        "B18"
+      ],
+      "reason": "与F110同构，仅旋转180°：方形座面下方有弧形靠背凸块及两短肢，右侧重复出现，判定为座椅。"
+    }
+  ]
+}

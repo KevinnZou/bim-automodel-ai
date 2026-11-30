@@ -1,0 +1,23 @@
+{
+  "status": "failed_or_partial",
+  "stage": "drawing_intake",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "drawing_intake",
+      "attempt": 1,
+      "http_status": 402,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error_message": "402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions",
+      "failure_hint": "Account balance or payment required.",
+      "elapsed_seconds": 3.637
+    }
+  ],
+  "applied": [],
+  "skipped": [],
+  "geometry_from_llm": false,
+  "prompt_version": "drawing-intake-v3",
+  "prompt_sha256": "d2d91d218907db086f31ae923da767cb915259eec130c99061268002fde2b8f0",
+  "tool_call_count": 0
+}

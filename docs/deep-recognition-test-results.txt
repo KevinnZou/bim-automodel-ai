@@ -1,0 +1,5 @@
+2026-11-30
+Full: 361 passed, 32 warnings in 172.45s
+AI size safeguards + furniture: 21 passed, 7 warnings in 6.02s
+Real deep-result AppTest: no exceptions; actual action counters and JSON download present.
+No claim of real browser download verification or independent engineering accuracy.

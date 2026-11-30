@@ -1,0 +1,128 @@
+{
+  "stage": "furniture_semantics",
+  "status": "failed_or_partial",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 402,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error_message": "402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions",
+      "failure_hint": "Account balance or payment required.",
+      "elapsed_seconds": 3.428,
+      "furniture_batch": 0
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 402,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error_message": "402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions",
+      "failure_hint": "Account balance or payment required.",
+      "elapsed_seconds": 7.533,
+      "furniture_batch": 1
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 402,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error_message": "402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions",
+      "failure_hint": "Account balance or payment required.",
+      "elapsed_seconds": 3.955,
+      "furniture_batch": 2
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 402,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error_message": "402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions",
+      "failure_hint": "Account balance or payment required.",
+      "elapsed_seconds": 2.683,
+      "furniture_batch": 3
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 402,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error_message": "402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions",
+      "failure_hint": "Account balance or payment required.",
+      "elapsed_seconds": 4.23,
+      "furniture_batch": 4
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 402,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error_message": "402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions",
+      "failure_hint": "Account balance or payment required.",
+      "elapsed_seconds": 2.007,
+      "furniture_batch": 5
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 402,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error_message": "402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions",
+      "failure_hint": "Account balance or payment required.",
+      "elapsed_seconds": 0.958,
+      "furniture_batch": 6
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 402,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error_message": "402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions",
+      "failure_hint": "Account balance or payment required.",
+      "elapsed_seconds": 1.236,
+      "furniture_batch": 7
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 402,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error_message": "402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions",
+      "failure_hint": "Account balance or payment required.",
+      "elapsed_seconds": 2.661,
+      "furniture_batch": 8
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 402,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error_message": "402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions",
+      "failure_hint": "Account balance or payment required.",
+      "elapsed_seconds": 1.026,
+      "furniture_batch": 9
+    }
+  ],
+  "geometry_from_llm": false,
+  "prompt_version": "furniture-v4",
+  "prompt_sha256": "a66031c5aa65803ef2bc1bb51695bf82de77efa743576438982ecac2c9bb406a",
+  "group_count": 116,
+  "inferred_type_min_confidence": 0.7,
+  "confidence_is_calibrated": false,
+  "review_group_count": 116,
+  "retained_known_group_count": 0,
+  "adoption_rejections": [],
+  "adopted_type_changes": [],
+  "completed_group_count": 0
+}

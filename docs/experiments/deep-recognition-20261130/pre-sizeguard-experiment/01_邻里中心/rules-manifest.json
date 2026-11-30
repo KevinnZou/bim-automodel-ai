@@ -1,0 +1,4787 @@
+{
+  "run_id": "20261130_151335_6e37155d",
+  "created_at": "2026-11-30T15:13:36.384898+08:00",
+  "mode": "rules",
+  "classroom": true,
+  "allow_cloud": false,
+  "unit_override": null,
+  "architectural_demo_options": {
+    "enabled": true,
+    "wall_height_mm": 3000,
+    "split_independent_plans": true
+  },
+  "python": "3.12.14",
+  "git_commit": "fb8792ef359caa33ad34ff8eeb73c1b7f17d8110",
+  "git_dirty": true,
+  "code_hashes": {
+    "src/bim_automodel/__init__.py": "a93bd0c60e8eb8bdfa249e223613694909f07c83f7f150fc37c16c41a7503062",
+    "src/bim_automodel/architectural.py": "764c9ebb4945dbc7811e114093dc4a20b3636ef6257bd858c130d8123fede721",
+    "src/bim_automodel/architectural_ai.py": "eabe7093d40da7f48ffe093ab7f21938b36036f5b46e750a609f95db4174a8e3",
+    "src/bim_automodel/building_connections.py": "d7f4832abe50f484463d5355462a90179e76e41ae3996cacd71ccfc9328034b9",
+    "src/bim_automodel/building_groups.py": "06db633f45048f58d129e6e1a091d11927b9cd52406d9bd82e397bee04c89e5d",
+    "src/bim_automodel/cad.py": "4b2bf2a1c0a83e7572b1e9066a0e472fa838888911f92ef0b9d3fa9b78043c2f",
+    "src/bim_automodel/candidates.py": "42764aa07caaf03ff7d862d44e991c744432bd5b201eaf21faa26bdc565458e1",
+    "src/bim_automodel/classroom.py": "5eab0373e9adec7649523f9c53f9a3e73da9786a16c099460bbe04e4c9f1465b",
+    "src/bim_automodel/cli.py": "e8f5d2cf7e77007c40cc4cb878bdcd295a6b52503629f2415ba3427d1df865cc",
+    "src/bim_automodel/common.py": "4a5916a8687afe5e091159823f7f7f9ddea2195d9cee73f143c1af564e2ad15c",
+    "src/bim_automodel/comparison.py": "98936f88484ca303f309e05215f193b454cbb9c9d2106b283c5e7165b4041e16",
+    "src/bim_automodel/costs.py": "1373dce13603dc0098717ff6477dcd794fc3e26e9df5ad0caf8f425ebc764b47",
+    "src/bim_automodel/drawing_intake.py": "24f7f6b8f724538a882ea01117ba89d0c25394772036c0528924c00943c13eac",
+    "src/bim_automodel/dwg.py": "0d16ea3c4032dd62634f9b4464febec915496781ce0d1bad40a0f4ab43f3d738",
+    "src/bim_automodel/evaluation.py": "2e2729110ab115d616984b1cfdcd5890355250966a74b7dae6b039c258876179",
+    "src/bim_automodel/extended_building.py": "77fd5a9c6e82521d525fbe2ece73673825b5b51525ee4471ea22c22cf3a878ac",
+    "src/bim_automodel/failure_catalog.py": "a1d24d3d63bc78361e6c7f050b00b6e6402cce01ce79818e7579da832942e374",
+    "src/bim_automodel/furniture.py": "4f04d236efae6333317d60e767e44c08c5ee17e4c66ec61879555d5bb52fe102",
+    "src/bim_automodel/furniture_assemblies.py": "c2ee4c751fabe69459c1aed4df4f64c5568f76e33b2f64a83b3f6d7b1658c205",
+    "src/bim_automodel/furniture_details.py": "6948d4a4a8b9e5f5b75ead9c5273692691c4fceef2968b20de8141d23595d735",
+    "src/bim_automodel/furniture_refinement.py": "fb8aaaa2443e364da8e250868e619d51d63ae76b90c3f6a0ebc9f15ead9053c0",
+    "src/bim_automodel/furniture_shapes.py": "6de1ac323f16c54f2ec00e4ea8c3eab0f5eb71bcd88fc1789c25b74a8a75f0f2",
+    "src/bim_automodel/human.py": "c553c75c3199049183109ec804487ad22a6afb25a1adfeb222a38f99b0ed4d1e",
+    "src/bim_automodel/ifc_export.py": "c3e93316abbd2f80f104b57f5b05a847d678c2169f9d6fc7d47c9c56459d1316",
+    "src/bim_automodel/import_quality.py": "2d401fbcd59d0e673f7b69c70405a94a0a10939e8326f5d888c554521e129dcc",
+    "src/bim_automodel/ingestion.py": "44369f4a117855ccdf927e490b72e568f05b7245ca0de42e855cef5aa3d6864d",
+    "src/bim_automodel/inspection.py": "7d45343d08356b3a7ef2e2f3e2e8de8f758ab1258bf56e11d39062640fba1d18",
+    "src/bim_automodel/interior.py": "1ad25042c5cfbddca6bfc04d3054969134ddebee6016b38e83922bfd2a7e4142",
+    "src/bim_automodel/interior_context.py": "aedb89166a22d6678a817b206bad9934c16f85e850b169d458608e04262d05dd",
+    "src/bim_automodel/level_context.py": "030dee89d01e05df18fbe165fe75da26758cd24c1f86e450015d3ce3cf908398",
+    "src/bim_automodel/llm.py": "241491ac50953b342d38ef501bfe7a4d8ae040932ae15d4dc670535bc4579450",
+    "src/bim_automodel/llm_config.py": "9edb5eb2843bb4f214477a4e4817b91363a4bbbd6b57f401fa3f525d0d784ced",
+    "src/bim_automodel/local_credentials.py": "53f96c9feeecbf131c30c12a118cab79172234e29d2169732eb69df6fe7ea020",
+    "src/bim_automodel/model_query.py": "f0eb277def69cccf6e433e0ca466e43691faa26a4e2fe58aaf4a776760239d25",
+    "src/bim_automodel/opening_schedule.py": "a57ccae790bb5a429ba2bd67bf1cf6a657c8edbb11819c0b6d71e8f803785d08",
+    "src/bim_automodel/pdf_auto.py": "5d78ed7e0c077139ec65797ee8b014c551c55487b37b4ffc6b83cb8f5b3f76f3",
+    "src/bim_automodel/pipeline.py": "be5c523ddbffe908036b564b5cbbd7513f48a412b580fe194bfae654bd7006b7",
+    "src/bim_automodel/plan_exports.py": "64a99d37446f0040802e9d6470eacede365c6d3018e8343fdfefc322d818a633",
+    "src/bim_automodel/plan_outlines.py": "bc0a1deb67a915b51b15603b2971125f1350ee66990be810f9cde4db8b207f0a",
+    "src/bim_automodel/plan_semantics.py": "29db1e7ec4a9c5750f2a1776e51607df324f3f6175cdbb41cee9a5c174ceb232",
+    "src/bim_automodel/plan_symbols.py": "844d45729392852299bbc3b2a3c1bd560fbe3a60a4b5b0ce64452ff359eaf77f",
+    "src/bim_automodel/portable_cad.py": "802116e55e38549b524ebced905cda2272e0cbca7616be62110c81d8d69eec62",
+    "src/bim_automodel/preview.py": "aebed4836d2c31b0c2faa7059f85cc5d11b239988c903d130aa5508303f6da7c",
+    "src/bim_automodel/recognition.py": "2464fd145a3aa21692dca69d195ca2e624a66eefad34c8adaccade3b939c4546",
+    "src/bim_automodel/roof_surfaces.py": "6f5dddb51ab0e4f7c727624c6ee604052b3a8802d519e7a5412569aa991ca079",
+    "src/bim_automodel/sanitary.py": "9f014af9ec48b42b64a7367963564c2d722341cbf43aacfb6d7fba3a4f330c71",
+    "src/bim_automodel/schedules.py": "8b1180dfc873d8f79324d4d26762011a7f65b94df92a640b6e79f17835addeb7",
+    "src/bim_automodel/source_comparison.py": "feeb5d8fa46932da162fbe45c5a3746bb1e2a62179841bbd52d9646c523f83f0",
+    "src/bim_automodel/source_tools.py": "f6b8d761d8fe8fc0703ef49d21532af910bbaf8c11760475dc96de3f7b5f1474",
+    "src/bim_automodel/submission.py": "0b5fcd2505aff31177add4559e6dd4109813511d70e300662e95a7337cc58a05",
+    "src/bim_automodel/symbol_library.py": "8ce69ad492bef6e45073fe089eb966de5e9599d84f659ebde03c4b5fcc28d978",
+    "src/bim_automodel/tianzheng.py": "5c02ae44c6f9796a78b0e09c4051a753e8c942f2b8ce040f6d6118da26ca9336",
+    "src/bim_automodel/tianzheng_cipher.py": "21dd7db8e2577f7b37cc0750b454d583e367503998ccb73ce970abafd4cb7872",
+    "src/bim_automodel/tianzheng_extra.py": "ac6d684df3fc57202d5be62a9b44a630da1a9b5fa42a59b07e938090f985d339",
+    "src/bim_automodel/understanding.py": "7bac313222e6978f8109f39bf731a59d0d0bbfac0960f8291d8dd2f0f92fc0e0",
+    "src/bim_automodel/validation.py": "3ff145619295db644cf90402f7a5ee91bb5cc16959f1950a1e1f9e012f3c7d1a",
+    "src/bim_automodel/vertical_annotations.py": "670cd79421199cd24fd2367dd39c4fbd53b9a78b632a4ca9f0cdd00ee6502065",
+    "src/bim_automodel/visual_evidence.py": "ba8cefee3ce36c4dd55d7c0ef19d964e2e242c3e2c3231349c51705e985c3c1c"
+  },
+  "dependencies": {
+    "ezdxf": "1.4.3",
+    "ifcopenshell": "0.9.0.post1",
+    "ifctester": "0.9.0",
+    "shapely": "2.2.0"
+  },
+  "config_sha256": "55aee2399e54d7ef51c90f3bd2f26714ea304a98ffa10970076e66a646d868f2",
+  "evaluation_sha256": "b964e83ae795e5dc9944c225ea570043caf928f76ae902a7073eb2ccb12b056e",
+  "prompt_sha256": "a7471a220827fbd13dc8136e2c75a2556ee20c40468945a2a2444a4ea2b932b2",
+  "understanding_prompt_sha256": "a8aa78b594d331c5d1612a03baca4b32e81b798589a7b8329affcff051c94aa9",
+  "cases": [
+    {
+      "case_id": "01_邻里中心",
+      "source_file": "01_邻里中心.dxf",
+      "status": "completed",
+      "error": null,
+      "dataset_kind": "user_supplied_unverified",
+      "predicted_count": 1164,
+      "ifc_count": 1164,
+      "unresolved_count": 6,
+      "llm_status": "not_requested",
+      "input_sha256": "441f770a54e733768fe140957f2f2f240d797a597d0573da7946a5dfdc18bc54",
+      "recognition_quality": {
+        "status": "no_critical_class_loss_detected",
+        "missing_source_classes": [],
+        "source_class_counts": {
+          "TCH_WALL": 468,
+          "TCH_OPENING": 309,
+          "TCH_COLUMN": 135,
+          "TCH_TEXT": 151,
+          "TCH_DIMENSION2": 34,
+          "TCH_DRAWINGNAME": 4,
+          "TCH_ELEVATION": 16,
+          "TCH_SYMB_SECTION": 3,
+          "TCH_RECTSTAIR": 9,
+          "TCH_ARROW": 46,
+          "TCH_BLOCK_INSERT": 126,
+          "TCH_EQUIPMENT": 1,
+          "TCH_MULTILEADER": 4,
+          "TCH_SPACE": 4,
+          "TCH_NORTHTHUMB": 1,
+          "TCH_CURTAIN_WALL": 4,
+          "TCH_AXIS_LABEL": 16
+        },
+        "recovered_class_counts": {
+          "TCH_WALL": 461,
+          "TCH_OPENING": 306,
+          "TCH_COLUMN": 135,
+          "TCH_TEXT": 151,
+          "TCH_ELEVATION": 16,
+          "TCH_RECTSTAIR": 9,
+          "TCH_CURTAIN_WALL": 4,
+          "TCH_BLOCK_INSERT": 126
+        },
+        "modeled_categories": {
+          "column": 135,
+          "wall": 497,
+          "door": 140,
+          "window": 160,
+          "unknown": 6,
+          "stair": 10,
+          "railing": 21,
+          "roof": 10,
+          "slab": 5,
+          "beam": 180
+        },
+        "unrecovered_custom_object_count": 0,
+        "note": "Class-loss diagnostic only. Valid IFC geometry and recovered object counts do not measure recognition accuracy or completeness."
+      },
+      "entity_count": 29091,
+      "categories": {
+        "column": 135,
+        "wall": 497,
+        "door": 140,
+        "window": 160,
+        "unknown": 6,
+        "stair": 10,
+        "railing": 21,
+        "roof": 10,
+        "slab": 5,
+        "beam": 180
+      },
+      "topology_edges": 1746,
+      "unit_assumptions": [
+        {
+          "source_file": "邻里中心rxd.dwg",
+          "assumed_unit": "mm",
+          "reason": "missing_declaration",
+          "verified": false
+        }
+      ],
+      "interior_summary": {
+        "space_count": 103,
+        "named_space_count": 69,
+        "source_name_count": 112,
+        "door_connection_counts": {
+          "one_side": 38,
+          "two_spaces": 102
+        },
+        "excluded_region_count": 1,
+        "unassociated_label_count": 3,
+        "context_named_space_count": 13,
+        "partition_compartment_count": 18,
+        "exported_count": 103
+      },
+      "furniture_summary": {
+        "count": 645,
+        "types": {
+          "toilet": 1,
+          "washbasin": 26,
+          "chair": 387,
+          "squat_toilet": 20,
+          "urinal": 7,
+          "table": 82,
+          "unknown": 80,
+          "cabinet": 42
+        },
+        "unclassified_count": 80,
+        "associated_space_count": 645,
+        "unsupported_count": 0,
+        "rejected_count": 1,
+        "vertical_dimensions_verified": false,
+        "candidate_budget_reached": false,
+        "candidate_budget_rejected_attempts": 0,
+        "type_basis_counts": {
+          "sanitary_geometry_inference_requires_review": 52,
+          "source_name": 82,
+          "compound_layout_inference_requires_review": 197,
+          "unclassified_source_symbol": 80,
+          "contextual_layout_inference_requires_review": 42,
+          "symbol_library_inference_requires_review": 192
+        },
+        "exported_count": 645
+      },
+      "intake_status": "not_requested",
+      "understanding_status": "not_requested",
+      "building_completion_summary": {
+        "count": 228,
+        "categories": {
+          "stair": 10,
+          "railing": 21,
+          "roof": 10,
+          "wall": 2,
+          "slab": 5,
+          "beam": 180
+        },
+        "inferred_count": 205,
+        "source_based_count": 23
+      },
+      "split_plans": [],
+      "annotation_summary": {
+        "accepted_count": 3,
+        "applied_field_count": 0,
+        "conflict_count": 0,
+        "contextual_floor_count": 3,
+        "full_height_reconciliation_count": 530,
+        "changed_floor_count": 2,
+        "source_symbols_requiring_review": 11
+      },
+      "building_connection_summary": {
+        "stair_count": 10,
+        "step_top_mismatch_count": 0,
+        "unique_stack_count": 4,
+        "plate_conflict_count": 0,
+        "source_beam_conflict_count": 0
+      },
+      "source_comparison_summary": {
+        "floor_count": 3,
+        "report": "source-ifc-comparison.json"
+      },
+      "inferred_component_count": 205,
+      "validation_passed": true,
+      "ids_pass_rate": 1.0,
+      "geometry_numeric_evidence_ratio": 0.8175965665236051,
+      "warnings": [
+        "PORTABLE_SOURCE_DXF: parsed source geometry/attributes; curves use source sampling. Original DWG remains the authoritative source."
+      ],
+      "excluded_candidate_count": 0,
+      "fallback_events": [],
+      "export_errors": [],
+      "reference_only": false,
+      "modeling_profile": "source_architectural",
+      "architectural_demo": {
+        "profile": "source_architectural",
+        "parameters": {
+          "wall_height_mm": 3000.0,
+          "column_height_mm": 3000.0,
+          "beam_height_mm": 500.0,
+          "slab_height_mm": 150.0,
+          "door_height_mm": 2100.0,
+          "window_height_mm": 1500.0,
+          "window_sill_mm": 900.0,
+          "storey_height_mm": 3000.0
+        },
+        "selected_region": {
+          "region_id": "building",
+          "label": "整栋建筑（按柱网对齐）",
+          "bounds": null,
+          "frame_entity_ids": [
+            "855",
+            "855",
+            "855"
+          ],
+          "title_entity_id": null,
+          "architectural_entity_count": 875
+        },
+        "available_regions": [
+          {
+            "region_id": "building",
+            "label": "整栋建筑（按柱网对齐）",
+            "bounds": null,
+            "frame_entity_ids": [
+              "855",
+              "855",
+              "855"
+            ],
+            "title_entity_id": null,
+            "architectural_entity_count": 875
+          },
+          {
+            "region_id": "plan_1",
+            "label": "首层平面图",
+            "bounds": [
+              1979100.8683411,
+              1386028.0000000158,
+              2098000.8683411,
+              1470128.0000000158
+            ],
+            "boundary_mm": [
+              [
+                2098000.8683411,
+                1470128.0000000158
+              ],
+              [
+                1979100.8683411,
+                1470128.0000000158
+              ],
+              [
+                1979100.8683411,
+                1386028.0000000158
+              ],
+              [
+                2098000.8683411,
+                1386028.0000000158
+              ],
+              [
+                2098000.8683411,
+                1470128.0000000158
+              ]
+            ],
+            "title_entity_id": "1E2E",
+            "frame_entity_ids": [
+              "855"
+            ],
+            "architectural_entity_count": 338
+          },
+          {
+            "region_id": "plan_2",
+            "label": "二层平面图",
+            "bounds": [
+              1979665.567950419,
+              1289008.0000000158,
+              2098565.5679504187,
+              1373108.0000000158
+            ],
+            "boundary_mm": [
+              [
+                2098565.5679504187,
+                1373108.0000000158
+              ],
+              [
+                1979665.567950419,
+                1373108.0000000158
+              ],
+              [
+                1979665.567950419,
+                1289008.0000000158
+              ],
+              [
+                2098565.5679504187,
+                1289008.0000000158
+              ],
+              [
+                2098565.5679504187,
+                1373108.0000000158
+              ]
+            ],
+            "title_entity_id": "1E48",
+            "frame_entity_ids": [
+              "855"
+            ],
+            "architectural_entity_count": 294
+          },
+          {
+            "region_id": "plan_3",
+            "label": "三层平面图",
+            "bounds": [
+              1979100.8683411,
+              1191988.0000000158,
+              2098000.8683411,
+              1276088.0000000158
+            ],
+            "boundary_mm": [
+              [
+                2098000.8683411,
+                1276088.0000000158
+              ],
+              [
+                1979100.8683411,
+                1276088.0000000158
+              ],
+              [
+                1979100.8683411,
+                1191988.0000000158
+              ],
+              [
+                2098000.8683411,
+                1191988.0000000158
+              ],
+              [
+                2098000.8683411,
+                1276088.0000000158
+              ]
+            ],
+            "title_entity_id": "1E62",
+            "frame_entity_ids": [
+              "855"
+            ],
+            "architectural_entity_count": 243
+          }
+        ],
+        "ignored_regions": [
+          {
+            "region_id": "plan_4",
+            "label": "屋顶平面图",
+            "bounds": [
+              1979100.8683411,
+              1094213.1783453715,
+              2098000.8683411,
+              1178313.1783453715
+            ],
+            "boundary_mm": [
+              [
+                2098000.8683411,
+                1178313.1783453715
+              ],
+              [
+                1979100.8683411,
+                1178313.1783453715
+              ],
+              [
+                1979100.8683411,
+                1094213.1783453715
+              ],
+              [
+                2098000.8683411,
+                1094213.1783453715
+              ],
+              [
+                2098000.8683411,
+                1178313.1783453715
+              ]
+            ],
+            "title_entity_id": "1E7C",
+            "frame_entity_ids": [
+              "855"
+            ],
+            "architectural_entity_count": 2
+          }
+        ],
+        "rejected_source_entities": [
+          {
+            "source_entity_path": "tch/8EC",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/955",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/958",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/97E",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/BFF",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/C00",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/C01",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/8F2",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/97D",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/C60",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/335",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/336",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/736",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/737",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/73E",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/73F",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/740",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/741",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/8A6",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/8A7",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/8A8",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/C35",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/C36",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/C37",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/C38",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/A64",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/C92",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          },
+          {
+            "source_entity_path": "tch/C97",
+            "reason": "SOURCE_NON_BUILDING_LAYER",
+            "layer": "家具"
+          }
+        ],
+        "component_counts": {
+          "column": 135,
+          "wall": 497,
+          "door": 140,
+          "window": 160,
+          "unknown": 6,
+          "stair": 10,
+          "railing": 21,
+          "roof": 10,
+          "slab": 5,
+          "beam": 180
+        },
+        "verified": false,
+        "custom_object_recovery": {
+          "source_class_counts": {
+            "TCH_WALL": 468,
+            "TCH_OPENING": 309,
+            "TCH_COLUMN": 135,
+            "TCH_TEXT": 151,
+            "TCH_DIMENSION2": 34,
+            "TCH_DRAWINGNAME": 4,
+            "TCH_ELEVATION": 16,
+            "TCH_SYMB_SECTION": 3,
+            "TCH_RECTSTAIR": 9,
+            "TCH_ARROW": 46,
+            "TCH_BLOCK_INSERT": 126,
+            "TCH_EQUIPMENT": 1,
+            "TCH_MULTILEADER": 4,
+            "TCH_SPACE": 4,
+            "TCH_NORTHTHUMB": 1,
+            "TCH_CURTAIN_WALL": 4,
+            "TCH_AXIS_LABEL": 16
+          },
+          "recovered_class_counts": {
+            "TCH_WALL": 461,
+            "TCH_OPENING": 306,
+            "TCH_COLUMN": 135,
+            "TCH_TEXT": 151,
+            "TCH_ELEVATION": 16,
+            "TCH_RECTSTAIR": 9,
+            "TCH_CURTAIN_WALL": 4,
+            "TCH_BLOCK_INSERT": 126
+          }
+        },
+        "note": "Source architectural components retained; source roof/stair/railing additions and explicitly inferred floor/beam completion are separately archived in building_completion.json. Inferred structure and vertical parameters are unverified.",
+        "storeys": [
+          {
+            "region_id": "plan_1",
+            "label": "首层平面图",
+            "elevation_mm": 0.0,
+            "elevation_verified": false,
+            "alignment": {
+              "translation_mm": [
+                0.0,
+                0.0
+              ],
+              "matched_columns": 0,
+              "reference_plan": true
+            },
+            "old_elevation_mm": 0.0,
+            "elevation_inferred": true,
+            "elevation_evidence": [
+              {
+                "field": "elevation_mm",
+                "value_mm": 0.0,
+                "floor_key": 1,
+                "all_floors": false,
+                "source_file": "01_邻里中心.dxf",
+                "entity_ids": [
+                  "264",
+                  "2E6",
+                  "DAC"
+                ],
+                "source_entity_paths": [
+                  "tch/264",
+                  "tch/2E6",
+                  "tch/DAC"
+                ],
+                "text": "标高 0; 标高 0; 标高 0",
+                "source_type": "CONTEXTUAL_ANNOTATION",
+                "independently_verified": false,
+                "inferred": true,
+                "display_factor_to_mm": 1000.0,
+                "matched_text": "标高 0",
+                "association_basis": "Unique monotone sequence across at least three named floor sheets; outdoor/roof datums excluded. Display unit remains a convention hypothesis."
+              }
+            ],
+            "height_mm": 4500.0,
+            "height_verified": false,
+            "height_inferred": true,
+            "height_evidence": [
+              {
+                "field": "elevation_mm",
+                "value_mm": 0.0,
+                "floor_key": 1,
+                "all_floors": false,
+                "source_file": "01_邻里中心.dxf",
+                "entity_ids": [
+                  "264",
+                  "2E6",
+                  "DAC"
+                ],
+                "source_entity_paths": [
+                  "tch/264",
+                  "tch/2E6",
+                  "tch/DAC"
+                ],
+                "text": "标高 0; 标高 0; 标高 0",
+                "source_type": "CONTEXTUAL_ANNOTATION",
+                "independently_verified": false,
+                "inferred": true,
+                "display_factor_to_mm": 1000.0,
+                "matched_text": "标高 0",
+                "association_basis": "Unique monotone sequence across at least three named floor sheets; outdoor/roof datums excluded. Display unit remains a convention hypothesis."
+              },
+              {
+                "field": "elevation_mm",
+                "value_mm": 4500.0,
+                "floor_key": 2,
+                "all_floors": false,
+                "source_file": "01_邻里中心.dxf",
+                "entity_ids": [
+                  "2E7"
+                ],
+                "source_entity_paths": [
+                  "tch/2E7"
+                ],
+                "text": "标高 4.5",
+                "source_type": "CONTEXTUAL_ANNOTATION",
+                "independently_verified": false,
+                "inferred": true,
+                "display_factor_to_mm": 1000.0,
+                "matched_text": "标高 4.5",
+                "association_basis": "Unique monotone sequence across at least three named floor sheets; outdoor/roof datums excluded. Display unit remains a convention hypothesis."
+              }
+            ]
+          },
+          {
+            "region_id": "plan_2",
+            "label": "二层平面图",
+            "elevation_mm": 4500.0,
+            "elevation_verified": false,
+            "alignment": {
+              "translation_mm": [
+                0.0,
+                97020.0
+              ],
+              "matched_columns": 49,
+              "max_residual_mm": 4.656612873077393e-10,
+              "source_entity_pairs": [
+                [
+                  [
+                    "DE"
+                  ],
+                  [
+                    "19E"
+                  ]
+                ],
+                [
+                  [
+                    "E0"
+                  ],
+                  [
+                    "19F"
+                  ]
+                ],
+                [
+                  [
+                    "E4"
+                  ],
+                  [
+                    "1A0"
+                  ]
+                ],
+                [
+                  [
+                    "E1"
+                  ],
+                  [
+                    "1A1"
+                  ]
+                ],
+                [
+                  [
+                    "983"
+                  ],
+                  [
+                    "1A2"
+                  ]
+                ],
+                [
+                  [
+                    "984"
+                  ],
+                  [
+                    "1A3"
+                  ]
+                ],
+                [
+                  [
+                    "E5"
+                  ],
+                  [
+                    "1A4"
+                  ]
+                ],
+                [
+                  [
+                    "E6"
+                  ],
+                  [
+                    "1A5"
+                  ]
+                ],
+                [
+                  [
+                    "E9"
+                  ],
+                  [
+                    "1A6"
+                  ]
+                ],
+                [
+                  [
+                    "EA"
+                  ],
+                  [
+                    "1A7"
+                  ]
+                ],
+                [
+                  [
+                    "EB"
+                  ],
+                  [
+                    "1A8"
+                  ]
+                ],
+                [
+                  [
+                    "F53"
+                  ],
+                  [
+                    "1A9"
+                  ]
+                ],
+                [
+                  [
+                    "ED"
+                  ],
+                  [
+                    "1AA"
+                  ]
+                ],
+                [
+                  [
+                    "EE"
+                  ],
+                  [
+                    "1AB"
+                  ]
+                ],
+                [
+                  [
+                    "EF"
+                  ],
+                  [
+                    "1AC"
+                  ]
+                ],
+                [
+                  [
+                    "F0"
+                  ],
+                  [
+                    "1AD"
+                  ]
+                ],
+                [
+                  [
+                    "F1"
+                  ],
+                  [
+                    "1AE"
+                  ]
+                ],
+                [
+                  [
+                    "F6"
+                  ],
+                  [
+                    "1AF"
+                  ]
+                ],
+                [
+                  [
+                    "9BD"
+                  ],
+                  [
+                    "1B0"
+                  ]
+                ],
+                [
+                  [
+                    "FB"
+                  ],
+                  [
+                    "1B1"
+                  ]
+                ],
+                [
+                  [
+                    "FC"
+                  ],
+                  [
+                    "1B2"
+                  ]
+                ],
+                [
+                  [
+                    "FD"
+                  ],
+                  [
+                    "1B3"
+                  ]
+                ],
+                [
+                  [
+                    "100"
+                  ],
+                  [
+                    "1B4"
+                  ]
+                ],
+                [
+                  [
+                    "101"
+                  ],
+                  [
+                    "1B5"
+                  ]
+                ],
+                [
+                  [
+                    "102"
+                  ],
+                  [
+                    "1B6"
+                  ]
+                ],
+                [
+                  [
+                    "185"
+                  ],
+                  [
+                    "1BE"
+                  ]
+                ],
+                [
+                  [
+                    "232"
+                  ],
+                  [
+                    "1DF"
+                  ]
+                ],
+                [
+                  [
+                    "FA"
+                  ],
+                  [
+                    "2C4"
+                  ]
+                ],
+                [
+                  [
+                    "F5"
+                  ],
+                  [
+                    "2C5"
+                  ]
+                ],
+                [
+                  [
+                    "F2"
+                  ],
+                  [
+                    "34E"
+                  ]
+                ],
+                [
+                  [
+                    "F3"
+                  ],
+                  [
+                    "34F"
+                  ]
+                ],
+                [
+                  [
+                    "F4"
+                  ],
+                  [
+                    "350"
+                  ]
+                ],
+                [
+                  [
+                    "F7"
+                  ],
+                  [
+                    "351"
+                  ]
+                ],
+                [
+                  [
+                    "F8"
+                  ],
+                  [
+                    "352"
+                  ]
+                ],
+                [
+                  [
+                    "F9"
+                  ],
+                  [
+                    "353"
+                  ]
+                ],
+                [
+                  [
+                    "7F2"
+                  ],
+                  [
+                    "7EB"
+                  ]
+                ],
+                [
+                  [
+                    "7F3"
+                  ],
+                  [
+                    "7EC"
+                  ]
+                ],
+                [
+                  [
+                    "7F4"
+                  ],
+                  [
+                    "7ED"
+                  ]
+                ],
+                [
+                  [
+                    "7F5"
+                  ],
+                  [
+                    "7EE"
+                  ]
+                ],
+                [
+                  [
+                    "7F6"
+                  ],
+                  [
+                    "7EF"
+                  ]
+                ],
+                [
+                  [
+                    "7F7"
+                  ],
+                  [
+                    "7F0"
+                  ]
+                ],
+                [
+                  [
+                    "EC7"
+                  ],
+                  [
+                    "7F1"
+                  ]
+                ],
+                [
+                  [
+                    "E2"
+                  ],
+                  [
+                    "9E9"
+                  ]
+                ],
+                [
+                  [
+                    "E3"
+                  ],
+                  [
+                    "9EA"
+                  ]
+                ],
+                [
+                  [
+                    "E7"
+                  ],
+                  [
+                    "9EB"
+                  ]
+                ],
+                [
+                  [
+                    "E8"
+                  ],
+                  [
+                    "9EC"
+                  ]
+                ],
+                [
+                  [
+                    "FE"
+                  ],
+                  [
+                    "C2C"
+                  ]
+                ],
+                [
+                  [
+                    "9E1"
+                  ],
+                  [
+                    "F3D"
+                  ]
+                ],
+                [
+                  [
+                    "EC"
+                  ],
+                  [
+                    "F54"
+                  ]
+                ]
+              ],
+              "method": "unique non-collinear repeated column constellation; translation only",
+              "verified": false
+            },
+            "old_elevation_mm": 3000.0,
+            "elevation_inferred": true,
+            "elevation_evidence": [
+              {
+                "field": "elevation_mm",
+                "value_mm": 4500.0,
+                "floor_key": 2,
+                "all_floors": false,
+                "source_file": "01_邻里中心.dxf",
+                "entity_ids": [
+                  "2E7"
+                ],
+                "source_entity_paths": [
+                  "tch/2E7"
+                ],
+                "text": "标高 4.5",
+                "source_type": "CONTEXTUAL_ANNOTATION",
+                "independently_verified": false,
+                "inferred": true,
+                "display_factor_to_mm": 1000.0,
+                "matched_text": "标高 4.5",
+                "association_basis": "Unique monotone sequence across at least three named floor sheets; outdoor/roof datums excluded. Display unit remains a convention hypothesis."
+              }
+            ],
+            "height_mm": 4500.0,
+            "height_verified": false,
+            "height_inferred": true,
+            "height_evidence": [
+              {
+                "field": "elevation_mm",
+                "value_mm": 4500.0,
+                "floor_key": 2,
+                "all_floors": false,
+                "source_file": "01_邻里中心.dxf",
+                "entity_ids": [
+                  "2E7"
+                ],
+                "source_entity_paths": [
+                  "tch/2E7"
+                ],
+                "text": "标高 4.5",
+                "source_type": "CONTEXTUAL_ANNOTATION",
+                "independently_verified": false,
+                "inferred": true,
+                "display_factor_to_mm": 1000.0,
+                "matched_text": "标高 4.5",
+                "association_basis": "Unique monotone sequence across at least three named floor sheets; outdoor/roof datums excluded. Display unit remains a convention hypothesis."
+              },
+              {
+                "field": "elevation_mm",
+                "value_mm": 9000.0,
+                "floor_key": 3,
+                "all_floors": false,
+                "source_file": "01_邻里中心.dxf",
+                "entity_ids": [
+                  "2E5"
+                ],
+                "source_entity_paths": [
+                  "tch/2E5"
+                ],
+                "text": "标高 9.0",
+                "source_type": "CONTEXTUAL_ANNOTATION",
+                "independently_verified": false,
+                "inferred": true,
+                "display_factor_to_mm": 1000.0,
+                "matched_text": "标高 9.0",
+                "association_basis": "Unique monotone sequence across at least three named floor sheets; outdoor/roof datums excluded. Display unit remains a convention hypothesis."
+              }
+            ]
+          },
+          {
+            "region_id": "plan_3",
+            "label": "三层平面图",
+            "elevation_mm": 9000.0,
+            "elevation_verified": false,
+            "alignment": {
+              "translation_mm": [
+                0.0,
+                194040.0
+              ],
+              "matched_columns": 34,
+              "max_residual_mm": 1.909211277961731e-08,
+              "source_entity_pairs": [
+                [
+                  [
+                    "DE"
+                  ],
+                  [
+                    "1F9"
+                  ]
+                ],
+                [
+                  [
+                    "E0"
+                  ],
+                  [
+                    "1FA"
+                  ]
+                ],
+                [
+                  [
+                    "984"
+                  ],
+                  [
+                    "1FB"
+                  ]
+                ],
+                [
+                  [
+                    "EC"
+                  ],
+                  [
+                    "1FC"
+                  ]
+                ],
+                [
+                  [
+                    "ED"
+                  ],
+                  [
+                    "1FD"
+                  ]
+                ],
+                [
+                  [
+                    "EE"
+                  ],
+                  [
+                    "1FE"
+                  ]
+                ],
+                [
+                  [
+                    "EF"
+                  ],
+                  [
+                    "1FF"
+                  ]
+                ],
+                [
+                  [
+                    "F6"
+                  ],
+                  [
+                    "200"
+                  ]
+                ],
+                [
+                  [
+                    "9BD"
+                  ],
+                  [
+                    "201"
+                  ]
+                ],
+                [
+                  [
+                    "FB"
+                  ],
+                  [
+                    "202"
+                  ]
+                ],
+                [
+                  [
+                    "232"
+                  ],
+                  [
+                    "20A"
+                  ]
+                ],
+                [
+                  [
+                    "F0"
+                  ],
+                  [
+                    "297"
+                  ]
+                ],
+                [
+                  [
+                    "F2"
+                  ],
+                  [
+                    "368"
+                  ]
+                ],
+                [
+                  [
+                    "F3"
+                  ],
+                  [
+                    "369"
+                  ]
+                ],
+                [
+                  [
+                    "F8"
+                  ],
+                  [
+                    "36A"
+                  ]
+                ],
+                [
+                  [
+                    "F7"
+                  ],
+                  [
+                    "36F"
+                  ]
+                ],
+                [
+                  [
+                    "185"
+                  ],
+                  [
+                    "375"
+                  ]
+                ],
+                [
+                  [
+                    "F1"
+                  ],
+                  [
+                    "7C3"
+                  ]
+                ],
+                [
+                  [
+                    "7F2"
+                  ],
+                  [
+                    "7F8"
+                  ]
+                ],
+                [
+                  [
+                    "7F3"
+                  ],
+                  [
+                    "7F9"
+                  ]
+                ],
+                [
+                  [
+                    "7F4"
+                  ],
+                  [
+                    "7FA"
+                  ]
+                ],
+                [
+                  [
+                    "7F6"
+                  ],
+                  [
+                    "7FB"
+                  ]
+                ],
+                [
+                  [
+                    "7F7"
+                  ],
+                  [
+                    "7FC"
+                  ]
+                ],
+                [
+                  [
+                    "EC7"
+                  ],
+                  [
+                    "7FD"
+                  ]
+                ],
+                [
+                  [
+                    "FC"
+                  ],
+                  [
+                    "804"
+                  ]
+                ],
+                [
+                  [
+                    "E1"
+                  ],
+                  [
+                    "A25"
+                  ]
+                ],
+                [
+                  [
+                    "E2"
+                  ],
+                  [
+                    "A26"
+                  ]
+                ],
+                [
+                  [
+                    "E3"
+                  ],
+                  [
+                    "A27"
+                  ]
+                ],
+                [
+                  [
+                    "E4"
+                  ],
+                  [
+                    "A28"
+                  ]
+                ],
+                [
+                  [
+                    "E7"
+                  ],
+                  [
+                    "A29"
+                  ]
+                ],
+                [
+                  [
+                    "E8"
+                  ],
+                  [
+                    "A2A"
+                  ]
+                ],
+                [
+                  [
+                    "FE"
+                  ],
+                  [
+                    "C9D"
+                  ]
+                ],
+                [
+                  [
+                    "E6"
+                  ],
+                  [
+                    "D19"
+                  ]
+                ],
+                [
+                  [
+                    "9E1"
+                  ],
+                  [
+                    "F4D"
+                  ]
+                ]
+              ],
+              "method": "unique non-collinear repeated column constellation; translation only",
+              "verified": false
+            },
+            "old_elevation_mm": 6000.0,
+            "elevation_inferred": true,
+            "elevation_evidence": [
+              {
+                "field": "elevation_mm",
+                "value_mm": 9000.0,
+                "floor_key": 3,
+                "all_floors": false,
+                "source_file": "01_邻里中心.dxf",
+                "entity_ids": [
+                  "2E5"
+                ],
+                "source_entity_paths": [
+                  "tch/2E5"
+                ],
+                "text": "标高 9.0",
+                "source_type": "CONTEXTUAL_ANNOTATION",
+                "independently_verified": false,
+                "inferred": true,
+                "display_factor_to_mm": 1000.0,
+                "matched_text": "标高 9.0",
+                "association_basis": "Unique monotone sequence across at least three named floor sheets; outdoor/roof datums excluded. Display unit remains a convention hypothesis."
+              }
+            ],
+            "height_mm": 4500.0,
+            "height_verified": false,
+            "height_inferred": true,
+            "height_evidence": []
+          }
+        ],
+        "elevation_display_factor_to_mm": 1000.0,
+        "annotation_parameters": {
+          "首层平面图": {
+            "elevation_mm": {
+              "field": "elevation_mm",
+              "value_mm": 0.0,
+              "floor_key": 1,
+              "all_floors": false,
+              "source_file": "01_邻里中心.dxf",
+              "entity_ids": [
+                "264",
+                "2E6",
+                "DAC"
+              ],
+              "source_entity_paths": [
+                "tch/264",
+                "tch/2E6",
+                "tch/DAC"
+              ],
+              "text": "标高 0; 标高 0; 标高 0",
+              "source_type": "CONTEXTUAL_ANNOTATION",
+              "independently_verified": false,
+              "inferred": true,
+              "display_factor_to_mm": 1000.0,
+              "matched_text": "标高 0",
+              "association_basis": "Unique monotone sequence across at least three named floor sheets; outdoor/roof datums excluded. Display unit remains a convention hypothesis."
+            }
+          },
+          "二层平面图": {
+            "elevation_mm": {
+              "field": "elevation_mm",
+              "value_mm": 4500.0,
+              "floor_key": 2,
+              "all_floors": false,
+              "source_file": "01_邻里中心.dxf",
+              "entity_ids": [
+                "2E7"
+              ],
+              "source_entity_paths": [
+                "tch/2E7"
+              ],
+              "text": "标高 4.5",
+              "source_type": "CONTEXTUAL_ANNOTATION",
+              "independently_verified": false,
+              "inferred": true,
+              "display_factor_to_mm": 1000.0,
+              "matched_text": "标高 4.5",
+              "association_basis": "Unique monotone sequence across at least three named floor sheets; outdoor/roof datums excluded. Display unit remains a convention hypothesis."
+            }
+          },
+          "三层平面图": {
+            "elevation_mm": {
+              "field": "elevation_mm",
+              "value_mm": 9000.0,
+              "floor_key": 3,
+              "all_floors": false,
+              "source_file": "01_邻里中心.dxf",
+              "entity_ids": [
+                "2E5"
+              ],
+              "source_entity_paths": [
+                "tch/2E5"
+              ],
+              "text": "标高 9.0",
+              "source_type": "CONTEXTUAL_ANNOTATION",
+              "independently_verified": false,
+              "inferred": true,
+              "display_factor_to_mm": 1000.0,
+              "matched_text": "标高 9.0",
+              "association_basis": "Unique monotone sequence across at least three named floor sheets; outdoor/roof datums excluded. Display unit remains a convention hypothesis."
+            }
+          }
+        },
+        "full_height_reconciliation": [
+          {
+            "component_id": "01_邻里中心:tch-DE",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E0",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E1",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E2",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E3",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E4",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E5",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E6",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E7",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E8",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-EA",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-EB",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-EC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-ED",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-EE",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-EF",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F0",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F1",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F2",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F3",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F4",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F5",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F6",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F7",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F8",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-FA",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-FB",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-FC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-FD",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-FE",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-FF",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-100",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-101",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-102",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-103",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-104",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-105",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-173",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-176",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-177",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-178",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-17A",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-17B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-185",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-186",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-190",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-191",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-194",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-196",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-19B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-19C",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1E8",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1E9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1F1",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-21A",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-21B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-21D",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-232",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-233",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-272",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-274",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-276",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-279",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-27A",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-27B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-299",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-29C",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2A9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2AB",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2BB",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2ED",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-342",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-343",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-34A",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-606",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-607",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-608",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-635",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-639",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-645",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-646",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-6B8",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-6BA",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-6BB",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-6BC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-6BD",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-706",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-707",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7F2",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7F3",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7F4",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7F5",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7F6",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7F7",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-847",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-84E",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8CD",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8D1",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8D2",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8D4",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8D5",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8D6",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8D9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8DA",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8DC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8DE",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8E0",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8E1",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8E2",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8E3",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8E5",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8E6",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8E7",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8E8",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8E9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8ED",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-90E",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-910",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-911",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-91F",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-920",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-93A",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-93B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-961",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-963",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-964",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-975",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-983",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-984",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-98F",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9BD",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9BE",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9BF",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9C0",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9C2",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9C3",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9C7",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9D0",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9D1",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9D3",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9D4",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9D6",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9D8",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9D9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9DA",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9DB",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9DC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9DF",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9E0",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9E1",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9E2",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A66",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A69",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A6A",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A6B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A6C",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A6D",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A6E",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A6F",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A8B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A8C",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-BEC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C4E",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C52",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C53",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C55",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C81",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C8B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-D13",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-D14",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-D1D",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-D21",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-D23",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DAD",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DAF",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DB1",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E06",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E08",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E09",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E0B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E0E",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E18",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E19",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E1A",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E1B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E1C",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E1D",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E1E",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E20",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E21",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E22",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E24",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E25",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E26",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E27",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E29",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E2A",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E2B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E2D",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E2E",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-EC7",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F50",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F51",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F52",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F53",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-19D",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-19E",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-19F",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1A0",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1A1",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1A2",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1A3",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1A4",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1A5",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1A6",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1A7",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1A8",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1A9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1AA",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1AB",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1AC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1AD",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1AE",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1AF",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1B0",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1B1",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1B2",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1B3",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1B4",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1B5",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1B6",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1B7",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1B8",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1B9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1BA",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1BC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1BE",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1C1",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1CB",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1CC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1CE",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1D0",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1D1",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1D3",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1DB",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1DE",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1DF",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1E0",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1E6",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-213",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-23D",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-23E",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-246",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-247",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-280",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-289",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-28A",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-28B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-291",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-292",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2BE",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2BF",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2C0",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2C4",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2C5",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2C6",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2C8",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2C9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2CA",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2D8",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2D9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2DA",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2EB",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2EC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-338",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-34E",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-34F",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-350",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-351",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-352",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-353",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-354",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-355",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-356",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-359",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-35A",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-378",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-713",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-714",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-715",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-732",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-734",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-74E",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-74F",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7EB",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7EC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7ED",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7EE",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7EF",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7F0",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7F1",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8A9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8BC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8C6",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8C9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8CA",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8CB",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9E9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9EA",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9EB",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9EC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9ED",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9F7",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9F8",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9F9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A04",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A08",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A14",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A15",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A18",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A1A",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A1B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A1C",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A1E",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A1F",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A20",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A21",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A22",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A23",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A24",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C04",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C05",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C06",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C07",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C08",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C0B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C2B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C2C",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C2D",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C61",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C62",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C63",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C65",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C70",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-D15",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-D17",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DC2",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DC3",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DCB",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DCC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DCD",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DCE",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DCF",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DD0",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DDF",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DE0",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DE1",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DE2",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DE4",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DE5",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DE6",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DE8",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DE9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DEB",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DEC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DED",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DEF",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E36",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E37",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E38",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E39",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E3A",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E3B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E3C",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E3D",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E3E",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E48",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E49",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E4B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E4C",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F3C",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F3D",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F54",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F55",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-6C",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-D2",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1F9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1FA",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1FB",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1FC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1FD",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1FE",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-1FF",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-200",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-201",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-202",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-203",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-206",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-20A",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-20B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-20C",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-234",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-23A",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-248",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-250",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-251",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-252",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-28D",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-28F",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-290",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-293",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-295",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-296",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-297",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-298",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2DF",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2E0",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2E1",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-2E8",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-348",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-368",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-369",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-36A",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-36B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-36D",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-36F",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-370",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-372",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-373",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-374",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-375",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-376",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-720",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-721",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-723",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-730",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-731",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7C3",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7C4",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7C5",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7E9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7EA",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7F8",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7F9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7FA",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7FB",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7FC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7FD",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-7FE",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-801",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-804",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-805",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-806",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-845",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-8B2",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-9DD",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A25",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A26",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A27",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A28",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A29",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A2A",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A2B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A32",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A33",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A34",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A3F",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A43",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A4F",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A50",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A53",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A55",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A56",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A57",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A59",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A5A",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A5B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A5C",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A5D",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A5E",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-A5F",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C4B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C4C",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C72",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C73",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C75",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C80",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C8C",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C8D",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C8E",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C8F",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C90",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-C9D",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-D19",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-D1B",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DF6",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DF7",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DF9",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DFA",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DFC",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-DFF",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E15",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E16",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E17",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E4D",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E4E",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E4F",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E50",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E51",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E52",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E53",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E54",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E55",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E60",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E61",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E62",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-E63",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-EEE",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-EEF",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-EF0",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F3E",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F3F",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F40",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F41",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F46",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F47",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F4C",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          },
+          {
+            "component_id": "01_邻里中心:tch-F4D",
+            "source_height_mm": 3000.0,
+            "assumed_height_mm": 4500.0,
+            "verified": false
+          }
+        ],
+        "completion_spans": {},
+        "source_model_note": "Plans aligned by a unique repeated column constellation. Storey elevations are adjustable demonstration assumptions, not recovered annotated elevations. Individual object heights/depths remain source values. No structural beams/slabs invented."
+      },
+      "limitation": "Source-derived classroom model. Missing vertical dimensions are explicit assumptions; neutral reference proxies do not certify architectural recognition.",
+      "elapsed_seconds": 87.213
+    }
+  ],
+  "elapsed_seconds": 87.225,
+  "formal_engineering_evaluation": false
+}

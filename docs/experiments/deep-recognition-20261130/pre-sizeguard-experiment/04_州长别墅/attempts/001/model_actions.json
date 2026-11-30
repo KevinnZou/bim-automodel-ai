@@ -1,0 +1,36 @@
+{
+  "plan_decisions": [
+    {
+      "region_id": "title_plan_1",
+      "kind": "floor",
+      "building_ref": "tch/1DEB",
+      "floor_order": 1,
+      "confidence": 0.88,
+      "evidence_uids": [
+        "tch/1D16",
+        "tch/1DEB",
+        "tch/B744"
+      ],
+      "reason": "标题「首层平面图」位于该区域下方，另有建筑标题「州长别墅」；区域内含 STUDY、LOBBY、KITCHEN、客卧1/2/3 等房间名和「本层面积：1190.39」，因此判为首层平面。"
+    },
+    {
+      "region_id": "title_plan_2",
+      "kind": "floor",
+      "building_ref": "tch/1DEB",
+      "floor_order": 2,
+      "confidence": 0.85,
+      "evidence_uids": [
+        "tch/4418",
+        "tch/BE24",
+        "tch/BF8B",
+        "tch/B7B1"
+      ],
+      "reason": "标题「二层平面图」位于该区域右下方，房间名 LIVING ROOM、BEDROOM 6、BAR、VIDEO ROOM 与首层互不重复，并标注「本层面积：939.81」；与首层同属州长别墅，层序为 2。"
+    }
+  ],
+  "plan_grouping_applied": true,
+  "source_objects_proposed": 0,
+  "source_objects_adopted": 0,
+  "building_category_changes": [],
+  "furniture_type_changes": []
+}

@@ -1,0 +1,2375 @@
+{
+  "status": "success",
+  "stage": "architectural_source_understanding",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 24561,
+        "completion_tokens": 149,
+        "total_tokens": 24710,
+        "prompt_tokens_details": {
+          "cached_tokens": 23040
+        },
+        "prompt_cache_hit_tokens": 23040,
+        "prompt_cache_miss_tokens": 1521
+      },
+      "estimated_usd": 0.00077334,
+      "estimated_usd_low": 0.00038667,
+      "estimated_usd_high": 0.00077334,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "19fa8130-3985-4dc9-8f4b-5418b8738dad",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 1,
+      "tool_events": [
+        {
+          "name": "inspect_layers",
+          "arguments": {},
+          "status": "success",
+          "result": {
+            "inventory": [
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "0",
+                "type": "INSERT",
+                "count": 4
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "11VID01-MAIN",
+                "type": "3DFACE",
+                "count": 42
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "11VID01-SCREEN",
+                "type": "POLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "20151010",
+                "type": "INSERT",
+                "count": 1
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-ANNO-TTLB",
+                "type": "INSERT",
+                "count": 45
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-ANNO-TTLB",
+                "type": "LINE",
+                "count": 8
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-ANNO-TTLB",
+                "type": "LWPOLYLINE",
+                "count": 4
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-COLUMN",
+                "type": "LWPOLYLINE",
+                "count": 135
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-DIM-ELEV",
+                "type": "TEXT",
+                "count": 16
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-DIM-SYMB",
+                "type": "LWPOLYLINE",
+                "count": 2
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-DOOR-门窗",
+                "type": "LWPOLYLINE",
+                "count": 257
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-DOOR-防火门",
+                "type": "LWPOLYLINE",
+                "count": 29
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-EVTR",
+                "type": "LINE",
+                "count": 60
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-FES-楼梯",
+                "type": "INSERT",
+                "count": 2
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-FES-楼梯",
+                "type": "LINE",
+                "count": 9
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-FES-楼梯",
+                "type": "LWPOLYLINE",
+                "count": 8
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-Lvtry(天正建筑厨卫洁具)",
+                "type": "ARC",
+                "count": 22
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-Lvtry(天正建筑厨卫洁具)",
+                "type": "CIRCLE",
+                "count": 66
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-Lvtry(天正建筑厨卫洁具)",
+                "type": "INSERT",
+                "count": 11
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-Lvtry(天正建筑厨卫洁具)",
+                "type": "LWPOLYLINE",
+                "count": 77
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-Lvtry(天正建筑厨卫洁具)",
+                "type": "POINT",
+                "count": 22
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-PUB-TEXT",
+                "type": "TEXT",
+                "count": 59
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-PUB-文字",
+                "type": "INSERT",
+                "count": 25
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-STAIR",
+                "type": "LINE",
+                "count": 4
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-STAIR",
+                "type": "LWPOLYLINE",
+                "count": 8
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-STAIR",
+                "type": "POINT",
+                "count": 9
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-WALL-填充墙",
+                "type": "LWPOLYLINE",
+                "count": 391
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-屋面栏杆",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-屋面看线",
+                "type": "LINE",
+                "count": 3
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-屋面看线",
+                "type": "LWPOLYLINE",
+                "count": 22
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-平面预留线1",
+                "type": "ARC",
+                "count": 8
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-平面预留线1",
+                "type": "LINE",
+                "count": 12
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-洁具",
+                "type": "ARC",
+                "count": 293
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-洁具",
+                "type": "CIRCLE",
+                "count": 94
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-洁具",
+                "type": "INSERT",
+                "count": 39
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-洁具",
+                "type": "LINE",
+                "count": 152
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-洁具",
+                "type": "LWPOLYLINE",
+                "count": 97
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-洁具",
+                "type": "POINT",
+                "count": 78
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "A-洁具-WARE",
+                "type": "INSERT",
+                "count": 2
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "Defpoints",
+                "type": "INSERT",
+                "count": 1
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "LATRINE",
+                "type": "LWPOLYLINE",
+                "count": 7
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "LVTRY",
+                "type": "ARC",
+                "count": 8
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "LVTRY",
+                "type": "CIRCLE",
+                "count": 13
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "LVTRY",
+                "type": "INSERT",
+                "count": 2
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "LVTRY",
+                "type": "LINE",
+                "count": 12
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "LVTRY",
+                "type": "LWPOLYLINE",
+                "count": 40
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "LVTRY",
+                "type": "POINT",
+                "count": 4
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "P-Furniture(活动家具)",
+                "type": "ELLIPSE",
+                "count": 51
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "P-Furniture(活动家具)",
+                "type": "LWPOLYLINE",
+                "count": 204
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "PUB_HATCH",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "Q-家具及配景",
+                "type": "INSERT",
+                "count": 12
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "STAIR",
+                "type": "INSERT",
+                "count": 2
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "S_TTLB_SYMB",
+                "type": "ARC",
+                "count": 4488
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "S_TTLB_SYMB",
+                "type": "CIRCLE",
+                "count": 32
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "S_TTLB_SYMB",
+                "type": "INSERT",
+                "count": 8
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "S_TTLB_SYMB",
+                "type": "LINE",
+                "count": 2920
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "S_TTLB_SYMB",
+                "type": "LWPOLYLINE",
+                "count": 168
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "S_TTLB_SYMB",
+                "type": "SOLID",
+                "count": 1020
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "S_TTLB_SYMB",
+                "type": "SPLINE",
+                "count": 6216
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "S_TTLB_SYMB",
+                "type": "TEXT",
+                "count": 20
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "S_TTLB_TEXT_CONT",
+                "type": "ATTDEF",
+                "count": 84
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "S_TTLB_TEXT_CONT",
+                "type": "ATTRIB",
+                "count": 96
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "S_TTLB_TEXT_EN",
+                "type": "TEXT",
+                "count": 80
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "S_Ttlb_Text_Cn",
+                "type": "TEXT",
+                "count": 80
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "Wall-GZ",
+                "type": "LINE",
+                "count": 6
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "Wall-GZ",
+                "type": "LWPOLYLINE",
+                "count": 187
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "可见线",
+                "type": "LINE",
+                "count": 36
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "可见线",
+                "type": "LWPOLYLINE",
+                "count": 12
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "墙柱尺寸标注",
+                "type": "INSERT",
+                "count": 4
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "家具",
+                "type": "ARC",
+                "count": 3397
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "家具",
+                "type": "ATTDEF",
+                "count": 163
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "家具",
+                "type": "ATTRIB",
+                "count": 3
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "家具",
+                "type": "CIRCLE",
+                "count": 63
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "家具",
+                "type": "ELLIPSE",
+                "count": 1
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "家具",
+                "type": "INSERT",
+                "count": 136
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "家具",
+                "type": "LINE",
+                "count": 6497
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "家具",
+                "type": "LWPOLYLINE",
+                "count": 699
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "家具",
+                "type": "POLYLINE",
+                "count": 6
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "家具",
+                "type": "SPLINE",
+                "count": 1
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "座椅",
+                "type": "INSERT",
+                "count": 80
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "房间名称",
+                "type": "TEXT",
+                "count": 92
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "散水",
+                "type": "LINE",
+                "count": 6
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "散水",
+                "type": "LWPOLYLINE",
+                "count": 5
+              },
+              {
+                "source_file": "01_邻里中心.dxf",
+                "layer": "物业家具布置",
+                "type": "INSERT",
+                "count": 10
+              }
+            ]
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "tch/636",
+            "radius_mm": 3000
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  2038553.145853636,
+                  1440016.0751068706
+                ],
+                [
+                  2038553.145853636,
+                  1438816.0751068706
+                ],
+                [
+                  2038653.145853636,
+                  1438816.0751068706
+                ],
+                [
+                  2038653.145853636,
+                  1440016.0751068706
+                ]
+              ],
+              "x_mm": 2038553.145853636,
+              "y_mm": 1440016.0751068706,
+              "length_mm": 1200.0,
+              "width_mm": 100.0,
+              "rotation_deg": -90.0,
+              "height_mm": 1800.0,
+              "z_mm": 0.0,
+              "category": "unknown",
+              "component_id": "01_邻里中心:tch-636",
+              "candidate_uid": "tch/636",
+              "case_id": "01_邻里中心",
+              "storey_id": "首层平面图",
+              "label": "未定类型洞口 636",
+              "source_file": "01_邻里中心.dxf",
+              "source_entity_ids": [
+                "636"
+              ],
+              "source_entity_paths": [
+                "tch/636"
+              ],
+              "layer": "A-DOOR-门窗",
+              "geometry_status": "unclassified_opening",
+              "is_untyped_opening": true,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "opening-v6@122",
+              "host_id": "01_邻里中心:tch-635",
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "CUSTOM_OPENING_FAMILY_UNKNOWN",
+                "STOREY_ELEVATION_ASSUMED"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 0.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 2038553.145853636,
+                  "source_type": "DERIVED",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "636"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@122; field offsets={'center_length_depth_height_angle': 122}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": 1440016.0751068706,
+                  "source_type": "DERIVED",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "636"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@122; field offsets={'center_length_depth_height_angle': 122}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 1200.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "636"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@122; field offsets={'center_length_depth_height_angle': 122}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 100.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "636"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@122; field offsets={'center_length_depth_height_angle': 122}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 1800.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "636"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@122; field offsets={'center_length_depth_height_angle': 122}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 0.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "636"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@122; field offsets={'center_length_depth_height_angle': 122}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": -90.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "636"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@122; field offsets={'center_length_depth_height_angle': 122}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": null,
+              "source_schedule_category_evidence": [
+                "636"
+              ],
+              "source_footprint_mm": [
+                [
+                  2038553.145853636,
+                  1440016.0751068706
+                ],
+                [
+                  2038553.145853636,
+                  1438816.0751068706
+                ],
+                [
+                  2038653.145853636,
+                  1438816.0751068706
+                ],
+                [
+                  2038653.145853636,
+                  1440016.0751068706
+                ]
+              ],
+              "source_z_mm": 0.0,
+              "storey_elevation_mm": 0.0,
+              "opening_geometry": {
+                "footprint_kind": "polygon",
+                "footprint_mm": [
+                  [
+                    2038503.045853636,
+                    1440016.0751068706
+                  ],
+                  [
+                    2038503.045853636,
+                    1438816.0751068706
+                  ],
+                  [
+                    2038703.2458536362,
+                    1438816.0751068706
+                  ],
+                  [
+                    2038703.2458536362,
+                    1440016.0751068706
+                  ]
+                ],
+                "footprint_holes_mm": [],
+                "x_mm": 2038503.045853636,
+                "y_mm": 1440016.0751068706,
+                "rotation_deg": 0.0,
+                "source_entity_ids": [
+                  "635",
+                  "636"
+                ],
+                "calculation": "Opening length from source filling; cut depth spans the source host footprint with 0.1mm Boolean tolerance."
+              },
+              "ifc_guid": "1leUvXyrHARvmno45gB2i7",
+              "center_mm": [
+                2038603.145853636,
+                1439416.0751068706
+              ]
+            },
+            "nearby_text": [],
+            "total_matches": 0,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "tch/A05",
+            "radius_mm": 3000
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  2038553.145853636,
+                  1440016.0751068706
+                ],
+                [
+                  2038553.145853636,
+                  1438816.0751068706
+                ],
+                [
+                  2038653.145853636,
+                  1438816.0751068706
+                ],
+                [
+                  2038653.145853636,
+                  1440016.0751068706
+                ]
+              ],
+              "x_mm": 2038553.145853636,
+              "y_mm": 1440016.0751068706,
+              "length_mm": 1200.0,
+              "width_mm": 100.0,
+              "rotation_deg": -90.0,
+              "height_mm": 1800.0,
+              "z_mm": 4500.0,
+              "category": "unknown",
+              "component_id": "01_邻里中心:tch-A05",
+              "candidate_uid": "tch/A05",
+              "case_id": "01_邻里中心",
+              "storey_id": "二层平面图",
+              "label": "未定类型洞口 A05",
+              "source_file": "01_邻里中心.dxf",
+              "source_entity_ids": [
+                "A05"
+              ],
+              "source_entity_paths": [
+                "tch/A05"
+              ],
+              "layer": "A-DOOR-门窗",
+              "geometry_status": "unclassified_opening",
+              "is_untyped_opening": true,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "opening-v6@122",
+              "host_id": "01_邻里中心:tch-A04",
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "CUSTOM_OPENING_FAMILY_UNKNOWN",
+                "STOREY_ELEVATION_ASSUMED"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 3000.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 2038553.145853636,
+                  "source_type": "DERIVED",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "A05"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@122; field offsets={'center_length_depth_height_angle': 122}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 97020.0], matches=49; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": 1440016.0751068706,
+                  "source_type": "DERIVED",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "A05"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@122; field offsets={'center_length_depth_height_angle': 122}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 97020.0], matches=49; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 1200.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "A05"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@122; field offsets={'center_length_depth_height_angle': 122}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 100.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "A05"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@122; field offsets={'center_length_depth_height_angle': 122}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 1800.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "A05"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@122; field offsets={'center_length_depth_height_angle': 122}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": -90.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "A05"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@122; field offsets={'center_length_depth_height_angle': 122}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 4500.0,
+                  "source_type": "DEMO_PARAMETER",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [],
+                  "calculation": "Local Z 0 plus floor elevation 4500; local offset may remain assumed; annotation references in vertical_annotations.json"
+                }
+              ],
+              "source_schedule_category": null,
+              "source_schedule_category_evidence": [
+                "A05"
+              ],
+              "source_footprint_mm": [
+                [
+                  2038553.145853636,
+                  1342996.0751068706
+                ],
+                [
+                  2038553.145853636,
+                  1341796.0751068706
+                ],
+                [
+                  2038653.145853636,
+                  1341796.0751068706
+                ],
+                [
+                  2038653.145853636,
+                  1342996.0751068706
+                ]
+              ],
+              "source_z_mm": 0.0,
+              "storey_elevation_mm": 4500.0,
+              "opening_geometry": {
+                "footprint_kind": "polygon",
+                "footprint_mm": [
+                  [
+                    2038503.045853636,
+                    1440016.0751068706
+                  ],
+                  [
+                    2038503.045853636,
+                    1438816.0751068706
+                  ],
+                  [
+                    2038703.2458536362,
+                    1438816.0751068706
+                  ],
+                  [
+                    2038703.2458536362,
+                    1440016.0751068706
+                  ]
+                ],
+                "footprint_holes_mm": [],
+                "x_mm": 2038503.045853636,
+                "y_mm": 1440016.0751068706,
+                "rotation_deg": 0.0,
+                "source_entity_ids": [
+                  "A04",
+                  "A05"
+                ],
+                "calculation": "Opening length from source filling; cut depth spans the source host footprint with 0.1mm Boolean tolerance."
+              },
+              "ifc_guid": "0Bn2zWt$j83gdtclyjNBjK",
+              "center_mm": [
+                2038603.145853636,
+                1439416.0751068706
+              ]
+            },
+            "nearby_text": [],
+            "total_matches": 0,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        }
+      ],
+      "elapsed_seconds": 1.7,
+      "architecture_batch": 0
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 31066,
+        "completion_tokens": 173,
+        "total_tokens": 31239,
+        "prompt_tokens_details": {
+          "cached_tokens": 24448
+        },
+        "prompt_cache_hit_tokens": 24448,
+        "prompt_cache_miss_tokens": 6618
+      },
+      "estimated_usd": 0.0023396879999999995,
+      "estimated_usd_low": 0.0011698439999999997,
+      "estimated_usd_high": 0.0023396879999999995,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "92cdd405-7fc3-44f5-9564-9fb5f4a20bc0",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 2,
+      "tool_events": [
+        {
+          "name": "view_region",
+          "arguments": {
+            "candidate_uid": "tch/636",
+            "padding_mm": 2500
+          },
+          "status": "success",
+          "result": {
+            "source_file": "01_邻里中心.dxf",
+            "bounds_mm": [
+              2036053.145853636,
+              1436316.0751068706,
+              2041153.145853636,
+              1442516.0751068706
+            ],
+            "image_file": "tool_views/view_004.png",
+            "note": "Rendered only from same-sheet source entities; no reference or generated building geometry."
+          }
+        },
+        {
+          "name": "view_region",
+          "arguments": {
+            "candidate_uid": "tch/A05",
+            "padding_mm": 2500
+          },
+          "status": "success",
+          "result": {
+            "source_file": "01_邻里中心.dxf",
+            "bounds_mm": [
+              2036053.145853636,
+              1436316.0751068706,
+              2041153.145853636,
+              1442516.0751068706
+            ],
+            "image_file": "tool_views/view_005.png",
+            "note": "Rendered only from same-sheet source entities; no reference or generated building geometry."
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "tch/5EB",
+            "radius_mm": 2000
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  2038853.1458535201,
+                  1438193.3717707838
+                ],
+                [
+                  2039453.1458535201,
+                  1438193.3717707838
+                ],
+                [
+                  2039453.1458535201,
+                  1438218.3717707838
+                ],
+                [
+                  2038853.1458535201,
+                  1438218.3717707838
+                ]
+              ],
+              "x_mm": 2038853.1458535201,
+              "y_mm": 1438193.3717707838,
+              "length_mm": 600.0,
+              "width_mm": 25.0,
+              "rotation_deg": 0.0,
+              "height_mm": 1800.0,
+              "z_mm": 400.0,
+              "category": "door",
+              "component_id": "01_邻里中心:tch-5EB",
+              "candidate_uid": "tch/5EB",
+              "case_id": "01_邻里中心",
+              "storey_id": "首层平面图",
+              "label": "隔断门 5EB",
+              "source_file": "01_邻里中心.dxf",
+              "source_entity_ids": [
+                "5EB"
+              ],
+              "source_entity_paths": [
+                "tch/5EB"
+              ],
+              "layer": "A-洁具",
+              "geometry_status": "resolved",
+              "is_untyped_opening": false,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "opening-v6@128",
+              "host_id": "01_邻里中心:tch-5EA",
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "STOREY_ELEVATION_ASSUMED"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 0.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 2038853.1458535201,
+                  "source_type": "DERIVED",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "5EB"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@128; field offsets={'center_length_depth_height_angle': 128}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": 1438193.3717707838,
+                  "source_type": "DERIVED",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "5EB"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@128; field offsets={'center_length_depth_height_angle': 128}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 600.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "5EB"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@128; field offsets={'center_length_depth_height_angle': 128}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 25.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "5EB"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@128; field offsets={'center_length_depth_height_angle': 128}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 1800.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "5EB"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@128; field offsets={'center_length_depth_height_angle': 128}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 400.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "5EB"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@128; field offsets={'center_length_depth_height_angle': 128}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": 0.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "5EB"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v6@128; field offsets={'center_length_depth_height_angle': 128}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": "door",
+              "source_schedule_category_evidence": [
+                "5EB"
+              ],
+              "source_footprint_mm": [
+                [
+                  2038853.1458535201,
+                  1438193.3717707838
+                ],
+                [
+                  2039453.1458535201,
+                  1438193.3717707838
+                ],
+                [
+                  2039453.1458535201,
+                  1438218.3717707838
+                ],
+                [
+                  2038853.1458535201,
+                  1438218.3717707838
+                ]
+              ],
+              "source_z_mm": 400.0,
+              "storey_elevation_mm": 0.0,
+              "opening_geometry": {
+                "footprint_kind": "polygon",
+                "footprint_mm": [
+                  [
+                    2038853.1458535201,
+                    1438193.2717707837
+                  ],
+                  [
+                    2039453.1458535201,
+                    1438193.2717707837
+                  ],
+                  [
+                    2039453.1458535201,
+                    1438218.471770784
+                  ],
+                  [
+                    2038853.1458535201,
+                    1438218.471770784
+                  ]
+                ],
+                "footprint_holes_mm": [],
+                "x_mm": 2038853.1458535201,
+                "y_mm": 1438193.2717707837,
+                "rotation_deg": 0.0,
+                "source_entity_ids": [
+                  "5EA",
+                  "5EB"
+                ],
+                "calculation": "Opening length from source filling; cut depth spans the source host footprint with 0.1mm Boolean tolerance."
+              },
+              "ifc_guid": "3houj2sE52AQAMm1D39Car",
+              "center_mm": [
+                2039153.1458535201,
+                1438205.8717707838
+              ]
+            },
+            "nearby_text": [],
+            "total_matches": 0,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        }
+      ],
+      "elapsed_seconds": 2.976,
+      "architecture_batch": 0
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 34854,
+        "completion_tokens": 622,
+        "total_tokens": 35476,
+        "prompt_tokens_details": {
+          "cached_tokens": 31232
+        },
+        "prompt_cache_hit_tokens": 31232,
+        "prompt_cache_miss_tokens": 3622
+      },
+      "estimated_usd": 0.0020203919999999998,
+      "estimated_usd_low": 0.0010101959999999999,
+      "estimated_usd_high": 0.0020203919999999998,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "129057e0-2ea7-47fc-92d8-91da4a557448",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "G001",
+            "decision": "include",
+            "category": "column",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "DE",
+              "E0",
+              "19E"
+            ],
+            "reason": "A-COLUMN层135个闭合轮廓，原生柱类明确，予以确认。"
+          },
+          {
+            "group_id": "G002",
+            "decision": "uncertain",
+            "category": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "636",
+              "A05",
+              "A40"
+            ],
+            "reason": "无类型洞口，局部视图仅见窄缝与洁具，无门扇/开启线或窗框证据，保留待审。"
+          },
+          {
+            "group_id": "G003",
+            "decision": "include",
+            "category": "window",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "175",
+              "179",
+              "188"
+            ],
+            "reason": "普通窗族原生类别明确，门窗图层，确认窗。"
+          },
+          {
+            "group_id": "G004",
+            "decision": "include",
+            "category": "door",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "106",
+              "174",
+              "17C"
+            ],
+            "reason": "普通门族原生类别明确，确认门。"
+          },
+          {
+            "group_id": "G005",
+            "decision": "include",
+            "category": "door",
+            "confidence": 0.93,
+            "evidence_entity_ids": [
+              "6BE",
+              "722",
+              "733"
+            ],
+            "reason": "电梯门族原生类别为门，确认门。"
+          },
+          {
+            "group_id": "G006",
+            "decision": "include",
+            "category": "door",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "27D",
+              "28E",
+              "349"
+            ],
+            "reason": "防火门专用图层，原生门类明确，确认门。"
+          },
+          {
+            "group_id": "G007",
+            "decision": "include",
+            "category": "door",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "5EB",
+              "605",
+              "632"
+            ],
+            "reason": "隔断门族原生门类，位于A-洁具层，尺寸600x25符合隔断门，确认。"
+          },
+          {
+            "group_id": "G008",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "373",
+              "374",
+              "7E9"
+            ],
+            "reason": "A-STAIR层原生墙类，少量楼梯围合墙，按源类别保留。"
+          }
+        ],
+        "issues": [
+          {
+            "evidence_entity_ids": [
+              "636",
+              "A05"
+            ],
+            "description": "未定类型洞口仅窄缝几何，无门扇或窗框线，无法判别门窗，需人工复核。"
+          },
+          {
+            "evidence_entity_ids": [
+              "A05"
+            ],
+            "description": "A05的z值与楼层标高为假定参数，非标注标高，垂直定位不可信。"
+          },
+          {
+            "evidence_entity_ids": [
+              "5EB"
+            ],
+            "description": "隔断门位于洁具图层，图层语义与门类不一致，建议核实来源。"
+          },
+          {
+            "evidence_entity_ids": [
+              "373",
+              "7E9"
+            ],
+            "description": "楼梯墙仅4个轮廓，楼梯构件依赖块插入，墙体不完整需核对。"
+          },
+          {
+            "evidence_entity_ids": [
+              "79C",
+              "79D"
+            ],
+            "description": "家具层数字文本与图例无关，不得作为房间或构件语义依据。"
+          }
+        ]
+      },
+      "elapsed_seconds": 4.716,
+      "architecture_batch": 0
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 24425,
+        "completion_tokens": 132,
+        "total_tokens": 24557,
+        "prompt_tokens_details": {
+          "cached_tokens": 22912
+        },
+        "prompt_cache_hit_tokens": 22912,
+        "prompt_cache_miss_tokens": 1513
+      },
+      "estimated_usd": 0.0007497719999999999,
+      "estimated_usd_low": 0.00037488599999999995,
+      "estimated_usd_high": 0.0007497719999999999,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "97b4c2a9-58cd-41d2-b8e0-67d982a44f1f",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 1,
+      "tool_events": [
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "tch/103",
+            "radius_mm": 3000
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  1999595.1996093187,
+                  1424428.8216546439
+                ],
+                [
+                  1999595.1996093187,
+                  1433028.8216546439
+                ],
+                [
+                  1999395.1996093187,
+                  1433028.8216546439
+                ],
+                [
+                  1999395.1996093187,
+                  1424428.8216546439
+                ]
+              ],
+              "x_mm": 1999595.1996093187,
+              "y_mm": 1424428.8216546439,
+              "length_mm": 8600.0,
+              "width_mm": 200.0,
+              "rotation_deg": 90.0,
+              "height_mm": 4500.0,
+              "z_mm": 0.0,
+              "category": "wall",
+              "component_id": "01_邻里中心:tch-103",
+              "candidate_uid": "tch/103",
+              "case_id": "01_邻里中心",
+              "storey_id": "首层平面图",
+              "label": "TCH_WALL 103",
+              "source_file": "01_邻里中心.dxf",
+              "source_entity_ids": [
+                "103"
+              ],
+              "source_entity_paths": [
+                "tch/103"
+              ],
+              "layer": "A-WALL-填充墙",
+              "geometry_status": "resolved",
+              "is_untyped_opening": false,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "axis-widths-mark8-xor0b@444",
+              "host_id": null,
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "STOREY_ELEVATION_ASSUMED",
+                "SOURCE_HEIGHT_EXTENDED_TO_FLOOR_SPAN_REQUIRES_REVIEW"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 0.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                },
+                {
+                  "parameter": "full_height_extension_mm",
+                  "value": 4500.0,
+                  "original_source_value_mm": 3000.0,
+                  "verified": false,
+                  "reason": "repeated_nominal_members_and_annotated_floor_span"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 1999595.1996093187,
+                  "source_type": "DERIVED",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "103"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@444; field offsets={'axis_start': 444, 'axis_end': 636, 'bulge': 828, 'flags': 892, 'left_width': 924, 'right_width': 988, 'height': 1052}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": 1424428.8216546439,
+                  "source_type": "DERIVED",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "103"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@444; field offsets={'axis_start': 444, 'axis_end': 636, 'bulge': 828, 'flags': 892, 'left_width': 924, 'right_width': 988, 'height': 1052}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 8600.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "103"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@444; field offsets={'axis_start': 444, 'axis_end': 636, 'bulge': 828, 'flags': 892, 'left_width': 924, 'right_width': 988, 'height': 1052}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 200.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "103"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@444; field offsets={'axis_start': 444, 'axis_end': 636, 'bulge': 828, 'flags': 892, 'left_width': 924, 'right_width': 988, 'height': 1052}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 0.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "103"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@444; field offsets={'axis_start': 444, 'axis_end': 636, 'bulge': 828, 'flags': 892, 'left_width': 924, 'right_width': 988, 'height': 1052}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": 90.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "103"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@444; field offsets={'axis_start': 444, 'axis_end': 636, 'bulge': 828, 'flags': 892, 'left_width': 924, 'right_width': 988, 'height': 1052}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 4500.0,
+                  "source_type": "DEMO_PARAMETER",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [],
+                  "calculation": "Repeated nominal full-height member extended to annotated floor span; original source height archived. Layout hypothesis, not measured member height."
+                }
+              ],
+              "source_schedule_category": "wall",
+              "source_schedule_category_evidence": [
+                "103"
+              ],
+              "source_footprint_mm": [
+                [
+                  1999595.1996093187,
+                  1424428.8216546439
+                ],
+                [
+                  1999595.1996093187,
+                  1433028.8216546439
+                ],
+                [
+                  1999395.1996093187,
+                  1433028.8216546439
+                ],
+                [
+                  1999395.1996093187,
+                  1424428.8216546439
+                ]
+              ],
+              "source_z_mm": 0.0,
+              "storey_elevation_mm": 0.0,
+              "source_height_mm": 3000.0,
+              "source_dimension_evidence": [
+                {
+                  "field": "height_mm",
+                  "value": 3000.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "103"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@444; field offsets={'axis_start': 444, 'axis_end': 636, 'bulge': 828, 'flags': 892, 'left_width': 924, 'right_width': 988, 'height': 1052}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "ifc_guid": "3felP88q9AKuaLo03mOVr$",
+              "center_mm": [
+                1999495.1996093187,
+                1428728.8216546439
+              ]
+            },
+            "nearby_text": [],
+            "total_matches": 0,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "tch/5E9",
+            "radius_mm": 3000
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  2039615.6458535201,
+                  1437005.8717707838
+                ],
+                [
+                  2039615.6458535201,
+                  1438205.8717707838
+                ],
+                [
+                  2039590.6458535201,
+                  1438205.8717707838
+                ],
+                [
+                  2039590.6458535201,
+                  1437005.8717707838
+                ]
+              ],
+              "x_mm": 2039615.6458535201,
+              "y_mm": 1437005.8717707838,
+              "length_mm": 1200.0,
+              "width_mm": 25.0,
+              "rotation_deg": 90.0,
+              "height_mm": 1800.0,
+              "z_mm": 400.0,
+              "category": "wall",
+              "component_id": "01_邻里中心:tch-5E9",
+              "candidate_uid": "tch/5E9",
+              "case_id": "01_邻里中心",
+              "storey_id": "首层平面图",
+              "label": "TCH_WALL 5E9",
+              "source_file": "01_邻里中心.dxf",
+              "source_entity_ids": [
+                "5E9"
+              ],
+              "source_entity_paths": [
+                "tch/5E9"
+              ],
+              "layer": "A-洁具",
+              "geometry_status": "resolved",
+              "is_untyped_opening": false,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "axis-widths-mark8-xor0b@118",
+              "host_id": null,
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "STOREY_ELEVATION_ASSUMED"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 0.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 2039615.6458535201,
+                  "source_type": "DERIVED",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "5E9"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@118; field offsets={'axis_start': 118, 'axis_end': 310, 'bulge': 502, 'flags': 566, 'left_width': 598, 'right_width': 662, 'height': 726}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": 1437005.8717707838,
+                  "source_type": "DERIVED",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "5E9"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@118; field offsets={'axis_start': 118, 'axis_end': 310, 'bulge': 502, 'flags': 566, 'left_width': 598, 'right_width': 662, 'height': 726}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 1200.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "5E9"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@118; field offsets={'axis_start': 118, 'axis_end': 310, 'bulge': 502, 'flags': 566, 'left_width': 598, 'right_width': 662, 'height': 726}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 25.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "5E9"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@118; field offsets={'axis_start': 118, 'axis_end': 310, 'bulge': 502, 'flags': 566, 'left_width': 598, 'right_width': 662, 'height': 726}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 1800.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "5E9"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@118; field offsets={'axis_start': 118, 'axis_end': 310, 'bulge': 502, 'flags': 566, 'left_width': 598, 'right_width': 662, 'height': 726}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 400.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "5E9"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@118; field offsets={'axis_start': 118, 'axis_end': 310, 'bulge': 502, 'flags': 566, 'left_width': 598, 'right_width': 662, 'height': 726}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": 90.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "5E9"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@118; field offsets={'axis_start': 118, 'axis_end': 310, 'bulge': 502, 'flags': 566, 'left_width': 598, 'right_width': 662, 'height': 726}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": "wall",
+              "source_schedule_category_evidence": [
+                "5E9"
+              ],
+              "source_footprint_mm": [
+                [
+                  2039615.6458535201,
+                  1437005.8717707838
+                ],
+                [
+                  2039615.6458535201,
+                  1438205.8717707838
+                ],
+                [
+                  2039590.6458535201,
+                  1438205.8717707838
+                ],
+                [
+                  2039590.6458535201,
+                  1437005.8717707838
+                ]
+              ],
+              "source_z_mm": 400.0,
+              "storey_elevation_mm": 0.0,
+              "ifc_guid": "3m0dexWcz22vk3k_rTLUBL",
+              "center_mm": [
+                2039603.1458535201,
+                1437605.8717707838
+              ]
+            },
+            "nearby_text": [],
+            "total_matches": 0,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        }
+      ],
+      "elapsed_seconds": 2.038,
+      "architecture_batch": 1
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 28352,
+        "completion_tokens": 127,
+        "total_tokens": 28479,
+        "prompt_tokens_details": {
+          "cached_tokens": 24320
+        },
+        "prompt_cache_hit_tokens": 24320,
+        "prompt_cache_miss_tokens": 4032
+      },
+      "estimated_usd": 0.00150792,
+      "estimated_usd_low": 0.00075396,
+      "estimated_usd_high": 0.00150792,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "b3424715-758b-48d4-b7f6-4e9e0598c1bc",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 2,
+      "tool_events": [
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "658/698/69C",
+            "radius_mm": 3000
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  2038133.4759629706,
+                  1435890.9006921086
+                ],
+                [
+                  2038133.4759629706,
+                  1435943.3591635302
+                ],
+                [
+                  2038108.4759629706,
+                  1435943.3591635302
+                ],
+                [
+                  2038108.4759629706,
+                  1435890.9006921086
+                ]
+              ],
+              "x_mm": 2038133.4759629706,
+              "y_mm": 1435890.9006921086,
+              "length_mm": 52.458471421618015,
+              "width_mm": 25.0,
+              "rotation_deg": 90.0,
+              "height_mm": 800.0,
+              "z_mm": 399.99999999,
+              "category": "wall",
+              "component_id": "01_邻里中心:tch-69C-cc0daae1c6",
+              "candidate_uid": "658/698/69C",
+              "case_id": "01_邻里中心",
+              "storey_id": "首层平面图",
+              "label": "TCH_WALL 69C",
+              "source_file": "01_邻里中心.dxf",
+              "source_entity_ids": [
+                "658",
+                "698",
+                "69C"
+              ],
+              "source_entity_paths": [
+                "658/698/69C"
+              ],
+              "layer": "LATRINE",
+              "geometry_status": "resolved",
+              "is_untyped_opening": false,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "axis-widths-mark8-xor0b@118",
+              "host_id": null,
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "STOREY_ELEVATION_ASSUMED"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 0.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 2038133.4759629706,
+                  "source_type": "DERIVED",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "658",
+                    "698",
+                    "69C"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@118; field offsets={'axis_start': 118, 'axis_end': 310, 'bulge': 502, 'flags': 566, 'left_width': 598, 'right_width': 662, 'height': 726}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": 1435890.9006921086,
+                  "source_type": "DERIVED",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "658",
+                    "698",
+                    "69C"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@118; field offsets={'axis_start': 118, 'axis_end': 310, 'bulge': 502, 'flags': 566, 'left_width': 598, 'right_width': 662, 'height': 726}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 52.458471421618015,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "658",
+                    "698",
+                    "69C"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@118; field offsets={'axis_start': 118, 'axis_end': 310, 'bulge': 502, 'flags': 566, 'left_width': 598, 'right_width': 662, 'height': 726}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 25.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "658",
+                    "698",
+                    "69C"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@118; field offsets={'axis_start': 118, 'axis_end': 310, 'bulge': 502, 'flags': 566, 'left_width': 598, 'right_width': 662, 'height': 726}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 800.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "658",
+                    "698",
+                    "69C"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@118; field offsets={'axis_start': 118, 'axis_end': 310, 'bulge': 502, 'flags': 566, 'left_width': 598, 'right_width': 662, 'height': 726}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 399.99999999,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "658",
+                    "698",
+                    "69C"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@118; field offsets={'axis_start': 118, 'axis_end': 310, 'bulge': 502, 'flags': 566, 'left_width': 598, 'right_width': 662, 'height': 726}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": 90.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "658",
+                    "698",
+                    "69C"
+                  ],
+                  "calculation": "Experimental TCH_WALL decoder tch-v5-v6-experimental-2; layout=axis-widths-mark8-xor0b@118; field offsets={'axis_start': 118, 'axis_end': 310, 'bulge': 502, 'flags': 566, 'left_width': 598, 'right_width': 662, 'height': 726}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": "wall",
+              "source_schedule_category_evidence": [
+                "658",
+                "698",
+                "69C"
+              ],
+              "source_footprint_mm": [
+                [
+                  2038133.4759629706,
+                  1435890.9006921086
+                ],
+                [
+                  2038133.4759629706,
+                  1435943.3591635302
+                ],
+                [
+                  2038108.4759629706,
+                  1435943.3591635302
+                ],
+                [
+                  2038108.4759629706,
+                  1435890.9006921086
+                ]
+              ],
+              "source_z_mm": 399.99999999,
+              "storey_elevation_mm": 0.0,
+              "ifc_guid": "0wXcOSOIrDkf83630DkHy8",
+              "center_mm": [
+                2038120.9759629706,
+                1435917.1299278194
+              ]
+            },
+            "nearby_text": [
+              {
+                "entity_id": "8CF",
+                "text": "公共卫生间",
+                "points_mm": [
+                  [
+                    2036437.463813388,
+                    1436349.9393548574,
+                    0.0
+                  ]
+                ],
+                "layer": "A-PUB-TEXT"
+              }
+            ],
+            "total_matches": 1,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "extended-8d353502bde744",
+            "radius_mm": 3000
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "component_id": "01_邻里中心:extended-8d353502bde744",
+              "candidate_uid": "extended-8d353502bde744",
+              "case_id": "01_邻里中心",
+              "label": "补充源墙 de744",
+              "category": "wall",
+              "storey_id": "首层平面图",
+              "storey_elevation_mm": 0.0,
+              "source_file": "01_邻里中心.dxf",
+              "source_entity_ids": [
+                "EC1"
+              ],
+              "source_entity_paths": [
+                "EC1"
+              ],
+              "layer": "Wall-GZ",
+              "geometry_status": "resolved",
+              "host_id": null,
+              "footprint_kind": "polygon",
+              "footprint_mm": [
+                [
+                  2016895.2,
+                  1411428.82
+                ],
+                [
+                  2016695.2,
+                  1411428.82
+                ],
+                [
+                  2016695.2,
+                  1412028.82
+                ],
+                [
+                  2016895.2,
+                  1412028.82
+                ]
+              ],
+              "footprint_holes_mm": [],
+              "x_mm": 2016695.2,
+              "y_mm": 1411428.82,
+              "z_mm": 0.0,
+              "length_mm": 200.0,
+              "width_mm": 600.0,
+              "height_mm": 4500.0,
+              "rotation_deg": 0.0,
+              "semantic_confidence": null,
+              "confidence_basis": "source_or_explicit_completion_requires_review",
+              "modeling_basis": "source_additional_closed_outline_with_assumed_height",
+              "modeling_assumptions": [
+                {
+                  "parameter": "additional_outline_height_mm",
+                  "value": 4500.0,
+                  "verified": false
+                }
+              ],
+              "warnings": [
+                "EXTENDED_GEOMETRY_REQUIRES_REVIEW"
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 2016695.2,
+                  "source_type": "DERIVED",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "EC1"
+                  ],
+                  "calculation": "source_additional_closed_outline_with_assumed_height; plan footprint from archived source entities and stated alignment."
+                },
+                {
+                  "field": "y_mm",
+                  "value": 1411428.82,
+                  "source_type": "DERIVED",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "EC1"
+                  ],
+                  "calculation": "source_additional_closed_outline_with_assumed_height; plan footprint from archived source entities and stated alignment."
+                },
+                {
+                  "field": "length_mm",
+                  "value": 200.0,
+                  "source_type": "DERIVED",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "EC1"
+                  ],
+                  "calculation": "source_additional_closed_outline_with_assumed_height; plan footprint from archived source entities and stated alignment."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 600.0,
+                  "source_type": "DERIVED",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "EC1"
+                  ],
+                  "calculation": "source_additional_closed_outline_with_assumed_height; plan footprint from archived source entities and stated alignment."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": 0.0,
+                  "source_type": "DERIVED",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [
+                    "EC1"
+                  ],
+                  "calculation": "source_additional_closed_outline_with_assumed_height; plan footprint from archived source entities and stated alignment."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 0.0,
+                  "source_type": "DEMO_PARAMETER",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [],
+                  "calculation": "Explicit classroom vertical assumption unless separately evidenced in extended metadata."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 4500.0,
+                  "source_type": "DEMO_PARAMETER",
+                  "source_file": "01_邻里中心.dxf",
+                  "entity_ids": [],
+                  "calculation": "Explicit classroom vertical assumption unless separately evidenced in extended metadata."
+                }
+              ],
+              "extended_metadata": {
+                "policy_version": "building-completion-v1",
+                "verified": false,
+                "basis": "source_additional_closed_outline_with_assumed_height",
+                "profile_simplification_tolerance_mm": 0.1,
+                "coordinate_precision_mm": 0.01
+              },
+              "ifc_guid": "0OLeuX0Wf3iAFZingypz2m",
+              "center_mm": [
+                2016795.2,
+                1411728.82
+              ]
+            },
+            "nearby_text": [],
+            "total_matches": 0,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        }
+      ],
+      "elapsed_seconds": 2.106,
+      "architecture_batch": 1
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 31468,
+        "completion_tokens": 436,
+        "total_tokens": 31904,
+        "prompt_tokens_details": {
+          "cached_tokens": 28416
+        },
+        "prompt_cache_hit_tokens": 28416,
+        "prompt_cache_miss_tokens": 3052
+      },
+      "estimated_usd": 0.0016092959999999999,
+      "estimated_usd_low": 0.0008046479999999999,
+      "estimated_usd_high": 0.0016092959999999999,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "e8f24984-da4f-42c4-be0a-a5dc561a7866",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "G009",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "103",
+              "104",
+              "105"
+            ],
+            "reason": "原生TCH_WALL，图层A-WALL-填充墙明确为填充墙，几何为200厚墙段，类别锁定。"
+          },
+          {
+            "group_id": "G010",
+            "decision": "uncertain",
+            "category": "unknown",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "5E9",
+              "5EA",
+              "604"
+            ],
+            "reason": "图层A-洁具为洁具层，实体却标TCH_WALL且仅25厚1.2米长，疑为洁具隔断构件。"
+          },
+          {
+            "group_id": "G011",
+            "decision": "uncertain",
+            "category": "unknown",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "658",
+              "698",
+              "69C"
+            ],
+            "reason": "LATRINE层实体极小（约25×52），位于公共卫生间旁，疑为洁具非墙体，需复核。"
+          },
+          {
+            "group_id": "G012",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.7,
+            "evidence_entity_ids": [
+              "EC1",
+              "E70",
+              "E71"
+            ],
+            "reason": "Wall-GZ层为补充闭合墙轮廓，宽度600，类别修正为墙；高度为假设值待核。"
+          }
+        ],
+        "issues": [
+          {
+            "evidence_entity_ids": [
+              "E70",
+              "E71"
+            ],
+            "description": "G012高度4500mm为DEMO假设值，源实体仅有平面闭合轮廓，缺竖向依据。"
+          },
+          {
+            "evidence_entity_ids": [
+              "5E9",
+              "5EA"
+            ],
+            "description": "洁具层实体被标注为TCH_WALL，层名与类别冲突，需人工确认是否为隔断而非家具。"
+          },
+          {
+            "evidence_entity_ids": [
+              "658",
+              "69C"
+            ],
+            "description": "LATRINE层实体尺寸仅数十毫米，疑为洁具符号误归为墙，几何保留待复核。"
+          },
+          {
+            "evidence_entity_ids": [
+              "103"
+            ],
+            "description": "源墙高3000mm被扩展为4500mm，属未验证假设，与原值不一致。"
+          }
+        ]
+      },
+      "elapsed_seconds": 4.764,
+      "architecture_batch": 1
+    }
+  ],
+  "prompt_version": "architectural-source-v3",
+  "prompt_sha256": "435a9e65bc0adabf752f03460d5a8b7856f5df9473cb6cb89a80e17239a739f5",
+  "geometry_from_llm": false,
+  "cache_used": false,
+  "tool_call_count": 10,
+  "completed_group_count": 12,
+  "group_count": 12,
+  "component_count": 936,
+  "issues": [
+    {
+      "evidence_entity_ids": [
+        "636",
+        "A05"
+      ],
+      "description": "未定类型洞口仅窄缝几何，无门扇或窗框线，无法判别门窗，需人工复核。"
+    },
+    {
+      "evidence_entity_ids": [
+        "A05"
+      ],
+      "description": "A05的z值与楼层标高为假定参数，非标注标高，垂直定位不可信。"
+    },
+    {
+      "evidence_entity_ids": [
+        "5EB"
+      ],
+      "description": "隔断门位于洁具图层，图层语义与门类不一致，建议核实来源。"
+    },
+    {
+      "evidence_entity_ids": [
+        "373",
+        "7E9"
+      ],
+      "description": "楼梯墙仅4个轮廓，楼梯构件依赖块插入，墙体不完整需核对。"
+    },
+    {
+      "evidence_entity_ids": [
+        "79C",
+        "79D"
+      ],
+      "description": "家具层数字文本与图例无关，不得作为房间或构件语义依据。"
+    },
+    {
+      "evidence_entity_ids": [
+        "E70",
+        "E71"
+      ],
+      "description": "G012高度4500mm为DEMO假设值，源实体仅有平面闭合轮廓，缺竖向依据。"
+    },
+    {
+      "evidence_entity_ids": [
+        "5E9",
+        "5EA"
+      ],
+      "description": "洁具层实体被标注为TCH_WALL，层名与类别冲突，需人工确认是否为隔断而非家具。"
+    },
+    {
+      "evidence_entity_ids": [
+        "658",
+        "69C"
+      ],
+      "description": "LATRINE层实体尺寸仅数十毫米，疑为洁具符号误归为墙，几何保留待复核。"
+    },
+    {
+      "evidence_entity_ids": [
+        "103"
+      ],
+      "description": "源墙高3000mm被扩展为4500mm，属未验证假设，与原值不一致。"
+    }
+  ],
+  "adopted_category_changes": [],
+  "adoption_rejections": []
+}

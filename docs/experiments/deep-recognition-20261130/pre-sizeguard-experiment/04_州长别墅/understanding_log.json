@@ -1,0 +1,1682 @@
+{
+  "status": "success",
+  "stage": "architectural_source_understanding",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 6286,
+        "completion_tokens": 134,
+        "total_tokens": 6420,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 5134
+      },
+      "estimated_usd": 0.001707912,
+      "estimated_usd_low": 0.000853956,
+      "estimated_usd_high": 0.001707912,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "bb20fc8c-1b1e-4e1d-acea-df6289cce695",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 1,
+      "tool_events": [
+        {
+          "name": "inspect_layers",
+          "arguments": {},
+          "status": "success",
+          "result": {
+            "inventory": [
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "0",
+                "type": "INSERT",
+                "count": 10
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "0",
+                "type": "LINE",
+                "count": 5
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "0",
+                "type": "LWPOLYLINE",
+                "count": 5
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "0-RefEdit0",
+                "type": "INSERT",
+                "count": 9
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "0-RefEdit0",
+                "type": "LINE",
+                "count": 3
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "A-COLUMN",
+                "type": "LWPOLYLINE",
+                "count": 20
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "DIM_SYMB",
+                "type": "TEXT",
+                "count": 2
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "DOTE",
+                "type": "LINE",
+                "count": 2
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "PUB_TEXT",
+                "type": "TEXT",
+                "count": 18
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "RAIL",
+                "type": "ARC",
+                "count": 1
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "RAIL",
+                "type": "CIRCLE",
+                "count": 1
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "RAIL",
+                "type": "LWPOLYLINE",
+                "count": 2
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "STAIR",
+                "type": "LINE",
+                "count": 23
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "WALL",
+                "type": "LWPOLYLINE",
+                "count": 189
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "WINDOW",
+                "type": "LWPOLYLINE",
+                "count": 93
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "fur",
+                "type": "ARC",
+                "count": 1924
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "fur",
+                "type": "CIRCLE",
+                "count": 53
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "fur",
+                "type": "ELLIPSE",
+                "count": 13
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "fur",
+                "type": "INSERT",
+                "count": 67
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "fur",
+                "type": "LINE",
+                "count": 1802
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "fur",
+                "type": "LWPOLYLINE",
+                "count": 164
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "fur",
+                "type": "POLYLINE",
+                "count": 20
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "fur",
+                "type": "SPLINE",
+                "count": 26
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "屋顶轮廓线",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "木地板",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "洁具",
+                "type": "ARC",
+                "count": 22
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "洁具",
+                "type": "CIRCLE",
+                "count": 80
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "洁具",
+                "type": "ELLIPSE",
+                "count": 5
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "洁具",
+                "type": "LINE",
+                "count": 1130
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "洁具",
+                "type": "LWPOLYLINE",
+                "count": 91
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "面积",
+                "type": "LWPOLYLINE",
+                "count": 6
+              }
+            ]
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "tch/A60",
+            "radius_mm": 3000
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  53211.58226986579,
+                  93243.18554997972
+                ],
+                [
+                  53211.58226986579,
+                  94243.18554997972
+                ],
+                [
+                  53011.58226986579,
+                  94243.18554997972
+                ],
+                [
+                  53011.58226986579,
+                  93243.18554997972
+                ]
+              ],
+              "x_mm": 53211.58226986579,
+              "y_mm": 93243.18554997972,
+              "length_mm": 1000.0,
+              "width_mm": 200.0,
+              "rotation_deg": 90.0,
+              "height_mm": 3000.0,
+              "z_mm": 300.0,
+              "category": "unknown",
+              "component_id": "04_州长别墅:tch-A60",
+              "candidate_uid": "tch/A60",
+              "case_id": "04_州长别墅",
+              "storey_id": "州长别墅 · 1层",
+              "label": "未定类型洞口 A60",
+              "source_file": "04_州长别墅.dxf",
+              "source_entity_ids": [
+                "A60"
+              ],
+              "source_entity_paths": [
+                "tch/A60"
+              ],
+              "layer": "WINDOW",
+              "geometry_status": "unclassified_opening",
+              "is_untyped_opening": true,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "opening-v10-cipher-xor9",
+              "host_id": "04_州长别墅:tch-BFC",
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "CUSTOM_OPENING_FAMILY_UNKNOWN",
+                "AI_PLAN_GROUPING_REQUIRES_REVIEW"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "ai_plan_grouping",
+                  "value": {
+                    "region_id": "title_plan_1",
+                    "kind": "floor",
+                    "building_ref": "tch/1DEB",
+                    "floor_order": 1,
+                    "confidence": 0.9,
+                    "evidence_uids": [
+                      "tch/1D16",
+                      "tch/1DEB",
+                      "tch/B744",
+                      "tch/A7D"
+                    ],
+                    "reason": "标题『首层平面图』(tch/1D16)，其下方有『本层面积：1190.39』；图内房间标注为 STUDY/MEETING/LOBBY/LIVING ROOM/KITCHEN/客卧1–3/书房，属同一建筑『州长别墅』(tch/1DEB)，按标题语序定为第 1 层。"
+                  },
+                  "verified": false
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 53211.58226986579,
+                  "source_type": "DERIVED",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "A60"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 34, 'length': 4146, 'half_depth': 4892, 'height': 5606, 'angle': 6352}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; AI selected source plan relationship; translation computed from repeated source geometry; floor elevation assumed."
+                },
+                {
+                  "field": "y_mm",
+                  "value": 93243.18554997972,
+                  "source_type": "DERIVED",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "A60"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 34, 'length': 4146, 'half_depth': 4892, 'height': 5606, 'angle': 6352}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; AI selected source plan relationship; translation computed from repeated source geometry; floor elevation assumed."
+                },
+                {
+                  "field": "length_mm",
+                  "value": 1000.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "A60"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 34, 'length': 4146, 'half_depth': 4892, 'height': 5606, 'angle': 6352}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 200.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "A60"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 34, 'length': 4146, 'half_depth': 4892, 'height': 5606, 'angle': 6352}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 3000.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "A60"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 34, 'length': 4146, 'half_depth': 4892, 'height': 5606, 'angle': 6352}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 300.0,
+                  "source_type": "DERIVED",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "A60"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 34, 'length': 4146, 'half_depth': 4892, 'height': 5606, 'angle': 6352}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; AI selected source plan relationship; translation computed from repeated source geometry; floor elevation assumed."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": 90.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "A60"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 34, 'length': 4146, 'half_depth': 4892, 'height': 5606, 'angle': 6352}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": null,
+              "source_schedule_category_evidence": [
+                "A60"
+              ],
+              "source_footprint_mm": [
+                [
+                  53211.58226986579,
+                  93243.18554997972
+                ],
+                [
+                  53211.58226986579,
+                  94243.18554997972
+                ],
+                [
+                  53011.58226986579,
+                  94243.18554997972
+                ],
+                [
+                  53011.58226986579,
+                  93243.18554997972
+                ]
+              ],
+              "source_z_mm": 300.0,
+              "building_id": "ai_building_1",
+              "storey_elevation_mm": 0.0,
+              "footprint_holes_mm": [],
+              "opening_geometry": {
+                "footprint_kind": "polygon",
+                "footprint_mm": [
+                  [
+                    53211.682269865785,
+                    93243.18554997972
+                  ],
+                  [
+                    53211.682269865785,
+                    94243.18554997972
+                  ],
+                  [
+                    53011.48226986579,
+                    94243.18554997972
+                  ],
+                  [
+                    53011.48226986579,
+                    93243.18554997972
+                  ]
+                ],
+                "footprint_holes_mm": [],
+                "x_mm": 53211.682269865785,
+                "y_mm": 93243.18554997972,
+                "rotation_deg": 0.0,
+                "source_entity_ids": [
+                  "A60",
+                  "BFC"
+                ],
+                "calculation": "Opening length from source filling; cut depth spans the source host footprint with 0.1mm Boolean tolerance."
+              },
+              "ifc_guid": "0935LjaKf8NuUE0q0ozRdh",
+              "center_mm": [
+                53111.58226986579,
+                93743.18554997972
+              ]
+            },
+            "nearby_text": [
+              {
+                "entity_id": "A7D",
+                "text": "BEDROOM 1",
+                "points_mm": [
+                  [
+                    54600.895103148185,
+                    93121.32999643614,
+                    0.0
+                  ]
+                ],
+                "layer": "PUB_TEXT"
+              }
+            ],
+            "total_matches": 1,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "tch/9DC",
+            "radius_mm": 3000
+          },
+          "status": "failed",
+          "result": {
+            "error": "Unknown source candidate"
+          }
+        }
+      ],
+      "elapsed_seconds": 2.139,
+      "architecture_batch": 0
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 9649,
+        "completion_tokens": 120,
+        "total_tokens": 9769,
+        "prompt_tokens_details": {
+          "cached_tokens": 6400
+        },
+        "prompt_cache_hit_tokens": 6400,
+        "prompt_cache_miss_tokens": 3249
+      },
+      "estimated_usd": 0.0011570999999999999,
+      "estimated_usd_low": 0.0005785499999999999,
+      "estimated_usd_high": 0.0011570999999999999,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "b43bcf07-17e7-455f-8d7e-97ab7e6b25eb",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 2,
+      "tool_events": [
+        {
+          "name": "view_region",
+          "arguments": {
+            "candidate_uid": "tch/A60",
+            "padding_mm": 2000
+          },
+          "status": "success",
+          "result": {
+            "source_file": "04_州长别墅.dxf",
+            "bounds_mm": [
+              51011.58226986579,
+              91243.18554997972,
+              55211.58226986579,
+              96243.18554997972
+            ],
+            "image_file": "tool_views/view_003.png",
+            "note": "Rendered only from same-sheet source entities; no reference or generated building geometry."
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "9D5/9DC",
+            "radius_mm": 3000
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  79505.4445049623,
+                  68364.12852146928
+                ],
+                [
+                  79505.4445049623,
+                  66264.12852146928
+                ],
+                [
+                  79705.4445049623,
+                  66264.12852146928
+                ],
+                [
+                  79705.4445049623,
+                  68364.12852146928
+                ]
+              ],
+              "x_mm": 79505.4445049623,
+              "y_mm": 68364.12852146928,
+              "length_mm": 2100.0,
+              "width_mm": 200.0,
+              "rotation_deg": -90.0,
+              "height_mm": 3000.0,
+              "z_mm": 300.0,
+              "category": "unknown",
+              "component_id": "04_州长别墅:tch-9DC-2941af7725",
+              "candidate_uid": "9D5/9DC",
+              "case_id": "04_州长别墅",
+              "storey_id": "州长别墅 · 1层",
+              "label": "未定类型洞口 9DC",
+              "source_file": "04_州长别墅.dxf",
+              "source_entity_ids": [
+                "9D5",
+                "9DC"
+              ],
+              "source_entity_paths": [
+                "9D5/9DC"
+              ],
+              "layer": "WINDOW",
+              "geometry_status": "unclassified_opening",
+              "is_untyped_opening": true,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "opening-v10-cipher-xor9",
+              "host_id": "04_州长别墅:tch-9DF-595038e677",
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "CUSTOM_OPENING_FAMILY_UNKNOWN",
+                "AI_PLAN_GROUPING_REQUIRES_REVIEW"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "ai_plan_grouping",
+                  "value": {
+                    "region_id": "title_plan_1",
+                    "kind": "floor",
+                    "building_ref": "tch/1DEB",
+                    "floor_order": 1,
+                    "confidence": 0.9,
+                    "evidence_uids": [
+                      "tch/1D16",
+                      "tch/1DEB",
+                      "tch/B744",
+                      "tch/A7D"
+                    ],
+                    "reason": "标题『首层平面图』(tch/1D16)，其下方有『本层面积：1190.39』；图内房间标注为 STUDY/MEETING/LOBBY/LIVING ROOM/KITCHEN/客卧1–3/书房，属同一建筑『州长别墅』(tch/1DEB)，按标题语序定为第 1 层。"
+                  },
+                  "verified": false
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 79505.4445049623,
+                  "source_type": "DERIVED",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "9D5",
+                    "9DC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 34, 'length': 4146, 'half_depth': 4892, 'height': 5606, 'angle': 6352}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; AI selected source plan relationship; translation computed from repeated source geometry; floor elevation assumed."
+                },
+                {
+                  "field": "y_mm",
+                  "value": 68364.12852146928,
+                  "source_type": "DERIVED",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "9D5",
+                    "9DC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 34, 'length': 4146, 'half_depth': 4892, 'height': 5606, 'angle': 6352}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; AI selected source plan relationship; translation computed from repeated source geometry; floor elevation assumed."
+                },
+                {
+                  "field": "length_mm",
+                  "value": 2100.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "9D5",
+                    "9DC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 34, 'length': 4146, 'half_depth': 4892, 'height': 5606, 'angle': 6352}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 200.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "9D5",
+                    "9DC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 34, 'length': 4146, 'half_depth': 4892, 'height': 5606, 'angle': 6352}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 3000.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "9D5",
+                    "9DC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 34, 'length': 4146, 'half_depth': 4892, 'height': 5606, 'angle': 6352}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 300.0,
+                  "source_type": "DERIVED",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "9D5",
+                    "9DC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 34, 'length': 4146, 'half_depth': 4892, 'height': 5606, 'angle': 6352}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; AI selected source plan relationship; translation computed from repeated source geometry; floor elevation assumed."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": -90.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "9D5",
+                    "9DC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 34, 'length': 4146, 'half_depth': 4892, 'height': 5606, 'angle': 6352}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": null,
+              "source_schedule_category_evidence": [
+                "9D5",
+                "9DC"
+              ],
+              "source_footprint_mm": [
+                [
+                  79505.4445049623,
+                  68364.12852146928
+                ],
+                [
+                  79505.4445049623,
+                  66264.12852146928
+                ],
+                [
+                  79705.4445049623,
+                  66264.12852146928
+                ],
+                [
+                  79705.4445049623,
+                  68364.12852146928
+                ]
+              ],
+              "source_z_mm": 300.0,
+              "building_id": "ai_building_1",
+              "storey_elevation_mm": 0.0,
+              "footprint_holes_mm": [],
+              "opening_geometry": {
+                "footprint_kind": "polygon",
+                "footprint_mm": [
+                  [
+                    79505.3445049623,
+                    68364.12852146928
+                  ],
+                  [
+                    79505.3445049623,
+                    66264.12852146928
+                  ],
+                  [
+                    79705.54450496231,
+                    66264.12852146928
+                  ],
+                  [
+                    79705.54450496231,
+                    68364.12852146928
+                  ]
+                ],
+                "footprint_holes_mm": [],
+                "x_mm": 79505.3445049623,
+                "y_mm": 68364.12852146928,
+                "rotation_deg": 0.0,
+                "source_entity_ids": [
+                  "9D5",
+                  "9DC",
+                  "9DF"
+                ],
+                "calculation": "Opening length from source filling; cut depth spans the source host footprint with 0.1mm Boolean tolerance."
+              },
+              "ifc_guid": "0hg6oiNkn5APKfBDMqMAEd",
+              "center_mm": [
+                79605.4445049623,
+                67314.12852146928
+              ]
+            },
+            "nearby_text": [],
+            "total_matches": 0,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        }
+      ],
+      "elapsed_seconds": 1.387,
+      "architecture_batch": 0
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 12880,
+        "completion_tokens": 655,
+        "total_tokens": 13535,
+        "prompt_tokens_details": {
+          "cached_tokens": 9728
+        },
+        "prompt_cache_hit_tokens": 9728,
+        "prompt_cache_miss_tokens": 3152
+      },
+      "estimated_usd": 0.0017899679999999999,
+      "estimated_usd_low": 0.0008949839999999999,
+      "estimated_usd_high": 0.0017899679999999999,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "f315d634-ca88-4a0e-a901-106270124c14",
+      "finish_reason": "stop",
+      "status": "failed",
+      "error_type": "ValueError",
+      "validation_error": "Unknown issue evidence",
+      "rejected_response": {
+        "groups": [
+          {
+            "group_id": "G001",
+            "decision": "include",
+            "category": "column",
+            "confidence": 0.96,
+            "evidence_entity_ids": [
+              "DB08",
+              "DB09",
+              "DB0A"
+            ],
+            "reason": "原生A-COLUMN图层闭合多段线，类别明确为柱。"
+          },
+          {
+            "group_id": "G002",
+            "decision": "uncertain",
+            "category": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "A60",
+              "A6C",
+              "A9A"
+            ],
+            "reason": "WINDOW层未定类型洞口，无家族与文字依据，几何邻BEDROOM 1外墙，类型无法确定。"
+          },
+          {
+            "group_id": "G003",
+            "decision": "include",
+            "category": "window",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "64",
+              "44D",
+              "497"
+            ],
+            "reason": "原生普通窗家族，WINDOW图层，保持窗类别。"
+          },
+          {
+            "group_id": "G004",
+            "decision": "include",
+            "category": "door",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "43B",
+              "450",
+              "9C8"
+            ],
+            "reason": "原生普通门家族，保持门类别。"
+          },
+          {
+            "group_id": "G005",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "61",
+              "40D",
+              "43A"
+            ],
+            "reason": "TCH_WALL原生墙对象位于WALL图层，类别明确。"
+          },
+          {
+            "group_id": "G006",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "9D9",
+              "9DA",
+              "9DB"
+            ],
+            "reason": "块内多段线位于WALL图层，按原生墙处理。"
+          },
+          {
+            "group_id": "G007",
+            "decision": "include",
+            "category": "door",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "9E1",
+              "9E3",
+              "9ED"
+            ],
+            "reason": "块内WINDOW图层洞口已标门类别，平面中呈门扇弧线，保持门。"
+          },
+          {
+            "group_id": "G008",
+            "decision": "uncertain",
+            "category": "unknown",
+            "confidence": 0.42,
+            "evidence_entity_ids": [
+              "9DC",
+              "9E4",
+              "9E7"
+            ],
+            "reason": "块内未定类型洞口，仅墙填充线，无门扇或窗框证据，保留待审。"
+          }
+        ],
+        "issues": [
+          {
+            "evidence_entity_ids": [
+              "A60",
+              "A6C",
+              "A9A"
+            ],
+            "description": "22个未定类型洞口无家族与邻近文字，需人工指定门窗类型。"
+          },
+          {
+            "evidence_entity_ids": [
+              "9D5",
+              "9DC",
+              "9E4",
+              "9E7"
+            ],
+            "description": "块内洞口几何来自实验解码，尺寸引用未声明单位，需复核。"
+          },
+          {
+            "evidence_entity_ids": [
+              "8890"
+            ],
+            "description": "图面标注未定类型洞口8890，与层信息不一致，需确认归属。"
+          },
+          {
+            "evidence_entity_ids": [
+              "9FB",
+              "9FC",
+              "9EB"
+            ],
+            "description": "未定类型洞口与普通窗相邻，类型归属需核验。"
+          },
+          {
+            "evidence_entity_ids": [
+              "A17",
+              "A25",
+              "A43"
+            ],
+            "description": "房间文字为中文而平面主标注为英文，楼层归属需核对。"
+          }
+        ]
+      },
+      "elapsed_seconds": 4.997,
+      "architecture_batch": 0
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 4,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 12918,
+        "completion_tokens": 828,
+        "total_tokens": 13746,
+        "prompt_tokens_details": {
+          "cached_tokens": 12672
+        },
+        "prompt_cache_hit_tokens": 12672,
+        "prompt_cache_miss_tokens": 246
+      },
+      "estimated_usd": 0.0011434319999999998,
+      "estimated_usd_low": 0.0005717159999999999,
+      "estimated_usd_high": 0.0011434319999999998,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "cc201014-8036-42cd-a6fb-36b76b57decf",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "G001",
+            "decision": "include",
+            "category": "column",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "DB08",
+              "DB09",
+              "DB0A"
+            ],
+            "reason": "A-COLUMN 图层闭合多段线，native 明确为柱，直接采纳。"
+          },
+          {
+            "group_id": "G002",
+            "decision": "uncertain",
+            "category": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "A60",
+              "A6C",
+              "889D"
+            ],
+            "reason": "WINDOW 图层无族名洞口，A60 仅1.0m长、无开启符号，证据不足以定门窗，保留待审。"
+          },
+          {
+            "group_id": "G003",
+            "decision": "include",
+            "category": "window",
+            "confidence": 0.93,
+            "evidence_entity_ids": [
+              "64",
+              "44D",
+              "8853"
+            ],
+            "reason": "源族名『普通窗』位于 WINDOW 图层，native 明确为窗，保持原分类。"
+          },
+          {
+            "group_id": "G004",
+            "decision": "include",
+            "category": "door",
+            "confidence": 0.93,
+            "evidence_entity_ids": [
+              "43B",
+              "450",
+              "9C8"
+            ],
+            "reason": "源族名『普通门』位于 WINDOW 图层，native 明确为门，保持原分类。"
+          },
+          {
+            "group_id": "G005",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "61",
+              "40D",
+              "43A"
+            ],
+            "reason": "WALL 图层 TCH_WALL 多段线，native 明确为墙，全部纳入。"
+          },
+          {
+            "group_id": "G006",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.8,
+            "evidence_entity_ids": [
+              "9D5",
+              "9DA",
+              "A0C"
+            ],
+            "reason": "块内 WALL 图层实体，native 图层明确为墙；无自定义类但几何同墙体，纳入。"
+          },
+          {
+            "group_id": "G007",
+            "decision": "include",
+            "category": "door",
+            "confidence": 0.85,
+            "evidence_entity_ids": [
+              "9E1",
+              "9E3",
+              "9ED"
+            ],
+            "reason": "块内 WINDOW 图层实体但源分类为门，沿用源分类纳入。"
+          },
+          {
+            "group_id": "G008",
+            "decision": "uncertain",
+            "category": "unknown",
+            "confidence": 0.45,
+            "evidence_entity_ids": [
+              "9D5",
+              "9DC",
+              "9E4"
+            ],
+            "reason": "块内无族名洞口，9DC 长约2.1m 无朝向标记，难定门窗，保留待审。"
+          }
+        ],
+        "issues": [
+          {
+            "evidence_entity_ids": [
+              "A60",
+              "A6C",
+              "889D"
+            ],
+            "description": "G002 中 WINDOW 图层洞口无族名，长度与位置不一致（A60 仅1.0m），需人工确认门窗类型。"
+          },
+          {
+            "evidence_entity_ids": [
+              "9D5",
+              "9DC",
+              "9E4",
+              "9F0"
+            ],
+            "description": "G008 块内无族名洞口缺少开启方向与窗台线，无法可靠区分门与窗。"
+          },
+          {
+            "evidence_entity_ids": [
+              "A60",
+              "BFC"
+            ],
+            "description": "G002 洞口的长度与高度为实验解码器推导值，非源码显式属性，采用前需核对。"
+          },
+          {
+            "evidence_entity_ids": [
+              "9D5",
+              "9E1",
+              "9ED"
+            ],
+            "description": "G007 门位于 WINDOW 图层，图层与分类不一致，建议改用门图层或核对源对象。"
+          }
+        ]
+      },
+      "elapsed_seconds": 4.884,
+      "architecture_batch": 0
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3461,
+        "completion_tokens": 61,
+        "total_tokens": 3522,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 2309
+      },
+      "estimated_usd": 0.000772812,
+      "estimated_usd_low": 0.000386406,
+      "estimated_usd_high": 0.000772812,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "66906c6e-8486-48ba-a0f5-de5060ec16c6",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 1,
+      "tool_events": [
+        {
+          "name": "inspect_layers",
+          "arguments": {},
+          "status": "success",
+          "result": {
+            "inventory": [
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "0",
+                "type": "INSERT",
+                "count": 10
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "0",
+                "type": "LINE",
+                "count": 5
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "0",
+                "type": "LWPOLYLINE",
+                "count": 5
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "0-RefEdit0",
+                "type": "INSERT",
+                "count": 9
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "0-RefEdit0",
+                "type": "LINE",
+                "count": 3
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "A-COLUMN",
+                "type": "LWPOLYLINE",
+                "count": 20
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "DIM_SYMB",
+                "type": "TEXT",
+                "count": 2
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "DOTE",
+                "type": "LINE",
+                "count": 2
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "PUB_TEXT",
+                "type": "TEXT",
+                "count": 18
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "RAIL",
+                "type": "ARC",
+                "count": 1
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "RAIL",
+                "type": "CIRCLE",
+                "count": 1
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "RAIL",
+                "type": "LWPOLYLINE",
+                "count": 2
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "STAIR",
+                "type": "LINE",
+                "count": 23
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "WALL",
+                "type": "LWPOLYLINE",
+                "count": 189
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "WINDOW",
+                "type": "LWPOLYLINE",
+                "count": 93
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "fur",
+                "type": "ARC",
+                "count": 1924
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "fur",
+                "type": "CIRCLE",
+                "count": 53
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "fur",
+                "type": "ELLIPSE",
+                "count": 13
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "fur",
+                "type": "INSERT",
+                "count": 67
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "fur",
+                "type": "LINE",
+                "count": 1802
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "fur",
+                "type": "LWPOLYLINE",
+                "count": 164
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "fur",
+                "type": "POLYLINE",
+                "count": 20
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "fur",
+                "type": "SPLINE",
+                "count": 26
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "屋顶轮廓线",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "木地板",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "洁具",
+                "type": "ARC",
+                "count": 22
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "洁具",
+                "type": "CIRCLE",
+                "count": 80
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "洁具",
+                "type": "ELLIPSE",
+                "count": 5
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "洁具",
+                "type": "LINE",
+                "count": 1130
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "洁具",
+                "type": "LWPOLYLINE",
+                "count": 91
+              },
+              {
+                "source_file": "04_州长别墅.dxf",
+                "layer": "面积",
+                "type": "LWPOLYLINE",
+                "count": 6
+              }
+            ]
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "9D5/9EB"
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  90205.4445049623,
+                  64764.128521468956
+                ],
+                [
+                  89305.4445049623,
+                  64764.128521468956
+                ],
+                [
+                  89305.4445049623,
+                  64564.128521468956
+                ],
+                [
+                  90205.4445049623,
+                  64564.128521468956
+                ]
+              ],
+              "x_mm": 90205.4445049623,
+              "y_mm": 64764.128521468956,
+              "length_mm": 900.0,
+              "width_mm": 200.0,
+              "rotation_deg": 180.0,
+              "height_mm": 3300.0,
+              "z_mm": 0.0,
+              "category": "window",
+              "component_id": "04_州长别墅:tch-9EB-5336350f05",
+              "candidate_uid": "9D5/9EB",
+              "case_id": "04_州长别墅",
+              "storey_id": "州长别墅 · 1层",
+              "label": "普通窗 9EB",
+              "source_file": "04_州长别墅.dxf",
+              "source_entity_ids": [
+                "9D5",
+                "9EB"
+              ],
+              "source_entity_paths": [
+                "9D5/9EB"
+              ],
+              "layer": "WINDOW",
+              "geometry_status": "unresolved",
+              "is_untyped_opening": false,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "opening-v10-cipher-xor9",
+              "host_id": null,
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "AI_PLAN_GROUPING_REQUIRES_REVIEW",
+                "HOST_WALL_MISSING_OR_AMBIGUOUS"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "ai_plan_grouping",
+                  "value": {
+                    "region_id": "title_plan_1",
+                    "kind": "floor",
+                    "building_ref": "tch/1DEB",
+                    "floor_order": 1,
+                    "confidence": 0.9,
+                    "evidence_uids": [
+                      "tch/1D16",
+                      "tch/1DEB",
+                      "tch/B744",
+                      "tch/A7D"
+                    ],
+                    "reason": "标题『首层平面图』(tch/1D16)，其下方有『本层面积：1190.39』；图内房间标注为 STUDY/MEETING/LOBBY/LIVING ROOM/KITCHEN/客卧1–3/书房，属同一建筑『州长别墅』(tch/1DEB)，按标题语序定为第 1 层。"
+                  },
+                  "verified": false
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 90205.4445049623,
+                  "source_type": "DERIVED",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "9D5",
+                    "9EB"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 52, 'length': 4232, 'half_depth': 4946, 'height': 5660, 'angle': 6406}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; AI selected source plan relationship; translation computed from repeated source geometry; floor elevation assumed."
+                },
+                {
+                  "field": "y_mm",
+                  "value": 64764.128521468956,
+                  "source_type": "DERIVED",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "9D5",
+                    "9EB"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 52, 'length': 4232, 'half_depth': 4946, 'height': 5660, 'angle': 6406}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; AI selected source plan relationship; translation computed from repeated source geometry; floor elevation assumed."
+                },
+                {
+                  "field": "length_mm",
+                  "value": 900.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "9D5",
+                    "9EB"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 52, 'length': 4232, 'half_depth': 4946, 'height': 5660, 'angle': 6406}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 200.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "9D5",
+                    "9EB"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 52, 'length': 4232, 'half_depth': 4946, 'height': 5660, 'angle': 6406}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 3300.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "9D5",
+                    "9EB"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 52, 'length': 4232, 'half_depth': 4946, 'height': 5660, 'angle': 6406}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 0.0,
+                  "source_type": "DERIVED",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "9D5",
+                    "9EB"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 52, 'length': 4232, 'half_depth': 4946, 'height': 5660, 'angle': 6406}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; AI selected source plan relationship; translation computed from repeated source geometry; floor elevation assumed."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": 180.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "04_州长别墅.dxf",
+                  "entity_ids": [
+                    "9D5",
+                    "9EB"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v10-cipher-xor9; field offsets={'center': 52, 'length': 4232, 'half_depth': 4946, 'height': 5660, 'angle': 6406}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": "window",
+              "source_schedule_category_evidence": [
+                "9D5",
+                "9EB"
+              ],
+              "source_footprint_mm": [
+                [
+                  90205.4445049623,
+                  64764.128521468956
+                ],
+                [
+                  89305.4445049623,
+                  64764.128521468956
+                ],
+                [
+                  89305.4445049623,
+                  64564.128521468956
+                ],
+                [
+                  90205.4445049623,
+                  64564.128521468956
+                ]
+              ],
+              "source_z_mm": 0.0,
+              "building_id": "ai_building_1",
+              "storey_elevation_mm": 0.0,
+              "footprint_holes_mm": [],
+              "center_mm": [
+                89755.4445049623,
+                64664.128521468956
+              ]
+            },
+            "nearby_text": [],
+            "total_matches": 0,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        }
+      ],
+      "elapsed_seconds": 1.434,
+      "architecture_batch": 1
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 6522,
+        "completion_tokens": 67,
+        "total_tokens": 6589,
+        "prompt_tokens_details": {
+          "cached_tokens": 3456
+        },
+        "prompt_cache_hit_tokens": 3456,
+        "prompt_cache_miss_tokens": 3066
+      },
+      "estimated_usd": 0.0010209359999999998,
+      "estimated_usd_low": 0.0005104679999999999,
+      "estimated_usd_high": 0.0010209359999999998,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "3d9d7128-6cd7-4ea5-b82b-9a23cbccdfbb",
+      "finish_reason": "stop",
+      "status": "failed",
+      "error_type": "ValidationError",
+      "validation_error": "'issues' is a required property\n\nFailed validating 'required' in schema:\n    {'type': 'object',\n     'additionalProperties': False,\n     'required': ['groups', 'issues'],\n     'properties': {'groups': {'type': 'array',\n                               'items': {'type': 'object',\n                                         'additionalProperties': False,\n                                         'required': ['group_id',\n                                                      'decision',\n                  ",
+      "rejected_response": {
+        "groups": [
+          {
+            "group_id": "G009",
+            "decision": "include",
+            "category": "window",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "9D5",
+              "9EB",
+              "9FE"
+            ],
+            "reason": "源图层 WINDOW，标签“普通窗 9EB”，原生窗类明确，保持窗。"
+          }
+        ]
+      },
+      "elapsed_seconds": 1.266,
+      "architecture_batch": 1
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 6640,
+        "completion_tokens": 165,
+        "total_tokens": 6805,
+        "prompt_tokens_details": {
+          "cached_tokens": 6400
+        },
+        "prompt_cache_hit_tokens": 6400,
+        "prompt_cache_miss_tokens": 240
+      },
+      "estimated_usd": 0.00030839999999999996,
+      "estimated_usd_low": 0.00015419999999999998,
+      "estimated_usd_high": 0.00030839999999999996,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "a326a0c7-4e1a-4062-89b8-9afdda57edac",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "G009",
+            "decision": "include",
+            "category": "window",
+            "confidence": 0.88,
+            "evidence_entity_ids": [
+              "9D5",
+              "9EB",
+              "9FE"
+            ],
+            "reason": "源图层WINDOW为明确窗类，原生窗类别锁定，保留并按窗采用。"
+          }
+        ],
+        "issues": [
+          {
+            "evidence_entity_ids": [
+              "9D5",
+              "9EB"
+            ],
+            "description": "窗构件为实验性自定义对象解码所得，几何状态unresolved且缺少宿主墙，需复核。"
+          },
+          {
+            "evidence_entity_ids": [
+              "9EB"
+            ],
+            "description": "层内仅启用WALL/WINDOW等少数图层，未见梁板源几何，不可推断结构梁板。"
+          }
+        ]
+      },
+      "elapsed_seconds": 1.794,
+      "architecture_batch": 1
+    }
+  ],
+  "prompt_version": "architectural-source-v3",
+  "prompt_sha256": "435a9e65bc0adabf752f03460d5a8b7856f5df9473cb6cb89a80e17239a739f5",
+  "geometry_from_llm": false,
+  "cache_used": false,
+  "tool_call_count": 7,
+  "completed_group_count": 9,
+  "group_count": 9,
+  "component_count": 302,
+  "issues": [
+    {
+      "evidence_entity_ids": [
+        "A60",
+        "A6C",
+        "889D"
+      ],
+      "description": "G002 中 WINDOW 图层洞口无族名，长度与位置不一致（A60 仅1.0m），需人工确认门窗类型。"
+    },
+    {
+      "evidence_entity_ids": [
+        "9D5",
+        "9DC",
+        "9E4",
+        "9F0"
+      ],
+      "description": "G008 块内无族名洞口缺少开启方向与窗台线，无法可靠区分门与窗。"
+    },
+    {
+      "evidence_entity_ids": [
+        "A60",
+        "BFC"
+      ],
+      "description": "G002 洞口的长度与高度为实验解码器推导值，非源码显式属性，采用前需核对。"
+    },
+    {
+      "evidence_entity_ids": [
+        "9D5",
+        "9E1",
+        "9ED"
+      ],
+      "description": "G007 门位于 WINDOW 图层，图层与分类不一致，建议改用门图层或核对源对象。"
+    },
+    {
+      "evidence_entity_ids": [
+        "9D5",
+        "9EB"
+      ],
+      "description": "窗构件为实验性自定义对象解码所得，几何状态unresolved且缺少宿主墙，需复核。"
+    },
+    {
+      "evidence_entity_ids": [
+        "9EB"
+      ],
+      "description": "层内仅启用WALL/WINDOW等少数图层，未见梁板源几何，不可推断结构梁板。"
+    }
+  ],
+  "adopted_category_changes": [],
+  "adoption_rejections": []
+}

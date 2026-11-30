@@ -1,0 +1,1357 @@
+{
+  "status": "success",
+  "stage": "drawing_intake",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "drawing_intake",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 51370,
+        "completion_tokens": 116,
+        "total_tokens": 51486,
+        "prompt_tokens_details": {
+          "cached_tokens": 51200
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 18
+        },
+        "prompt_cache_hit_tokens": 51200,
+        "prompt_cache_miss_tokens": 170
+      },
+      "estimated_usd": 0.0004974,
+      "estimated_usd_low": 0.0002487,
+      "estimated_usd_high": 0.0004974,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "bd1a0d5d-0326-4da2-9324-fd1d42c3b09b",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 1,
+      "tool_events": [
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "title_plan_1"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "title_plan_1",
+            "title": "首层平面图",
+            "title_uid": "tch/1D16",
+            "bounds_mm": [
+              45911.582269865816,
+              59064.12852146895,
+              110691.8453828984,
+              98643.18554997956
+            ],
+            "image_file": "intake_views/plan_view_001.png"
+          }
+        },
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "title_plan_2"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "title_plan_2",
+            "title": "二层平面图",
+            "title_uid": "tch/4418",
+            "bounds_mm": [
+              110691.8453828984,
+              59064.12852146895,
+              170439.45199351944,
+              98643.18554997956
+            ],
+            "image_file": "intake_views/plan_view_002.png"
+          }
+        }
+      ],
+      "elapsed_seconds": 2.328
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 53367,
+        "completion_tokens": 342,
+        "total_tokens": 53709,
+        "prompt_tokens_details": {
+          "cached_tokens": 51328
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 266
+        },
+        "prompt_cache_hit_tokens": 51328,
+        "prompt_cache_miss_tokens": 2039
+      },
+      "estimated_usd": 0.0013300679999999998,
+      "estimated_usd_low": 0.0006650339999999999,
+      "estimated_usd_high": 0.0013300679999999998,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "fd3a76d4-29ce-487c-9ddc-a8552aa51fb1",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 2,
+      "tool_events": [
+        {
+          "name": "inspect_source_group",
+          "arguments": {
+            "group_id": "S0001"
+          },
+          "status": "success",
+          "result": {
+            "group": {
+              "group_id": "S0001",
+              "source_file": "04_州长别墅.dxf",
+              "layer": "0",
+              "type": "INSERT",
+              "source_class": null,
+              "source_family": null,
+              "count": 10,
+              "role_policy": "semantic_prior",
+              "locked_role": null,
+              "samples": [
+                {
+                  "uid": "45E",
+                  "entity_id": "45E",
+                  "type": "INSERT",
+                  "block_name": "$plan$00003719",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      72511.5822698657,
+                      85643.18554997935,
+                      9.999999999999957e-09
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "49E",
+                  "entity_id": "49E",
+                  "type": "INSERT",
+                  "block_name": "$plan$00002588",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      61821.11727082383,
+                      94602.10649130403,
+                      1e-08
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "A77",
+                  "entity_id": "A77",
+                  "type": "INSERT",
+                  "block_name": "$plan$00003719",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      51061.582269865845,
+                      85843.18554998084,
+                      5e-09
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "C15",
+                  "entity_id": "C15",
+                  "type": "INSERT",
+                  "block_name": "$plan$00002454",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      51502.18608054213,
+                      91193.18554997975,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                }
+              ],
+              "samples_truncated": true
+            },
+            "entities": [
+              {
+                "uid": "45E",
+                "entity_id": "45E",
+                "type": "INSERT",
+                "block_name": "$plan$00003719",
+                "closed": null,
+                "points_mm": [
+                  [
+                    72511.5822698657,
+                    85643.18554997935,
+                    9.999999999999957e-09
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "49E",
+                "entity_id": "49E",
+                "type": "INSERT",
+                "block_name": "$plan$00002588",
+                "closed": null,
+                "points_mm": [
+                  [
+                    61821.11727082383,
+                    94602.10649130403,
+                    1e-08
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "A77",
+                "entity_id": "A77",
+                "type": "INSERT",
+                "block_name": "$plan$00003719",
+                "closed": null,
+                "points_mm": [
+                  [
+                    51061.582269865845,
+                    85843.18554998084,
+                    5e-09
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "C15",
+                "entity_id": "C15",
+                "type": "INSERT",
+                "block_name": "$plan$00002454",
+                "closed": null,
+                "points_mm": [
+                  [
+                    51502.18608054213,
+                    91193.18554997975,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "F7A",
+                "entity_id": "F7A",
+                "type": "INSERT",
+                "block_name": "$plan$00003103",
+                "closed": null,
+                "points_mm": [
+                  [
+                    55607.27245315991,
+                    80677.27693831692,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "11CF",
+                "entity_id": "11CF",
+                "type": "INSERT",
+                "block_name": "$plan$00002658",
+                "closed": null,
+                "points_mm": [
+                  [
+                    66911.58226986584,
+                    94601.60399130064,
+                    -1e-08
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "885D",
+                "entity_id": "885D",
+                "type": "INSERT",
+                "block_name": "$plan$00003719",
+                "closed": null,
+                "points_mm": [
+                  [
+                    160239.45199351935,
+                    84143.1855499797,
+                    9.999999999999957e-09
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "88A0",
+                "entity_id": "88A0",
+                "type": "INSERT",
+                "block_name": "$plan$00003719",
+                "closed": null,
+                "points_mm": [
+                  [
+                    138789.4519935195,
+                    85843.18554998084,
+                    5e-09
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "88CA",
+                "entity_id": "88CA",
+                "type": "INSERT",
+                "block_name": "$plan$00002454",
+                "closed": null,
+                "points_mm": [
+                  [
+                    139230.05580419578,
+                    91193.18554997975,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "88E3",
+                "entity_id": "88E3",
+                "type": "INSERT",
+                "block_name": "rfds",
+                "closed": null,
+                "points_mm": [
+                  [
+                    239300.6526885342,
+                    154507.3140714485,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              }
+            ],
+            "total_entities": 10,
+            "next_offset": null,
+            "truncated": false
+          }
+        },
+        {
+          "name": "inspect_source_group",
+          "arguments": {
+            "group_id": "S0004"
+          },
+          "status": "success",
+          "result": {
+            "group": {
+              "group_id": "S0004",
+              "source_file": "04_州长别墅.dxf",
+              "layer": "0-RefEdit0",
+              "type": "INSERT",
+              "source_class": null,
+              "source_family": null,
+              "count": 9,
+              "role_policy": "semantic_prior",
+              "locked_role": null,
+              "samples": [
+                {
+                  "uid": "9D5/A00",
+                  "entity_id": "A00",
+                  "type": "INSERT",
+                  "block_name": "$plan$00003719",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      85705.4445049623,
+                      67164.12852146899,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "9D5/A01",
+                  "entity_id": "A01",
+                  "type": "INSERT",
+                  "block_name": "$plan$00002967",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      87755.45751528401,
+                      68164.128521469,
+                      5e-09
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "9D5/A22",
+                  "entity_id": "A22",
+                  "type": "INSERT",
+                  "block_name": "$plan$00003719",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      86540.89783312238,
+                      60264.12852146895,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "9D5/A23",
+                  "entity_id": "A23",
+                  "type": "INSERT",
+                  "block_name": "$plan$00002978",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      88505.44450496236,
+                      63864.1285214688,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                }
+              ],
+              "samples_truncated": true
+            },
+            "entities": [
+              {
+                "uid": "9D5/A00",
+                "entity_id": "A00",
+                "type": "INSERT",
+                "block_name": "$plan$00003719",
+                "closed": null,
+                "points_mm": [
+                  [
+                    85705.4445049623,
+                    67164.12852146899,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "9D5/A01",
+                "entity_id": "A01",
+                "type": "INSERT",
+                "block_name": "$plan$00002967",
+                "closed": null,
+                "points_mm": [
+                  [
+                    87755.45751528401,
+                    68164.128521469,
+                    5e-09
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "9D5/A22",
+                "entity_id": "A22",
+                "type": "INSERT",
+                "block_name": "$plan$00003719",
+                "closed": null,
+                "points_mm": [
+                  [
+                    86540.89783312238,
+                    60264.12852146895,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "9D5/A23",
+                "entity_id": "A23",
+                "type": "INSERT",
+                "block_name": "$plan$00002978",
+                "closed": null,
+                "points_mm": [
+                  [
+                    88505.44450496236,
+                    63864.1285214688,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "9D5/A3B",
+                "entity_id": "A3B",
+                "type": "INSERT",
+                "block_name": "$plan$00003719",
+                "closed": null,
+                "points_mm": [
+                  [
+                    88355.50792035976,
+                    73864.12852146896,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "9D5/A3F",
+                "entity_id": "A3F",
+                "type": "INSERT",
+                "block_name": "$plan$00002978",
+                "closed": null,
+                "points_mm": [
+                  [
+                    91505.44450496233,
+                    73864.12852146896,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "9D5/A41",
+                "entity_id": "A41",
+                "type": "INSERT",
+                "block_name": "$plan$00002590",
+                "closed": null,
+                "points_mm": [
+                  [
+                    91505.4445049623,
+                    78064.12852145896,
+                    1e-08
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "9D5/A46",
+                "entity_id": "A46",
+                "type": "INSERT",
+                "block_name": "$plan$00002588",
+                "closed": null,
+                "points_mm": [
+                  [
+                    93253.30226102142,
+                    81164.12852147235,
+                    1e-08
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "9D5",
+                "entity_id": "9D5",
+                "type": "INSERT",
+                "block_name": "et",
+                "closed": null,
+                "points_mm": [
+                  [
+                    -53171.0669783178,
+                    3000.0,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              }
+            ],
+            "total_entities": 9,
+            "next_offset": null,
+            "truncated": false
+          }
+        }
+      ],
+      "elapsed_seconds": 3.089
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 56322,
+        "completion_tokens": 212,
+        "total_tokens": 56534,
+        "prompt_tokens_details": {
+          "cached_tokens": 53632
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 98
+        },
+        "prompt_cache_hit_tokens": 53632,
+        "prompt_cache_miss_tokens": 2690
+      },
+      "estimated_usd": 0.001383192,
+      "estimated_usd_low": 0.000691596,
+      "estimated_usd_high": 0.001383192,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "66d4f9b9-b390-473f-bc5f-324f74eafa6c",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 3,
+      "tool_events": [
+        {
+          "name": "view_source_group",
+          "arguments": {
+            "group_id": "S0001",
+            "entity_uid": "49E"
+          },
+          "status": "success",
+          "result": {
+            "group_id": "S0001",
+            "entity_uid": "49E",
+            "bounds_mm": [
+              59287.79180718395,
+              92075.73162207248,
+              62821.11727082383,
+              97128.48136052878
+            ],
+            "image_file": "intake_views/source_view_005.png",
+            "note": "Source geometry only; bounds computed locally."
+          }
+        },
+        {
+          "name": "view_source_group",
+          "arguments": {
+            "group_id": "S0015",
+            "entity_uid": "tch/A60"
+          },
+          "status": "success",
+          "result": {
+            "group_id": "S0015",
+            "entity_uid": "tch/A60",
+            "bounds_mm": [
+              52011.58226986579,
+              92243.18554997972,
+              54211.58226986579,
+              95243.18554997972
+            ],
+            "image_file": "intake_views/source_view_006.png",
+            "note": "Source geometry only; bounds computed locally."
+          }
+        }
+      ],
+      "elapsed_seconds": 2.338
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 4,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 58427,
+        "completion_tokens": 1536,
+        "total_tokens": 59963,
+        "prompt_tokens_details": {
+          "cached_tokens": 56448
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1423
+        },
+        "prompt_cache_hit_tokens": 56448,
+        "prompt_cache_miss_tokens": 1979
+      },
+      "estimated_usd": 0.002775588,
+      "estimated_usd_low": 0.001387794,
+      "estimated_usd_high": 0.002775588,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "75b24e3e-7245-4a88-9609-d3e6dc92e2f1",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 4,
+      "tool_events": [
+        {
+          "name": "view_source_group",
+          "arguments": {
+            "group_id": "S0003",
+            "entity_uid": "8C62"
+          },
+          "status": "success",
+          "result": {
+            "group_id": "S0003",
+            "entity_uid": "8C62",
+            "bounds_mm": [
+              158679.45199351912,
+              79783.18554997949,
+              170999.45199351967,
+              90003.18554997981
+            ],
+            "image_file": "intake_views/source_view_007.png",
+            "note": "Source geometry only; bounds computed locally."
+          }
+        },
+        {
+          "name": "view_source_group",
+          "arguments": {
+            "group_id": "S0002",
+            "entity_uid": "A354"
+          },
+          "status": "success",
+          "result": {
+            "group_id": "S0002",
+            "entity_uid": "A354",
+            "bounds_mm": [
+              143639.4519935194,
+              78443.18554997956,
+              145639.4519935195,
+              83524.84802901506
+            ],
+            "image_file": "intake_views/source_view_008.png",
+            "note": "Source geometry only; bounds computed locally."
+          }
+        }
+      ],
+      "elapsed_seconds": 11.475
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 5,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 59552,
+        "completion_tokens": 6804,
+        "total_tokens": 66356,
+        "prompt_tokens_details": {
+          "cached_tokens": 50688
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3768
+        },
+        "prompt_cache_hit_tokens": 50688,
+        "prompt_cache_miss_tokens": 8864
+      },
+      "estimated_usd": 0.011128128,
+      "estimated_usd_low": 0.005564064,
+      "estimated_usd_high": 0.011128128,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "23b44e39-9c6a-4780-a0b8-f71f20597c8f",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "summary": "本文件为单栋建筑“州长别墅”的两层平面图：左侧区域标题为“首层平面图”（tch/1D16，本层面积1190.39），右侧区域标题为“二层平面图”（tch/4418，本层面积939.81），二者共用同一建筑标题 tch/1DEB，因此分别作为同一建筑的第1、2层，需要依据本地几何配准来叠层。原生 CAD 实体显示：WALL 图层 189 条闭合 LWPOLYLINE 具有 TCH_WALL 特征，可确认墙体；A-COLUMN 图层的 20 个闭合矩形具有 TCH_COLUMN 特征，可确认为柱；WINDOW 图层内 TCH_OPENING 明确标注“普通窗”（36 个）与“普通门”（25 个），可分别确认为门窗。WINDOW 图层另有 32 个未标注族名的闭合矩形，其 Z=300，疑似高窗或凸窗，仍判为窗，但不确定性较大。层 0、0-RefEdit0 中的块参照是混合内容（如 STUDY 凸窗座椅、卫生间洁具），不宜整体确定类别。楼梯、栏杆、屋顶轮廓、木地板、面积边界等图层，在角色枚举中没有对应值，因此保守地将其标为 unknown/annotation。首层平面内坐标包含大量嵌套块子实体（如 9D5/*），洁具图层被程序预先设为 furniture；但从图面看，它是坐便器、洗手盆等卫生洁具。因未获得该组实体的本地独立视图，我仅在 concerns 中报告，不强行改判。",
+        "groups": [
+          {
+            "group_id": "S0014",
+            "role": "wall",
+            "scope": "group",
+            "confidence": 0.95,
+            "evidence_uids": [
+              "tch/61",
+              "tch/40D",
+              "tch/43A",
+              "tch/44F"
+            ],
+            "reason": "WALL 图层，source_class=TCH_WALL，闭合 LWPOLYLINE 为墙厚围合实体（如 tch/61 为 200 厚、长 9000 的直墙段），属原生墙体几何，确认 wall，无需改判。"
+          },
+          {
+            "group_id": "S0006",
+            "role": "column",
+            "scope": "group",
+            "confidence": 0.95,
+            "evidence_uids": [
+              "tch/DB08",
+              "tch/DB09",
+              "tch/DB0A",
+              "tch/DB0B"
+            ],
+            "reason": "A-COLUMN 图层，source_class=TCH_COLUMN，均为 600x600 闭合矩形，符合框架柱截面，确认 column。"
+          },
+          {
+            "group_id": "S0016",
+            "role": "window",
+            "scope": "group",
+            "confidence": 0.93,
+            "evidence_uids": [
+              "tch/64",
+              "tch/44D",
+              "tch/497",
+              "tch/A76"
+            ],
+            "reason": "WINDOW 图层，TCH_OPENING 且 source_family=“普通窗”，闭合矩形沿墙布置并嵌入墙体，确认 window。"
+          },
+          {
+            "group_id": "S0017",
+            "role": "door",
+            "scope": "group",
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/43B",
+              "tch/450",
+              "tch/9C8",
+              "tch/A6D"
+            ],
+            "reason": "WINDOW 图层，TCH_OPENING 且 source_family=“普通门”，闭合矩形宽度约 900，符合门洞，确认 door；与同图层普通窗族名区分明确。"
+          },
+          {
+            "group_id": "S0015",
+            "role": "window",
+            "scope": "group",
+            "confidence": 0.6,
+            "evidence_uids": [
+              "tch/A60",
+              "tch/A6C",
+              "tch/A9A",
+              "tch/C11"
+            ],
+            "reason": "WINDOW 图层的 32 个 TCH_OPENING，但 source_family 为空、程序锁为 unknown；本地视图显示为嵌在墙线上的窄矩形洞口，按图层语义与图形推断为窗（可能为高窗或凸窗，Z=300），保留较强不确定性。"
+          },
+          {
+            "group_id": "S0013",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.7,
+            "evidence_uids": [
+              "A068",
+              "A069",
+              "A06A",
+              "A06B"
+            ],
+            "reason": "STAIR 图层的踏步、梯段线，角色枚举无 stair，故标为 unknown，仅说明其是楼梯而非墙体或家具。"
+          },
+          {
+            "group_id": "S0012",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.65,
+            "evidence_uids": [
+              "A248",
+              "A35D"
+            ],
+            "reason": "RAIL 图层的弧形与折线轮廓，弧度与二层圆形楼梯位置吻合，但角色枚举无 railing，标为 unknown。"
+          },
+          {
+            "group_id": "S0010",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.65,
+            "evidence_uids": [
+              "A07F"
+            ],
+            "reason": "RAIL 图层单条圆弧，与 S0011 圆、S0012 轮廓共同围合二层圆形楼梯区，角色无 railing，标 unknown。"
+          },
+          {
+            "group_id": "S0011",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.65,
+            "evidence_uids": [
+              "A374"
+            ],
+            "reason": "RAIL 图层单个圆（半径约 200），位于二层楼梯核心，疑为楼梯或栏板中线，无匹配角色，标 unknown。"
+          },
+          {
+            "group_id": "S0026",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.5,
+            "evidence_uids": [
+              "C6C5"
+            ],
+            "reason": "“屋顶轮廓线”图层仅一条 3 点非闭合 LWPOLYLINE，位于二层平面右侧外墙之外，为屋面或檐口示意，角色枚举无 roof，标 unknown。"
+          },
+          {
+            "group_id": "S0027",
+            "role": "slab",
+            "scope": "group",
+            "confidence": 0.4,
+            "evidence_uids": [
+              "40C2"
+            ],
+            "reason": "“木地板”图层的闭合矩形（首层厨房区，5500x2100 条带），是地面铺装范围而非结构楼板，暂按 slab 处理，需建模时降级为面层。"
+          },
+          {
+            "group_id": "S0033",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.6,
+            "evidence_uids": [
+              "B742",
+              "B7B0",
+              "B7B2",
+              "B7B3"
+            ],
+            "reason": "“面积”图层的闭合多边形对应本层面积计算边界（与“本层面积：1190.39/939.81”文字同图），不参与建筑构件建模，判为 annotation。"
+          },
+          {
+            "group_id": "S0008",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.4,
+            "evidence_uids": [
+              "8842",
+              "D57B"
+            ],
+            "reason": "DOTE 图层两条完全重合的水平线（坐标相同），疑为虚线轴线或翻图重复线，无法确定为构件。"
+          },
+          {
+            "group_id": "S0001",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.45,
+            "evidence_uids": [
+              "49E",
+              "45E",
+              "A77",
+              "C15"
+            ],
+            "reason": "层 0 的块参照混合组：49E 的本地视图包含 STUDY 处的弧形凸窗与两把座椅，其他块另含洁具类块，内容跨构件与家具，不宜整体定性。"
+          },
+          {
+            "group_id": "S0004",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.45,
+            "evidence_uids": [
+              "9D5/A00",
+              "9D5/A01",
+              "9D5/A22",
+              "9D5/A23"
+            ],
+            "reason": "0-RefEdit0 的块参照组，位于首层平面东南侧客卧卫生间一带，块内为洁具与家具混合子实体，整体定性风险大，标 unknown。"
+          },
+          {
+            "group_id": "S0002",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.4,
+            "evidence_uids": [
+              "A354",
+              "45E/465",
+              "A77/465",
+              "885D/465"
+            ],
+            "reason": "层 0 的 5 条短 LINE，分散在两层平面（A354 在二层 x≈144639，其余在首层），多为块内或细部短线，语义不一致。"
+          },
+          {
+            "group_id": "S0003",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.45,
+            "evidence_uids": [
+              "8C62",
+              "8C63",
+              "8CE2",
+              "8EA8"
+            ],
+            "reason": "层 0 的 3 点开放折线，位于二层平面外墙之外的斜向长弧线（本地视图可见跨越大片空白），似屋面、檐口投影线，非墙体本体。"
+          }
+        ],
+        "concerns": [
+          "“洁具”图层（S0028–S0032，共 1328 个实体）被程序锁为 furniture，但从图面看，这是坐便器、洗手盆等卫生洁具；由于我未取得该组实体的独立本地视图，故未做实体级改判，建议核验后改为 sanitary。",
+          "S0015（WINDOW 图层，32 个 TCH_OPENING）族名为空且程序锁为 unknown，虽按图层与图形推断为窗，但 Z=300 的偏移含义不明，可能是高窗或凸窗，建模前需核对窗台标高。",
+          "屋顶轮廓（S0026）、栏杆（S0010–S0012）、楼梯（S0013）、木地板（S0027）在角色枚举中无对应值，已分别降级为 unknown/slab，可能导致屋面、楼梯、栏板丢失。",
+          "首层存在大量嵌套块（49E、9D5 等），块内子实体 UID 带块路径，部分子实体（如 45E/465、885D/465）与父块同组归属不同，跨层引用可能造成归属混乱。",
+          "首层与二层图面在 X 方向相邻，平面轮廓（L 形与矩形）差异大，层间仅靠标题与“州长别墅”建筑标题关联，本地几何配准能否成功有风险；两层面积文字（1190.39 与 939.81）仅作辅助。",
+          "DOTE 图层两条线坐标完全重合（8842 与 D57B），属源图重复绘制，去重时需避免误判为双线墙。",
+          "S0027“木地板”与 S0033“面积”均为面积或面层类闭合轮廓，若被误当结构板会产生虚假楼板。",
+          "单位声明缺失，unit_assumptions 中 assumed_unit=mm 未经验证。"
+        ],
+        "regions": [
+          {
+            "region_id": "title_plan_1",
+            "kind": "floor",
+            "building_ref": "tch/1DEB",
+            "floor_order": 1,
+            "confidence": 0.92,
+            "evidence_uids": [
+              "tch/1D16",
+              "tch/1DEB",
+              "tch/B744"
+            ],
+            "reason": "源标题“首层平面图”（tch/1D16），同图有建筑标题“州长别墅”（tch/1DEB）及“本层面积：1190.39”，图面为完整一层平面（STUDY/MEETING/LOBBY/KITCHEN/客卧1-3），判为首层，楼层序号 1。"
+          },
+          {
+            "region_id": "title_plan_2",
+            "kind": "floor",
+            "building_ref": "tch/1DEB",
+            "floor_order": 2,
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/4418",
+              "tch/B7B1",
+              "tch/BE24"
+            ],
+            "reason": "源标题“二层平面图”（tch/4418），附“本层面积：939.81”，图面含 BEDROOM 6、BAR、VIDEO ROOM 及圆形楼梯，与首层同属“州长别墅”，楼层序号 2；标题与首层不重复，顺序明确。"
+          }
+        ],
+        "objects": [
+          {
+            "object_id": "obj_wood_floor_outline",
+            "role": "slab",
+            "kind": "unknown",
+            "source_uids": [
+              "40C2"
+            ],
+            "confidence": 0.35,
+            "reason": "“木地板”图层的闭合矩形边界（首层厨房区，约 13300x2100 条带），作为单一铺装范围对象，仅可作面层参考，不得当作承重楼板。"
+          },
+          {
+            "object_id": "obj_roof_outline_L2",
+            "role": "slab",
+            "kind": "unknown",
+            "source_uids": [
+              "C6C5"
+            ],
+            "confidence": 0.25,
+            "reason": "“屋顶轮廓线”图层的 3 点多段线（二层右侧外墙外），仅在缺少 roof 角色时暂挂为面对象，实际为屋面或檐口示意，几何不足以重建屋面。"
+          },
+          {
+            "object_id": "obj_area_boundary_L1",
+            "role": "slab",
+            "kind": "unknown",
+            "source_uids": [
+              "B742"
+            ],
+            "confidence": 0.2,
+            "reason": "首层面积计算轮廓之一，用于面积统计而非构件，列出仅为便于下游排除，勿生成楼板。"
+          }
+        ]
+      },
+      "elapsed_seconds": 43.642
+    }
+  ],
+  "applied": [],
+  "skipped": [
+    {
+      "group_id": "S0014",
+      "role": "wall",
+      "scope": "group",
+      "confidence": 0.95,
+      "evidence_uids": [
+        "tch/61",
+        "tch/40D",
+        "tch/43A",
+        "tch/44F"
+      ],
+      "reason": "WALL 图层，source_class=TCH_WALL，闭合 LWPOLYLINE 为墙厚围合实体（如 tch/61 为 200 厚、长 9000 的直墙段），属原生墙体几何，确认 wall，无需改判。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0006",
+      "role": "column",
+      "scope": "group",
+      "confidence": 0.95,
+      "evidence_uids": [
+        "tch/DB08",
+        "tch/DB09",
+        "tch/DB0A",
+        "tch/DB0B"
+      ],
+      "reason": "A-COLUMN 图层，source_class=TCH_COLUMN，均为 600x600 闭合矩形，符合框架柱截面，确认 column。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0016",
+      "role": "window",
+      "scope": "group",
+      "confidence": 0.93,
+      "evidence_uids": [
+        "tch/64",
+        "tch/44D",
+        "tch/497",
+        "tch/A76"
+      ],
+      "reason": "WINDOW 图层，TCH_OPENING 且 source_family=“普通窗”，闭合矩形沿墙布置并嵌入墙体，确认 window。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0017",
+      "role": "door",
+      "scope": "group",
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/43B",
+        "tch/450",
+        "tch/9C8",
+        "tch/A6D"
+      ],
+      "reason": "WINDOW 图层，TCH_OPENING 且 source_family=“普通门”，闭合矩形宽度约 900，符合门洞，确认 door；与同图层普通窗族名区分明确。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0015",
+      "role": "window",
+      "scope": "group",
+      "confidence": 0.6,
+      "evidence_uids": [
+        "tch/A60",
+        "tch/A6C",
+        "tch/A9A",
+        "tch/C11"
+      ],
+      "reason": "WINDOW 图层的 32 个 TCH_OPENING，但 source_family 为空、程序锁为 unknown；本地视图显示为嵌在墙线上的窄矩形洞口，按图层语义与图形推断为窗（可能为高窗或凸窗，Z=300），保留较强不确定性。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0013",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.7,
+      "evidence_uids": [
+        "A068",
+        "A069",
+        "A06A",
+        "A06B"
+      ],
+      "reason": "STAIR 图层的踏步、梯段线，角色枚举无 stair，故标为 unknown，仅说明其是楼梯而非墙体或家具。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0012",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.65,
+      "evidence_uids": [
+        "A248",
+        "A35D"
+      ],
+      "reason": "RAIL 图层的弧形与折线轮廓，弧度与二层圆形楼梯位置吻合，但角色枚举无 railing，标为 unknown。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0010",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.65,
+      "evidence_uids": [
+        "A07F"
+      ],
+      "reason": "RAIL 图层单条圆弧，与 S0011 圆、S0012 轮廓共同围合二层圆形楼梯区，角色无 railing，标 unknown。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0011",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.65,
+      "evidence_uids": [
+        "A374"
+      ],
+      "reason": "RAIL 图层单个圆（半径约 200），位于二层楼梯核心，疑为楼梯或栏板中线，无匹配角色，标 unknown。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0026",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.5,
+      "evidence_uids": [
+        "C6C5"
+      ],
+      "reason": "“屋顶轮廓线”图层仅一条 3 点非闭合 LWPOLYLINE，位于二层平面右侧外墙之外，为屋面或檐口示意，角色枚举无 roof，标 unknown。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0027",
+      "role": "slab",
+      "scope": "group",
+      "confidence": 0.4,
+      "evidence_uids": [
+        "40C2"
+      ],
+      "reason": "“木地板”图层的闭合矩形（首层厨房区，5500x2100 条带），是地面铺装范围而非结构楼板，暂按 slab 处理，需建模时降级为面层。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0033",
+      "role": "annotation",
+      "scope": "group",
+      "confidence": 0.6,
+      "evidence_uids": [
+        "B742",
+        "B7B0",
+        "B7B2",
+        "B7B3"
+      ],
+      "reason": "“面积”图层的闭合多边形对应本层面积计算边界（与“本层面积：1190.39/939.81”文字同图），不参与建筑构件建模，判为 annotation。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0008",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.4,
+      "evidence_uids": [
+        "8842",
+        "D57B"
+      ],
+      "reason": "DOTE 图层两条完全重合的水平线（坐标相同），疑为虚线轴线或翻图重复线，无法确定为构件。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0001",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.45,
+      "evidence_uids": [
+        "49E",
+        "45E",
+        "A77",
+        "C15"
+      ],
+      "reason": "层 0 的块参照混合组：49E 的本地视图包含 STUDY 处的弧形凸窗与两把座椅，其他块另含洁具类块，内容跨构件与家具，不宜整体定性。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0004",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.45,
+      "evidence_uids": [
+        "9D5/A00",
+        "9D5/A01",
+        "9D5/A22",
+        "9D5/A23"
+      ],
+      "reason": "0-RefEdit0 的块参照组，位于首层平面东南侧客卧卫生间一带，块内为洁具与家具混合子实体，整体定性风险大，标 unknown。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0002",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.4,
+      "evidence_uids": [
+        "A354",
+        "45E/465",
+        "A77/465",
+        "885D/465"
+      ],
+      "reason": "层 0 的 5 条短 LINE，分散在两层平面（A354 在二层 x≈144639，其余在首层），多为块内或细部短线，语义不一致。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0003",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.45,
+      "evidence_uids": [
+        "8C62",
+        "8C63",
+        "8CE2",
+        "8EA8"
+      ],
+      "reason": "层 0 的 3 点开放折线，位于二层平面外墙之外的斜向长弧线（本地视图可见跨越大片空白），似屋面、檐口投影线，非墙体本体。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    }
+  ],
+  "geometry_from_llm": false,
+  "prompt_version": "drawing-intake-v3",
+  "prompt_sha256": "d2d91d218907db086f31ae923da767cb915259eec130c99061268002fde2b8f0",
+  "plan_decisions": [
+    {
+      "region_id": "title_plan_1",
+      "kind": "floor",
+      "building_ref": "tch/1DEB",
+      "floor_order": 1,
+      "confidence": 0.92,
+      "evidence_uids": [
+        "tch/1D16",
+        "tch/1DEB",
+        "tch/B744"
+      ],
+      "reason": "源标题“首层平面图”（tch/1D16），同图有建筑标题“州长别墅”（tch/1DEB）及“本层面积：1190.39”，图面为完整一层平面（STUDY/MEETING/LOBBY/KITCHEN/客卧1-3），判为首层，楼层序号 1。"
+    },
+    {
+      "region_id": "title_plan_2",
+      "kind": "floor",
+      "building_ref": "tch/1DEB",
+      "floor_order": 2,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/4418",
+        "tch/B7B1",
+        "tch/BE24"
+      ],
+      "reason": "源标题“二层平面图”（tch/4418），附“本层面积：939.81”，图面含 BEDROOM 6、BAR、VIDEO ROOM 及圆形楼梯，与首层同属“州长别墅”，楼层序号 2；标题与首层不重复，顺序明确。"
+    }
+  ],
+  "plan_rejections": [],
+  "source_objects": [],
+  "summary": "本文件为单栋建筑“州长别墅”的两层平面图：左侧区域标题为“首层平面图”（tch/1D16，本层面积1190.39），右侧区域标题为“二层平面图”（tch/4418，本层面积939.81），二者共用同一建筑标题 tch/1DEB，因此分别作为同一建筑的第1、2层，需要依据本地几何配准来叠层。原生 CAD 实体显示：WALL 图层 189 条闭合 LWPOLYLINE 具有 TCH_WALL 特征，可确认墙体；A-COLUMN 图层的 20 个闭合矩形具有 TCH_COLUMN 特征，可确认为柱；WINDOW 图层内 TCH_OPENING 明确标注“普通窗”（36 个）与“普通门”（25 个），可分别确认为门窗。WINDOW 图层另有 32 个未标注族名的闭合矩形，其 Z=300，疑似高窗或凸窗，仍判为窗，但不确定性较大。层 0、0-RefEdit0 中的块参照是混合内容（如 STUDY 凸窗座椅、卫生间洁具），不宜整体确定类别。楼梯、栏杆、屋顶轮廓、木地板、面积边界等图层，在角色枚举中没有对应值，因此保守地将其标为 unknown/annotation。首层平面内坐标包含大量嵌套块子实体（如 9D5/*），洁具图层被程序预先设为 furniture；但从图面看，它是坐便器、洗手盆等卫生洁具。因未获得该组实体的本地独立视图，我仅在 concerns 中报告，不强行改判。",
+  "concerns": [
+    "“洁具”图层（S0028–S0032，共 1328 个实体）被程序锁为 furniture，但从图面看，这是坐便器、洗手盆等卫生洁具；由于我未取得该组实体的独立本地视图，故未做实体级改判，建议核验后改为 sanitary。",
+    "S0015（WINDOW 图层，32 个 TCH_OPENING）族名为空且程序锁为 unknown，虽按图层与图形推断为窗，但 Z=300 的偏移含义不明，可能是高窗或凸窗，建模前需核对窗台标高。",
+    "屋顶轮廓（S0026）、栏杆（S0010–S0012）、楼梯（S0013）、木地板（S0027）在角色枚举中无对应值，已分别降级为 unknown/slab，可能导致屋面、楼梯、栏板丢失。",
+    "首层存在大量嵌套块（49E、9D5 等），块内子实体 UID 带块路径，部分子实体（如 45E/465、885D/465）与父块同组归属不同，跨层引用可能造成归属混乱。",
+    "首层与二层图面在 X 方向相邻，平面轮廓（L 形与矩形）差异大，层间仅靠标题与“州长别墅”建筑标题关联，本地几何配准能否成功有风险；两层面积文字（1190.39 与 939.81）仅作辅助。",
+    "DOTE 图层两条线坐标完全重合（8842 与 D57B），属源图重复绘制，去重时需避免误判为双线墙。",
+    "S0027“木地板”与 S0033“面积”均为面积或面层类闭合轮廓，若被误当结构板会产生虚假楼板。",
+    "单位声明缺失，unit_assumptions 中 assumed_unit=mm 未经验证。"
+  ],
+  "tool_call_count": 8
+}

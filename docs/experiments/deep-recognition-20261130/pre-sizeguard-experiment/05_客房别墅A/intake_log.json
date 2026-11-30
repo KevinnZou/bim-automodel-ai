@@ -1,0 +1,1075 @@
+{
+  "status": "success",
+  "stage": "drawing_intake",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "drawing_intake",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 25938,
+        "completion_tokens": 99,
+        "total_tokens": 26037,
+        "prompt_tokens_details": {
+          "cached_tokens": 25728
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 25728,
+        "prompt_cache_miss_tokens": 210
+      },
+      "estimated_usd": 0.000336168,
+      "estimated_usd_low": 0.000168084,
+      "estimated_usd_high": 0.000336168,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "19b3da36-fe61-4848-95dc-53d2f3a262cc",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 1,
+      "tool_events": [
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "title_plan_1"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "title_plan_1",
+            "title": "首层平面图",
+            "title_uid": "tch/A9A8",
+            "bounds_mm": [
+              67438.98958021932,
+              -75379.16130420018,
+              110691.8453828984,
+              -37072.2476584207
+            ],
+            "image_file": "intake_views/plan_view_001.png"
+          }
+        },
+        {
+          "name": "view_plan_region",
+          "arguments": {
+            "region_id": "title_plan_2"
+          },
+          "status": "success",
+          "result": {
+            "region_id": "title_plan_2",
+            "title": "首层平面图",
+            "title_uid": "tch/AA1A",
+            "bounds_mm": [
+              110691.8453828984,
+              -75379.16130420018,
+              182639.45199351944,
+              -37072.2476584207
+            ],
+            "image_file": "intake_views/plan_view_002.png"
+          }
+        }
+      ],
+      "elapsed_seconds": 2.479
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 27919,
+        "completion_tokens": 1931,
+        "total_tokens": 29850,
+        "prompt_tokens_details": {
+          "cached_tokens": 25856
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1857
+        },
+        "prompt_cache_hit_tokens": 25856,
+        "prompt_cache_miss_tokens": 2063
+      },
+      "estimated_usd": 0.003091236,
+      "estimated_usd_low": 0.001545618,
+      "estimated_usd_high": 0.003091236,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "c463c0f9-6940-4f86-a3ea-d38c4499753a",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 2,
+      "tool_events": [
+        {
+          "name": "view_source_group",
+          "arguments": {
+            "group_id": "S0009"
+          },
+          "status": "success",
+          "result": {
+            "group_id": "S0009",
+            "entity_uid": "tch/AACD",
+            "bounds_mm": [
+              88311.58226987047,
+              -42472.2476584207,
+              91411.58226987056,
+              -40272.2476584207
+            ],
+            "image_file": "intake_views/source_view_003.png",
+            "note": "Source geometry only; bounds computed locally."
+          }
+        },
+        {
+          "name": "view_source_group",
+          "arguments": {
+            "group_id": "S0001"
+          },
+          "status": "success",
+          "result": {
+            "group_id": "S0001",
+            "entity_uid": "AD2A",
+            "bounds_mm": [
+              170939.4519935197,
+              -50472.247658420776,
+              173539.4519935193,
+              -46472.247658420805
+            ],
+            "image_file": "intake_views/source_view_004.png",
+            "note": "Source geometry only; bounds computed locally."
+          }
+        }
+      ],
+      "elapsed_seconds": 14.48
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 31745,
+        "completion_tokens": 1527,
+        "total_tokens": 33272,
+        "prompt_tokens_details": {
+          "cached_tokens": 29824
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1413
+        },
+        "prompt_cache_hit_tokens": 29824,
+        "prompt_cache_miss_tokens": 1921
+      },
+      "estimated_usd": 0.0025876439999999996,
+      "estimated_usd_low": 0.0012938219999999998,
+      "estimated_usd_high": 0.0025876439999999996,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "af14f571-eeaa-46da-82b2-1f3d3928f624",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 3,
+      "tool_events": [
+        {
+          "name": "view_source_group",
+          "arguments": {
+            "group_id": "S0014",
+            "entity_uid": "AAB8"
+          },
+          "status": "success",
+          "result": {
+            "group_id": "S0014",
+            "entity_uid": "AAB8",
+            "bounds_mm": [
+              89667.3594259252,
+              -45272.24765842072,
+              94367.3594259252,
+              -41272.24765842072
+            ],
+            "image_file": "intake_views/source_view_005.png",
+            "note": "Source geometry only; bounds computed locally."
+          }
+        },
+        {
+          "name": "view_source_group",
+          "arguments": {
+            "group_id": "S0003",
+            "entity_uid": "AE7F"
+          },
+          "status": "success",
+          "result": {
+            "group_id": "S0003",
+            "entity_uid": "AE7F",
+            "bounds_mm": [
+              70951.58226986608,
+              -49032.247658434026,
+              83271.58226986884,
+              -36712.24765841258
+            ],
+            "image_file": "intake_views/source_view_006.png",
+            "note": "Source geometry only; bounds computed locally."
+          }
+        }
+      ],
+      "elapsed_seconds": 11.801
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 4,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 35165,
+        "completion_tokens": 758,
+        "total_tokens": 35923,
+        "prompt_tokens_details": {
+          "cached_tokens": 33152
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 648
+        },
+        "prompt_cache_hit_tokens": 33152,
+        "prompt_cache_miss_tokens": 2013
+      },
+      "estimated_usd": 0.001712412,
+      "estimated_usd_low": 0.000856206,
+      "estimated_usd_high": 0.001712412,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "f8903a93-4290-4331-9d1d-54ca6d64ab45",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 4,
+      "tool_events": [
+        {
+          "name": "inspect_source_group",
+          "arguments": {
+            "group_id": "S0014",
+            "offset": 0
+          },
+          "status": "success",
+          "result": {
+            "group": {
+              "group_id": "S0014",
+              "source_file": "05_客房别墅A.dxf",
+              "layer": "fur",
+              "type": "INSERT",
+              "source_class": null,
+              "source_family": null,
+              "count": 25,
+              "role_policy": "semantic_prior",
+              "locked_role": "furniture",
+              "samples": [
+                {
+                  "uid": "AAB8",
+                  "entity_id": "AAB8",
+                  "type": "INSERT",
+                  "block_name": "$plan$00002566",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      92017.3594259252,
+                      -44272.24765842072,
+                      1e-08
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "AAE3",
+                  "entity_id": "AAE3",
+                  "type": "INSERT",
+                  "block_name": "$plan$00002609",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      92028.51868398466,
+                      -41261.36145500516,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "AAEC",
+                  "entity_id": "AAEC",
+                  "type": "INSERT",
+                  "block_name": "$plan$00003701",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      87711.58226986579,
+                      -40822.24765842012,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                },
+                {
+                  "uid": "AAF2",
+                  "entity_id": "AAF2",
+                  "type": "INSERT",
+                  "block_name": "$plan$00002433",
+                  "closed": null,
+                  "points_mm": [
+                    [
+                      87711.58226986593,
+                      -39672.24765841983,
+                      0.0
+                    ]
+                  ],
+                  "point_count": 1,
+                  "points_truncated": false,
+                  "text": ""
+                }
+              ],
+              "samples_truncated": true
+            },
+            "entities": [
+              {
+                "uid": "AAB8",
+                "entity_id": "AAB8",
+                "type": "INSERT",
+                "block_name": "$plan$00002566",
+                "closed": null,
+                "points_mm": [
+                  [
+                    92017.3594259252,
+                    -44272.24765842072,
+                    1e-08
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAE3",
+                "entity_id": "AAE3",
+                "type": "INSERT",
+                "block_name": "$plan$00002609",
+                "closed": null,
+                "points_mm": [
+                  [
+                    92028.51868398466,
+                    -41261.36145500516,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAEC",
+                "entity_id": "AAEC",
+                "type": "INSERT",
+                "block_name": "$plan$00003701",
+                "closed": null,
+                "points_mm": [
+                  [
+                    87711.58226986579,
+                    -40822.24765842012,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAF2",
+                "entity_id": "AAF2",
+                "type": "INSERT",
+                "block_name": "$plan$00002433",
+                "closed": null,
+                "points_mm": [
+                  [
+                    87711.58226986593,
+                    -39672.24765841983,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAF3",
+                "entity_id": "AAF3",
+                "type": "INSERT",
+                "block_name": "$plan$00002826",
+                "closed": null,
+                "points_mm": [
+                  [
+                    87711.58226986555,
+                    -42872.24765842175,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAF4",
+                "entity_id": "AAF4",
+                "type": "INSERT",
+                "block_name": "$plan$00003701",
+                "closed": null,
+                "points_mm": [
+                  [
+                    87711.58226986462,
+                    -41872.24765842024,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AAF8",
+                "entity_id": "AAF8",
+                "type": "INSERT",
+                "block_name": "$plan$00002433",
+                "closed": null,
+                "points_mm": [
+                  [
+                    89911.58226986603,
+                    -42272.24765842101,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AC94",
+                "entity_id": "AC94",
+                "type": "INSERT",
+                "block_name": "$plan$00002566",
+                "closed": null,
+                "points_mm": [
+                  [
+                    179745.22914957884,
+                    -44272.24765842072,
+                    1e-08
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "ACB7",
+                "entity_id": "ACB7",
+                "type": "INSERT",
+                "block_name": "$plan$00002609",
+                "closed": null,
+                "points_mm": [
+                  [
+                    179756.3884076383,
+                    -41261.36145500516,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "ACC0",
+                "entity_id": "ACC0",
+                "type": "INSERT",
+                "block_name": "$plan$00003701",
+                "closed": null,
+                "points_mm": [
+                  [
+                    175439.45199351944,
+                    -40822.24765842012,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "ACC6",
+                "entity_id": "ACC6",
+                "type": "INSERT",
+                "block_name": "$plan$00002433",
+                "closed": null,
+                "points_mm": [
+                  [
+                    175439.4519935196,
+                    -39672.24765841983,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "ACC7",
+                "entity_id": "ACC7",
+                "type": "INSERT",
+                "block_name": "$plan$00002826",
+                "closed": null,
+                "points_mm": [
+                  [
+                    175439.4519935192,
+                    -42872.24765842175,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "ACC8",
+                "entity_id": "ACC8",
+                "type": "INSERT",
+                "block_name": "$plan$00003701",
+                "closed": null,
+                "points_mm": [
+                  [
+                    175439.45199351828,
+                    -41872.24765842024,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "ACCC",
+                "entity_id": "ACCC",
+                "type": "INSERT",
+                "block_name": "$plan$00002433",
+                "closed": null,
+                "points_mm": [
+                  [
+                    177639.45199351967,
+                    -42272.24765842101,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD18",
+                "entity_id": "AD18",
+                "type": "INSERT",
+                "block_name": "$plan$00002566",
+                "closed": null,
+                "points_mm": [
+                  [
+                    169439.4519935135,
+                    -54772.24765843197,
+                    1e-08
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD1B",
+                "entity_id": "AD1B",
+                "type": "INSERT",
+                "block_name": "$plan$00002609",
+                "closed": null,
+                "points_mm": [
+                  [
+                    175739.451993504,
+                    -54761.08840034993,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD1E",
+                "entity_id": "AD1E",
+                "type": "INSERT",
+                "block_name": "$plan$00002566",
+                "closed": null,
+                "points_mm": [
+                  [
+                    175789.4519935199,
+                    -53072.24765842055,
+                    1e-08
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD21",
+                "entity_id": "AD21",
+                "type": "INSERT",
+                "block_name": "$plan$00002826",
+                "closed": null,
+                "points_mm": [
+                  [
+                    175439.4519935295,
+                    -44922.247658420674,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD22",
+                "entity_id": "AD22",
+                "type": "INSERT",
+                "block_name": "$plan$00003701",
+                "closed": null,
+                "points_mm": [
+                  [
+                    175439.45199352058,
+                    -45872.24765841689,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              },
+              {
+                "uid": "AD25",
+                "entity_id": "AD25",
+                "type": "INSERT",
+                "block_name": "$plan$00002609",
+                "closed": null,
+                "points_mm": [
+                  [
+                    170900.84667782826,
+                    -53072.24765842102,
+                    0.0
+                  ]
+                ],
+                "point_count": 1,
+                "points_truncated": false,
+                "text": ""
+              }
+            ],
+            "total_entities": 25,
+            "next_offset": 20,
+            "truncated": true
+          }
+        },
+        {
+          "name": "view_source_group",
+          "arguments": {
+            "group_id": "S0001",
+            "entity_uid": "AD35"
+          },
+          "status": "success",
+          "result": {
+            "group_id": "S0001",
+            "entity_uid": "AD35",
+            "bounds_mm": [
+              175263.32002441818,
+              -57045.99261944572,
+              178617.51204138788,
+              -52685.80250540081
+            ],
+            "image_file": "intake_views/source_view_008.png",
+            "note": "Source geometry only; bounds computed locally."
+          }
+        }
+      ],
+      "elapsed_seconds": 6.261
+    },
+    {
+      "stage": "drawing_intake",
+      "attempt": 5,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 34643,
+        "completion_tokens": 3209,
+        "total_tokens": 37852,
+        "prompt_tokens_details": {
+          "cached_tokens": 25216
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1559
+        },
+        "prompt_cache_hit_tokens": 25216,
+        "prompt_cache_miss_tokens": 9427
+      },
+      "estimated_usd": 0.006830196,
+      "estimated_usd_low": 0.003415098,
+      "estimated_usd_high": 0.006830196,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "4e17a96f-260e-4980-829a-f70a2ec66cce",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "summary": "本文件为一个 DXF，含建筑标题“客房别墅”及两幅均名为“首层平面图”的图幅（title_plan_1、title_plan_2）。两幅图结构相似但房间编号与面积标注不同（BEDROOM 5 与 BEDROOM 10/11；面积 1113.96 与 1006.97），且平面轮廓、洁具/家具块在 x 向存在整体平移，属同一标题下的两个不同户型/单元图，应各自独立建模，不能相互叠层。墙体（WALL/TCH_WALL）、柱（A-COLUMN/TCH_COLUMN）、门与窗（WINDOW/TCH_OPENING 普通门、普通窗）为原生 CAD 对象，经局部视图复核与图面位置一致，予以确认；WINDOW 层中 source_family 为空的 5 个多段线（z=300）语义不明，保持 unknown。家具/洁具块可识别出床、沙发与卫生间洁具组合，但同一 fur 层为混合大组，须按实体级别处理。",
+        "groups": [
+          {
+            "group_id": "S0008",
+            "role": "wall",
+            "scope": "group",
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/A90D",
+              "tch/A90E",
+              "tch/A979"
+            ],
+            "reason": "WALL 层 TCH_WALL 闭合多段线，为厚 200 的双线墙轮廓，首层平面视图中与柱、窗、门位置吻合，确认为墙。"
+          },
+          {
+            "group_id": "S0004",
+            "role": "column",
+            "scope": "group",
+            "confidence": 0.9,
+            "evidence_uids": [
+              "tch/DAF5",
+              "tch/DAF6",
+              "tch/DAF7"
+            ],
+            "reason": "A-COLUMN 层 TCH_COLUMN，600x600 闭合矩形，在平面视图中以网格状散布于墙体交接处，确认为柱。"
+          },
+          {
+            "group_id": "S0010",
+            "role": "window",
+            "scope": "group",
+            "confidence": 0.85,
+            "evidence_uids": [
+              "tch/A8C9",
+              "tch/A98D",
+              "tch/A97F"
+            ],
+            "reason": "WINDOW 层 TCH_OPENING，source_family 明确为“普通窗”，为嵌在墙线上的窄长闭合矩形，确认为窗。"
+          },
+          {
+            "group_id": "S0011",
+            "role": "door",
+            "scope": "group",
+            "confidence": 0.85,
+            "evidence_uids": [
+              "tch/A910",
+              "tch/A9E5",
+              "tch/AABA"
+            ],
+            "reason": "WINDOW 层 TCH_OPENING，source_family 明确为“普通门”，位于墙体缺口处，确认为门；层名 WINDOW 与门语义不一致，但原生 family 属性优先。"
+          },
+          {
+            "group_id": "S0009",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.35,
+            "evidence_uids": [
+              "tch/AACD",
+              "tch/AAEA",
+              "tch/AC09"
+            ],
+            "reason": "WINDOW 层 TCH_OPENING 但 source_family 为空，且顶点 Z=300，与地面上门窗不在同一高度；局部视图中该处同时有门扇弧线与小矩形，无法判定是门、窗还是门槛/设备，保持 unknown。"
+          },
+          {
+            "group_id": "S0018",
+            "role": "slab",
+            "scope": "group",
+            "confidence": 0.4,
+            "evidence_uids": [
+              "AE84"
+            ],
+            "reason": "“木地板”层单条闭合多段线，尺寸约 750x507，位于卧室角落，更像地面/木地板饰面小区域而非结构楼板，暂按 slab 低置信记录。"
+          },
+          {
+            "group_id": "S0003",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.45,
+            "evidence_uids": [
+              "AE7F"
+            ],
+            "reason": "0 层 8800x8800 大矩形，位于 COURTYARD 范围内，局部视图中仅为场地/内院边界线，非墙体也非家具，保持 unknown。"
+          },
+          {
+            "group_id": "S0023",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.6,
+            "evidence_uids": [
+              "B820",
+              "B834",
+              "B836"
+            ],
+            "reason": "“面积”层闭合多段线，为各房间面积标注的计算轮廓，属注释性面积图元，不参与实体建模。"
+          }
+        ],
+        "concerns": [
+          "两幅图幅标题完全相同（首层平面图），但房间编号（BEDROOM 5 与 BEDROOM 10/11）与面积标注（1113.96 与 1006.97）不同，判定为两个不同户型/单元；若实为同一建筑两个分区，则楼层关系需人工确认。",
+          "图中未见二层及以上平面，无法确定垂直叠层关系，floor_order 仅按“首层”语义给 1。",
+          "WINDOW 层同时承载门与窗（TCH_OPENING），仅凭层名会误判，需依赖 source_family 与几何位置。",
+          "S0009 的 5 条多段线 Z=300 且无 family，语义未定，未做任何类型改写。",
+          "fur/洁具 层为包含上千 ARC/LINE/CIRCLE 的混合大组，家具与洁具未按块边界拆分，对象提取需谨慎。",
+          "单位假设为 mm 但未声明验证，面积文字为源图注释，未用于任何尺寸推算。"
+        ],
+        "regions": [
+          {
+            "region_id": "title_plan_1",
+            "kind": "floor",
+            "building_ref": "title_plan_1",
+            "floor_order": 1,
+            "confidence": 0.75,
+            "evidence_uids": [
+              "tch/A9A8",
+              "tch/B822",
+              "tch/C96A",
+              "tch/C961"
+            ],
+            "reason": "标题“首层平面图”，图内含 BEDROOM 5、LOGISTICS、STAFF ROOM、COURTYARD 与面积 1113.96，判为首层平面；因标题重复且与图幅 2 户型不同，作为独立单元保留。"
+          },
+          {
+            "region_id": "title_plan_2",
+            "kind": "floor",
+            "building_ref": "title_plan_2",
+            "floor_order": 1,
+            "confidence": 0.7,
+            "evidence_uids": [
+              "tch/AA1A",
+              "tch/B83B",
+              "tch/C980",
+              "tch/C982"
+            ],
+            "reason": "标题同为“首层平面图”，但房间为 BEDROOM 10、BEDROOM 11，面积 1006.97，与图幅 1 不同，判为另一单元的首层平面，不与其共用同一建筑参考。"
+          }
+        ],
+        "objects": [
+          {
+            "object_id": "bed_bedroom5_1",
+            "role": "furniture",
+            "kind": "bed",
+            "source_uids": [
+              "AAB8"
+            ],
+            "confidence": 0.85,
+            "reason": "局部视图显示为带枕头、床尾巾的双人床平面块，位于 BEDROOM 5 内。"
+          },
+          {
+            "object_id": "bed_bedroom10_1",
+            "role": "furniture",
+            "kind": "bed",
+            "source_uids": [
+              "AC94"
+            ],
+            "confidence": 0.75,
+            "reason": "与 AAB8 为同一块名 $plan$00002566 的镜像插入，位于图幅 2 的 BEDROOM 10 内，判为床。"
+          },
+          {
+            "object_id": "sofa_bedroom11_1",
+            "role": "furniture",
+            "kind": "sofa",
+            "source_uids": [
+              "AD35"
+            ],
+            "confidence": 0.7,
+            "reason": "局部视图中该块为弧形沙发与茶几组合，位于图幅 2 房间内，按沙发提取（仅取沙发块本身，未包含周边墙线）。"
+          }
+        ]
+      },
+      "elapsed_seconds": 22.631
+    }
+  ],
+  "applied": [],
+  "skipped": [
+    {
+      "group_id": "S0008",
+      "role": "wall",
+      "scope": "group",
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/A90D",
+        "tch/A90E",
+        "tch/A979"
+      ],
+      "reason": "WALL 层 TCH_WALL 闭合多段线，为厚 200 的双线墙轮廓，首层平面视图中与柱、窗、门位置吻合，确认为墙。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0004",
+      "role": "column",
+      "scope": "group",
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/DAF5",
+        "tch/DAF6",
+        "tch/DAF7"
+      ],
+      "reason": "A-COLUMN 层 TCH_COLUMN，600x600 闭合矩形，在平面视图中以网格状散布于墙体交接处，确认为柱。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0010",
+      "role": "window",
+      "scope": "group",
+      "confidence": 0.85,
+      "evidence_uids": [
+        "tch/A8C9",
+        "tch/A98D",
+        "tch/A97F"
+      ],
+      "reason": "WINDOW 层 TCH_OPENING，source_family 明确为“普通窗”，为嵌在墙线上的窄长闭合矩形，确认为窗。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0011",
+      "role": "door",
+      "scope": "group",
+      "confidence": 0.85,
+      "evidence_uids": [
+        "tch/A910",
+        "tch/A9E5",
+        "tch/AABA"
+      ],
+      "reason": "WINDOW 层 TCH_OPENING，source_family 明确为“普通门”，位于墙体缺口处，确认为门；层名 WINDOW 与门语义不一致，但原生 family 属性优先。",
+      "skip_reason": "source_role_locked_or_no_supported_geometry"
+    },
+    {
+      "group_id": "S0009",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.35,
+      "evidence_uids": [
+        "tch/AACD",
+        "tch/AAEA",
+        "tch/AC09"
+      ],
+      "reason": "WINDOW 层 TCH_OPENING 但 source_family 为空，且顶点 Z=300，与地面上门窗不在同一高度；局部视图中该处同时有门扇弧线与小矩形，无法判定是门、窗还是门槛/设备，保持 unknown。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0018",
+      "role": "slab",
+      "scope": "group",
+      "confidence": 0.4,
+      "evidence_uids": [
+        "AE84"
+      ],
+      "reason": "“木地板”层单条闭合多段线，尺寸约 750x507，位于卧室角落，更像地面/木地板饰面小区域而非结构楼板，暂按 slab 低置信记录。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0003",
+      "role": "unknown",
+      "scope": "group",
+      "confidence": 0.45,
+      "evidence_uids": [
+        "AE7F"
+      ],
+      "reason": "0 层 8800x8800 大矩形，位于 COURTYARD 范围内，局部视图中仅为场地/内院边界线，非墙体也非家具，保持 unknown。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    },
+    {
+      "group_id": "S0023",
+      "role": "annotation",
+      "scope": "group",
+      "confidence": 0.6,
+      "evidence_uids": [
+        "B820",
+        "B834",
+        "B836"
+      ],
+      "reason": "“面积”层闭合多段线，为各房间面积标注的计算轮廓，属注释性面积图元，不参与实体建模。",
+      "skip_reason": "uncertain_or_nonmodel_geometry"
+    }
+  ],
+  "geometry_from_llm": false,
+  "prompt_version": "drawing-intake-v3",
+  "prompt_sha256": "d2d91d218907db086f31ae923da767cb915259eec130c99061268002fde2b8f0",
+  "plan_decisions": [],
+  "plan_rejections": [
+    {
+      "region_id": "title_plan_1",
+      "kind": "floor",
+      "building_ref": "title_plan_1",
+      "floor_order": 1,
+      "confidence": 0.75,
+      "evidence_uids": [
+        "tch/A9A8",
+        "tch/B822",
+        "tch/C96A",
+        "tch/C961"
+      ],
+      "reason": "标题“首层平面图”，图内含 BEDROOM 5、LOGISTICS、STAFF ROOM、COURTYARD 与面积 1113.96，判为首层平面；因标题重复且与图幅 2 户型不同，作为独立单元保留。",
+      "rejection": "UNCERTAIN_PLAN_ROLE"
+    },
+    {
+      "region_id": "title_plan_2",
+      "kind": "floor",
+      "building_ref": "title_plan_2",
+      "floor_order": 1,
+      "confidence": 0.7,
+      "evidence_uids": [
+        "tch/AA1A",
+        "tch/B83B",
+        "tch/C980",
+        "tch/C982"
+      ],
+      "reason": "标题同为“首层平面图”，但房间为 BEDROOM 10、BEDROOM 11，面积 1006.97，与图幅 1 不同，判为另一单元的首层平面，不与其共用同一建筑参考。",
+      "rejection": "UNCERTAIN_PLAN_ROLE"
+    }
+  ],
+  "source_objects": [
+    {
+      "object_id": "bed_bedroom5_1",
+      "role": "furniture",
+      "kind": "bed",
+      "source_uids": [
+        "AAB8"
+      ],
+      "confidence": 0.85,
+      "reason": "局部视图显示为带枕头、床尾巾的双人床平面块，位于 BEDROOM 5 内。"
+    }
+  ],
+  "summary": "本文件为一个 DXF，含建筑标题“客房别墅”及两幅均名为“首层平面图”的图幅（title_plan_1、title_plan_2）。两幅图结构相似但房间编号与面积标注不同（BEDROOM 5 与 BEDROOM 10/11；面积 1113.96 与 1006.97），且平面轮廓、洁具/家具块在 x 向存在整体平移，属同一标题下的两个不同户型/单元图，应各自独立建模，不能相互叠层。墙体（WALL/TCH_WALL）、柱（A-COLUMN/TCH_COLUMN）、门与窗（WINDOW/TCH_OPENING 普通门、普通窗）为原生 CAD 对象，经局部视图复核与图面位置一致，予以确认；WINDOW 层中 source_family 为空的 5 个多段线（z=300）语义不明，保持 unknown。家具/洁具块可识别出床、沙发与卫生间洁具组合，但同一 fur 层为混合大组，须按实体级别处理。",
+  "concerns": [
+    "两幅图幅标题完全相同（首层平面图），但房间编号（BEDROOM 5 与 BEDROOM 10/11）与面积标注（1113.96 与 1006.97）不同，判定为两个不同户型/单元；若实为同一建筑两个分区，则楼层关系需人工确认。",
+    "图中未见二层及以上平面，无法确定垂直叠层关系，floor_order 仅按“首层”语义给 1。",
+    "WINDOW 层同时承载门与窗（TCH_OPENING），仅凭层名会误判，需依赖 source_family 与几何位置。",
+    "S0009 的 5 条多段线 Z=300 且无 family，语义未定，未做任何类型改写。",
+    "fur/洁具 层为包含上千 ARC/LINE/CIRCLE 的混合大组，家具与洁具未按块边界拆分，对象提取需谨慎。",
+    "单位假设为 mm 但未声明验证，面积文字为源图注释，未用于任何尺寸推算。"
+  ],
+  "tool_call_count": 8
+}

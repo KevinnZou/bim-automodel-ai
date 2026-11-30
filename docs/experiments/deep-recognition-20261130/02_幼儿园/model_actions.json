@@ -1,0 +1,177 @@
+{
+  "plan_decisions": [
+    {
+      "region_id": "plan_1",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 1,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/15B"
+      ],
+      "reason": "源标题为“首层平面图”，图面含门厅、晨检空间、托儿班、乳儿班、厨房备餐等功能与 P1–P13 编号，为首层建筑平面。无单体标题，以本区自身作为同建筑共享锚点。"
+    },
+    {
+      "region_id": "plan_2",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 2,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "tch/15C"
+      ],
+      "reason": "源标题“二层平面图”，图面含多功能活动室、上空、幼儿活动用房及“注：二层、三层室内公共空间靠窗设栏杆扶手H=900mm”，与首层同一轮廓但功能上移，层序 2。"
+    },
+    {
+      "region_id": "plan_3",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 3,
+      "confidence": 0.85,
+      "evidence_uids": [
+        "tch/15D"
+      ],
+      "reason": "源标题“三层平面图”，图面出现“多功能活动室上空”“屋顶平台/活动场地”等，符合顶层平面，层序 3；与二层平面轮廓一致，判为同一建筑。"
+    },
+    {
+      "region_id": "plan_4",
+      "kind": "roof",
+      "building_ref": "plan_1",
+      "floor_order": 4,
+      "confidence": 0.8,
+      "evidence_uids": [
+        "tch/15E"
+      ],
+      "reason": "源标题“屋顶层平面图”，图面仅存屋面构架与 P1–P3、P11、P12 屋面分区线及“幼儿园次入口”标注，无房间功能，判为屋面层，按语义置于三层之上。"
+    },
+    {
+      "region_id": "plan_6",
+      "kind": "elevation",
+      "building_ref": "plan_1",
+      "floor_order": null,
+      "confidence": 0.8,
+      "evidence_uids": [
+        "tch/167"
+      ],
+      "reason": "源标题“南立面图”，图面为带地面线、立面窗格与图例（深灰色铝板/浅蓝色涂料/金属网装饰外皮）的立面视图；注意同区另见“北立面图”。"
+    },
+    {
+      "region_id": "plan_7",
+      "kind": "elevation",
+      "building_ref": "plan_1",
+      "floor_order": null,
+      "confidence": 0.8,
+      "evidence_uids": [
+        "tch/187"
+      ],
+      "reason": "源标题“东立面图”，图面为立面窗格与材料图例的立面视图；同区下方另见“西立面图”。"
+    },
+    {
+      "region_id": "plan_8",
+      "kind": "section",
+      "building_ref": "plan_1",
+      "floor_order": null,
+      "confidence": 0.85,
+      "evidence_uids": [
+        "tch/18D"
+      ],
+      "reason": "源标题“1-1剖面图”，图面为剖切建筑并标注综合报告厅、厨房、副食库、走廊、光盒子、幼儿活动用房、班级活动场地，属剖面图。"
+    }
+  ],
+  "plan_grouping_applied": false,
+  "source_objects_proposed": 0,
+  "source_objects_adopted": 0,
+  "building_category_changes": [],
+  "furniture_type_changes": [
+    {
+      "component_id": "furniture:800ddea7baef17",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "87",
+        "88"
+      ],
+      "reason": "矩形桌面轮廓内有多道平行密线形成条带，外框四边完整，符合长条桌/条桌的CAD画法；上下文未命名空间内附近仅有一把椅子，尺寸约1430×990mm与条桌相符。"
+    },
+    {
+      "component_id": "furniture:4706382f8414df",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "87",
+        "88"
+      ],
+      "reason": "与F007同一源块符号，矩形外框加内部平行密线、中间长条带，为条桌/长桌；附近已知椅一把，支持桌类而非单体家具。"
+    },
+    {
+      "component_id": "furniture:4449360e558727",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "87",
+        "88"
+      ],
+      "reason": "同样的矩形框+内部平行密纹条带结构，仅旋转角度不同，属条桌符号；内部条带为桌面/抽屉分格线。"
+    },
+    {
+      "component_id": "furniture:cdc0c219e4bbcb",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "87",
+        "88"
+      ],
+      "reason": "同一源块的旋转副本，矩形轮廓与条带密线一致，判定为条桌/长桌。"
+    },
+    {
+      "component_id": "furniture:3777678a0fe27d",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "87",
+        "88"
+      ],
+      "reason": "源块同为12PPIA01，矩形外框内平行线列条带，附近有已知椅，符合条桌布置。"
+    }
+  ]
+}

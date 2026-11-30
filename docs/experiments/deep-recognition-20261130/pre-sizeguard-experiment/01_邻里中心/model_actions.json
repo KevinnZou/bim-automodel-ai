@@ -1,0 +1,57 @@
+{
+  "plan_decisions": [
+    {
+      "region_id": "plan_1",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 1,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "F58/1E2E",
+        "850/855"
+      ],
+      "reason": "标题属性 F58/1E2E 为“首层平面图”，图框 850/855 完整包含大厅、党群服务中心、社区卫生服务站等首层房间，判定为首层平面，并作为同建筑共享锚点。"
+    },
+    {
+      "region_id": "plan_2",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 2,
+      "confidence": 0.88,
+      "evidence_uids": [
+        "1E46/1E48",
+        "1E46/F5F"
+      ],
+      "reason": "标题属性 1E46/1E48 为“二层平面图”，含文化活动室、艺术培训室、室外平台标高4.350 等二层内容，与首层同图框体系，归入同一建筑第二层。"
+    },
+    {
+      "region_id": "plan_3",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 3,
+      "confidence": 0.85,
+      "evidence_uids": [
+        "1E60/1E62",
+        "1E60/F5F"
+      ],
+      "reason": "标题属性 1E60/1E62 为“三层平面图”，含多功能厅、物业办公、物业维修、室外上人平台等，按标题语义定为第三层；图中另杂有“屋面 标高9.6”注记，层间关系略有不确定。"
+    },
+    {
+      "region_id": "plan_4",
+      "kind": "roof",
+      "building_ref": "plan_1",
+      "floor_order": null,
+      "confidence": 0.8,
+      "evidence_uids": [
+        "1E7A/1E7C",
+        "1E7A/F5F"
+      ],
+      "reason": "标题属性 1E7A/1E7C 为“屋顶平面图”，内容仅有屋脊线、屋面标高与屋面排水说明，无房间与门窗，按屋面图处理，楼层序号留空。"
+    }
+  ],
+  "plan_grouping_applied": false,
+  "source_objects_proposed": 0,
+  "source_objects_adopted": 0,
+  "building_category_changes": [],
+  "furniture_type_changes": []
+}

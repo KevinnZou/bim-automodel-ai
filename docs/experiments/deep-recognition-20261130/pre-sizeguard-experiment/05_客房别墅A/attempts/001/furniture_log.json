@@ -1,0 +1,216 @@
+{
+  "stage": "furniture_semantics",
+  "status": "failed_or_partial",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 23413,
+        "completion_tokens": 853,
+        "total_tokens": 24266,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 23029
+      },
+      "estimated_usd": 0.007934604,
+      "estimated_usd_low": 0.003967302,
+      "estimated_usd_high": 0.007934604,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "2a49118a-509d-4682-ad53-f7257dca3a20",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F001",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "578",
+              "579",
+              "57A",
+              "57B"
+            ],
+            "reason": "矩形内仅有一条水平短线，是墙体/门洞轮廓的一部分，不构成家具符号，判为未知。"
+          },
+          {
+            "group_id": "F002",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433",
+              "434"
+            ],
+            "reason": "细长矩形按平行线分成三段，未形成任何可识别的家具内部笔画，只能判为未知。"
+          },
+          {
+            "group_id": "F004",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "578",
+              "579",
+              "57A",
+              "57B"
+            ],
+            "reason": "外形与内部笔画同 F001，只是简单矩形轮廓，可见证据不足以归为家具或洁具。"
+          },
+          {
+            "group_id": "F005",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433",
+              "434"
+            ],
+            "reason": "600×2000 的窄条被几条横线切分，无家具特征笔画，保持未知。"
+          },
+          {
+            "group_id": "F006",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "B2E",
+              "B2F",
+              "B30",
+              "B31",
+              "B36"
+            ],
+            "reason": "复合图形含圆弧和多个分块轮廓，但无法拆分为受支持的独立家具对象，整体判为未知。"
+          },
+          {
+            "group_id": "F007",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "59C",
+              "59D",
+              "59E",
+              "59F"
+            ],
+            "reason": "L 形带弧线的复杂复合图形，内部有多个曲线符号但无明确家具类别，保持未知。"
+          },
+          {
+            "group_id": "F008",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "AAE4",
+              "ACB8"
+            ],
+            "reason": "仅一个空心长矩形，无内部笔画，不能仅凭矩形推断家具类型。"
+          },
+          {
+            "group_id": "F009",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "B32",
+              "B33",
+              "BE2"
+            ],
+            "reason": "方框内一个圆，单凭矩形与圆不足以归为洁具或家具，判为未知。"
+          },
+          {
+            "group_id": "F010",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "B39",
+              "B3C",
+              "B3D",
+              "B3E"
+            ],
+            "reason": "八边形内十字网格，可能是台面或设备俯视，但缺少类别确认证据，判为未知。"
+          },
+          {
+            "group_id": "F011",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433",
+              "434"
+            ],
+            "reason": "与 F005 同类的窄条分格矩形，无家具内部笔画，保持未知。"
+          },
+          {
+            "group_id": "F012",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "433",
+              "434"
+            ],
+            "reason": "三段细长矩形，仅有分隔线，无家具特征，判为未知。"
+          },
+          {
+            "group_id": "F013",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "461",
+              "463",
+              "464",
+              "465",
+              "466"
+            ],
+            "reason": "600×2000 窄条内含两组带双线的椭圆与圆弧，可能涉及洁具，但房间为未命名空间且笔画不足以确认类型，判为未知。"
+          }
+        ]
+      },
+      "elapsed_seconds": 5.736,
+      "furniture_batch": 0
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 402,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error_message": "402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions",
+      "failure_hint": "Account balance or payment required.",
+      "elapsed_seconds": 5.296,
+      "furniture_batch": 1
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 402,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error_message": "402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions",
+      "failure_hint": "Account balance or payment required.",
+      "elapsed_seconds": 1.966,
+      "furniture_batch": 2
+    }
+  ],
+  "geometry_from_llm": false,
+  "prompt_version": "furniture-v4",
+  "prompt_sha256": "a66031c5aa65803ef2bc1bb51695bf82de77efa743576438982ecac2c9bb406a",
+  "group_count": 28,
+  "inferred_type_min_confidence": 0.7,
+  "confidence_is_calibrated": false,
+  "review_group_count": 28,
+  "retained_known_group_count": 0,
+  "adoption_rejections": [],
+  "adopted_type_changes": [],
+  "completed_group_count": 12
+}

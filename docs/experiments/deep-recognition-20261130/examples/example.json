@@ -1,0 +1,11 @@
+{
+  "case_id": "03_社区公服楼",
+  "change": {
+    "component_id": "furniture:e9715b4c6e493c",
+    "baseline_component_id": "furniture:e9715b4c6e493c",
+    "before": "unknown",
+    "after": "bed",
+    "reason": "与F014相同的床符号：枕头内框、斜角翻边，1000x2000。"
+  },
+  "images": "Rendered from the actual exported IFC mesh artifacts; source contact sheet is the actual AI input. Vertical dimensions remain classroom defaults."
+}

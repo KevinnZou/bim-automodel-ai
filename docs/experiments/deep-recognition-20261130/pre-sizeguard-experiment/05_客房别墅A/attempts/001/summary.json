@@ -1,0 +1,559 @@
+{
+  "case_id": "05_客房别墅A",
+  "source_file": "05_客房别墅A.dxf",
+  "status": "completed",
+  "error": null,
+  "dataset_kind": "user_supplied_unverified",
+  "predicted_count": 152,
+  "ifc_count": 152,
+  "unresolved_count": 5,
+  "llm_status": "failed_or_partial",
+  "input_sha256": "dd08a9d7ed5ad0c76e071c320e75b78a1f3245510370702cb207517f8e912752",
+  "recognition_quality": {
+    "status": "no_critical_class_loss_detected",
+    "missing_source_classes": [],
+    "source_class_counts": {
+      "TCH_WALL": 295,
+      "TCH_OPENING": 146,
+      "TCH_BLOCK_INSERT": 116,
+      "TCH_TEXT": 42,
+      "TCH_AXIS_LABEL": 12,
+      "TCH_DIMENSION2": 48,
+      "TCH_DRAWINGNAME": 6,
+      "TCH_ELEVATION": 6,
+      "TCH_ARROW": 1,
+      "TCH_RECTSTAIR": 2,
+      "TCH_COLUMN": 57
+    },
+    "recovered_class_counts": {
+      "TCH_WALL": 241,
+      "TCH_OPENING": 123,
+      "TCH_TEXT": 38,
+      "TCH_DRAWINGNAME": 6,
+      "TCH_COLUMN": 57,
+      "TCH_RECTSTAIR": 2,
+      "TCH_BLOCK_INSERT": 116
+    },
+    "modeled_categories": {
+      "window": 18,
+      "wall": 69,
+      "door": 14,
+      "unknown": 5,
+      "column": 19,
+      "slab": 2,
+      "roof": 1,
+      "beam": 24
+    },
+    "unrecovered_custom_object_count": 0,
+    "note": "Class-loss diagnostic only. Valid IFC geometry and recovered object counts do not measure recognition accuracy or completeness."
+  },
+  "entity_count": 2329,
+  "categories": {
+    "window": 18,
+    "wall": 69,
+    "door": 14,
+    "unknown": 5,
+    "column": 19,
+    "slab": 2,
+    "roof": 1,
+    "beam": 24
+  },
+  "topology_edges": 213,
+  "unit_assumptions": [
+    {
+      "source_file": "20190820别墅平面2.dwg",
+      "assumed_unit": "mm",
+      "reason": "missing_declaration",
+      "verified": false
+    }
+  ],
+  "interior_summary": {
+    "space_count": 19,
+    "named_space_count": 6,
+    "source_name_count": 6,
+    "door_connection_counts": {
+      "two_spaces": 12,
+      "one_side": 2
+    },
+    "excluded_region_count": 0,
+    "unassociated_label_count": 1,
+    "context_named_space_count": 4,
+    "partition_compartment_count": 0,
+    "exported_count": 19
+  },
+  "furniture_summary": {
+    "count": 40,
+    "types": {
+      "unknown": 36,
+      "toilet": 4
+    },
+    "unclassified_count": 36,
+    "associated_space_count": 40,
+    "unsupported_count": 0,
+    "rejected_count": 0,
+    "vertical_dimensions_verified": false,
+    "candidate_budget_reached": false,
+    "candidate_budget_rejected_attempts": 0,
+    "type_basis_counts": {
+      "unclassified_source_symbol": 36,
+      "sanitary_geometry_inference_requires_review": 4
+    },
+    "exported_count": 40
+  },
+  "intake_status": "success",
+  "understanding_status": "success",
+  "building_completion_summary": {
+    "count": 27,
+    "categories": {
+      "slab": 2,
+      "roof": 1,
+      "beam": 24
+    },
+    "inferred_count": 27,
+    "source_based_count": 0
+  },
+  "split_plans": [
+    {
+      "region_id": "building_1",
+      "label": "客房别墅",
+      "storey_id": null,
+      "storey_ids": [
+        "客房别墅 · 1层",
+        "客房别墅 · 2层"
+      ],
+      "bounds_mm": [
+        67438.98958021932,
+        -75379.16130420018,
+        182639.45199351944,
+        -37072.2476584207
+      ],
+      "ifc_file": "plans/plan_01/model.ifc",
+      "preview_file": "plans/plan_01/source.png",
+      "component_count": 152,
+      "furniture_count": 40,
+      "space_count": 19,
+      "validation_passed": true,
+      "export_errors": []
+    }
+  ],
+  "annotation_summary": {
+    "accepted_count": 0,
+    "applied_field_count": 0,
+    "conflict_count": 0,
+    "contextual_floor_count": 0,
+    "full_height_reconciliation_count": 0,
+    "changed_floor_count": 0,
+    "source_symbols_requiring_review": 0
+  },
+  "building_connection_summary": {
+    "stair_count": 0,
+    "step_top_mismatch_count": 0,
+    "unique_stack_count": 0,
+    "plate_conflict_count": 0,
+    "source_beam_conflict_count": 0
+  },
+  "source_comparison_summary": {
+    "floor_count": 2,
+    "report": "source-ifc-comparison.json"
+  },
+  "inferred_component_count": 27,
+  "validation_passed": true,
+  "ids_pass_rate": 1.0,
+  "geometry_numeric_evidence_ratio": 0.9238095238095239,
+  "warnings": [
+    "PORTABLE_SOURCE_DXF: parsed source geometry/attributes; curves use source sampling. Original DWG remains the authoritative source."
+  ],
+  "excluded_candidate_count": 0,
+  "fallback_events": [],
+  "export_errors": [],
+  "reference_only": false,
+  "modeling_profile": "source_architectural",
+  "architectural_demo": {
+    "profile": "source_architectural",
+    "parameters": {
+      "wall_height_mm": 3000.0,
+      "column_height_mm": 3000.0,
+      "beam_height_mm": 500.0,
+      "slab_height_mm": 150.0,
+      "door_height_mm": 2100.0,
+      "window_height_mm": 1500.0,
+      "window_sill_mm": 900.0
+    },
+    "selected_region": {
+      "region_id": "independent_plans",
+      "label": "多栋建筑（逐栋建模）",
+      "bounds": null,
+      "frame_entity_ids": [],
+      "title_entity_id": null,
+      "architectural_entity_count": 125
+    },
+    "available_regions": [
+      {
+        "region_id": "independent_plans",
+        "label": "多栋建筑（逐栋建模）",
+        "bounds": null,
+        "frame_entity_ids": [],
+        "title_entity_id": null,
+        "architectural_entity_count": 125
+      },
+      {
+        "region_id": "title_plan_1",
+        "label": "首层平面图（图幅 1）",
+        "original_title": "首层平面图",
+        "bounds": [
+          67438.98958021932,
+          -75379.16130420018,
+          110691.8453828984,
+          -37072.2476584207
+        ],
+        "boundary_mm": [
+          [
+            110691.8453828984,
+            -75379.16130420018
+          ],
+          [
+            110691.8453828984,
+            -37072.2476584207
+          ],
+          [
+            67438.98958021932,
+            -37072.2476584207
+          ],
+          [
+            67438.98958021932,
+            -75379.16130420018
+          ],
+          [
+            110691.8453828984,
+            -75379.16130420018
+          ]
+        ],
+        "title_entity_id": "A9A8",
+        "frame_entity_ids": [],
+        "partition_basis": "positioned_titles_without_frames",
+        "architectural_entity_count": 58,
+        "model_storey_id": "客房别墅 · 1层"
+      },
+      {
+        "region_id": "title_plan_2",
+        "label": "首层平面图（图幅 2）",
+        "original_title": "首层平面图",
+        "bounds": [
+          110691.8453828984,
+          -75379.16130420018,
+          182639.45199351944,
+          -37072.2476584207
+        ],
+        "boundary_mm": [
+          [
+            182639.45199351944,
+            -75379.16130420018
+          ],
+          [
+            182639.45199351944,
+            -37072.2476584207
+          ],
+          [
+            110691.8453828984,
+            -37072.2476584207
+          ],
+          [
+            110691.8453828984,
+            -75379.16130420018
+          ],
+          [
+            182639.45199351944,
+            -75379.16130420018
+          ]
+        ],
+        "title_entity_id": "AA1A",
+        "frame_entity_ids": [],
+        "partition_basis": "positioned_titles_without_frames",
+        "architectural_entity_count": 67,
+        "model_storey_id": "客房别墅 · 2层"
+      }
+    ],
+    "ignored_regions": [],
+    "rejected_source_entities": [],
+    "component_counts": {
+      "window": 18,
+      "wall": 69,
+      "door": 14,
+      "unknown": 5,
+      "column": 19,
+      "slab": 2,
+      "roof": 1,
+      "beam": 24
+    },
+    "verified": false,
+    "custom_object_recovery": {
+      "source_class_counts": {
+        "TCH_WALL": 295,
+        "TCH_OPENING": 146,
+        "TCH_BLOCK_INSERT": 116,
+        "TCH_TEXT": 42,
+        "TCH_AXIS_LABEL": 12,
+        "TCH_DIMENSION2": 48,
+        "TCH_DRAWINGNAME": 6,
+        "TCH_ELEVATION": 6,
+        "TCH_ARROW": 1,
+        "TCH_RECTSTAIR": 2,
+        "TCH_COLUMN": 57
+      },
+      "recovered_class_counts": {
+        "TCH_WALL": 241,
+        "TCH_OPENING": 123,
+        "TCH_TEXT": 38,
+        "TCH_DRAWINGNAME": 6,
+        "TCH_COLUMN": 57,
+        "TCH_RECTSTAIR": 2,
+        "TCH_BLOCK_INSERT": 116
+      }
+    },
+    "note": "Source architectural components retained; source roof/stair/railing additions and explicitly inferred floor/beam completion are separately archived in building_completion.json. Inferred structure and vertical parameters are unverified.",
+    "independent_plans": true,
+    "storeys": [
+      {
+        "label": "客房别墅 · 1层",
+        "region_id": "title_plan_1",
+        "elevation_mm": 0.0,
+        "alignment": {
+          "translation_mm": [
+            0.0,
+            0.0
+          ],
+          "reference_plan": true,
+          "verified": false
+        },
+        "independent_plan": false,
+        "building_id": "building_1",
+        "height_mm": 4200.0,
+        "original_title": "首层平面图",
+        "floor_order_inferred": true,
+        "elevation_verified": false,
+        "old_elevation_mm": 0.0,
+        "height_verified": false,
+        "height_inferred": false,
+        "height_evidence": []
+      },
+      {
+        "label": "客房别墅 · 2层",
+        "region_id": "title_plan_2",
+        "elevation_mm": 4200.0,
+        "alignment": {
+          "translation_mm": [
+            -87727.86972365365,
+            0.0
+          ],
+          "matched_columns": 9,
+          "max_residual_mm": 0.0,
+          "source_entity_pairs": [
+            [
+              [
+                "DAF5"
+              ],
+              [
+                "DAFF"
+              ]
+            ],
+            [
+              [
+                "DAF6"
+              ],
+              [
+                "DB00"
+              ]
+            ],
+            [
+              [
+                "DAF7"
+              ],
+              [
+                "DB01"
+              ]
+            ],
+            [
+              [
+                "DAF8"
+              ],
+              [
+                "DB02"
+              ]
+            ],
+            [
+              [
+                "DAF9"
+              ],
+              [
+                "DB03"
+              ]
+            ],
+            [
+              [
+                "DAFC"
+              ],
+              [
+                "DB04"
+              ]
+            ],
+            [
+              [
+                "DAFB"
+              ],
+              [
+                "DB05"
+              ]
+            ],
+            [
+              [
+                "DAFE"
+              ],
+              [
+                "DB06"
+              ]
+            ],
+            [
+              [
+                "DAFD"
+              ],
+              [
+                "DB07"
+              ]
+            ]
+          ],
+          "method": "unique non-collinear repeated column constellation; translation only",
+          "verified": false
+        },
+        "independent_plan": false,
+        "building_id": "building_1",
+        "height_mm": 4200.0,
+        "original_title": "首层平面图",
+        "floor_order_inferred": true,
+        "elevation_verified": false,
+        "old_elevation_mm": 4200.0,
+        "height_verified": false,
+        "height_inferred": false,
+        "height_evidence": []
+      }
+    ],
+    "all_independent_plans": true,
+    "buildings": [
+      {
+        "region_id": "building_1",
+        "label": "客房别墅",
+        "model_storey_ids": [
+          "客房别墅 · 1层",
+          "客房别墅 · 2层"
+        ],
+        "source_region_ids": [
+          "title_plan_1",
+          "title_plan_2"
+        ],
+        "heading_entity_id": "2200",
+        "bounds": [
+          67438.98958021932,
+          -75379.16130420018,
+          182639.45199351944,
+          -37072.2476584207
+        ],
+        "floor_order_inferred": true
+      }
+    ],
+    "independent_buildings": true,
+    "annotation_parameters": {
+      "客房别墅 · 1层": {},
+      "客房别墅 · 2层": {}
+    },
+    "full_height_reconciliation": [],
+    "completion_spans": {
+      "客房别墅 · 1层": {
+        "height_mm": 4200.0,
+        "default_height_mm": 4200.0,
+        "source_component_ids": [
+          "05_客房别墅A:tch-A90D",
+          "05_客房别墅A:tch-A90E",
+          "05_客房别墅A:tch-A90F",
+          "05_客房别墅A:tch-A979",
+          "05_客房别墅A:tch-A97C",
+          "05_客房别墅A:tch-A97E",
+          "05_客房别墅A:tch-A98E",
+          "05_客房别墅A:tch-A98F",
+          "05_客房别墅A:tch-A9B5",
+          "05_客房别墅A:tch-A9E4",
+          "05_客房别墅A:tch-AAB4",
+          "05_客房别墅A:tch-AAB9",
+          "05_客房别墅A:tch-AACC",
+          "05_客房别墅A:tch-AAE1",
+          "05_客房别墅A:tch-AAE2",
+          "05_客房别墅A:tch-AAE5",
+          "05_客房别墅A:tch-AAE6",
+          "05_客房别墅A:tch-AAE8",
+          "05_客房别墅A:tch-AAEB",
+          "05_客房别墅A:tch-AAEE",
+          "05_客房别墅A:tch-AAEF",
+          "05_客房别墅A:tch-AAF0",
+          "05_客房别墅A:tch-AAF1",
+          "05_客房别墅A:tch-AAF9",
+          "05_客房别墅A:tch-AAFC",
+          "05_客房别墅A:tch-AAFD",
+          "05_客房别墅A:tch-AB04",
+          "05_客房别墅A:tch-AB05",
+          "05_客房别墅A:tch-DB1C",
+          "05_客房别墅A:tch-DB1D",
+          "05_客房别墅A:tch-DB1E"
+        ],
+        "basis": "dominant_source_wall_span_for_independent_plan_completion",
+        "verified": false
+      },
+      "客房别墅 · 2层": {
+        "height_mm": 4200.0,
+        "default_height_mm": 4200.0,
+        "source_component_ids": [
+          "05_客房别墅A:tch-AB9E",
+          "05_客房别墅A:tch-AB9F",
+          "05_客房别墅A:tch-ABFC",
+          "05_客房别墅A:tch-ABFF",
+          "05_客房别墅A:tch-AC00",
+          "05_客房别墅A:tch-AC08",
+          "05_客房别墅A:tch-AC21",
+          "05_客房别墅A:tch-AC90",
+          "05_客房别墅A:tch-AC95",
+          "05_客房别墅A:tch-ACA8",
+          "05_客房别墅A:tch-ACB5",
+          "05_客房别墅A:tch-ACB6",
+          "05_客房别墅A:tch-ACB9",
+          "05_客房别墅A:tch-ACBA",
+          "05_客房别墅A:tch-ACBC",
+          "05_客房别墅A:tch-ACBF",
+          "05_客房别墅A:tch-ACC2",
+          "05_客房别墅A:tch-ACC3",
+          "05_客房别墅A:tch-ACC4",
+          "05_客房别墅A:tch-ACC5",
+          "05_客房别墅A:tch-ACCD",
+          "05_客房别墅A:tch-ACCF",
+          "05_客房别墅A:tch-ACD2",
+          "05_客房别墅A:tch-ACD3",
+          "05_客房别墅A:tch-ACD7",
+          "05_客房别墅A:tch-ACFC",
+          "05_客房别墅A:tch-ACFD",
+          "05_客房别墅A:tch-ACFF",
+          "05_客房别墅A:tch-AD14",
+          "05_客房别墅A:tch-AD16",
+          "05_客房别墅A:tch-AD19",
+          "05_客房别墅A:tch-AD1A",
+          "05_客房别墅A:tch-AD20",
+          "05_客房别墅A:tch-AD24",
+          "05_客房别墅A:tch-AD26",
+          "05_客房别墅A:tch-AD29",
+          "05_客房别墅A:tch-AD2B",
+          "05_客房别墅A:tch-DB1F"
+        ],
+        "basis": "dominant_source_wall_span_for_independent_plan_completion",
+        "verified": false
+      }
+    },
+    "source_model_note": "Titled building groups registered by repeated source columns/walls. Repeated floor titles use inferred reading order; elevations remain explicit assumptions."
+  },
+  "limitation": "Source-derived classroom model. Missing vertical dimensions are explicit assumptions; neutral reference proxies do not certify architectural recognition.",
+  "elapsed_seconds": 123.753
+}

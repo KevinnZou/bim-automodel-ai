@@ -1,0 +1,3822 @@
+{
+  "status": "success",
+  "stage": "architectural_source_understanding",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 25084,
+        "completion_tokens": 204,
+        "total_tokens": 25288,
+        "prompt_tokens_details": {
+          "cached_tokens": 24832
+        },
+        "prompt_cache_hit_tokens": 24832,
+        "prompt_cache_miss_tokens": 252
+      },
+      "estimated_usd": 0.00046939199999999995,
+      "estimated_usd_low": 0.00023469599999999998,
+      "estimated_usd_high": 0.00046939199999999995,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "099064d6-371b-4837-955b-c1b1a36e25d2",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 1,
+      "tool_events": [
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "tch/486",
+            "radius_mm": 3000
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  267455.3742256998,
+                  -13186.330177627406
+                ],
+                [
+                  264804.271857159,
+                  -17187.78694129703
+                ],
+                [
+                  264887.63553973543,
+                  -17243.01824064163
+                ],
+                [
+                  267538.73790827626,
+                  -13241.561476972005
+                ]
+              ],
+              "x_mm": 267455.3742256998,
+              "y_mm": -13186.330177627406,
+              "length_mm": 4800.000000000017,
+              "width_mm": 100.00000000000563,
+              "rotation_deg": -123.52583914383482,
+              "height_mm": 100.0,
+              "z_mm": 0.0,
+              "category": "unknown",
+              "component_id": "02_幼儿园:tch-486",
+              "candidate_uid": "tch/486",
+              "case_id": "02_幼儿园",
+              "storey_id": "首层平面图",
+              "label": "未定类型洞口 486",
+              "source_file": "02_幼儿园.dxf",
+              "source_entity_ids": [
+                "486"
+              ],
+              "source_entity_paths": [
+                "tch/486"
+              ],
+              "layer": "WINDOW",
+              "geometry_status": "unclassified_opening",
+              "is_untyped_opening": true,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "opening-v5@174",
+              "host_id": "02_幼儿园:tch-601",
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "CUSTOM_OPENING_FAMILY_UNKNOWN",
+                "STOREY_ELEVATION_ASSUMED"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 0.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 267455.3742256998,
+                  "source_type": "DERIVED",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": -13186.330177627406,
+                  "source_type": "DERIVED",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 4800.000000000017,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 100.00000000000563,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 100.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 0.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": -123.52583914383482,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": null,
+              "source_schedule_category_evidence": [
+                "486"
+              ],
+              "source_footprint_mm": [
+                [
+                  267455.3742256998,
+                  -13186.330177627406
+                ],
+                [
+                  264804.271857159,
+                  -17187.78694129703
+                ],
+                [
+                  264887.63553973543,
+                  -17243.01824064163
+                ],
+                [
+                  267538.73790827626,
+                  -13241.561476972005
+                ]
+              ],
+              "source_z_mm": 0.0,
+              "storey_elevation_mm": 0.0,
+              "opening_geometry": {
+                "footprint_kind": "polygon",
+                "footprint_mm": [
+                  [
+                    267455.2908620172,
+                    -13186.274946328049
+                  ],
+                  [
+                    264804.18849347637,
+                    -17187.731709997664
+                  ],
+                  [
+                    264971.0825859945,
+                    -17298.30477128559
+                  ],
+                  [
+                    267622.18495453533,
+                    -13296.848007615976
+                  ]
+                ],
+                "footprint_holes_mm": [],
+                "x_mm": 267455.2908620172,
+                "y_mm": -13186.274946328049,
+                "rotation_deg": 0.0,
+                "source_entity_ids": [
+                  "486",
+                  "601"
+                ],
+                "calculation": "Opening length from source filling; cut depth spans the source host footprint with 0.1mm Boolean tolerance."
+              },
+              "ifc_guid": "25020G1_D9rvYuJBXQkd6D",
+              "center_mm": [
+                266171.5048827176,
+                -15214.674209134519
+              ]
+            },
+            "nearby_text": [],
+            "total_matches": 0,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "tch/4AC",
+            "radius_mm": 3000
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  312368.0339719446,
+                  -43135.380628917344
+                ],
+                [
+                  313201.6707977089,
+                  -43687.69362236365
+                ],
+                [
+                  313256.9020970536,
+                  -43604.329939787225
+                ],
+                [
+                  312423.2652712893,
+                  -43052.01694634092
+                ]
+              ],
+              "x_mm": 312368.0339719446,
+              "y_mm": -43135.380628917344,
+              "length_mm": 1000.0000000000148,
+              "width_mm": 100.00000000002555,
+              "rotation_deg": -33.52583914385505,
+              "height_mm": 100.0,
+              "z_mm": 0.0,
+              "category": "unknown",
+              "component_id": "02_幼儿园:tch-4AC",
+              "candidate_uid": "tch/4AC",
+              "case_id": "02_幼儿园",
+              "storey_id": "首层平面图",
+              "label": "未定类型洞口 4AC",
+              "source_file": "02_幼儿园.dxf",
+              "source_entity_ids": [
+                "4AC"
+              ],
+              "source_entity_paths": [
+                "tch/4AC"
+              ],
+              "layer": "WINDOW",
+              "geometry_status": "unclassified_opening",
+              "is_untyped_opening": true,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "opening-v5@174",
+              "host_id": "02_幼儿园:tch-4AB",
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "CUSTOM_OPENING_FAMILY_UNKNOWN",
+                "STOREY_ELEVATION_ASSUMED"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 0.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 312368.0339719446,
+                  "source_type": "DERIVED",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "4AC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": -43135.380628917344,
+                  "source_type": "DERIVED",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "4AC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 1000.0000000000148,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "4AC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 100.00000000002555,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "4AC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 100.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "4AC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 0.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "4AC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": -33.52583914385505,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "4AC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": null,
+              "source_schedule_category_evidence": [
+                "4AC"
+              ],
+              "source_footprint_mm": [
+                [
+                  312368.0339719446,
+                  -43135.380628917344
+                ],
+                [
+                  313201.6707977089,
+                  -43687.69362236365
+                ],
+                [
+                  313256.9020970536,
+                  -43604.329939787225
+                ],
+                [
+                  312423.2652712893,
+                  -43052.01694634092
+                ]
+              ],
+              "source_z_mm": 0.0,
+              "storey_elevation_mm": 0.0,
+              "opening_geometry": {
+                "footprint_kind": "polygon",
+                "footprint_mm": [
+                  [
+                    312340.36309097294,
+                    -43177.14583388818
+                  ],
+                  [
+                    313173.9999167372,
+                    -43729.458827334456
+                  ],
+                  [
+                    313284.5729780252,
+                    -43562.564734816406
+                  ],
+                  [
+                    312450.9361522609,
+                    -43010.25174137013
+                  ]
+                ],
+                "footprint_holes_mm": [],
+                "x_mm": 312340.36309097294,
+                "y_mm": -43177.14583388818,
+                "rotation_deg": 0.0,
+                "source_entity_ids": [
+                  "4AB",
+                  "4AC"
+                ],
+                "calculation": "Opening length from source filling; cut depth spans the source host footprint with 0.1mm Boolean tolerance."
+              },
+              "ifc_guid": "1rnA$fGhH7Dh6KivX7HhNV",
+              "center_mm": [
+                312812.4680344991,
+                -43369.855284352285
+              ]
+            },
+            "nearby_text": [
+              {
+                "entity_id": "4BA",
+                "text": "衣帽",
+                "points_mm": [
+                  [
+                    310552.1854048085,
+                    -44224.96571230766,
+                    0.0
+                  ]
+                ],
+                "layer": "A-PUB-TEXT"
+              }
+            ],
+            "total_matches": 1,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "tch/2D5",
+            "radius_mm": 3000
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  299161.8498442808,
+                  2264.851775326115
+                ],
+                [
+                  301557.30704115744,
+                  2117.254966648926
+                ],
+                [
+                  301563.4569081857,
+                  2217.065683185454
+                ],
+                [
+                  299167.99971130904,
+                  2364.662491862643
+                ]
+              ],
+              "x_mm": 299161.8498442808,
+              "y_mm": 2264.851775326115,
+              "length_mm": 2399.9999999999536,
+              "width_mm": 100.00000000000048,
+              "rotation_deg": -3.5258391438317322,
+              "height_mm": 1100.0,
+              "z_mm": 900.0,
+              "category": "window",
+              "component_id": "02_幼儿园:tch-2D5",
+              "candidate_uid": "tch/2D5",
+              "case_id": "02_幼儿园",
+              "storey_id": "首层平面图",
+              "label": "普通窗 2D5",
+              "source_file": "02_幼儿园.dxf",
+              "source_entity_ids": [
+                "2D5"
+              ],
+              "source_entity_paths": [
+                "tch/2D5"
+              ],
+              "layer": "WINDOW",
+              "geometry_status": "resolved",
+              "is_untyped_opening": false,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "opening-v5@340",
+              "host_id": "02_幼儿园:tch-2D4",
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "STOREY_ELEVATION_ASSUMED"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 0.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 299161.8498442808,
+                  "source_type": "DERIVED",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "2D5"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": 2264.851775326115,
+                  "source_type": "DERIVED",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "2D5"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 2399.9999999999536,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "2D5"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 100.00000000000048,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "2D5"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 1100.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "2D5"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 900.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "2D5"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": -3.5258391438317322,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "2D5"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": "window",
+              "source_schedule_category_evidence": [
+                "2D5"
+              ],
+              "source_footprint_mm": [
+                [
+                  299161.8498442808,
+                  2264.851775326115
+                ],
+                [
+                  301557.30704115744,
+                  2117.254966648926
+                ],
+                [
+                  301563.4569081857,
+                  2217.065683185454
+                ],
+                [
+                  299167.99971130904,
+                  2364.662491862643
+                ]
+              ],
+              "source_z_mm": 900.0,
+              "storey_elevation_mm": 0.0,
+              "opening_geometry": {
+                "footprint_kind": "polygon",
+                "footprint_mm": [
+                  [
+                    299161.8436944138,
+                    2264.7519646095716
+                  ],
+                  [
+                    301557.3008912904,
+                    2117.155155932378
+                  ],
+                  [
+                    301569.6129250809,
+                    2316.9762104385227
+                  ],
+                  [
+                    299174.15572820423,
+                    2464.5730191157163
+                  ]
+                ],
+                "footprint_holes_mm": [],
+                "x_mm": 299161.8436944138,
+                "y_mm": 2264.7519646095716,
+                "rotation_deg": 0.0,
+                "source_entity_ids": [
+                  "2D4",
+                  "2D5"
+                ],
+                "calculation": "Opening length from source filling; cut depth spans the source host footprint with 0.1mm Boolean tolerance."
+              },
+              "ifc_guid": "2wD4MB7j9D8eaEP1pazxdk",
+              "center_mm": [
+                300362.65337623324,
+                2240.9587292557844
+              ]
+            },
+            "nearby_text": [],
+            "total_matches": 0,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        },
+        {
+          "name": "inspect_layers",
+          "arguments": {},
+          "status": "success",
+          "result": {
+            "inventory": [
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "0",
+                "type": "DIMENSION",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "0",
+                "type": "INSERT",
+                "count": 148
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "0",
+                "type": "LINE",
+                "count": 5228
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "0",
+                "type": "LWPOLYLINE",
+                "count": 690
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "0",
+                "type": "POLYLINE",
+                "count": 824
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "0",
+                "type": "WIPEOUT",
+                "count": 132
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "0-内部道路",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "0-围墙",
+                "type": "LWPOLYLINE",
+                "count": 22
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "ARC",
+                "count": 553
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "CIRCLE",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "INSERT",
+                "count": 126
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "LINE",
+                "count": 202
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "LWPOLYLINE",
+                "count": 388
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "POINT",
+                "count": 50
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "01I-FF-卫生 隔断",
+                "type": "LWPOLYLINE",
+                "count": 60
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-AXIS",
+                "type": "DIMENSION",
+                "count": 56
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-AXIS",
+                "type": "TEXT",
+                "count": 36
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-DOOR-门窗",
+                "type": "LWPOLYLINE",
+                "count": 111
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-DOTE",
+                "type": "LINE",
+                "count": 207
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-DOTE",
+                "type": "LWPOLYLINE",
+                "count": 84
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-EVTR",
+                "type": "LINE",
+                "count": 30
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-PUB-DIM",
+                "type": "DIMENSION",
+                "count": 191
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-PUB-TEXT",
+                "type": "TEXT",
+                "count": 225
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-WALL-BLOK",
+                "type": "LINE",
+                "count": 18
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-WALL-填充墙",
+                "type": "LWPOLYLINE",
+                "count": 1101
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-WALL-玻璃幕墙",
+                "type": "LWPOLYLINE",
+                "count": 3
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-WALL-砖墙",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "ARC",
+                "count": 286
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "ATTDEF",
+                "count": 54
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "ATTRIB",
+                "count": 15
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "CIRCLE",
+                "count": 112
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "INSERT",
+                "count": 447
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "LINE",
+                "count": 2007
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "LWPOLYLINE",
+                "count": 1100
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "POINT",
+                "count": 18
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "POLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-面积-建筑",
+                "type": "LWPOLYLINE",
+                "count": 14
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "AXIS",
+                "type": "INSERT",
+                "count": 12
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "AXIS_TEXT",
+                "type": "LWPOLYLINE",
+                "count": 2
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A_FURN",
+                "type": "ARC",
+                "count": 22
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A_FURN",
+                "type": "LINE",
+                "count": 10
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "CAR_停车位",
+                "type": "INSERT",
+                "count": 14
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "CAR_停车位",
+                "type": "LWPOLYLINE",
+                "count": 24
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "COLUMN",
+                "type": "CIRCLE",
+                "count": 24
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "COLUMN",
+                "type": "LWPOLYLINE",
+                "count": 288
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "CURTWALL",
+                "type": "LINE",
+                "count": 61
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "CURTWALL",
+                "type": "LWPOLYLINE",
+                "count": 7
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "CURTWALL",
+                "type": "POLYLINE",
+                "count": 14
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "DIM_MODI",
+                "type": "DIMENSION",
+                "count": 2
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "DIM_MODI",
+                "type": "LINE",
+                "count": 8
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "DIM_MODI",
+                "type": "LWPOLYLINE",
+                "count": 6
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "DIM_MODI",
+                "type": "TEXT",
+                "count": 15
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "DIM_SYMB",
+                "type": "LINE",
+                "count": 37
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "DIM_SYMB",
+                "type": "LWPOLYLINE",
+                "count": 6
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "DIM_SYMB",
+                "type": "POINT",
+                "count": 9
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "DIM_SYMB",
+                "type": "TEXT",
+                "count": 9
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "EVTR",
+                "type": "LINE",
+                "count": 30
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "JG-景观",
+                "type": "LWPOLYLINE",
+                "count": 14
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "LSCP-ROAD",
+                "type": "CIRCLE",
+                "count": 22
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "LSCP-ROAD",
+                "type": "INSERT",
+                "count": 22
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "LSCP-ROAD",
+                "type": "LINE",
+                "count": 2910
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "LSCP-ROAD",
+                "type": "LWPOLYLINE",
+                "count": 150
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "LVTRY",
+                "type": "ARC",
+                "count": 40
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "LVTRY",
+                "type": "LINE",
+                "count": 5
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "LVTRY",
+                "type": "LWPOLYLINE",
+                "count": 5
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "LVTRY",
+                "type": "POINT",
+                "count": 5
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "PUB_DIM",
+                "type": "DIMENSION",
+                "count": 73
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "PUB_HATCH",
+                "type": "LWPOLYLINE",
+                "count": 13
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "PUB_TEXT",
+                "type": "TEXT",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "PUB_TITLE",
+                "type": "LWPOLYLINE",
+                "count": 8
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "RAIL",
+                "type": "INSERT",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "RAIL",
+                "type": "LINE",
+                "count": 2
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "RAIL",
+                "type": "LWPOLYLINE",
+                "count": 134
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "RD-红线",
+                "type": "LWPOLYLINE",
+                "count": 13
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "SURFACE",
+                "type": "LINE",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "SURFACE",
+                "type": "LWPOLYLINE",
+                "count": 146
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "SectionCutEdges",
+                "type": "LINE",
+                "count": 68
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "WALL",
+                "type": "LWPOLYLINE",
+                "count": 56
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "WINDOW",
+                "type": "3DFACE",
+                "count": 2
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "WINDOW",
+                "type": "INSERT",
+                "count": 3
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "WINDOW",
+                "type": "LINE",
+                "count": 5943
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "WINDOW",
+                "type": "LWPOLYLINE",
+                "count": 867
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "WINDOW",
+                "type": "POLYLINE",
+                "count": 473
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "WINDOW_TEXT",
+                "type": "ATTRIB",
+                "count": 3
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "_TCH_BOUNDARY",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "fur",
+                "type": "LINE",
+                "count": 21
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "fur",
+                "type": "LWPOLYLINE",
+                "count": 5
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "剖面看线",
+                "type": "LINE",
+                "count": 4191
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "剖面看线",
+                "type": "LWPOLYLINE",
+                "count": 156
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "剖面看线",
+                "type": "POLYLINE",
+                "count": 1151
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "图层层",
+                "type": "LINE",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "图层层",
+                "type": "LWPOLYLINE",
+                "count": 7
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "算绿地",
+                "type": "INSERT",
+                "count": 2
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "算绿地",
+                "type": "LINE",
+                "count": 6
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "算绿地",
+                "type": "LWPOLYLINE",
+                "count": 4
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "结构建议",
+                "type": "IMAGE",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "结构建议",
+                "type": "LWPOLYLINE",
+                "count": 8
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "结构建议",
+                "type": "TEXT",
+                "count": 3
+              }
+            ]
+          }
+        }
+      ],
+      "elapsed_seconds": 2.371,
+      "architecture_batch": 0
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33785,
+        "completion_tokens": 230,
+        "total_tokens": 34015,
+        "prompt_tokens_details": {
+          "cached_tokens": 24960
+        },
+        "prompt_cache_hit_tokens": 24960,
+        "prompt_cache_miss_tokens": 8825
+      },
+      "estimated_usd": 0.0030732600000000004,
+      "estimated_usd_low": 0.0015366300000000002,
+      "estimated_usd_high": 0.0030732600000000004,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "ab0a0276-ba23-4928-a508-afeb4855a187",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 2,
+      "tool_events": [
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "tch/486",
+            "radius_mm": 600
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  267455.3742256998,
+                  -13186.330177627406
+                ],
+                [
+                  264804.271857159,
+                  -17187.78694129703
+                ],
+                [
+                  264887.63553973543,
+                  -17243.01824064163
+                ],
+                [
+                  267538.73790827626,
+                  -13241.561476972005
+                ]
+              ],
+              "x_mm": 267455.3742256998,
+              "y_mm": -13186.330177627406,
+              "length_mm": 4800.000000000017,
+              "width_mm": 100.00000000000563,
+              "rotation_deg": -123.52583914383482,
+              "height_mm": 100.0,
+              "z_mm": 0.0,
+              "category": "unknown",
+              "component_id": "02_幼儿园:tch-486",
+              "candidate_uid": "tch/486",
+              "case_id": "02_幼儿园",
+              "storey_id": "首层平面图",
+              "label": "未定类型洞口 486",
+              "source_file": "02_幼儿园.dxf",
+              "source_entity_ids": [
+                "486"
+              ],
+              "source_entity_paths": [
+                "tch/486"
+              ],
+              "layer": "WINDOW",
+              "geometry_status": "unclassified_opening",
+              "is_untyped_opening": true,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "opening-v5@174",
+              "host_id": "02_幼儿园:tch-601",
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "CUSTOM_OPENING_FAMILY_UNKNOWN",
+                "STOREY_ELEVATION_ASSUMED"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 0.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 267455.3742256998,
+                  "source_type": "DERIVED",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": -13186.330177627406,
+                  "source_type": "DERIVED",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 4800.000000000017,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 100.00000000000563,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 100.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 0.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": -123.52583914383482,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": null,
+              "source_schedule_category_evidence": [
+                "486"
+              ],
+              "source_footprint_mm": [
+                [
+                  267455.3742256998,
+                  -13186.330177627406
+                ],
+                [
+                  264804.271857159,
+                  -17187.78694129703
+                ],
+                [
+                  264887.63553973543,
+                  -17243.01824064163
+                ],
+                [
+                  267538.73790827626,
+                  -13241.561476972005
+                ]
+              ],
+              "source_z_mm": 0.0,
+              "storey_elevation_mm": 0.0,
+              "opening_geometry": {
+                "footprint_kind": "polygon",
+                "footprint_mm": [
+                  [
+                    267455.2908620172,
+                    -13186.274946328049
+                  ],
+                  [
+                    264804.18849347637,
+                    -17187.731709997664
+                  ],
+                  [
+                    264971.0825859945,
+                    -17298.30477128559
+                  ],
+                  [
+                    267622.18495453533,
+                    -13296.848007615976
+                  ]
+                ],
+                "footprint_holes_mm": [],
+                "x_mm": 267455.2908620172,
+                "y_mm": -13186.274946328049,
+                "rotation_deg": 0.0,
+                "source_entity_ids": [
+                  "486",
+                  "601"
+                ],
+                "calculation": "Opening length from source filling; cut depth spans the source host footprint with 0.1mm Boolean tolerance."
+              },
+              "ifc_guid": "25020G1_D9rvYuJBXQkd6D",
+              "center_mm": [
+                266171.5048827176,
+                -15214.674209134519
+              ]
+            },
+            "nearby_text": [],
+            "total_matches": 0,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "tch/4B1",
+            "radius_mm": 600
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  313472.6599588372,
+                  -41468.10697738879
+                ],
+                [
+                  314306.2967846015,
+                  -42020.41997083511
+                ],
+                [
+                  314361.5280839462,
+                  -41937.05628825868
+                ],
+                [
+                  313527.8912581819,
+                  -41384.74329481236
+                ]
+              ],
+              "x_mm": 313472.6599588372,
+              "y_mm": -41468.10697738879,
+              "length_mm": 1000.0000000000229,
+              "width_mm": 100.00000000002555,
+              "rotation_deg": -33.52583914385574,
+              "height_mm": 100.0,
+              "z_mm": 0.0,
+              "category": "unknown",
+              "component_id": "02_幼儿园:tch-4B1",
+              "candidate_uid": "tch/4B1",
+              "case_id": "02_幼儿园",
+              "storey_id": "首层平面图",
+              "label": "未定类型洞口 4B1",
+              "source_file": "02_幼儿园.dxf",
+              "source_entity_ids": [
+                "4B1"
+              ],
+              "source_entity_paths": [
+                "tch/4B1"
+              ],
+              "layer": "WINDOW",
+              "geometry_status": "unclassified_opening",
+              "is_untyped_opening": true,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "opening-v5@174",
+              "host_id": "02_幼儿园:tch-4B0",
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "CUSTOM_OPENING_FAMILY_UNKNOWN",
+                "STOREY_ELEVATION_ASSUMED"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 0.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 313472.6599588372,
+                  "source_type": "DERIVED",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "4B1"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": -41468.10697738879,
+                  "source_type": "DERIVED",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "4B1"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 1000.0000000000229,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "4B1"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 100.00000000002555,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "4B1"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 100.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "4B1"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 0.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "4B1"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": -33.52583914385574,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "4B1"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": null,
+              "source_schedule_category_evidence": [
+                "4B1"
+              ],
+              "source_footprint_mm": [
+                [
+                  313472.6599588372,
+                  -41468.10697738879
+                ],
+                [
+                  314306.2967846015,
+                  -42020.41997083511
+                ],
+                [
+                  314361.5280839462,
+                  -41937.05628825868
+                ],
+                [
+                  313527.8912581819,
+                  -41384.74329481236
+                ]
+              ],
+              "source_z_mm": 0.0,
+              "storey_elevation_mm": 0.0,
+              "opening_geometry": {
+                "footprint_kind": "polygon",
+                "footprint_mm": [
+                  [
+                    313444.98907786555,
+                    -41509.872182359555
+                  ],
+                  [
+                    314278.62590362993,
+                    -42062.18517580589
+                  ],
+                  [
+                    314389.19896491786,
+                    -41895.29108328787
+                  ],
+                  [
+                    313555.56213915354,
+                    -41342.978089841534
+                  ]
+                ],
+                "footprint_holes_mm": [],
+                "x_mm": 313444.98907786555,
+                "y_mm": -41509.872182359555,
+                "rotation_deg": 0.0,
+                "source_entity_ids": [
+                  "4B0",
+                  "4B1"
+                ],
+                "calculation": "Opening length from source filling; cut depth spans the source host footprint with 0.1mm Boolean tolerance."
+              },
+              "ifc_guid": "0VQMIHfy908vVlx1b9qa7h",
+              "center_mm": [
+                313917.0940213917,
+                -41702.581632823734
+              ]
+            },
+            "nearby_text": [],
+            "total_matches": 0,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "tch/31B",
+            "radius_mm": 1500
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  302155.6045648331,
+                  2080.3906865235576
+                ],
+                [
+                  303952.19746249064,
+                  1969.6930800156658
+                ],
+                [
+                  303958.3473295189,
+                  2069.503796552194
+                ],
+                [
+                  302161.75443186134,
+                  2180.201403060086
+                ]
+              ],
+              "x_mm": 302155.6045648331,
+              "y_mm": 2080.3906865235576,
+              "length_mm": 1800.0000000000234,
+              "width_mm": 100.00000000000071,
+              "rotation_deg": -3.525839143831618,
+              "height_mm": 2100.0,
+              "z_mm": 0.0,
+              "category": "door",
+              "component_id": "02_幼儿园:tch-31B",
+              "candidate_uid": "tch/31B",
+              "case_id": "02_幼儿园",
+              "storey_id": "首层平面图",
+              "label": "普通门 31B",
+              "source_file": "02_幼儿园.dxf",
+              "source_entity_ids": [
+                "31B"
+              ],
+              "source_entity_paths": [
+                "tch/31B"
+              ],
+              "layer": "A-DOOR-门窗",
+              "geometry_status": "resolved",
+              "is_untyped_opening": false,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "opening-v5@340",
+              "host_id": "02_幼儿园:tch-2D4",
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "STOREY_ELEVATION_ASSUMED"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 0.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 302155.6045648331,
+                  "source_type": "DERIVED",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "31B"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": 2080.3906865235576,
+                  "source_type": "DERIVED",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "31B"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 1800.0000000000234,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "31B"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 100.00000000000071,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "31B"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 2100.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "31B"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 0.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "31B"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": -3.525839143831618,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "31B"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": "door",
+              "source_schedule_category_evidence": [
+                "31B"
+              ],
+              "source_footprint_mm": [
+                [
+                  302155.6045648331,
+                  2080.3906865235576
+                ],
+                [
+                  303952.19746249064,
+                  1969.6930800156658
+                ],
+                [
+                  303958.3473295189,
+                  2069.503796552194
+                ],
+                [
+                  302161.75443186134,
+                  2180.201403060086
+                ]
+              ],
+              "source_z_mm": 0.0,
+              "storey_elevation_mm": 0.0,
+              "opening_geometry": {
+                "footprint_kind": "polygon",
+                "footprint_mm": [
+                  [
+                    302155.598414966,
+                    2080.2908758070225
+                  ],
+                  [
+                    303952.1913126236,
+                    1969.5932692991264
+                  ],
+                  [
+                    303964.50334641413,
+                    2169.41432380526
+                  ],
+                  [
+                    302167.91044875653,
+                    2280.1119303131563
+                  ]
+                ],
+                "footprint_holes_mm": [],
+                "x_mm": 302155.598414966,
+                "y_mm": 2080.2908758070225,
+                "rotation_deg": 0.0,
+                "source_entity_ids": [
+                  "2D4",
+                  "31B"
+                ],
+                "calculation": "Opening length from source filling; cut depth spans the source host footprint with 0.1mm Boolean tolerance."
+              },
+              "ifc_guid": "1$Rg6i2s18AAveKYzZEMNy",
+              "center_mm": [
+                303056.975947176,
+                2074.947241537876
+              ]
+            },
+            "nearby_text": [],
+            "total_matches": 0,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "tch/442",
+            "radius_mm": 2500
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  269967.4269064255,
+                  -19128.121138170176
+                ],
+                [
+                  270016.6258426511,
+                  -18329.635405877936
+                ],
+                [
+                  269956.73941272916,
+                  -18325.94548566102
+                ],
+                [
+                  269907.54047650355,
+                  -19124.43121795326
+                ]
+              ],
+              "x_mm": 269967.4269064255,
+              "y_mm": -19128.121138170176,
+              "length_mm": 800.0000000000041,
+              "width_mm": 60.00000000003862,
+              "rotation_deg": 86.47416085617668,
+              "height_mm": 2100.0,
+              "z_mm": 0.0,
+              "category": "door",
+              "component_id": "02_幼儿园:tch-442",
+              "candidate_uid": "tch/442",
+              "case_id": "02_幼儿园",
+              "storey_id": "首层平面图",
+              "label": "电梯门 442",
+              "source_file": "02_幼儿园.dxf",
+              "source_entity_ids": [
+                "442"
+              ],
+              "source_entity_paths": [
+                "tch/442"
+              ],
+              "layer": "A-DOOR-门窗",
+              "geometry_status": "resolved",
+              "is_untyped_opening": false,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "opening-v5@276",
+              "host_id": "02_幼儿园:tch-441",
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "STOREY_ELEVATION_ASSUMED"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 0.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 269967.4269064255,
+                  "source_type": "DERIVED",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "442"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@276; field offsets={'center_length_depth_height_angle': 276}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": -19128.121138170176,
+                  "source_type": "DERIVED",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "442"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@276; field offsets={'center_length_depth_height_angle': 276}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 800.0000000000041,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "442"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@276; field offsets={'center_length_depth_height_angle': 276}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 60.00000000003862,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "442"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@276; field offsets={'center_length_depth_height_angle': 276}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 2100.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "442"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@276; field offsets={'center_length_depth_height_angle': 276}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 0.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "442"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@276; field offsets={'center_length_depth_height_angle': 276}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": 86.47416085617668,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "442"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-experimental-2; layout=opening-v5@276; field offsets={'center_length_depth_height_angle': 276}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": "door",
+              "source_schedule_category_evidence": [
+                "442"
+              ],
+              "source_footprint_mm": [
+                [
+                  269967.4269064255,
+                  -19128.121138170176
+                ],
+                [
+                  270016.6258426511,
+                  -18329.635405877936
+                ],
+                [
+                  269956.73941272916,
+                  -18325.94548566102
+                ],
+                [
+                  269907.54047650355,
+                  -19124.43121795326
+                ]
+              ],
+              "source_z_mm": 0.0,
+              "storey_elevation_mm": 0.0,
+              "opening_geometry": {
+                "footprint_kind": "polygon",
+                "footprint_mm": [
+                  [
+                    270037.39421871764,
+                    -19132.432194956953
+                  ],
+                  [
+                    270086.59315494326,
+                    -18333.946462664706
+                  ],
+                  [
+                    269886.772100437,
+                    -18321.63442887424
+                  ],
+                  [
+                    269837.5731642114,
+                    -19120.120161166487
+                  ]
+                ],
+                "footprint_holes_mm": [],
+                "x_mm": 270037.39421871764,
+                "y_mm": -19132.432194956953,
+                "rotation_deg": 0.0,
+                "source_entity_ids": [
+                  "441",
+                  "442"
+                ],
+                "calculation": "Opening length from source filling; cut depth spans the source host footprint with 0.1mm Boolean tolerance."
+              },
+              "ifc_guid": "1jkGsUV4n9NfIzCluaE73a",
+              "center_mm": [
+                269962.08315957733,
+                -18727.0333119156
+              ]
+            },
+            "nearby_text": [
+              {
+                "entity_id": "5FF",
+                "text": "备餐",
+                "points_mm": [
+                  [
+                    271465.8040945979,
+                    -19103.36411011978,
+                    0.0
+                  ]
+                ],
+                "layer": "A-PUB-TEXT"
+              },
+              {
+                "entity_id": "E49F",
+                "text": "P1",
+                "points_mm": [
+                  [
+                    271160.7328124922,
+                    -18066.85622813461,
+                    0.0
+                  ]
+                ],
+                "layer": "A-AXIS"
+              }
+            ],
+            "total_matches": 2,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        }
+      ],
+      "elapsed_seconds": 1.792,
+      "architecture_batch": 0
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 40961,
+        "completion_tokens": 118,
+        "total_tokens": 41079,
+        "prompt_tokens_details": {
+          "cached_tokens": 33920
+        },
+        "prompt_cache_hit_tokens": 33920,
+        "prompt_cache_miss_tokens": 7041
+      },
+      "estimated_usd": 0.0024574199999999997,
+      "estimated_usd_low": 0.0012287099999999998,
+      "estimated_usd_high": 0.0024574199999999997,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "30f91070-95d0-4acc-943d-26deda6ef564",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 3,
+      "tool_events": [
+        {
+          "name": "view_region",
+          "arguments": {
+            "candidate_uid": "tch/486",
+            "padding_mm": 2500
+          },
+          "status": "success",
+          "result": {
+            "source_file": "02_幼儿园.dxf",
+            "bounds_mm": [
+              262304.271857159,
+              -19743.01824064163,
+              270038.73790827626,
+              -10686.330177627406
+            ],
+            "image_file": "tool_views/view_009.png",
+            "note": "Rendered only from same-sheet source entities; no reference or generated building geometry."
+          }
+        },
+        {
+          "name": "view_region",
+          "arguments": null,
+          "status": "failed",
+          "result": {
+            "error": "Tool call budget reached"
+          }
+        }
+      ],
+      "elapsed_seconds": 1.628,
+      "architecture_batch": 0
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 4,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 41537,
+        "completion_tokens": 575,
+        "total_tokens": 42112,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 41025
+      },
+      "estimated_usd": 0.013000572,
+      "estimated_usd_low": 0.006500286,
+      "estimated_usd_high": 0.013000572,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "5291b167-ccaf-4d0c-b7f7-e37269593d79",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "G001",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.9,
+            "evidence_entity_ids": [
+              "E2A5",
+              "E2A6",
+              "E2A9"
+            ],
+            "reason": "源层为填充墙但类为幕墙，按墙体采用"
+          },
+          {
+            "group_id": "G002",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.9,
+            "evidence_entity_ids": [
+              "827",
+              "829",
+              "82A"
+            ],
+            "reason": "玻璃幕墙层实体，按墙体保留"
+          },
+          {
+            "group_id": "G003",
+            "decision": "uncertain",
+            "category": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "486",
+              "4AC",
+              "4B1"
+            ],
+            "reason": "未定类型洞口，窗层但几何小且无窗标记，留待复核"
+          },
+          {
+            "group_id": "G004",
+            "decision": "include",
+            "category": "window",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "99F",
+              "9A9"
+            ],
+            "reason": "源族普通窗，门窗层，明确为窗"
+          },
+          {
+            "group_id": "G005",
+            "decision": "include",
+            "category": "window",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "2D5",
+              "31A",
+              "3C9"
+            ],
+            "reason": "源族普通窗，WINDOW层，明确为窗"
+          },
+          {
+            "group_id": "G006",
+            "decision": "include",
+            "category": "door",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "31B",
+              "3CC",
+              "3DB"
+            ],
+            "reason": "源族普通门，门窗层，明确为门"
+          },
+          {
+            "group_id": "G007",
+            "decision": "include",
+            "category": "door",
+            "confidence": 0.92,
+            "evidence_entity_ids": [
+              "442",
+              "E83D",
+              "E850"
+            ],
+            "reason": "源族电梯门，门窗层，按门保留"
+          },
+          {
+            "group_id": "G008",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "10D4",
+              "10D5",
+              "14D"
+            ],
+            "reason": "填充墙层原生墙体，大量实体，按墙采用"
+          }
+        ],
+        "issues": [
+          {
+            "evidence_entity_ids": [
+              "486",
+              "4AC"
+            ],
+            "description": "G003中洞口高度100mm、部分宽仅1000mm，疑似符号或非建筑洞口，需复核"
+          },
+          {
+            "evidence_entity_ids": [
+              "E2A5",
+              "827"
+            ],
+            "description": "幕墙类实体位于填充墙/玻璃幕墙层，类别需与设计确认"
+          },
+          {
+            "evidence_entity_ids": [
+              "E2E9",
+              "26"
+            ],
+            "description": "结构建议文字提示梁布置问题，源中缺少梁几何，不能补建"
+          },
+          {
+            "evidence_entity_ids": [
+              "442"
+            ],
+            "description": "电梯门宽800mm且邻接备餐标注，需确认井道位置"
+          }
+        ]
+      },
+      "elapsed_seconds": 4.435,
+      "architecture_batch": 0
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19555,
+        "completion_tokens": 91,
+        "total_tokens": 19646,
+        "prompt_tokens_details": {
+          "cached_tokens": 19328
+        },
+        "prompt_cache_hit_tokens": 19328,
+        "prompt_cache_miss_tokens": 227
+      },
+      "estimated_usd": 0.00029326799999999996,
+      "estimated_usd_low": 0.00014663399999999998,
+      "estimated_usd_high": 0.00029326799999999996,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "d953a41c-6126-4abf-a21f-e510296bb48a",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 1,
+      "tool_events": [
+        {
+          "name": "inspect_layers",
+          "arguments": {},
+          "status": "success",
+          "result": {
+            "inventory": [
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "0",
+                "type": "DIMENSION",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "0",
+                "type": "INSERT",
+                "count": 148
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "0",
+                "type": "LINE",
+                "count": 5228
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "0",
+                "type": "LWPOLYLINE",
+                "count": 690
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "0",
+                "type": "POLYLINE",
+                "count": 824
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "0",
+                "type": "WIPEOUT",
+                "count": 132
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "0-内部道路",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "0-围墙",
+                "type": "LWPOLYLINE",
+                "count": 22
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "ARC",
+                "count": 553
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "CIRCLE",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "INSERT",
+                "count": 126
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "LINE",
+                "count": 202
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "LWPOLYLINE",
+                "count": 388
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "POINT",
+                "count": 50
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "01I-FF-卫生 隔断",
+                "type": "LWPOLYLINE",
+                "count": 60
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-AXIS",
+                "type": "DIMENSION",
+                "count": 56
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-AXIS",
+                "type": "TEXT",
+                "count": 36
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-DOOR-门窗",
+                "type": "LWPOLYLINE",
+                "count": 111
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-DOTE",
+                "type": "LINE",
+                "count": 207
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-DOTE",
+                "type": "LWPOLYLINE",
+                "count": 84
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-EVTR",
+                "type": "LINE",
+                "count": 30
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-PUB-DIM",
+                "type": "DIMENSION",
+                "count": 191
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-PUB-TEXT",
+                "type": "TEXT",
+                "count": 225
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-WALL-BLOK",
+                "type": "LINE",
+                "count": 18
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-WALL-填充墙",
+                "type": "LWPOLYLINE",
+                "count": 1101
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-WALL-玻璃幕墙",
+                "type": "LWPOLYLINE",
+                "count": 3
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-WALL-砖墙",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "ARC",
+                "count": 286
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "ATTDEF",
+                "count": 54
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "ATTRIB",
+                "count": 15
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "CIRCLE",
+                "count": 112
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "INSERT",
+                "count": 447
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "LINE",
+                "count": 2007
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "LWPOLYLINE",
+                "count": 1100
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "POINT",
+                "count": 18
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-家具",
+                "type": "POLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A-面积-建筑",
+                "type": "LWPOLYLINE",
+                "count": 14
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "AXIS",
+                "type": "INSERT",
+                "count": 12
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "AXIS_TEXT",
+                "type": "LWPOLYLINE",
+                "count": 2
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A_FURN",
+                "type": "ARC",
+                "count": 22
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "A_FURN",
+                "type": "LINE",
+                "count": 10
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "CAR_停车位",
+                "type": "INSERT",
+                "count": 14
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "CAR_停车位",
+                "type": "LWPOLYLINE",
+                "count": 24
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "COLUMN",
+                "type": "CIRCLE",
+                "count": 24
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "COLUMN",
+                "type": "LWPOLYLINE",
+                "count": 288
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "CURTWALL",
+                "type": "LINE",
+                "count": 61
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "CURTWALL",
+                "type": "LWPOLYLINE",
+                "count": 7
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "CURTWALL",
+                "type": "POLYLINE",
+                "count": 14
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "DIM_MODI",
+                "type": "DIMENSION",
+                "count": 2
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "DIM_MODI",
+                "type": "LINE",
+                "count": 8
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "DIM_MODI",
+                "type": "LWPOLYLINE",
+                "count": 6
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "DIM_MODI",
+                "type": "TEXT",
+                "count": 15
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "DIM_SYMB",
+                "type": "LINE",
+                "count": 37
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "DIM_SYMB",
+                "type": "LWPOLYLINE",
+                "count": 6
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "DIM_SYMB",
+                "type": "POINT",
+                "count": 9
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "DIM_SYMB",
+                "type": "TEXT",
+                "count": 9
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "EVTR",
+                "type": "LINE",
+                "count": 30
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "JG-景观",
+                "type": "LWPOLYLINE",
+                "count": 14
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "LSCP-ROAD",
+                "type": "CIRCLE",
+                "count": 22
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "LSCP-ROAD",
+                "type": "INSERT",
+                "count": 22
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "LSCP-ROAD",
+                "type": "LINE",
+                "count": 2910
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "LSCP-ROAD",
+                "type": "LWPOLYLINE",
+                "count": 150
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "LVTRY",
+                "type": "ARC",
+                "count": 40
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "LVTRY",
+                "type": "LINE",
+                "count": 5
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "LVTRY",
+                "type": "LWPOLYLINE",
+                "count": 5
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "LVTRY",
+                "type": "POINT",
+                "count": 5
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "PUB_DIM",
+                "type": "DIMENSION",
+                "count": 73
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "PUB_HATCH",
+                "type": "LWPOLYLINE",
+                "count": 13
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "PUB_TEXT",
+                "type": "TEXT",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "PUB_TITLE",
+                "type": "LWPOLYLINE",
+                "count": 8
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "RAIL",
+                "type": "INSERT",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "RAIL",
+                "type": "LINE",
+                "count": 2
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "RAIL",
+                "type": "LWPOLYLINE",
+                "count": 134
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "RD-红线",
+                "type": "LWPOLYLINE",
+                "count": 13
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "SURFACE",
+                "type": "LINE",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "SURFACE",
+                "type": "LWPOLYLINE",
+                "count": 146
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "SectionCutEdges",
+                "type": "LINE",
+                "count": 68
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "WALL",
+                "type": "LWPOLYLINE",
+                "count": 56
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "WINDOW",
+                "type": "3DFACE",
+                "count": 2
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "WINDOW",
+                "type": "INSERT",
+                "count": 3
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "WINDOW",
+                "type": "LINE",
+                "count": 5943
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "WINDOW",
+                "type": "LWPOLYLINE",
+                "count": 867
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "WINDOW",
+                "type": "POLYLINE",
+                "count": 473
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "WINDOW_TEXT",
+                "type": "ATTRIB",
+                "count": 3
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "_TCH_BOUNDARY",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "fur",
+                "type": "LINE",
+                "count": 21
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "fur",
+                "type": "LWPOLYLINE",
+                "count": 5
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "剖面看线",
+                "type": "LINE",
+                "count": 4191
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "剖面看线",
+                "type": "LWPOLYLINE",
+                "count": 156
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "剖面看线",
+                "type": "POLYLINE",
+                "count": 1151
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "图层层",
+                "type": "LINE",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "图层层",
+                "type": "LWPOLYLINE",
+                "count": 7
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "算绿地",
+                "type": "INSERT",
+                "count": 2
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "算绿地",
+                "type": "LINE",
+                "count": 6
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "算绿地",
+                "type": "LWPOLYLINE",
+                "count": 4
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "结构建议",
+                "type": "IMAGE",
+                "count": 1
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "结构建议",
+                "type": "LWPOLYLINE",
+                "count": 8
+              },
+              {
+                "source_file": "02_幼儿园.dxf",
+                "layer": "结构建议",
+                "type": "TEXT",
+                "count": 3
+              }
+            ]
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "E422/E516",
+            "radius_mm": 2000
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_kind": "polygon",
+              "footprint_mm": [
+                [
+                  278470.8257856768,
+                  -33215.71303128822
+                ],
+                [
+                  278471.1923151718,
+                  -33186.27470838874
+                ],
+                [
+                  278468.67161950044,
+                  -33156.94221288738
+                ],
+                [
+                  278463.28797433997,
+                  -33127.99803275059
+                ],
+                [
+                  278455.0932271362,
+                  -33099.720916255596
+                ],
+                [
+                  278444.1662977845,
+                  -33072.38318749209
+                ],
+                [
+                  278430.6124185877,
+                  -33046.24812373237
+                ],
+                [
+                  278414.5621208119,
+                  -33021.56741992732
+                ],
+                [
+                  278396.16997759853,
+                  -32998.57876474646
+                ],
+                [
+                  278375.61311534105,
+                  -32977.503551506015
+                ],
+                [
+                  278353.08950786036,
+                  -32958.54474603041
+                ],
+                [
+                  278328.81606980925,
+                  -32941.884931980305
+                ],
+                [
+                  278303.0265676654,
+                  -32927.68455247217
+                ],
+                [
+                  278275.9693684323,
+                  -32916.08036492339
+                ],
+                [
+                  278247.90504772967,
+                  -32907.184124003565
+                ],
+                [
+                  278219.1038803073,
+                  -32901.081505375914
+                ],
+                [
+                  278189.84323715186,
+                  -32897.83128059387
+                ],
+                [
+                  278160.40491425234,
+                  -32897.46475109883
+                ],
+                [
+                  278131.072418751,
+                  -32899.985446770195
+                ],
+                [
+                  278102.1282386142,
+                  -32905.3690919307
+                ],
+                [
+                  278073.85112211923,
+                  -32913.56383913444
+                ],
+                [
+                  278046.5133933557,
+                  -32924.490768486154
+                ],
+                [
+                  278020.37832959596,
+                  -32938.04464768292
+                ],
+                [
+                  277995.69762579096,
+                  -32954.094945458746
+                ],
+                [
+                  277972.70897061005,
+                  -32972.48708867209
+                ],
+                [
+                  277951.63375736965,
+                  -32993.04395092962
+                ],
+                [
+                  277932.67495189403,
+                  -33015.56755841029
+                ],
+                [
+                  277916.0151378439,
+                  -33039.84099646138
+                ],
+                [
+                  277901.81475833576,
+                  -33065.63049860527
+                ],
+                [
+                  277890.210570787,
+                  -33092.68769783834
+                ],
+                [
+                  277881.3143298672,
+                  -33120.752018540996
+                ],
+                [
+                  277875.21171123954,
+                  -33149.55318596335
+                ],
+                [
+                  277871.9614864575,
+                  -33178.8138291188
+                ],
+                [
+                  277871.59495696245,
+                  -33208.252152018285
+                ],
+                [
+                  277874.11565263383,
+                  -33237.584647519645
+                ],
+                [
+                  277879.4992977943,
+                  -33266.52882765643
+                ],
+                [
+                  277887.69404499803,
+                  -33294.80594415143
+                ],
+                [
+                  277898.6209743498,
+                  -33322.14367291494
+                ],
+                [
+                  277912.17485354654,
+                  -33348.27873667466
+                ],
+                [
+                  277928.2251513224,
+                  -33372.959440479695
+                ],
+                [
+                  277946.6172945357,
+                  -33395.94809566057
+                ],
+                [
+                  277967.1741567932,
+                  -33417.023308901
+                ],
+                [
+                  277989.6977642739,
+                  -33435.9821143766
+                ],
+                [
+                  278013.971202325,
+                  -33452.64192842672
+                ],
+                [
+                  278039.7607044689,
+                  -33466.84230793485
+                ],
+                [
+                  278066.817903702,
+                  -33478.44649548363
+                ],
+                [
+                  278094.8822244046,
+                  -33487.34273640346
+                ],
+                [
+                  278123.683391827,
+                  -33493.4453550311
+                ],
+                [
+                  278152.9440349824,
+                  -33496.69557981315
+                ],
+                [
+                  278182.3823578819,
+                  -33497.06210930819
+                ],
+                [
+                  278211.71485338325,
+                  -33494.541413636834
+                ],
+                [
+                  278240.65903352003,
+                  -33489.15776847633
+                ],
+                [
+                  278268.93615001504,
+                  -33480.963021272575
+                ],
+                [
+                  278296.27387877856,
+                  -33470.03609192086
+                ],
+                [
+                  278322.40894253826,
+                  -33456.482212724106
+                ],
+                [
+                  278347.0896463433,
+                  -33440.431914948276
+                ],
+                [
+                  278370.07830152416,
+                  -33422.03977173493
+                ],
+                [
+                  278391.1535147646,
+                  -33401.4829094774
+                ],
+                [
+                  278410.11232024024,
+                  -33378.959301996736
+                ],
+                [
+                  278426.7721342903,
+                  -33354.68586394564
+                ],
+                [
+                  278440.97251379845,
+                  -33328.896361801744
+                ],
+                [
+                  278452.57670134725,
+                  -33301.83916256868
+                ],
+                [
+                  278461.4729422671,
+                  -33273.77484186603
+                ],
+                [
+                  278467.57556089474,
+                  -33244.97367444368
+                ]
+              ],
+              "x_mm": 277871.59495696245,
+              "y_mm": -33497.06210930819,
+              "length_mm": 599.597358209372,
+              "width_mm": 599.5973582093648,
+              "rotation_deg": 0.0,
+              "height_mm": 3000.0,
+              "z_mm": 0.0,
+              "category": "column",
+              "component_id": "02_幼儿园:tch-E516-2f4314d943",
+              "candidate_uid": "E422/E516",
+              "case_id": "02_幼儿园",
+              "storey_id": "首层平面图",
+              "label": "TCH_COLUMN E516",
+              "source_file": "02_幼儿园.dxf",
+              "source_entity_ids": [
+                "E422",
+                "E516"
+              ],
+              "source_entity_paths": [
+                "E422/E516"
+              ],
+              "layer": "COLUMN",
+              "geometry_status": "resolved",
+              "is_untyped_opening": false,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "circular-two-source-arcs@110",
+              "host_id": null,
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "STOREY_ELEVATION_ASSUMED"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 0.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 277871.59495696245,
+                  "source_type": "DERIVED",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "E422",
+                    "E516"
+                  ],
+                  "calculation": "Experimental TCH_COLUMN decoder tch-v5-v6-experimental-2; layout=circular-two-source-arcs@110; field offsets={'center': 110, 'profile': 262, 'height': 650}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": -33497.06210930819,
+                  "source_type": "DERIVED",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "E422",
+                    "E516"
+                  ],
+                  "calculation": "Experimental TCH_COLUMN decoder tch-v5-v6-experimental-2; layout=circular-two-source-arcs@110; field offsets={'center': 110, 'profile': 262, 'height': 650}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 599.597358209372,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "E422",
+                    "E516"
+                  ],
+                  "calculation": "Experimental TCH_COLUMN decoder tch-v5-v6-experimental-2; layout=circular-two-source-arcs@110; field offsets={'center': 110, 'profile': 262, 'height': 650}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 599.5973582093648,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "E422",
+                    "E516"
+                  ],
+                  "calculation": "Experimental TCH_COLUMN decoder tch-v5-v6-experimental-2; layout=circular-two-source-arcs@110; field offsets={'center': 110, 'profile': 262, 'height': 650}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 3000.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "E422",
+                    "E516"
+                  ],
+                  "calculation": "Experimental TCH_COLUMN decoder tch-v5-v6-experimental-2; layout=circular-two-source-arcs@110; field offsets={'center': 110, 'profile': 262, 'height': 650}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 0.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "E422",
+                    "E516"
+                  ],
+                  "calculation": "Experimental TCH_COLUMN decoder tch-v5-v6-experimental-2; layout=circular-two-source-arcs@110; field offsets={'center': 110, 'profile': 262, 'height': 650}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": 0.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "02_幼儿园.dxf",
+                  "entity_ids": [
+                    "E422",
+                    "E516"
+                  ],
+                  "calculation": "Experimental TCH_COLUMN decoder tch-v5-v6-experimental-2; layout=circular-two-source-arcs@110; field offsets={'center': 110, 'profile': 262, 'height': 650}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": "column",
+              "source_schedule_category_evidence": [
+                "E422",
+                "E516"
+              ],
+              "source_footprint_mm": [
+                [
+                  278470.8257856768,
+                  -33215.71303128822
+                ],
+                [
+                  278471.1923151718,
+                  -33186.27470838874
+                ],
+                [
+                  278468.67161950044,
+                  -33156.94221288738
+                ],
+                [
+                  278463.28797433997,
+                  -33127.99803275059
+                ],
+                [
+                  278455.0932271362,
+                  -33099.720916255596
+                ],
+                [
+                  278444.1662977845,
+                  -33072.38318749209
+                ],
+                [
+                  278430.6124185877,
+                  -33046.24812373237
+                ],
+                [
+                  278414.5621208119,
+                  -33021.56741992732
+                ],
+                [
+                  278396.16997759853,
+                  -32998.57876474646
+                ],
+                [
+                  278375.61311534105,
+                  -32977.503551506015
+                ],
+                [
+                  278353.08950786036,
+                  -32958.54474603041
+                ],
+                [
+                  278328.81606980925,
+                  -32941.884931980305
+                ],
+                [
+                  278303.0265676654,
+                  -32927.68455247217
+                ],
+                [
+                  278275.9693684323,
+                  -32916.08036492339
+                ],
+                [
+                  278247.90504772967,
+                  -32907.184124003565
+                ],
+                [
+                  278219.1038803073,
+                  -32901.081505375914
+                ],
+                [
+                  278189.84323715186,
+                  -32897.83128059387
+                ],
+                [
+                  278160.40491425234,
+                  -32897.46475109883
+                ],
+                [
+                  278131.072418751,
+                  -32899.985446770195
+                ],
+                [
+                  278102.1282386142,
+                  -32905.3690919307
+                ],
+                [
+                  278073.85112211923,
+                  -32913.56383913444
+                ],
+                [
+                  278046.5133933557,
+                  -32924.490768486154
+                ],
+                [
+                  278020.37832959596,
+                  -32938.04464768292
+                ],
+                [
+                  277995.69762579096,
+                  -32954.094945458746
+                ],
+                [
+                  277972.70897061005,
+                  -32972.48708867209
+                ],
+                [
+                  277951.63375736965,
+                  -32993.04395092962
+                ],
+                [
+                  277932.67495189403,
+                  -33015.56755841029
+                ],
+                [
+                  277916.0151378439,
+                  -33039.84099646138
+                ],
+                [
+                  277901.81475833576,
+                  -33065.63049860527
+                ],
+                [
+                  277890.210570787,
+                  -33092.68769783834
+                ],
+                [
+                  277881.3143298672,
+                  -33120.752018540996
+                ],
+                [
+                  277875.21171123954,
+                  -33149.55318596335
+                ],
+                [
+                  277871.9614864575,
+                  -33178.8138291188
+                ],
+                [
+                  277871.59495696245,
+                  -33208.252152018285
+                ],
+                [
+                  277874.11565263383,
+                  -33237.584647519645
+                ],
+                [
+                  277879.4992977943,
+                  -33266.52882765643
+                ],
+                [
+                  277887.69404499803,
+                  -33294.80594415143
+                ],
+                [
+                  277898.6209743498,
+                  -33322.14367291494
+                ],
+                [
+                  277912.17485354654,
+                  -33348.27873667466
+                ],
+                [
+                  277928.2251513224,
+                  -33372.959440479695
+                ],
+                [
+                  277946.6172945357,
+                  -33395.94809566057
+                ],
+                [
+                  277967.1741567932,
+                  -33417.023308901
+                ],
+                [
+                  277989.6977642739,
+                  -33435.9821143766
+                ],
+                [
+                  278013.971202325,
+                  -33452.64192842672
+                ],
+                [
+                  278039.7607044689,
+                  -33466.84230793485
+                ],
+                [
+                  278066.817903702,
+                  -33478.44649548363
+                ],
+                [
+                  278094.8822244046,
+                  -33487.34273640346
+                ],
+                [
+                  278123.683391827,
+                  -33493.4453550311
+                ],
+                [
+                  278152.9440349824,
+                  -33496.69557981315
+                ],
+                [
+                  278182.3823578819,
+                  -33497.06210930819
+                ],
+                [
+                  278211.71485338325,
+                  -33494.541413636834
+                ],
+                [
+                  278240.65903352003,
+                  -33489.15776847633
+                ],
+                [
+                  278268.93615001504,
+                  -33480.963021272575
+                ],
+                [
+                  278296.27387877856,
+                  -33470.03609192086
+                ],
+                [
+                  278322.40894253826,
+                  -33456.482212724106
+                ],
+                [
+                  278347.0896463433,
+                  -33440.431914948276
+                ],
+                [
+                  278370.07830152416,
+                  -33422.03977173493
+                ],
+                [
+                  278391.1535147646,
+                  -33401.4829094774
+                ],
+                [
+                  278410.11232024024,
+                  -33378.959301996736
+                ],
+                [
+                  278426.7721342903,
+                  -33354.68586394564
+                ],
+                [
+                  278440.97251379845,
+                  -33328.896361801744
+                ],
+                [
+                  278452.57670134725,
+                  -33301.83916256868
+                ],
+                [
+                  278461.4729422671,
+                  -33273.77484186603
+                ],
+                [
+                  278467.57556089474,
+                  -33244.97367444368
+                ]
+              ],
+              "source_z_mm": 0.0,
+              "storey_elevation_mm": 0.0,
+              "ifc_guid": "3kjvG6B5rD38vSKxtPk2qu",
+              "center_mm": [
+                278171.3936360671,
+                -33197.26343020351
+              ]
+            },
+            "nearby_text": [],
+            "total_matches": 0,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        }
+      ],
+      "elapsed_seconds": 1.505,
+      "architecture_batch": 1
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 26721,
+        "completion_tokens": 257,
+        "total_tokens": 26978,
+        "prompt_tokens_details": {
+          "cached_tokens": 19456
+        },
+        "prompt_cache_hit_tokens": 19456,
+        "prompt_cache_miss_tokens": 7265
+      },
+      "estimated_usd": 0.002604636,
+      "estimated_usd_low": 0.001302318,
+      "estimated_usd_high": 0.002604636,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "e0ed378d-9f9d-4cd2-9c10-eb8f0654ea75",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "G009",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.93,
+            "evidence_entity_ids": [
+              "E3DD"
+            ],
+            "reason": "图层A-WALL-砖墙，源类别明确为砖墙，保留。"
+          },
+          {
+            "group_id": "G010",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.92,
+            "evidence_entity_ids": [
+              "401",
+              "406",
+              "4EF"
+            ],
+            "reason": "A-WALL-填充墙为原生墙体图层，闭合多段线为填充墙，保留。"
+          },
+          {
+            "group_id": "G011",
+            "decision": "include",
+            "category": "column",
+            "confidence": 0.88,
+            "evidence_entity_ids": [
+              "E422",
+              "E516",
+              "E668"
+            ],
+            "reason": "图层COLUMN，几何为圆形柱轮廓，与柱网轴线对齐，确认为柱。"
+          }
+        ],
+        "issues": [
+          {
+            "evidence_entity_ids": [
+              "E422",
+              "E516"
+            ],
+            "description": "柱高3000mm与层高假定由排布推算，源图未标注层高，需复核。"
+          },
+          {
+            "evidence_entity_ids": [
+              "E3DD"
+            ],
+            "description": "A-WALL-砖墙仅1个多段线，墙体分布完整性无法在无源梁板数据下确认。"
+          }
+        ]
+      },
+      "elapsed_seconds": 2.156,
+      "architecture_batch": 1
+    }
+  ],
+  "prompt_version": "architectural-source-v3",
+  "prompt_sha256": "435a9e65bc0adabf752f03460d5a8b7856f5df9473cb6cb89a80e17239a739f5",
+  "geometry_from_llm": false,
+  "cache_used": false,
+  "tool_call_count": 12,
+  "completed_group_count": 11,
+  "group_count": 11,
+  "component_count": 1596,
+  "issues": [
+    {
+      "evidence_entity_ids": [
+        "486",
+        "4AC"
+      ],
+      "description": "G003中洞口高度100mm、部分宽仅1000mm，疑似符号或非建筑洞口，需复核"
+    },
+    {
+      "evidence_entity_ids": [
+        "E2A5",
+        "827"
+      ],
+      "description": "幕墙类实体位于填充墙/玻璃幕墙层，类别需与设计确认"
+    },
+    {
+      "evidence_entity_ids": [
+        "E2E9",
+        "26"
+      ],
+      "description": "结构建议文字提示梁布置问题，源中缺少梁几何，不能补建"
+    },
+    {
+      "evidence_entity_ids": [
+        "442"
+      ],
+      "description": "电梯门宽800mm且邻接备餐标注，需确认井道位置"
+    },
+    {
+      "evidence_entity_ids": [
+        "E422",
+        "E516"
+      ],
+      "description": "柱高3000mm与层高假定由排布推算，源图未标注层高，需复核。"
+    },
+    {
+      "evidence_entity_ids": [
+        "E3DD"
+      ],
+      "description": "A-WALL-砖墙仅1个多段线，墙体分布完整性无法在无源梁板数据下确认。"
+    }
+  ],
+  "adopted_category_changes": [],
+  "adoption_rejections": [
+    {
+      "group_id": "G001",
+      "reason": "EXPLICIT_NATIVE_CATEGORY_CONFLICT",
+      "proposal": {
+        "group_id": "G001",
+        "decision": "include",
+        "category": "wall",
+        "confidence": 0.9,
+        "evidence_entity_ids": [
+          "E2A5",
+          "E2A6",
+          "E2A9"
+        ],
+        "reason": "源层为填充墙但类为幕墙，按墙体采用"
+      }
+    },
+    {
+      "group_id": "G002",
+      "reason": "EXPLICIT_NATIVE_CATEGORY_CONFLICT",
+      "proposal": {
+        "group_id": "G002",
+        "decision": "include",
+        "category": "wall",
+        "confidence": 0.9,
+        "evidence_entity_ids": [
+          "827",
+          "829",
+          "82A"
+        ],
+        "reason": "玻璃幕墙层实体，按墙体保留"
+      }
+    }
+  ]
+}

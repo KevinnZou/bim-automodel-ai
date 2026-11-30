@@ -1,0 +1,70 @@
+{
+  "plan_decisions": [
+    {
+      "region_id": "plan_1",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 1,
+      "confidence": 0.95,
+      "evidence_uids": [
+        "F58/1E2E",
+        "850/855",
+        "tch/264"
+      ],
+      "reason": "标题文字“首层平面图”，位于图框区域 plan_1 内，同图幅含“标高 0”等首层标高标注与首层房间名称（大厅、党群服务中心等），按源标题语义定为第 1 层；无建筑标题，取本区域作为该建筑共享锚点。"
+    },
+    {
+      "region_id": "plan_2",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 2,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "1E46/1E48",
+        "tch/267"
+      ],
+      "reason": "标题文字“二层平面图”，区域内标高标记为 4.350，房间为文化综合教室、提升型配建等上层功能，与首层标题并列且图签格式一致，判为同一建筑第 2 层；因无建筑标题，建筑锚点沿用 plan_1。"
+    },
+    {
+      "region_id": "plan_3",
+      "kind": "floor",
+      "building_ref": "plan_1",
+      "floor_order": 3,
+      "confidence": 0.88,
+      "evidence_uids": [
+        "1E60/1E62",
+        "tch/2E5"
+      ],
+      "reason": "标题文字“三层平面图”，区域含多功能厅、舞台、物业办公等顶层功能，标高标注 8.750/9.0，层序按源标题为第 3 层；图签块格式与一、二层一致，认定为同一建筑。"
+    },
+    {
+      "region_id": "plan_4",
+      "kind": "roof",
+      "building_ref": "plan_1",
+      "floor_order": null,
+      "confidence": 0.9,
+      "evidence_uids": [
+        "1E7A/1E7C",
+        "20E",
+        "tch/80C"
+      ],
+      "reason": "标题文字“屋顶平面图”，内容为屋脊标高 16.859/19.175/9.6、屋面排水说明与上人平台，属屋面图而非楼层平面，故 kind=roof 且不给楼层序号；仍归属同一建筑（锚点 plan_1）。"
+    }
+  ],
+  "plan_grouping_applied": false,
+  "source_objects_proposed": 0,
+  "source_objects_adopted": 0,
+  "building_category_changes": [],
+  "furniture_type_changes": [
+    {
+      "component_id": "furniture:7e670dc3aef57c",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "34C",
+        "34D"
+      ],
+      "reason": "图1为5711x3498椭圆，图2为双层椭圆轮廓（外椭圆+内缩线），走道区常见椭圆会议桌/休闲桌，内部双线支持桌面边缘。"
+    }
+  ]
+}
