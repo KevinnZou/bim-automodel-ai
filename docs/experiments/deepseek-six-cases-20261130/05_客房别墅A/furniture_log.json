@@ -1,0 +1,432 @@
+{
+  "stage": "furniture_semantics",
+  "status": "success",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 16849,
+        "completion_tokens": 521,
+        "total_tokens": 17370,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 16721
+      },
+      "estimated_usd": 0.005642268,
+      "estimated_usd_low": 0.002821134,
+      "estimated_usd_high": 0.005642268,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "ad5f9ad6-6456-4542-bf5c-ef840320d791",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F001",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "578",
+              "AAEC"
+            ],
+            "reason": "Anonymous block with a simple rectangular outline and a small internal rectangle; no source type, room context is unnamed, and nearby items are also unclassified, so the shape is insufficient to identify a chair or table."
+          },
+          {
+            "group_id": "F002",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "431",
+              "AAF2"
+            ],
+            "reason": "Plain elongated rectangle with parallel internal lines could be a bench, counter or cabinet, but there is no source name or compatible room context to resolve it; must remain unknown."
+          },
+          {
+            "group_id": "F004",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "578",
+              "AAF4"
+            ],
+            "reason": "Same anonymous block outline as F001 placed in a bathroom room; a nearby known toilet is only context and does not make this small rectangular symbol a sanitary fixture or chair, so it stays unknown."
+          },
+          {
+            "group_id": "F005",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "431",
+              "AAF8"
+            ],
+            "reason": "Elongated rectangle with internal divisions in an unnamed space; nearby toilet context is not sufficient to classify this as a cabinet or sanitary item, so unknown."
+          },
+          {
+            "group_id": "F006",
+            "kind": "unknown",
+            "confidence": 0.15,
+            "evidence_entity_ids": [
+              "B2E",
+              "BED"
+            ],
+            "reason": "Large compound outline with many internal curves and circular elements; arrangement involves nearby unclassified groups only and the geometry is too complex/ambiguous to assign a furniture type."
+          },
+          {
+            "group_id": "F007",
+            "kind": "unknown",
+            "confidence": 0.15,
+            "evidence_entity_ids": [
+              "59C",
+              "6C0"
+            ],
+            "reason": "Compound outline with two small circles and curving internal strokes inside an unnamed space; could be many things and no source type or compatible room context resolves it, so unknown."
+          },
+          {
+            "group_id": "F008",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "AAE4",
+              "ACB8"
+            ],
+            "reason": "Plain open rectangle with no internal detail and no source name; a bare rectangle cannot support a furniture classification."
+          },
+          {
+            "group_id": "F009",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "B32",
+              "BE2"
+            ],
+            "reason": "Small square with a concentric circular motif; despite circular geometry it lacks the repeated chair-around-table arrangement or source type needed, so unknown."
+          }
+        ]
+      },
+      "elapsed_seconds": 3.738,
+      "furniture_batch": 0
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 24798,
+        "completion_tokens": 573,
+        "total_tokens": 25371,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 24670
+      },
+      "estimated_usd": 0.008089368,
+      "estimated_usd_low": 0.004044684,
+      "estimated_usd_high": 0.008089368,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "346b2ede-6dbb-410c-a971-08ab6ec49766",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F010",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "B39",
+              "B3C"
+            ],
+            "reason": "Source name 'fur' is anonymous; outline is a closed oval with internal strokes but no clear chair/table/bed detail; nearby F006 alone gives no type support."
+          },
+          {
+            "group_id": "F011",
+            "kind": "cabinet",
+            "confidence": 0.5,
+            "evidence_entity_ids": [
+              "431",
+              "432",
+              "ACCC"
+            ],
+            "reason": "Narrow 600x2000 closed block with repeated internal subdivision lines resembling shelf/joiner divisions; in a bedroom context could be wardrobe/cabinet, but no definitive furniture strokes."
+          },
+          {
+            "group_id": "F012",
+            "kind": "cabinet",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "431",
+              "433",
+              "AD28"
+            ],
+            "reason": "Long thin 600x3100 block with evenly spaced internal partition strokes, consistent with a run of casework/wardrobe; anonymous and lacking handles so kept moderately uncertain."
+          },
+          {
+            "group_id": "F013",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "461",
+              "AD2A"
+            ],
+            "reason": "600x2000 block with curved/ovoid internal strokes and repeated small circular motifs; could be a fixture but no clear chair/table/bed identification, so unknown."
+          },
+          {
+            "group_id": "F014",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "68D7",
+              "AD2F"
+            ],
+            "reason": "Located in '卫生间' with curved strokes and small circular detail; could be sanitary but outline is not a clear toilet/washbasin/urinal, so kept unknown."
+          },
+          {
+            "group_id": "F015",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "68D7",
+              "AD34"
+            ],
+            "reason": "Same anonymous bathroom block family as F014 with curved outline and small circular motif; insufficient to classify as sanitary fixture."
+          },
+          {
+            "group_id": "F016",
+            "kind": "bed",
+            "confidence": 0.7,
+            "evidence_entity_ids": [
+              "B2E",
+              "B2F",
+              "B36",
+              "B41"
+            ],
+            "reason": "Large 1890x2810 closed outline with rounded headboard-like curves, pillow/head region and repeated internal strokes in a BEDROOM room; geometry and room context agree on a bed/headboard item."
+          },
+          {
+            "group_id": "F017",
+            "kind": "bed",
+            "confidence": 0.65,
+            "evidence_entity_ids": [
+              "B2E",
+              "B2F",
+              "B41",
+              "B42"
+            ],
+            "reason": "Same anonymous 'fur' 1890x2810 rounded-outline symbol family as F016 with headboard curves and internal strokes, but placed in an unnamed space; geometry supports bed with lower context certainty."
+          }
+        ]
+      },
+      "elapsed_seconds": 4.08,
+      "furniture_batch": 1
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 22212,
+        "completion_tokens": 490,
+        "total_tokens": 22702,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 22084
+      },
+      "estimated_usd": 0.007213967999999999,
+      "estimated_usd_low": 0.0036069839999999997,
+      "estimated_usd_high": 0.007213967999999999,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "3201ef0e-60ab-47dd-aa59-82ff1bcad660",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F018",
+            "kind": "unknown",
+            "confidence": 0.1,
+            "evidence_entity_ids": [
+              "59C"
+            ],
+            "reason": "Anonymous source name 'fur' with a closed L-shaped outline containing embedded circular shapes; no source bed symbol or clear furniture-specific geometry, so remains unknown."
+          },
+          {
+            "group_id": "F019",
+            "kind": "unknown",
+            "confidence": 0.1,
+            "evidence_entity_ids": [
+              "59C"
+            ],
+            "reason": "Same anonymous 'fur' pattern mirrored; geometry and internal strokes are ambiguous compound outline without identifiable bed/sofa/table features, so unknown."
+          },
+          {
+            "group_id": "F020",
+            "kind": "unknown",
+            "confidence": 0.1,
+            "evidence_entity_ids": [
+              "59C"
+            ],
+            "reason": "Anonymous 'fur' group in a bedroom context but no source bed symbol and ambiguous compound geometry; room name alone does not justify a bed classification."
+          },
+          {
+            "group_id": "F021",
+            "kind": "unknown",
+            "confidence": 0.15,
+            "evidence_entity_ids": [
+              "AD30",
+              "AD31",
+              "AD32",
+              "AD33"
+            ],
+            "reason": "Plain nested rectangles in a bathroom room with a nearby toilet, but the outline is a simple rectangle pair with no fixture detail; nearby known types are context only, so unknown."
+          },
+          {
+            "group_id": "F022",
+            "kind": "unknown",
+            "confidence": 0.15,
+            "evidence_entity_ids": [
+              "16BF",
+              "16C0"
+            ],
+            "reason": "Irregular swept polygon outline with one internal line; shape is ambiguous and not a confident bed, sofa, or table, so remains unknown."
+          },
+          {
+            "group_id": "F023",
+            "kind": "unknown",
+            "confidence": 0.15,
+            "evidence_entity_ids": [
+              "16B7",
+              "16B8"
+            ],
+            "reason": "Rounded symmetric outline with internal strokes and a circle; resembles an ambiguous compound item but lacks clear identity, so unknown."
+          },
+          {
+            "group_id": "F024",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "B32",
+              "B33",
+              "BE2"
+            ],
+            "reason": "Square outline with inner square and circular stroke; a plain rectangle/circle alone is insufficient, so not classified as equipment or sanitary."
+          },
+          {
+            "group_id": "F025",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "B32",
+              "B33",
+              "BE2"
+            ],
+            "reason": "Square outline with nested square and circular stroke; plain geometric detail insufficient for a specific type, remains unknown."
+          }
+        ]
+      },
+      "elapsed_seconds": 3.751,
+      "furniture_batch": 2
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1282,
+        "completion_tokens": 216,
+        "total_tokens": 1498,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1154
+      },
+      "estimated_usd": 0.0006061679999999999,
+      "estimated_usd_low": 0.00030308399999999996,
+      "estimated_usd_high": 0.0006061679999999999,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "973f9a5b-f704-42b1-a240-6db37509a7e2",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F026",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "B39",
+              "B3C",
+              "B3D",
+              "B3E",
+              "B3F",
+              "B40",
+              "B43",
+              "B49",
+              "B4A",
+              "B4C"
+            ],
+            "reason": "Room name BEDROOM 11 suggests a bed context, but the supplied outline is a compact open-stroke symbol with no bed-specific source symbol or geometry; nearby arrangement has no known types, so it stays unknown."
+          },
+          {
+            "group_id": "F027",
+            "kind": "unknown",
+            "confidence": 0.15,
+            "evidence_entity_ids": [
+              "B39",
+              "B3C",
+              "B3D",
+              "B3E",
+              "B3F",
+              "B40",
+              "B43",
+              "B49",
+              "B4A",
+              "B4C"
+            ],
+            "reason": "Symbol sits in an unnamed space with only one unrelated nearby group and no known types; the open-stroke outline is not sufficient to identify a table, chair, or other furniture type, so it remains unknown."
+          }
+        ]
+      },
+      "elapsed_seconds": 1.854,
+      "furniture_batch": 3
+    }
+  ],
+  "geometry_from_llm": false,
+  "prompt_version": "furniture-v3",
+  "prompt_sha256": "c05cffd1951ff1d8bea4c0bce19e3eb70055ff73c03feac060278897cbe385cb",
+  "group_count": 27,
+  "inferred_type_min_confidence": 0.7,
+  "confidence_is_calibrated": false,
+  "review_group_count": 26,
+  "retained_known_group_count": 1,
+  "adoption_rejections": [],
+  "completed_group_count": 26
+}

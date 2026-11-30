@@ -1,0 +1,70 @@
+{
+  "stage": "furniture_semantics",
+  "status": "success",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 5946,
+        "completion_tokens": 169,
+        "total_tokens": 6115,
+        "prompt_tokens_details": {
+          "cached_tokens": 3456
+        },
+        "prompt_cache_hit_tokens": 3456,
+        "prompt_cache_miss_tokens": 2490
+      },
+      "estimated_usd": 0.0009705359999999999,
+      "estimated_usd_low": 0.00048526799999999996,
+      "estimated_usd_high": 0.0009705359999999999,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "0fe7f4c4-4fb7-4c00-97ed-f6f329c4b29f",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F001",
+            "kind": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "461",
+              "D7A8"
+            ],
+            "reason": "Source block is unnamed; measured outline is a long plain rectangle with small internal hatch/stroke details but no seats, backrests, or arrangement pattern that clearly indicate a chair or table, so it stays unknown."
+          },
+          {
+            "group_id": "F003",
+            "kind": "unknown",
+            "confidence": 0.35,
+            "evidence_entity_ids": [
+              "8295",
+              "82F0"
+            ],
+            "reason": "Named only as a generic presentation/landscape block (平面配景) in a GARAGE room; the irregular closed outline with internal partition-like strokes does not match a chair, table, cabinet, sofa, bed, or sanitary fixture, so it is kept unknown."
+          }
+        ]
+      },
+      "elapsed_seconds": 2.062,
+      "furniture_batch": 0
+    }
+  ],
+  "geometry_from_llm": false,
+  "prompt_version": "furniture-v3",
+  "prompt_sha256": "c05cffd1951ff1d8bea4c0bce19e3eb70055ff73c03feac060278897cbe385cb",
+  "group_count": 3,
+  "inferred_type_min_confidence": 0.7,
+  "confidence_is_calibrated": false,
+  "review_group_count": 2,
+  "retained_known_group_count": 1,
+  "adoption_rejections": [],
+  "completed_group_count": 2
+}

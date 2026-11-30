@@ -66,11 +66,25 @@ def publish(root):
     results=[read(f) for f in sorted(root.glob('*/comparison.json'))]
     dump_json(root/'comparison.json',dict(created_at=datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(),cases=results,
         note='Actual paired experiment. Counts and self-reported confidence are not measured accuracy. Same CAD, geometry settings and code for both arms; cloud time budgets use ai-comparison.yaml.'))
+    columns=['案例','本地建筑洞口','AI建筑洞口','本地家具洁具','AI家具洁具','本地空间','AI空间','AI复核建筑数','AI复核家具数','家具类型改变数','API请求数含工具','有效终答数','失败请求数','输入token','输出token','估算费用上限USD','本地秒','AI秒','前置读图状态','建筑复核状态','家具复核状态']
+    with (root/'六案例对照.csv').open('w',encoding='utf-8-sig',newline='') as stream:
+        writer=csv.writer(stream);writer.writerow(columns)
+        for r in results:
+            a,b=r['rules'],r['fusion'];stages=b['stages']
+            writer.writerow([r['case_id'],a['architecture'],b['architecture'],a['furniture'],b['furniture'],a['spaces'],b['spaces'],b['reviewed_building_components'],b['reviewed_furniture'],len(r['differences']['furniture_type_changes']),b['api_attempts'],b['api_successes'],len(b['failed_calls']),b['prompt_tokens'],b['completion_tokens'],round(b['estimated_usd_upper'],6),a['elapsed_seconds'],b['elapsed_seconds'],stages.get('drawing_intake'),stages.get('drawing_understanding'),stages.get('furniture_semantics')])
+    with (root/'全部尝试用量.csv').open('w',encoding='utf-8-sig',newline='') as stream:
+        writer=csv.writer(stream);writer.writerow(['案例','尝试序号','模式','API请求数含工具','有效终答','失败请求','输入token','输出token','估算费用上限USD','处理秒','AI阶段状态'])
+        for r in results:
+            for i,attempt in enumerate([*r.get('previous_attempts',[]),r],1):
+                for mode in ('rules','fusion'):
+                    m=attempt[mode];writer.writerow([r['case_id'],i,mode,m['api_attempts'],m['api_successes'],len(m['failed_calls']),m['prompt_tokens'],m['completion_tokens'],round(m['estimated_usd_upper'],6),m['elapsed_seconds'],json.dumps(m['stages'],ensure_ascii=False)])
     rows=[]
     for r in results:
         cid=r['case_id'];a=r['rules'];b=r['fusion'];d=r['differences']
-        rows.append(f'<tr><td>{html.escape(cid)}</td><td>{a["architecture"]} / {a["furniture"]} / {a["spaces"]}</td><td>{b["architecture"]} / {b["furniture"]} / {b["spaces"]}</td><td>{b["api_successes"]}/{b["api_attempts"]}<br>{html.escape(str(b["stages"]))}</td><td>{len(d["furniture_type_changes"])}</td><td><a href="{cid}/rules/viewer.html">本地三维</a> · <a href="{cid}/fusion/viewer.html">AI 三维</a><br><a href="{cid}/rules/model.ifc">本地 IFC</a> · <a href="{cid}/fusion/model.ifc">AI IFC</a><br><a href="{cid}/comparison.json">详细记录</a></td></tr>')
-    (root/'00_大模型对照.html').write_text('''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>六案例大模型辅助对照</title><style>body{font-family:system-ui,sans-serif;margin:32px;color:#243746;line-height:1.7}table{border-collapse:collapse;width:100%}td,th{padding:12px;border-bottom:1px solid #ddd;text-align:left}a{color:#007c7c}</style><h1>六案例：本地算法与 DeepSeek 辅助对照</h1><p>数量顺序：建筑/洞口、家具/洁具、空间。大模型参与源图分组、构件语义复核及未知家具分类；几何尺寸由本地程序计算。调用成功不代表分类正确，数量变化不代表准确率提升。两版均保留假定与未确认项。</p><table><tr><th>案例</th><th>纯本地</th><th>大模型辅助</th><th>有效终答/全部请求（含工具轮次）与阶段状态</th><th>已有家具类型变化</th><th>查看</th></tr>'''+''.join(rows)+'</table><p>有效终答指通过本地校验的最终 JSON；全部请求还包含正常的工具轮次与自动重试，不等于失败次数。各目录含实际 API 返回、请求ID、token用量、工具记录与IFC验证；不包含API密钥。失败调用与未采用建议也保留。没有独立人工真值，不能报告识别准确率。</p></html>',encoding='utf-8')
+        state_names={'success':'完成','failed_or_partial':'未完成','not_run':'无需调用'}
+        stage_text='<br>'.join(label+'：'+state_names.get(b['stages'].get(stage),str(b['stages'].get(stage))) for stage,label in [('drawing_intake','前置读图'),('drawing_understanding','建筑复核'),('furniture_semantics','家具复核')])
+        rows.append(f'<tr><td>{html.escape(cid)}</td><td>{a["architecture"]} / {a["furniture"]} / {a["spaces"]}</td><td>{b["architecture"]} / {b["furniture"]} / {b["spaces"]}</td><td>{b["api_successes"]}/{b["api_attempts"]}<br>{stage_text}</td><td>{len(d["furniture_type_changes"])}</td><td><a href="{cid}/rules/viewer.html">本地三维</a> · <a href="{cid}/fusion/viewer.html">AI 三维</a><br><a href="{cid}/rules/model.ifc">本地 IFC</a> · <a href="{cid}/fusion/model.ifc">AI IFC</a><br><a href="{cid}/comparison.json">详细记录</a></td></tr>')
+    (root/'00_大模型对照.html').write_text('''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>六案例大模型辅助对照</title><style>body{font-family:system-ui,sans-serif;margin:32px;color:#243746;line-height:1.7}table{border-collapse:collapse;width:100%}td,th{padding:12px;border-bottom:1px solid #ddd;text-align:left}a{color:#007c7c}</style><h1>六案例：本地算法与 DeepSeek 辅助对照</h1><p>数量顺序：建筑/洞口、家具/洁具、空间。大模型参与源图分组、构件语义复核及未知家具分类；几何尺寸由本地程序计算。调用成功不代表分类正确，数量变化不代表准确率提升。两版均保留假定与未确认项。</p><p><a href="六案例对照.csv">六案例对照 CSV</a> · <a href="全部尝试用量.csv">包含复跑的用量 CSV</a></p><div style="overflow-x:auto"><table><tr><th>案例</th><th>纯本地</th><th>大模型辅助</th><th>有效终答/全部请求（含工具轮次）与阶段状态</th><th>已有家具类型变化</th><th>查看</th></tr>'''+''.join(rows)+'</table></div><p>有效终答指通过本地校验的最终 JSON；全部请求还包含正常的工具轮次与自动重试，不等于失败次数。各目录含实际 API 返回、请求ID、token用量、工具记录与IFC验证；不包含API密钥。失败调用与未采用建议也保留。没有独立人工真值，不能报告识别准确率。</p></html>',encoding='utf-8')
     columns=['案例','本地建筑洞口','AI建筑洞口','本地家具洁具','AI家具洁具','本地空间','AI空间','AI复核建筑数','AI复核家具数','家具类型变化数','前置读图','建筑复核','家具语义','API请求数','HTTP成功数','有效终答数','本地秒','AI秒','API估算上限美元']
     with (root/'对照汇总.csv').open('w',encoding='utf-8-sig',newline='') as f:
         writer=csv.writer(f);writer.writerow(columns)
@@ -92,9 +106,12 @@ def main():
     root=args.output_root.resolve();root.mkdir(parents=True,exist_ok=True)
     for c in cases:
         cid=c['case_id'];pair=root/cid;pair.mkdir(exist_ok=True)
-        if (pair/'comparison.json').exists():
-            print(cid,'already complete; skipped',flush=True);continue
         source=ROOT/'samples/handoff'/c['drawing'];folders={}
+        if (pair/'comparison.json').exists():
+            previous=read(pair/'comparison.json')
+            if previous['source_sha256']!=sha256(source) or previous['model']!=config.model or previous['endpoint']!=config.base_url:
+                raise RuntimeError(f'{cid}: source/model changed; choose a new --output-root for a fresh experiment')
+            print(cid,'already complete; skipped',flush=True);continue
         for mode in ('rules','fusion'):
             pointer=pair/(mode+'-run.txt')
             if pointer.exists():run=Path(pointer.read_text(encoding='utf-8').strip())
@@ -126,6 +143,9 @@ def main():
             (dest/'architectural-prompt.txt').write_text(architectural_prompt,encoding='utf-8')
             build(folder,dest/'viewer.html',c['label']+(' · 本地算法' if mode=='rules' else ' · DeepSeek 辅助'))
             print(cid,mode,'completed',summary['ifc_count'],summary['llm_status'],flush=True)
+        provenance=[read(pair/mode/'run-manifest.json') for mode in ('rules','fusion')]
+        if provenance[0]['code_hashes']!=provenance[1]['code_hashes'] or provenance[0]['config_sha256']!=provenance[1]['config_sha256']:
+            raise RuntimeError(f'{cid}: code/config changed between paired runs; start a fresh output directory')
         report=dict(case_id=cid,source_sha256=sha256(source),model=config.model,endpoint=config.base_url,
             rules=metrics(folders['rules']),fusion=metrics(folders['fusion']),differences=compare(folders['rules'],folders['fusion']))
         intake=folders['fusion']/'intake_log.json'

@@ -149,6 +149,8 @@ def test_group_ai_can_exclude_source_furniture_but_cannot_supply_geometry(source
     monkeypatch.setenv('LLM_API_KEY','test');monkeypatch.setenv('LLM_MODEL','test-model')
     proposals=[]
     def request(prompt,context,image,settings,accept,stage,tools):
+        assert context['output_schema']==architectural_ai.SCHEMA
+        assert all(g['can_ignore']==(g['layer']=='家具') for g in context['groups'])
         payload={'groups':[dict(group_id=g['group_id'],decision='ignore' if g['layer']=='家具' else 'include',
             category=g['source_category'],confidence=.9,evidence_entity_ids=g['source_entity_ids'][:1],reason='source layer and type') for g in context['groups']], 'issues':[]}
         accept(payload);proposals.append(payload)

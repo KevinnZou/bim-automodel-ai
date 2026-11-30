@@ -1,0 +1,2812 @@
+{
+  "created_at": "2026-11-30T14:29:55.703652+08:00",
+  "cases": [
+    {
+      "case_id": "01_邻里中心",
+      "source_sha256": "441f770a54e733768fe140957f2f2f240d797a597d0573da7946a5dfdc18bc54",
+      "model": "deepseek-flash",
+      "endpoint": "https://api.deepseek.com",
+      "rules": {
+        "status": "completed",
+        "validation_passed": true,
+        "architecture": 1164,
+        "furniture": 645,
+        "spaces": 103,
+        "buildings": 1,
+        "storeys": 4,
+        "furniture_types": {
+          "toilet": 1,
+          "washbasin": 26,
+          "chair": 387,
+          "squat_toilet": 20,
+          "urinal": 7,
+          "table": 82,
+          "unknown": 80,
+          "cabinet": 42
+        },
+        "reviewed_building_components": 0,
+        "reviewed_furniture": 0,
+        "ai_typed_furniture": 0,
+        "intake_evidenced_items": 0,
+        "stages": {
+          "furniture_semantics": "not_run"
+        },
+        "llm_status": "not_requested",
+        "api_attempts": 0,
+        "api_successes": 0,
+        "api_http_successes": 0,
+        "tool_calls": 0,
+        "failed_calls": [],
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "estimated_usd_upper": 0,
+        "fallback_events": [],
+        "export_errors": [],
+        "elapsed_seconds": 82.109,
+        "ifc_sha256": "b33af28a52e6f60dee814652cfa0e04578fbd0140e8e778ad52cee6bc98a8f1c"
+      },
+      "fusion": {
+        "status": "completed",
+        "validation_passed": true,
+        "architecture": 1164,
+        "furniture": 645,
+        "spaces": 103,
+        "buildings": 1,
+        "storeys": 4,
+        "furniture_types": {
+          "toilet": 1,
+          "washbasin": 26,
+          "chair": 387,
+          "squat_toilet": 20,
+          "urinal": 7,
+          "table": 82,
+          "unknown": 80,
+          "cabinet": 42
+        },
+        "reviewed_building_components": 936,
+        "reviewed_furniture": 80,
+        "ai_typed_furniture": 0,
+        "intake_evidenced_items": 0,
+        "stages": {
+          "drawing_intake": "success",
+          "drawing_understanding": "success",
+          "furniture_semantics": "success"
+        },
+        "llm_status": "success",
+        "api_attempts": 18,
+        "api_successes": 7,
+        "api_http_successes": 18,
+        "tool_calls": 19,
+        "failed_calls": [
+          {
+            "stage": "drawing_intake",
+            "http_status": 200,
+            "error_type": "ValidationError",
+            "validation_error": "Additional properties are not allowed ('reason_extra' was unexpected)\n\nFailed validating 'additionalProperties' in schema['properties']['groups']['items']:\n    {'type': 'object',\n     'additionalProperties': False,\n     'required': ['group_id',\n                  'role',\n                  'confidence',\n                  'evidence_uids',\n                  'reason'],\n     'properties': {'group_id': {'type': 'string'},\n                    'role': {'enum': ['wall',\n                                   ",
+            "failure_hint": null
+          },
+          {
+            "stage": "drawing_intake",
+            "http_status": 200,
+            "error_type": "ValidationError",
+            "validation_error": "Additional properties are not allowed ('type' was unexpected)\n\nFailed validating 'additionalProperties' in schema:\n    {'type': 'object',\n     'additionalProperties': False,\n     'required': ['summary', 'groups', 'concerns'],\n     'properties': {'summary': {'type': 'string', 'maxLength': 2000},\n                    'concerns': {'type': 'array',\n                                 'maxItems': 30,\n                                 'items': {'type': 'string',\n                                           '",
+            "failure_hint": null
+          },
+          {
+            "stage": "architectural_source_understanding",
+            "http_status": 200,
+            "error_type": "ValueError",
+            "validation_error": "Unknown source evidence",
+            "failure_hint": null
+          },
+          {
+            "stage": "architectural_source_understanding",
+            "http_status": 200,
+            "error_type": "ValueError",
+            "validation_error": "Unknown issue evidence",
+            "failure_hint": null
+          },
+          {
+            "stage": "furniture_semantics",
+            "http_status": 200,
+            "error_type": "ValueError",
+            "validation_error": "Furniture evidence must belong to its source group",
+            "failure_hint": null
+          }
+        ],
+        "prompt_tokens": 986887,
+        "completion_tokens": 23107,
+        "estimated_usd_upper": 0.12246330000000001,
+        "fallback_events": [],
+        "export_errors": [],
+        "elapsed_seconds": 259.59,
+        "ifc_sha256": "11c471bf60ede95d100ab6a478ea415a3ea718b9676e69ba018a83da5d374da4"
+      },
+      "differences": {
+        "added_building_ids": [],
+        "removed_building_ids": [],
+        "changed_building_geometry_ids": [],
+        "added_furniture_ids": [],
+        "removed_furniture_ids": [],
+        "furniture_type_changes": []
+      },
+      "intake": {
+        "status": "success",
+        "stage": "drawing_intake",
+        "model": "deepseek-flash",
+        "applied": [],
+        "skipped": [
+          {
+            "group_id": "S0089",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.92,
+            "evidence_uids": [
+              "tch/197",
+              "tch/220",
+              "tch/228",
+              "tch/29B"
+            ],
+            "reason": "图层“房间名称”、TCH_TEXT 原生类，样例文字为“大厅”“党群服务中心”“艺术培训室”“健身服务”，均为房间功能名，属文字注释而非几何构件。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0015",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.45,
+            "evidence_uids": [
+              "708",
+              "70A",
+              "70B",
+              "70C"
+            ],
+            "reason": "图层 A-EVTR 的 60 条普通 LINE，取样为 150×150 的闭合方框与交叉线组合，图层名含义不明，缺少原生类与文字佐证；孤立小方框不足以判定为柱或墙体。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0036",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.4,
+            "evidence_uids": [
+              "93D/942",
+              "93D/945",
+              "93D/947",
+              "93D/948"
+            ],
+            "reason": "图层“A-平面预留线1”的 LINE，位于楼梯块 93D 范围内，为 100 宽、约 4200 长的细长带状轮廓边线（预留/扶手类示意），无原生构件类支撑，不能归为墙或栏杆以外的明确角色。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0035",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.4,
+            "evidence_uids": [
+              "93D/946",
+              "93D/94B",
+              "93D/94C",
+              "93D/94D"
+            ],
+            "reason": "同为“A-平面预留线1”的 ARC，为上述细长带状轮廓两端的 R50 半圆收头，与 S0036 直线配套组成带圆端的长条示意，属图形细节，单独不足以判定构件角色。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0073",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.4,
+            "evidence_uids": [
+              "EF8",
+              "F11",
+              "F12",
+              "F13"
+            ],
+            "reason": "图层“可见线”的 36 条 LINE，取样为成对平行短线段（约 1600–2100 长），位置分散于外墙/洞口附近，缺少原生类与配套填充，无法确认为墙、洞口或看线。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0074",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.4,
+            "evidence_uids": [
+              "E96/E9B",
+              "E9F",
+              "EA0",
+              "EA2"
+            ],
+            "reason": "图层“可见线”的 LWPOLYLINE，取样为带凹凸缺口的开口折线（非闭合），疑为窗台/栏板投影线，但图层与图形本身不能锁定为窗或墙，且与 S0073 为不同类型需分别对待。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0002",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.35,
+            "evidence_uids": [
+              "750/757/75F/765",
+              "750/757/75F/767",
+              "750/757/75F/773",
+              "750/757/75F/774"
+            ],
+            "reason": "图层 11VID01-MAIN 的 42 个 3DFACE，为带 Z 方向的竖直三角面（局部构件三维表皮），图层前缀含义不明，无法判定为墙、板或家具，未据此推断任何高度或层高。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0003",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.35,
+            "evidence_uids": [
+              "750/757/75F/768"
+            ],
+            "reason": "图层 11VID01-SCREEN 的单条 POLYLINE，为带 Z 值的四点矩形框（首尾含 0,0,0 占位点），疑为屏类面板示意，但数量唯一且无原生类，不能作为家具或墙体的确证。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0090",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.35,
+            "evidence_uids": [
+              "26D",
+              "26E",
+              "26F",
+              "835"
+            ],
+            "reason": "图层“散水”的 LINE，取样均为约 1131 长的 45° 斜线，落于建筑角部，看起来是散水转角的斜切/引线，属室外构造细线，不在可判定角色内，不能当作墙体。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0091",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.35,
+            "evidence_uids": [
+              "236",
+              "238",
+              "834",
+              "836"
+            ],
+            "reason": "同为“散水”图层的 LWPOLYLINE，沿建筑周边平行于外墙的窄长折线，是室外散水轮廓，非承重或分隔构件；图层语义与角色清单不匹配，保留 unknown。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0001",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.3,
+            "evidence_uids": [
+              "850",
+              "8BF",
+              "8C0",
+              "8C1"
+            ],
+            "reason": "图层 0 上 4 个无名块 A$C7D3C65E7 的 INSERT，位于图纸最左侧不同标高位置，块内容未解码，无法判断是图框、标记还是构件。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0046",
+            "role": "unknown",
+            "scope": "group",
+            "confidence": 0.3,
+            "evidence_uids": [
+              "658/698"
+            ],
+            "reason": "Defpoints 图层（非打印辅助层）上的单个块引用 asdgasdg，其外部参照内部含 LATRINE/洁具几何，但该层本身为辅助占位，不能据此外推整个层或块为墙体或洁具。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          }
+        ],
+        "geometry_from_llm": false,
+        "prompt_version": "drawing-intake-v2",
+        "prompt_sha256": "c76a8cfc043a5c189c6078f5fe759a36ca02a2f298f71181fa953d14e714dffd",
+        "summary": "该文件为邻里中心首层/二层/三层平面图（含大量已锁定的天正原生类：TCH_WALL 墙体391+、TCH_OPENING 门窗、TCH_COLUMN 柱、洁具与家具图层）。本次仅对未锁定（locked_role 为空）的 12 个组做本地核对：房间名称文字确认为注释；A-EVTR、可见线、A-平面预留线1、11VID01 系列、散水、Defpoints、图层0 图块等组经取样查看后，多为局部构造线、圆弧收头、非绘图辅助层或未命名块，几何不足以判定为墙/柱/门/窗等结构角色，故保留 unknown。已锁定组（墙体、门窗、柱、洁具、家具、楼梯、标注等）按要求未在输出中重复。所有坐标单位为源文件推测 mm（未声明、未验证），未做任何高度、比例或楼层对齐推断。",
+        "concerns": [
+          "文件未内嵌单位声明，坐标数值按 mm 推测（未验证），未做尺度换算。",
+          "只对未锁定组给出判断；S0008/S0011/S0013/S0014/S0030/S0034/S0043/S0047/S0071/S0072/S0085/S0084 等已按图层+原生类锁定，未在输出中重复，也未逐一核对每个符号。",
+          "S0082（家具层 6497 条 LINE）、S0076（3397 条 ARC）、S0059/S0062/S0065（图框符号海量图元）等超大组未逐件核验，样本不代表组内全部图元，存在混合内容风险。",
+          "11VID01-MAIN / 11VID01-SCREEN 的 3DFACE、POLYLINE 含 Z 值与 (0,0,0) 占位点，导出质量可疑，未据其推断墙体高度或层高。",
+          "S0015、S0035/S0036、S0073/S0074、S0090/S0091 为成对的直线/圆弧/折线组，属构造细部（预留线、可见线、散水转角），单独判读不可靠；如需精确，应在原 DWG 中结合天正构件对象复核。",
+          "Defpoints、图层 0、A-ANNO 等辅助/注释层上的块内容未解码，块内可能包含洁具或家具子图元，但本文件导出未提供其展开几何，故未做角色外推。",
+          "本次为注释/标注层面判断，未做几何闭合性、连通性与房间轮廓的完整校验，不应视为已完成的构件转换。"
+        ],
+        "tool_call_count": 11
+      },
+      "same_pair_code_and_config_verified": true
+    },
+    {
+      "case_id": "02_幼儿园",
+      "source_sha256": "5c26f80118c7520bcd5b7e3693d125318f3cddc040cb3ac492bdc374d6a7b65a",
+      "model": "deepseek-flash",
+      "endpoint": "https://api.deepseek.com",
+      "rules": {
+        "status": "completed",
+        "validation_passed": true,
+        "architecture": 1729,
+        "furniture": 964,
+        "spaces": 130,
+        "buildings": 1,
+        "storeys": 3,
+        "furniture_types": {
+          "toilet": 80,
+          "squat_toilet": 6,
+          "washbasin": 19,
+          "unknown": 35,
+          "bed": 360,
+          "sanitary": 100,
+          "chair": 364
+        },
+        "reviewed_building_components": 0,
+        "reviewed_furniture": 0,
+        "ai_typed_furniture": 0,
+        "intake_evidenced_items": 0,
+        "stages": {
+          "furniture_semantics": "not_run"
+        },
+        "llm_status": "not_requested",
+        "api_attempts": 0,
+        "api_successes": 0,
+        "api_http_successes": 0,
+        "tool_calls": 0,
+        "failed_calls": [],
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "estimated_usd_upper": 0,
+        "fallback_events": [],
+        "export_errors": [],
+        "elapsed_seconds": 139.079,
+        "ifc_sha256": "b501f6886ee76a7275f7a2fb7005ad3a17c2638b8cab7b9a7ca3c6a479b887b4"
+      },
+      "fusion": {
+        "status": "completed",
+        "validation_passed": true,
+        "architecture": 1729,
+        "furniture": 964,
+        "spaces": 130,
+        "buildings": 1,
+        "storeys": 3,
+        "furniture_types": {
+          "toilet": 80,
+          "squat_toilet": 6,
+          "washbasin": 19,
+          "unknown": 35,
+          "bed": 360,
+          "sanitary": 100,
+          "chair": 364
+        },
+        "reviewed_building_components": 0,
+        "reviewed_furniture": 35,
+        "ai_typed_furniture": 0,
+        "intake_evidenced_items": 0,
+        "stages": {
+          "drawing_intake": "success",
+          "drawing_understanding": "failed_or_partial",
+          "furniture_semantics": "success"
+        },
+        "llm_status": "failed_or_partial",
+        "api_attempts": 15,
+        "api_successes": 5,
+        "api_http_successes": 15,
+        "tool_calls": 15,
+        "failed_calls": [
+          {
+            "stage": "architectural_source_understanding",
+            "http_status": 200,
+            "error_type": "ValueError",
+            "validation_error": "Unknown/omitted/duplicate source group",
+            "failure_hint": null
+          },
+          {
+            "stage": "architectural_source_understanding",
+            "http_status": 200,
+            "error_type": "SourceCategoryConflict",
+            "validation_error": "Known custom source category contradicted",
+            "failure_hint": "Proposed class contradicts the explicitly associated source schedule; existing predictions retained."
+          },
+          {
+            "stage": "architectural_source_understanding",
+            "http_status": 200,
+            "error_type": "SourceCategoryConflict",
+            "validation_error": "Known custom source category contradicted",
+            "failure_hint": "Proposed class contradicts the explicitly associated source schedule; existing predictions retained."
+          }
+        ],
+        "prompt_tokens": 907719,
+        "completion_tokens": 20007,
+        "estimated_usd_upper": 0.11531417999999999,
+        "fallback_events": [],
+        "export_errors": [],
+        "elapsed_seconds": 256.801,
+        "ifc_sha256": "3896d1adaea2841485a4cccefbb40a8a12dac26fba54d6092fc941a8e906d178"
+      },
+      "differences": {
+        "added_building_ids": [],
+        "removed_building_ids": [],
+        "changed_building_geometry_ids": [],
+        "added_furniture_ids": [],
+        "removed_furniture_ids": [],
+        "furniture_type_changes": []
+      },
+      "intake": {
+        "status": "success",
+        "stage": "drawing_intake",
+        "model": "deepseek-flash",
+        "applied": [
+          {
+            "group_id": "S0015",
+            "role": "furniture",
+            "confidence": 0.8,
+            "scope": "group",
+            "evidence_uids": [
+              "92B",
+              "971",
+              "973",
+              "974"
+            ],
+            "reason": "图层 01I-FF-卫生 隔断，抽样均为约 40×400mm 的闭合薄板矩形，成排布置于卫浴区，符合卫生间隔断板的符号特征；仅表示隔断板件，不表示洁具本体。",
+            "entity_count": 60
+          }
+        ],
+        "skipped": [
+          {
+            "group_id": "S0001",
+            "role": "annotation",
+            "confidence": 0.85,
+            "scope": "group",
+            "evidence_uids": [
+              "EA80"
+            ],
+            "reason": "图层0单条 DIMENSION，三点形式为尺寸标注几何，非实体构件。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0002",
+            "role": "unknown",
+            "confidence": 0.4,
+            "scope": "group",
+            "evidence_uids": [
+              "121",
+              "1B4",
+              "401",
+              "4EF"
+            ],
+            "reason": "同一组含 rr/aeawgh/awea 等多种块名且插入点跨越全图（含负坐标），属混合块引用；未解码块内几何，不能整体判定。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0003",
+            "role": "unknown",
+            "confidence": 0.3,
+            "scope": "group",
+            "evidence_uids": [
+              "1B4/274",
+              "1B4/276",
+              "529/52E"
+            ],
+            "reason": "图层0的 LINE 多达 5228 条，抽样为方向、长度各异的零散线段，无法归为墙/梁等单一角色。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0004",
+            "role": "unknown",
+            "confidence": 0.3,
+            "scope": "group",
+            "evidence_uids": [
+              "36",
+              "121/125",
+              "121/12D"
+            ],
+            "reason": "图层0多段线混合，抽样既有 2 点短段也有 3 点折线，走向不一，无一致构件特征。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0005",
+            "role": "unknown",
+            "confidence": 0.3,
+            "scope": "group",
+            "evidence_uids": [
+              "183D/1842",
+              "183D/1B00",
+              "183D/1EAB"
+            ],
+            "reason": "图层0 POLYLINE 抽样为薄长四边形（约 300×3400mm）散布于剖面区，可能是剖切填充或构件轮廓，无法确认为墙。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0006",
+            "role": "unknown",
+            "confidence": 0.3,
+            "scope": "group",
+            "evidence_uids": [
+              "E106/E10A",
+              "E10E/E10A",
+              "E110/E10A"
+            ],
+            "reason": "WIPEOUT 无顶点导出（point_count=0），仅知为遮罩对象，既非实体也不能据名称定位构件。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0007",
+            "role": "unknown",
+            "confidence": 0.4,
+            "scope": "group",
+            "evidence_uids": [
+              "11E"
+            ],
+            "reason": "图层 0-内部道路的单条开放多段线，属场地道路轮廓，不在给定构件角色内。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0016",
+            "role": "annotation",
+            "confidence": 0.9,
+            "scope": "group",
+            "evidence_uids": [
+              "E422/EF7A",
+              "E422/EF87"
+            ],
+            "reason": "A-AXIS 图层 DIMENSION，三点三角标注几何，属轴网尺寸标注。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0017",
+            "role": "annotation",
+            "confidence": 0.9,
+            "scope": "group",
+            "evidence_uids": [
+              "E422/E49F",
+              "E422/E4A8",
+              "E422/E4B1"
+            ],
+            "reason": "A-AXIS 图层 TEXT，内容为 P1/P2/P3/P4 轴号文字。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0020",
+            "role": "unknown",
+            "confidence": 0.4,
+            "scope": "group",
+            "evidence_uids": [
+              "E422/E427",
+              "E422/E428"
+            ],
+            "reason": "A-DOTE 线状图元成组平行且横贯剖面区，疑似点/尺寸辅助线，但未定位到具体构件轮廓，不作为构件输出。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0021",
+            "role": "unknown",
+            "confidence": 0.35,
+            "scope": "group",
+            "evidence_uids": [
+              "F4D",
+              "F51"
+            ],
+            "reason": "A-DOTE 多段线为跨越 7 万 mm 的超长直线，属图案填充/辅助线性质，无法对应构件。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0022",
+            "role": "unknown",
+            "confidence": 0.4,
+            "scope": "group",
+            "evidence_uids": [
+              "E82B",
+              "E82D",
+              "E82E"
+            ],
+            "reason": "A-EVTR 图层 30 条短线围合出约 100×850mm 的小四边形，位于食梯附近，疑为电梯/竖井示意，但未解码符号内部，不判为墙柱。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0041",
+            "role": "annotation",
+            "confidence": 0.85,
+            "scope": "group",
+            "evidence_uids": [
+              "64A",
+              "64C:hatch0"
+            ],
+            "reason": "图层 A-面积-建筑，闭合多边形带同名 hatch 边界，属建筑面积计算轮廓线。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0042",
+            "role": "unknown",
+            "confidence": 0.4,
+            "scope": "group",
+            "evidence_uids": [
+              "E422/E7DA",
+              "E422/E7E2"
+            ],
+            "reason": "AXIS 图层的 rar 块引用，可能为轴号圈，但块内几何未解码，未验证为标注符号。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0046",
+            "role": "unknown",
+            "confidence": 0.35,
+            "scope": "group",
+            "evidence_uids": [
+              "1B4/2A0",
+              "1B4/2AA"
+            ],
+            "reason": "CAR_停车位 的 CARN 块插入点坐标达 1.8e6，明显为块基点未归位；无法据插入点定位车位符号，也不想当然设为家具。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0047",
+            "role": "unknown",
+            "confidence": 0.4,
+            "scope": "group",
+            "evidence_uids": [
+              "1B4/2A0/2A7",
+              "1B4/2AA/2A7"
+            ],
+            "reason": "CAR_停车位 的闭合四边形约 2500×5300mm，符合车位画线轮廓，但不属于墙柱门窗家具等构件角色。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0050",
+            "role": "unknown",
+            "confidence": 0.35,
+            "scope": "group",
+            "evidence_uids": [
+              "183D/478F",
+              "183D/4790"
+            ],
+            "reason": "CURTWALL 图层 LINE 为长向近垂直斜线（约 1450mm 长）成对出现，疑为曲线墙/挡墙边线；局部源图显示大量长线交叉，无法确认为墙体实体。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0051",
+            "role": "unknown",
+            "confidence": 0.35,
+            "scope": "group",
+            "evidence_uids": [
+              "183D/5642",
+              "183D/5643",
+              "183D/5645"
+            ],
+            "reason": "CURTWALL 图层闭合四边形约 700×1450mm，疑为曲线墙段或构造柱，但缺乏厚度/材料依据，未判为墙或柱。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0052",
+            "role": "unknown",
+            "confidence": 0.3,
+            "scope": "group",
+            "evidence_uids": [
+              "183D/221B",
+              "183D/4176"
+            ],
+            "reason": "CURTWALL 的 POLYLINE 顶点序列含大量 (0,0,0) 占位点，几何不完整，不能作为墙体几何输出。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0062",
+            "role": "unknown",
+            "confidence": 0.4,
+            "scope": "group",
+            "evidence_uids": [
+              "401/40B",
+              "401/40F"
+            ],
+            "reason": "EVTR 图层闭合小四边形（约 150×360mm），紧邻“食梯”文字，疑为电梯井示意，角色列表中无电梯，未强行归类。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0063",
+            "role": "unknown",
+            "confidence": 0.35,
+            "scope": "group",
+            "evidence_uids": [
+              "1B4/2AF/2B2",
+              "1B4/2B6"
+            ],
+            "reason": "JG-景观 图层闭合带圆角大轮廓，源图局部标注“卸货区”，属景观/场地铺装轮廓，非建筑构件。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0064",
+            "role": "unknown",
+            "confidence": 0.4,
+            "scope": "group",
+            "evidence_uids": [
+              "1B4/1E1/1EC",
+              "1B4/26A/1EC"
+            ],
+            "reason": "LSCP-ROAD 图层的 CIRCLE（半径约 660mm）与 S0065 同名块插入同中心，属景观乔灌木种植符号，不在构件角色内。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0065",
+            "role": "unknown",
+            "confidence": 0.4,
+            "scope": "group",
+            "evidence_uids": [
+              "1B4/1E1",
+              "1B4/26A"
+            ],
+            "reason": "$plan$00004031 块插入 22 处，与 S0064 圆心重合，为种植/景观图块，块内几何未解码。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0066",
+            "role": "unknown",
+            "confidence": 0.3,
+            "scope": "group",
+            "evidence_uids": [
+              "1B4/2C5",
+              "1B4/2C6"
+            ],
+            "reason": "LSCP-ROAD 图层 2910 条 LINE 为场地线/铺装分格线，抽样方向随机，不能判为墙梁等构件。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0067",
+            "role": "unknown",
+            "confidence": 0.35,
+            "scope": "group",
+            "evidence_uids": [
+              "1B4/1BB",
+              "1B4/1CD"
+            ],
+            "reason": "LSCP-ROAD 闭合多边形（含同名 hatch 边界）为道路/铺装面域，非建筑构件。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0075",
+            "role": "annotation",
+            "confidence": 0.85,
+            "scope": "group",
+            "evidence_uids": [
+              "163",
+              "185",
+              "18A"
+            ],
+            "reason": "PUB_TITLE 图层闭合图框四边形（约 11.8 万 × 8.6 万mm），属图框/标题栏框线。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0079",
+            "role": "annotation",
+            "confidence": 0.8,
+            "scope": "group",
+            "evidence_uids": [
+              "E422/E576",
+              "E422/E57B"
+            ],
+            "reason": "RD-红线 图层闭合场地边界多段线，为用地红线参考线，属标注/参考类而非实体墙。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0080",
+            "role": "unknown",
+            "confidence": 0.3,
+            "scope": "group",
+            "evidence_uids": [
+              "10D0"
+            ],
+            "reason": "SURFACE 图层仅 1 条 4470mm 直段，无面域或构件属性，不能判定角色。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0081",
+            "role": "unknown",
+            "confidence": 0.35,
+            "scope": "group",
+            "evidence_uids": [
+              "847",
+              "848",
+              "849"
+            ],
+            "reason": "SURFACE 图层 146 个约 200×400mm 闭合小四边形，成排旋转布置，疑为铺地/构件面标识，无法确认为构件。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0082",
+            "role": "unknown",
+            "confidence": 0.35,
+            "scope": "group",
+            "evidence_uids": [
+              "9D25/D52D",
+              "9D25/D530",
+              "9D25/D536"
+            ],
+            "reason": "SectionCutEdges 图层为约 15mm 的极短线段首尾相接，属剖切边线碎段，无法单独作为墙/板几何。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0092",
+            "role": "unknown",
+            "confidence": 0.35,
+            "scope": "group",
+            "evidence_uids": [
+              "E3EF/E403"
+            ],
+            "reason": "_TCH_BOUNDARY 单个闭合矩形（约 7800×6400mm），为天正边界框，非墙体轮廓。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0095",
+            "role": "unknown",
+            "confidence": 0.3,
+            "scope": "group",
+            "evidence_uids": [
+              "F89",
+              "F8C",
+              "F91"
+            ],
+            "reason": "剖面看线 图层 4191 条 LINE，为剖面可见轮廓线集合，混合梁板墙及装饰线，不能整体定性。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0096",
+            "role": "unknown",
+            "confidence": 0.3,
+            "scope": "group",
+            "evidence_uids": [
+              "F66",
+              "F68",
+              "F69"
+            ],
+            "reason": "剖面看线 图层多段线为剖面辅助轮廓，抽样为 2~3 点短折线，无构件语义。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0097",
+            "role": "unknown",
+            "confidence": 0.3,
+            "scope": "group",
+            "evidence_uids": [
+              "183D/1E8D",
+              "183D/2634",
+              "183D/26CE"
+            ],
+            "reason": "剖面看线 POLYLINE 顶点序列混杂并含 (0,0,0) 占位点，几何不闭合，属混合剖面线，不作墙板判定。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0098",
+            "role": "unknown",
+            "confidence": 0.3,
+            "scope": "group",
+            "evidence_uids": [
+              "121/132"
+            ],
+            "reason": "图层层 单条 200mm 短线，无面域或连接关系，不足以判定。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0099",
+            "role": "unknown",
+            "confidence": 0.35,
+            "scope": "group",
+            "evidence_uids": [
+              "121/129",
+              "121/12B"
+            ],
+            "reason": "图层层 的闭合/开放条带（约 500×6500mm）沿长向布置，疑为铺装或场地图元，非构件。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0100",
+            "role": "unknown",
+            "confidence": 0.3,
+            "scope": "group",
+            "evidence_uids": [
+              "1B4/1C0",
+              "F1A/1C0"
+            ],
+            "reason": "算绿地 sdg 块插入点坐标约 7.6e8（块基点未归位），无法定位绿地符号，块内几何未解码。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0101",
+            "role": "annotation",
+            "confidence": 0.8,
+            "scope": "group",
+            "evidence_uids": [
+              "1B4/1C0/1C7",
+              "1B4/1C0/1C8",
+              "1B4/1C0/1C9"
+            ],
+            "reason": "算绿地 图层的平行长线（约 3 万mm）为绿地面积计算边界辅助线，属标注性质。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0102",
+            "role": "annotation",
+            "confidence": 0.8,
+            "scope": "group",
+            "evidence_uids": [
+              "1B4/1C0/1CA",
+              "1B4/1C0/1CB",
+              "F1A/1C0/1CA"
+            ],
+            "reason": "算绿地 图层闭合四边形为绿地面积统计范围线，属标注/面积线而非实体构件。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0103",
+            "role": "unknown",
+            "confidence": 0.3,
+            "scope": "group",
+            "evidence_uids": [
+              "18"
+            ],
+            "reason": "结构建议 图层 IMAGE：光栅图像，无矢量顶点导出（point_count=0），不可判定构件。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0104",
+            "role": "unknown",
+            "confidence": 0.35,
+            "scope": "group",
+            "evidence_uids": [
+              "22",
+              "23",
+              "24"
+            ],
+            "reason": "结构建议 图层六边形加对角线草图，与“隔振基础/隔振墙”文字相邻，属结构建议示意，不能断定为板或基础几何。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0105",
+            "role": "annotation",
+            "confidence": 0.9,
+            "scope": "group",
+            "evidence_uids": [
+              "20",
+              "21",
+              "26"
+            ],
+            "reason": "结构建议 图层 TEXT，为“隔振基础-隔振垫”“隔振墙”“梁布置有较大问题…”等说明文字，属注释。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          }
+        ],
+        "geometry_from_llm": false,
+        "prompt_version": "drawing-intake-v2",
+        "prompt_sha256": "c76a8cfc043a5c189c6078f5fe759a36ca02a2f298f71181fa953d14e714dffd",
+        "summary": "该 DXF 为幼儿园平立剖面综合图（源 DWG 未提供，单位按 mm 假定、未验证）。锁定组（填充墙/幕墙/TCH 墙、COLUMN 柱、门窗、洁具、家具、RAIL、各类标注、WINDOW 等）按要求未重复输出。对未锁定组，依据图层名、图元类型与局部源图符号：A-AXIS/PUB_TITLE/A-面积-建筑/算绿地/结构建议文字等判为标注类；01I-FF-卫生隔断 的闭合薄板矩形判为家具类（隔断板，不等同于洁具体符号）；图层 0、LSCP-ROAD、CURTWALL、SURFACE、剖面看线、A-DOTE、图层层 等大量组呈混合或证据不足，保持 unknown 并列入 concerns。未做几何闭合/厚度/轴网或楼层对齐验证，未提供天正对象的高度、房间与洞口参数；天正自定义对象仅部分恢复（TCH_WALL 1156/1163、TCH_COLUMN 58/288、TCH_OPENING 349 等），因此转换不可能完整。",
+        "concerns": [
+          "单位按 mm 假定（源 DWG 未声明），未做比例/坐标校准；所有尺寸仅来自 DXF 顶点，未经实测验证。",
+          "天正自定义对象仅部分恢复：TCH_WALL 1156/1163、TCH_COLUMN 58/288、TCH_OPENING 349、TCH_RECTSTAIR 9/10 等，且无高度、房间、构造层信息，无法保证墙体/洞口完整转换。",
+          "图层0 的 LINE(5228)/LWPOLYLINE(690)/POLYLINE(824)/INSERT(148)/WIPEOUT(132) 均为混合组，本报告仅作 unknown，未整体外推到墙梁。",
+          "S0088（WINDOW 图层 TCH_OPENING，locked_role=unknown）与同名开洞符号 S0089（window）几何特征一致，但锁定为 unknown，未改动，需人工复核是否应作窗。",
+          "CURTWALL 三个组（S0050/S0051/S0052）疑为曲线墙或挡墙，但源图局部呈大量交叉长线、部分顶点为 (0,0,0) 占位，无法确认为墙体，须回到原 DWG 核对。",
+          "图层 EVTR（S0022/S0062）紧邻“食梯”文字的小四边形疑为电梯井示意，角色表无电梯，未强行归类。",
+          "LSCP-ROAD、JG-景观、SURFACE、算绿地（S0100）、CAR_停车位 主要属场地/景观/铺装表达，不在构件角色内，保持 unknown。",
+          "剖面看线（S0095/S0096/S0097）为混合剖面可见线，含梁板墙装饰线；SectionCutEdges（S0082）仅为约 15mm 剖切碎段，无法据此重建剖面构件。",
+          "A-DOTE、图层层、_TCH_BOUNDARY、PUB_TITLE、A-面积-建筑 等辅助图层仅按名称与几何形态判为标注，不构成实体几何。",
+          "未验证各图面是否为同一楼层/同一轴网对齐；图面内存在多处相距数十万 mm 的并行副本，块基点未归位（如 S0046、S0100），坐标不可直接用于合并。",
+          "本次未输出墙厚、柱截面、门窗洞口高度等参数，也未承诺完整转换；空房间轮廓未被当作实体墙。"
+        ],
+        "tool_call_count": 9
+      },
+      "previous_attempts": [
+        {
+          "case_id": "02_幼儿园",
+          "source_sha256": "5c26f80118c7520bcd5b7e3693d125318f3cddc040cb3ac492bdc374d6a7b65a",
+          "model": "deepseek-flash",
+          "endpoint": "https://api.deepseek.com",
+          "rules": {
+            "status": "completed",
+            "validation_passed": true,
+            "architecture": 1729,
+            "furniture": 964,
+            "spaces": 130,
+            "buildings": 1,
+            "storeys": 3,
+            "furniture_types": {
+              "toilet": 80,
+              "squat_toilet": 6,
+              "washbasin": 19,
+              "unknown": 35,
+              "bed": 360,
+              "sanitary": 100,
+              "chair": 364
+            },
+            "reviewed_building_components": 0,
+            "reviewed_furniture": 0,
+            "ai_typed_furniture": 0,
+            "intake_evidenced_items": 0,
+            "stages": {
+              "furniture_semantics": "not_run"
+            },
+            "llm_status": "not_requested",
+            "api_attempts": 0,
+            "api_successes": 0,
+            "tool_calls": 0,
+            "failed_calls": [],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "estimated_usd_upper": 0,
+            "fallback_events": [],
+            "export_errors": [],
+            "elapsed_seconds": 128.584,
+            "ifc_sha256": "b6fd970451468d2f08d270420986e48234918f05ace61abfc46a7d1b12b5e466"
+          },
+          "fusion": {
+            "status": "completed",
+            "validation_passed": true,
+            "architecture": 1729,
+            "furniture": 964,
+            "spaces": 130,
+            "buildings": 1,
+            "storeys": 3,
+            "furniture_types": {
+              "toilet": 80,
+              "squat_toilet": 6,
+              "washbasin": 19,
+              "unknown": 35,
+              "bed": 360,
+              "sanitary": 100,
+              "chair": 364
+            },
+            "reviewed_building_components": 0,
+            "reviewed_furniture": 35,
+            "ai_typed_furniture": 0,
+            "intake_evidenced_items": 0,
+            "stages": {
+              "drawing_intake": "success",
+              "drawing_understanding": "failed_or_partial",
+              "furniture_semantics": "success"
+            },
+            "llm_status": "failed_or_partial",
+            "api_attempts": 15,
+            "api_successes": 5,
+            "tool_calls": 26,
+            "failed_calls": [
+              {
+                "stage": "architectural_source_understanding",
+                "http_status": 200,
+                "error_type": "ValueError",
+                "validation_error": "Truncated model output",
+                "failure_hint": null
+              },
+              {
+                "stage": "architectural_source_understanding",
+                "http_status": 200,
+                "error_type": "ValueError",
+                "validation_error": "Truncated model output",
+                "failure_hint": null
+              },
+              {
+                "stage": "architectural_source_understanding",
+                "http_status": 200,
+                "error_type": "ValueError",
+                "validation_error": "Truncated model output",
+                "failure_hint": null
+              }
+            ],
+            "prompt_tokens": 614846,
+            "completion_tokens": 36217,
+            "estimated_usd_upper": 0.12427567199999999,
+            "fallback_events": [],
+            "export_errors": [],
+            "elapsed_seconds": 322.892,
+            "ifc_sha256": "2bd619c6a0dad4104b7e7cb2bc761b793c6ab94c35cbfbbc2302af342a97a4e5"
+          },
+          "differences": {
+            "added_building_ids": [],
+            "removed_building_ids": [],
+            "changed_building_geometry_ids": [],
+            "added_furniture_ids": [],
+            "removed_furniture_ids": [],
+            "furniture_type_changes": []
+          },
+          "intake": {
+            "status": "success",
+            "stage": "drawing_intake",
+            "model": "deepseek-flash",
+            "applied": [
+              {
+                "group_id": "S0015",
+                "role": "sanitary",
+                "scope": "group",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "92B",
+                  "971",
+                  "973",
+                  "974",
+                  "9C8",
+                  "A43"
+                ],
+                "reason": "图层名“01I-FF-卫生 隔断”，60 个实体均为 4 点闭合细长矩形（约 120–430mm），分布在卫生间区域，是卫生间隔断板/隔断门扇符号，非结构墙体。",
+                "entity_count": 60
+              },
+              {
+                "group_id": "S0050",
+                "role": "wall",
+                "scope": "group",
+                "confidence": 0.82,
+                "evidence_uids": [
+                  "183D/478F",
+                  "183D/4790",
+                  "183D/4791",
+                  "183D/4792"
+                ],
+                "reason": "CURTWALL 图层，实体为近乎平行的细长双线（长约 1.4m、间距约 100mm）并带横向连接线，构成封闭墙身轮廓，判为曲墙/挡墙墙身线。",
+                "entity_count": 61
+              },
+              {
+                "group_id": "S0052",
+                "role": "wall",
+                "scope": "group",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "183D/221B",
+                  "183D/4176",
+                  "183D/417E",
+                  "183D/4186"
+                ],
+                "reason": "与 S0050 同一 CURTWALL 图层、同一坐标区段的闭合四边墙段轮廓，构成墙体外皮/内皮，判为墙。",
+                "entity_count": 14
+              }
+            ],
+            "skipped": [
+              {
+                "group_id": "S0016",
+                "role": "annotation",
+                "scope": "group",
+                "confidence": 0.95,
+                "evidence_uids": [
+                  "E422/EF7A",
+                  "E422/EF87",
+                  "E422/EF94",
+                  "E422/EFA1"
+                ],
+                "reason": "A-AXIS 图层上的 DIMENSION 实体，含三处定义点，属轴网尺寸标注。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0017",
+                "role": "annotation",
+                "scope": "group",
+                "confidence": 0.92,
+                "evidence_uids": [
+                  "E422/E49F",
+                  "E422/E4A8",
+                  "E422/E4B1",
+                  "E422/E4BA"
+                ],
+                "reason": "A-AXIS 图层 TEXT，内容为 P1、P2、P3、P4 等轴号文字，属轴网标注。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0001",
+                "role": "annotation",
+                "scope": "group",
+                "confidence": 0.9,
+                "evidence_uids": [
+                  "EA80"
+                ],
+                "reason": "唯一实体为 DIMENSION，属尺寸标注，非建筑构件。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0042",
+                "role": "annotation",
+                "scope": "group",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "E422/E7DA",
+                  "E422/E7E2",
+                  "E422/E7E3",
+                  "E422/E7E4"
+                ],
+                "reason": "AXIS 图层 INSERT（块 rar），插入点为规则轴网交点，判为轴号圆圈符号。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0041",
+                "role": "annotation",
+                "scope": "group",
+                "confidence": 0.85,
+                "evidence_uids": [
+                  "64A",
+                  "64C:hatch0",
+                  "64D",
+                  "64E"
+                ],
+                "reason": "图层“A-面积-建筑”，为闭合多段线面积框及其 hatch 填充边界，用于建筑面积统计，属标注类参考几何而非墙体。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0079",
+                "role": "annotation",
+                "scope": "group",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "E422/E576",
+                  "E422/E57B",
+                  "E422/E57C",
+                  "E422/E57D"
+                ],
+                "reason": "图层“RD-红线”，为场地用地红线内外两条闭合/开口边界线，属设计参考线。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0075",
+                "role": "annotation",
+                "scope": "group",
+                "confidence": 0.85,
+                "evidence_uids": [
+                  "163",
+                  "185",
+                  "18A",
+                  "E422/E481"
+                ],
+                "reason": "PUB_TITLE 图层上的大尺寸 4 点矩形，尺寸约 80m×60m 量级且彼此拼合，为图框/标题栏边框。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0101",
+                "role": "annotation",
+                "scope": "group",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "1B4/1C0/1C7",
+                  "1B4/1C0/1C8",
+                  "1B4/1C0/1C9",
+                  "F1A/1C0/1C7"
+                ],
+                "reason": "图层“算绿地”，三条平行长线位于绿地计算区，属绿地面积计算的辅助边界线。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0102",
+                "role": "annotation",
+                "scope": "group",
+                "confidence": 0.85,
+                "evidence_uids": [
+                  "1B4/1C0/1CA",
+                  "1B4/1C0/1CB",
+                  "F1A/1C0/1CA",
+                  "F1A/1C0/1CB"
+                ],
+                "reason": "图层“算绿地”，闭合四边形为绿地面积计算范围框，非建筑构件。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0104",
+                "role": "annotation",
+                "scope": "group",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "22",
+                  "23",
+                  "24",
+                  "25"
+                ],
+                "reason": "图层“结构建议”，为六边形加对角线的示意图形，配合该层文字“隔振基础/隔振墙”，属结构方案示意图元。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0105",
+                "role": "annotation",
+                "scope": "group",
+                "confidence": 0.95,
+                "evidence_uids": [
+                  "20",
+                  "21",
+                  "26"
+                ],
+                "reason": "图层“结构建议”TEXT，内容为隔振基础、隔振墙及梁布置问题说明，纯文字注释。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0003",
+                "role": "unknown",
+                "scope": "group",
+                "confidence": 0.9,
+                "evidence_uids": [
+                  "1B4/274",
+                  "1B4/276",
+                  "529/52E",
+                  "529/52F"
+                ],
+                "reason": "图层 0 上 5228 条 LINE，样本横跨平面区与剖面区、方向与长度差异极大（约 0.9m～7.4m），属混合未分类几何，不能整体归为墙或任一结构角色。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0097",
+                "role": "unknown",
+                "scope": "group",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "183D/1E8D",
+                  "183D/2634"
+                ],
+                "reason": "剖面看线图层 1151 条 POLYLINE，含大量 (0,0,0) 补位点与自相交折线，同一组内符号含义混杂，无法确认单一角色。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0095",
+                "role": "unknown",
+                "scope": "group",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "F89",
+                  "F8C",
+                  "F8E",
+                  "F91"
+                ],
+                "reason": "剖面看线图层 LINE，局部视图可见为剖面轮廓/看线直线，与板、梁、墙线混在一起，缺少足够依据区分具体构件角色。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0066",
+                "role": "unknown",
+                "scope": "group",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "1B4/2C5",
+                  "1B4/2C6",
+                  "1B4/2D1"
+                ],
+                "reason": "LSCP-ROAD 图层 2910 条 LINE，为场地道路线状几何，角色表无道路项，且为平面/其他图纸混合，保持 unknown。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0067",
+                "role": "unknown",
+                "scope": "group",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "1B4/1BB",
+                  "1B4/1CD",
+                  "1B4/1CE:hatch0"
+                ],
+                "reason": "LSCP-ROAD 图层闭合多段线（含 hatch 边界），为道路/铺装轮廓，非建筑构件，角色无法落入给定枚举。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0005",
+                "role": "unknown",
+                "scope": "group",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "183D/1842",
+                  "183D/1B00",
+                  "183D/1B35",
+                  "183D/1EAB"
+                ],
+                "reason": "图层 0 的 4 点 POLYLINE（含 (0,0,0) 补位点），为细长四边形，位置分散于不同图纸区，无法确认是柱、梁还是图例。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0004",
+                "role": "unknown",
+                "scope": "group",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "36",
+                  "121/125",
+                  "121/12D",
+                  "121/133"
+                ],
+                "reason": "图层 0 的 690 条 LWPOLYLINE，长度从数百 mm 到 22m 跨度极大且分散，属混合未分类线，不能整体定性。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0022",
+                "role": "unknown",
+                "scope": "group",
+                "confidence": 0.85,
+                "evidence_uids": [
+                  "E82B",
+                  "E82D",
+                  "E82E",
+                  "E82F"
+                ],
+                "reason": "A-EVTR 图层：约 1.4m×1.1m 矩形内加对角交叉线，为电梯/食梯符号（与文字“食梯”同区），给定角色表无设备类，故判 unknown。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0062",
+                "role": "unknown",
+                "scope": "group",
+                "confidence": 0.85,
+                "evidence_uids": [
+                  "401/40B",
+                  "401/40F",
+                  "401/410",
+                  "401/411"
+                ],
+                "reason": "EVTR 图层，与 S0022 同类电梯井符号，且与 TEXT“食梯”（401/405）位置重合，属垂直运输设备，非清单内角色。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0064",
+                "role": "unknown",
+                "scope": "group",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "1B4/1E1/1EC",
+                  "1B4/26A/1EC"
+                ],
+                "reason": "LSCP-ROAD 图层 CIRCLE 为圆形平面符号，与 S0065 同名块插入点重合，局部视图显示为树木冠幅及分枝线，属景观植物图例，非家具/洁具。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0065",
+                "role": "unknown",
+                "scope": "group",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "1B4/1E1",
+                  "1B4/26A",
+                  "1B4/26B",
+                  "1B4/26C"
+                ],
+                "reason": "块 $plan$00004031 插入点与 S0064 圆重合，为景观树符号块，角色表无对应项。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0046",
+                "role": "unknown",
+                "scope": "group",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "1B4/2A0",
+                  "1B4/2AA",
+                  "1B4/2AB",
+                  "1B4/2AC"
+                ],
+                "reason": "CAR_停车位图层块 CARN（车辆符号），插入坐标远离平面主体（约 1.88e6），属场地停车图例，非建筑家具。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0047",
+                "role": "unknown",
+                "scope": "group",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "1B4/2A0/2A7",
+                  "1B4/2A0/2A8",
+                  "1B4/2AA/2A7"
+                ],
+                "reason": "CAR_停车位图层闭合四边形约 2.7m×5.3m，为停车位轮廓线，角色表无车位/场地铺装项，保持 unknown。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0006",
+                "role": "unknown",
+                "scope": "group",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "E106/E10A",
+                  "E10E/E10A",
+                  "E10F/E10A",
+                  "E110/E10A"
+                ],
+                "reason": "图层 0 的 WIPEOUT 遮罩对象，解码后无顶点坐标，仅知为图形遮罩，无法判定任何建筑角色。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0103",
+                "role": "unknown",
+                "scope": "group",
+                "confidence": 0.9,
+                "evidence_uids": [
+                  "18"
+                ],
+                "reason": "图层“结构建议”的 IMAGE 实体，无矢量几何（points_mm 为空），只能确认是位图参考，无法转译为构件。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0100",
+                "role": "unknown",
+                "scope": "group",
+                "confidence": 0.85,
+                "evidence_uids": [
+                  "1B4/1C0",
+                  "F1A/1C0"
+                ],
+                "reason": "“算绿地”图层的块 sdg 插入，插入点坐标达 7.6e9 量级，明显为插入变换异常，无法确认其内容与位置，不做角色判定。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              }
+            ],
+            "geometry_from_llm": false,
+            "prompt_version": "drawing-intake-v2",
+            "prompt_sha256": "c76a8cfc043a5c189c6078f5fe759a36ca02a2f298f71181fa953d14e714dffd",
+            "summary": "已按要求先做图形语义判读：本文件为幼儿园平/立/剖面综合图（平面主体 x≈250k–350k，剖面/立面位于 x≈390k–570k），单位为未声明的 mm。受锁定图层（A-WALL-填充墙、COLUMN、WINDOW、A-DOOR-门窗、A-家具、卫生洁具、RAIL 等）约束的组未重复输出。本次基于实体几何与图层名，把尺寸标注、轴号、红线、面积/绿地计算线、标题框、结构建议标注等判为 annotation；把 CURTWALL 图层中成对出现的细长墙身轮廓与填充线判为 wall；把 01I-FF-卫生 隔断 的小矩形隔断板判为 sanitary。天正自定义对象未全部解码、图层0混合大组与树木/汽车/电梯等图元无法落入给定角色表，均保留 unknown 并列入 concerns。",
+            "concerns": [
+              "DXF 为 DWG 的可移植解析：天正自定义对象请求 TCH_WALL 1163、TCH_OPENING 349、TCH_COLUMN 288，实际恢复 TCH_WALL 1156、TCH_COLUMN 仅 58，柱/门窗等构件可能缺失或降级为普通图元，不能承诺完整还原。",
+              "源文件未声明单位，按 mm 假设（未验证），所有尺寸仅为本文件内相对判读，不能作为实测或标高依据。",
+              "图纸为多图叠加：平面（x≈250k–350k）与剖面/立面（x≈390k–570k）混在同一模型空间，未做楼层对齐或楼层归属推断。",
+              "图层 0 的 S0003(5228 LINE)、S0005(824 POLYLINE)、S0004(690 LWPOLYLINE)、S0002(148 INSERT) 均为混合/未分类几何，含匿名块 rr、aeawgh、awea，整体只能保持 unknown。",
+              "CURTWALL 图层的墙身判读基于细长双线与闭合四边轮廓，未验证其是否为挡土墙、幕墙或景墙，也未取得高度/厚度属性，role=wall 仅为几何语义判读。",
+              "01I-FF-卫生 隔断 的隔断板判为 sanitary 依据图层名与小矩形几何，未确认是隔断板、隔断门扇还是洁具配件。",
+              "电梯/食梯（A-EVTR、EVTR）、树木（LSCP-ROAD 圆与 $plan$00004031 块）、车辆（CARN）等设备与景观图例无对应角色，已保留 unknown，若需要请扩展角色表。",
+              "WIPEOUT 组 S0006 解码后无任何顶点；IMAGE 组 S0103 无矢量几何，均无法参与几何校验。",
+              "块 sdg（S0100）插入点坐标异常（约 7.6e9），疑为代理对象或变换错误，其内部“算绿地”图形无法定位。",
+              "S0111.. 等未逐一检视的组（S0081 SURFACE 小方块、S0063 JG-景观、S0099 图层层、S0092 _TCH_BOUNDARY、S0082 SectionCutEdges、S0020/S0021 A-DOTE、S0095/S0096 剖面看线、S0007 内部道路、S0098 单线）因工具预算耗尽未做局部放大核验，全部未给角色，需人工复核。",
+              "剖面区密度极高且 LINE/POLYLINE 采样点被截断或补 (0,0,0)，无法据此重建剖面墙体、梁、板之间的连接关系。"
+            ],
+            "tool_call_count": 12
+          }
+        }
+      ],
+      "same_pair_code_and_config_verified": true
+    },
+    {
+      "case_id": "03_社区公服楼",
+      "source_sha256": "eae4e5153a54a0019239d04e37a8df47d8ddfa08df199d6f73a9c298748dd8c2",
+      "model": "deepseek-flash",
+      "endpoint": "https://api.deepseek.com",
+      "rules": {
+        "status": "completed",
+        "validation_passed": true,
+        "architecture": 1853,
+        "furniture": 275,
+        "spaces": 193,
+        "buildings": 1,
+        "storeys": 7,
+        "furniture_types": {
+          "toilet": 20,
+          "washbasin": 70,
+          "sanitary": 89,
+          "chair": 2,
+          "unknown": 94
+        },
+        "reviewed_building_components": 0,
+        "reviewed_furniture": 0,
+        "ai_typed_furniture": 0,
+        "intake_evidenced_items": 0,
+        "stages": {
+          "furniture_semantics": "not_run"
+        },
+        "llm_status": "not_requested",
+        "api_attempts": 0,
+        "api_successes": 0,
+        "api_http_successes": 0,
+        "tool_calls": 0,
+        "failed_calls": [],
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "estimated_usd_upper": 0,
+        "fallback_events": [],
+        "export_errors": [],
+        "elapsed_seconds": 212.928,
+        "ifc_sha256": "918c19c4d13cd6a22d6b329cb1a15b1eacf5a890e12448f11cf6139e3a02ec64"
+      },
+      "fusion": {
+        "status": "completed",
+        "validation_passed": true,
+        "architecture": 1853,
+        "furniture": 319,
+        "spaces": 193,
+        "buildings": 1,
+        "storeys": 7,
+        "furniture_types": {
+          "toilet": 22,
+          "washbasin": 70,
+          "sanitary": 89,
+          "chair": 2,
+          "unknown": 136
+        },
+        "reviewed_building_components": 1478,
+        "reviewed_furniture": 136,
+        "ai_typed_furniture": 0,
+        "intake_evidenced_items": 88,
+        "stages": {
+          "drawing_intake": "success",
+          "drawing_understanding": "success",
+          "furniture_semantics": "success"
+        },
+        "llm_status": "success",
+        "api_attempts": 15,
+        "api_successes": 8,
+        "api_http_successes": 15,
+        "tool_calls": 17,
+        "failed_calls": [],
+        "prompt_tokens": 1005136,
+        "completion_tokens": 15768,
+        "estimated_usd_upper": 0.15902112,
+        "fallback_events": [],
+        "export_errors": [],
+        "elapsed_seconds": 310.537,
+        "ifc_sha256": "0de7743d2e4cca2f811e4aadb88cb3e338d728b4cd470e25d3a9f49ecd457500"
+      },
+      "differences": {
+        "added_building_ids": [],
+        "removed_building_ids": [],
+        "changed_building_geometry_ids": [],
+        "added_furniture_ids": [
+          "furniture:01c8f5ee7d300c",
+          "furniture:0b99b3ef10197e",
+          "furniture:0e8af34907484f",
+          "furniture:1441e48f5a40fe",
+          "furniture:1d90fc6344ba97",
+          "furniture:1ded87ab17be79",
+          "furniture:1f3baa2b546eb2",
+          "furniture:2300d6c77fadc7",
+          "furniture:27ef2624340038",
+          "furniture:2c484c7772caa7",
+          "furniture:2cd3d0d082e614",
+          "furniture:2f6e9d0fe1e27c",
+          "furniture:33c38cd2d69d18",
+          "furniture:450b590b915fd7",
+          "furniture:472ccc2433ab81",
+          "furniture:51a429df4355e6",
+          "furniture:58f40dc431dfcd",
+          "furniture:5a77446b81989e",
+          "furniture:5b18ead32c9ac6",
+          "furniture:5caf3297794805",
+          "furniture:6342f0a2e1697c",
+          "furniture:6678cb5ce45c62",
+          "furniture:6b6ed3c26cb26c",
+          "furniture:6e61526776a507",
+          "furniture:754954550ae5f1",
+          "furniture:7804c063eb8eb3",
+          "furniture:79bd1886a24b22",
+          "furniture:836322fdff072e",
+          "furniture:85a32bd5ede266",
+          "furniture:871ba002496f09",
+          "furniture:88824d20b657d2",
+          "furniture:8d22a763a453fb",
+          "furniture:b176fae6e42173",
+          "furniture:b301784b97bd20",
+          "furniture:b6c3671fd75297",
+          "furniture:c121701ce7a8df",
+          "furniture:c6561986987f35",
+          "furniture:c99b95bc1a156e",
+          "furniture:c9f7c132430e5e",
+          "furniture:ccc1ea991cea15",
+          "furniture:d41fc6579a03cc",
+          "furniture:d45cf5875b0889",
+          "furniture:e5e0f05d82def5",
+          "furniture:e992627e4e2443",
+          "furniture:f700878cb235b2",
+          "furniture:fd42af4ba7dc72"
+        ],
+        "removed_furniture_ids": [
+          "furniture:549db78eea7f88",
+          "furniture:c279cc95f24550"
+        ],
+        "furniture_type_changes": []
+      },
+      "intake": {
+        "status": "success",
+        "stage": "drawing_intake",
+        "model": "deepseek-flash",
+        "applied": [
+          {
+            "group_id": "S0001",
+            "role": "furniture",
+            "confidence": 0.8,
+            "scope": "group",
+            "evidence_uids": [
+              "4F0/520",
+              "4F0/521",
+              "4F0/522",
+              "4F0/5DF"
+            ],
+            "reason": "layer 0 整圆，半径约 600/1200mm，按等间距阵列布置于房间内，与相邻直线组合成桌几类平面符号；不属于墙体（无厚度闭合轮廓），判为家具符号。",
+            "entity_count": 48
+          },
+          {
+            "group_id": "S0004",
+            "role": "sanitary",
+            "confidence": 0.8,
+            "scope": "group",
+            "evidence_uids": [
+              "694/6A3",
+              "694/6A5",
+              "694/6AC",
+              "694/6B0"
+            ],
+            "reason": "0-TOL（洁具）层椭圆组，尺寸约 100×80mm 级，多个同心/成对椭圆构成便器座圈与水箱轮廓，位于卫生间隔间内，判为洁具符号。",
+            "entity_count": 10
+          },
+          {
+            "group_id": "S0005",
+            "role": "sanitary",
+            "confidence": 0.85,
+            "scope": "group",
+            "evidence_uids": [
+              "685",
+              "6E5"
+            ],
+            "reason": "0-TOL 层块参照 yg400，两处间隔 450mm 并排插入，yg400 为常用蹲便器图块名，判为洁具。",
+            "entity_count": 2
+          },
+          {
+            "group_id": "S0006",
+            "role": "sanitary",
+            "confidence": 0.8,
+            "scope": "group",
+            "evidence_uids": [
+              "685/68D",
+              "685/68E",
+              "685/68F",
+              "685/690"
+            ],
+            "reason": "0-TOL 层直线首尾相接构成 450×450mm 方形轮廓，包围 yg400 图块，为该洁具图块的配套轮廓，判为洁具组成。",
+            "entity_count": 108
+          },
+          {
+            "group_id": "S0081",
+            "role": "sanitary",
+            "confidence": 0.8,
+            "scope": "group",
+            "evidence_uids": [
+              "BCB/BD0/BD6",
+              "BCB/BD0/BD7",
+              "BCB/BD0/BDA"
+            ],
+            "reason": "_0 层在 $plan$00001613 块参照（坐便器详图）原点附近的多段圆弧，半径约 100mm 级、沿中心对称布置，构成便器/水箱轮廓，判为洁具符号。",
+            "entity_count": 54
+          },
+          {
+            "group_id": "S0082",
+            "role": "sanitary",
+            "confidence": 0.8,
+            "scope": "group",
+            "evidence_uids": [
+              "BCB/BD0/BDB",
+              "BEE/BD0/BDB"
+            ],
+            "reason": "_0 层两处同心圆（半径约 100mm），间距 900mm 重复出现，位于坐便器详图块内，符合洁具盖/排污口图例，判为洁具。",
+            "entity_count": 2
+          },
+          {
+            "group_id": "S0083",
+            "role": "sanitary",
+            "confidence": 0.8,
+            "scope": "group",
+            "evidence_uids": [
+              "BCB/BEC",
+              "BEE/BEC"
+            ],
+            "reason": "_0 层椭圆，长轴约 640mm，成对间隔 900mm 重复，与便器座圈比例相符，位于卫浴详图块内，判为洁具符号。",
+            "entity_count": 14
+          },
+          {
+            "group_id": "S0101",
+            "role": "furniture",
+            "confidence": 0.8,
+            "scope": "group",
+            "evidence_uids": [
+              "DD/E5",
+              "DD/E9",
+              "DD/ED",
+              "DD/EE"
+            ],
+            "reason": "医疗设备-电 层圆弧，拼成约 500×650mm 的圆角设备外形（块属性标注 650/500），属设备图例符号，可作家具/设备符号提取。",
+            "entity_count": 624
+          },
+          {
+            "group_id": "S0102",
+            "role": "furniture",
+            "confidence": 0.8,
+            "scope": "group",
+            "evidence_uids": [
+              "DD/EA",
+              "DD/EB",
+              "DD/EC",
+              "DD/F1"
+            ],
+            "reason": "医疗设备-电 层直线，与同组圆弧同坐标围合（如 -1009887 竖直边、-1009224 横向边），构成同一设备图例的直边部分，判为设备/家具符号而非墙体。",
+            "entity_count": 336
+          }
+        ],
+        "skipped": [
+          {
+            "group_id": "S0007",
+            "role": "annotation",
+            "confidence": 0.9,
+            "scope": "group",
+            "evidence_uids": [
+              "1486",
+              "1493",
+              "14A0",
+              "14AD"
+            ],
+            "reason": "A-AXIS 图层 DIMENSION，三点式轴网尺寸，沿 -1281283 一条基线连续标注，属轴网标注。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0015",
+            "role": "annotation",
+            "confidence": 0.8,
+            "scope": "group",
+            "evidence_uids": [
+              "26",
+              "41",
+              "45",
+              "49"
+            ],
+            "reason": "A-DOTE 层块参照 A$C6C9B3719 的插入点（6469225, -1365470/-1065470/-165470/134529）恰为 _0 层图框矩形四角，判为图框/图签定位标记，而非建筑构件。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0016",
+            "role": "annotation",
+            "confidence": 0.8,
+            "scope": "group",
+            "evidence_uids": [
+              "26/32",
+              "26/33",
+              "26/34",
+              "26/35"
+            ],
+            "reason": "A-DOTE 层长直线，起终点为 6323318/6333818/6346118/6353318 的整跨竖向线，贯穿整张图纸，符合定位轴线/图幅辅助线特征。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0031",
+            "role": "annotation",
+            "confidence": 0.85,
+            "scope": "group",
+            "evidence_uids": [
+              "12A",
+              "139"
+            ],
+            "reason": "A-面积-建筑 层块参照（含“面积”块与 A$C53A44468）定点插入于面积统计区，属面积统计标注件。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0032",
+            "role": "annotation",
+            "confidence": 0.85,
+            "scope": "group",
+            "evidence_uids": [
+              "208",
+              "209",
+              "211"
+            ],
+            "reason": "A-面积-建筑 层闭合多段线，为矩形/多边形房间面积计算边界（如 31650×18150 的大块），非墙体实体轮廓，判为面积标注轮廓。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0033",
+            "role": "annotation",
+            "confidence": 0.9,
+            "scope": "group",
+            "evidence_uids": [
+              "tch/AAA",
+              "tch/AAB",
+              "tch/AAC",
+              "tch/AAD"
+            ],
+            "reason": "A-面积-建筑 层 TCH_TEXT，内容为“楼梯间公摊…”“电梯间面积归属…”“养老专用梯算养老内部空间”等面积分摊说明，纯文字标注。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0035",
+            "role": "annotation",
+            "confidence": 0.85,
+            "scope": "group",
+            "evidence_uids": [
+              "4F0/5FB",
+              "4F0/610",
+              "625/5FB",
+              "625/610"
+            ],
+            "reason": "Defpoints 层 DIMENSION，均为 1050mm 量级的短尺寸三元素，配合 R750/650/500 的文字说明，属尺寸标注（非打印层）。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0038",
+            "role": "annotation",
+            "confidence": 0.95,
+            "scope": "group",
+            "evidence_uids": [
+              "9AD"
+            ],
+            "reason": "Defpoints 层单条 TEXT“B1图框为1.5倍首层图框”，为出图比例说明性文字。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0039",
+            "role": "annotation",
+            "confidence": 0.9,
+            "scope": "group",
+            "evidence_uids": [
+              "tch/203",
+              "tch/206",
+              "tch/207",
+              "tch/212"
+            ],
+            "reason": "Defpoints 层 TCH_TEXT 共 84 条，内容为“预留篮球场地条件”“有燃气”“18㎡”“正常留窗”等设计条件/尺寸注释，属文字标注。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0086",
+            "role": "annotation",
+            "confidence": 0.85,
+            "scope": "group",
+            "evidence_uids": [
+              "11",
+              "16",
+              "18",
+              "19"
+            ],
+            "reason": "layer 0 闭合矩形，四角为 6259225/6469225 与大跨度 Y 值，逐层堆叠 301000×300000mm 量级，符合图幅/图框外框，非建筑实体。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0099",
+            "role": "annotation",
+            "confidence": 0.85,
+            "scope": "group",
+            "evidence_uids": [
+              "12A/132",
+              "12A/137",
+              "139/13E"
+            ],
+            "reason": "人数计算 层闭合多段线，位于 7.2e6 级偏移的计算附图区，为人数/面积计算范围框，属标注性图元。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0100",
+            "role": "annotation",
+            "confidence": 0.9,
+            "scope": "group",
+            "evidence_uids": [
+              "tch/445",
+              "tch/44E",
+              "tch/44F",
+              "tch/450"
+            ],
+            "reason": "人数计算 层 TCH_TEXT，内容为“办公-98人（人均6）”“养老床位数-30床”等人数统计文字，属标注。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          }
+        ],
+        "geometry_from_llm": false,
+        "prompt_version": "drawing-intake-v2",
+        "prompt_sha256": "c76a8cfc043a5c189c6078f5fe759a36ca02a2f298f71181fa953d14e714dffd",
+        "summary": "本文件为社区公服楼（2#、3#、4#）平面/详图混合的 DXF，图层已包含大量锁定角色组（墙体、柱、门、窗、楼梯、家具、洁具、标注等），这些锁定组按规则未在本次输出中重复判定。本次仅对锁定角色为空的组做角色归并：①标注类——A-AXIS 轴网尺寸（S0007）、A-面积-建筑 的面积轮廓与文字（S0031/S0032/S0033）、Defpoints 标注文字（S0038/S0039）、Defpoints 尺寸（S0035）、人数计算 的计算范围线与文字（S0099/S0100）、_0 层大矩形图框（S0086）、A-DOTE 定位辅助长线（S0016）及图框角点的块参照（S0015）。②洁具类——0-TOL 马桶/蹲便器详图内的椭圆、块参照 yg400 及其轮廓线（S0004/S0005/S0006），以及 _0 层 $plan$00001613 坐便器详图中的弧线、圆、椭圆（S0081/S0082/S0083）。③家具/设备类——layer 0 中成组圆桌状圆形（S0001，位于“三人间”等房间内）与“医疗设备-电”层的 650×500 医疗设备图例弧线、直线（S0101/S0102），可作符号提取依据。其余混合或语义不明组（S0002、S0036、S0037、S0040、S0041、S0051、S0052、S0075、S0076、S0084、S0085、S0087、S0103）未作实体角色断言，列入 concerns。所有判定均为图面语义推断，未测得任何标高、层厚、轴网对齐或构件高度。",
+        "concerns": [
+          "S0002（layer 0，块参照 A$C70273F43，13 处）为跨多层的混合块参照，内部含圆、线等多种图元，未作为整体断言角色；若需提取须按块内实体逐个核验。",
+          "S0040/S0041（EVTR 层直线对角线 + 多段线矩形）经视图确认是带交叉对角线的电梯井（旁注“无障碍电梯”），角色枚举中无“电梯”项，未强行归入家具或墙，需人工确认。",
+          "S0048 已锁定为家具、S0049 为门、S0050 为墙，但 FUR1 层内墙与门来自同一构件块参照的嵌套路径，不能互相印证为独立建筑构件，实际是否重复计入墙体请核对。",
+          "S0051（LINE_T 层 REFRER 块参照）与 S0052（同一 REFRER 块内 600×450 矩形 + 折线）来自参考详图，疑为卫浴隔间/淋浴地面轮廓，但证据不足以判定为实体墙或洁具。",
+          "S0075/S0076（SURFACE 层）为面层/区域轮廓多段线，其中 A78/E79 为不规则大轮廓，不应解释为楼板实体；未分类。",
+          "S0084 为 layer 0 的混合块参照组（A$C62F967C9、$plan$00001613、A$C6D18632A 三种块名），跨语义，整体保持未知。",
+          "S0085（layer 0，LINE，452 条）与 S0087（layer 0，POINT，24 个且无坐标）为块内零散几何，无法判定归属，未分类。",
+          "S0036、S0037（Defpoints 层线与多段线）含斜向构造线及 2449 点超长轮廓，属绘图辅助/混合内容，不能认定为墙或板。",
+          "S0103（基础1 层）为 200×5200、2100×1050mm 等基础构件轮廓，角色枚举中无基础项，未分类。",
+          "S0003 中仅 uid 17 为图框矩形，其余 4DA/4EB 类 1500mm 小方块为索引框，整组混合，未按整组给角色。",
+          "本图为便携 DXF 解析结果，曲线为源采样点；导入告警表明原始 DWG 才是权威源，TCH_WALL/TCH_OPENING/TCH_COLUMN 等天正对象存在未完全恢复的可能，S0081-S0083、S0001 等块内图元可能随块定义缺失而不完整。",
+          "单位按 mm 假定但来源文件未声明（missing_declaration, verified=false），未据此推算任何实际尺寸。",
+          "未提供层高、构件高度、轴网对位信息，本输出未推断任何标高或楼层对齐关系。",
+          "图框、面积边界、计算范围与文字均为标注类图元，不可当作实体墙体或楼板用于几何重建。"
+        ],
+        "tool_call_count": 10
+      },
+      "previous_attempts": [
+        {
+          "case_id": "03_社区公服楼",
+          "source_sha256": "eae4e5153a54a0019239d04e37a8df47d8ddfa08df199d6f73a9c298748dd8c2",
+          "model": "deepseek-flash",
+          "endpoint": "https://api.deepseek.com",
+          "rules": {
+            "status": "completed",
+            "validation_passed": true,
+            "architecture": 1853,
+            "furniture": 275,
+            "spaces": 193,
+            "buildings": 1,
+            "storeys": 7,
+            "furniture_types": {
+              "toilet": 20,
+              "washbasin": 70,
+              "sanitary": 89,
+              "chair": 2,
+              "unknown": 94
+            },
+            "reviewed_building_components": 0,
+            "reviewed_furniture": 0,
+            "ai_typed_furniture": 0,
+            "intake_evidenced_items": 0,
+            "stages": {
+              "furniture_semantics": "not_run"
+            },
+            "llm_status": "not_requested",
+            "api_attempts": 0,
+            "api_successes": 0,
+            "tool_calls": 0,
+            "failed_calls": [],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "estimated_usd_upper": 0,
+            "fallback_events": [],
+            "export_errors": [],
+            "elapsed_seconds": 199.397,
+            "ifc_sha256": "6702707c23432dc895b7ae019871093722b18315c6b95f641f716a9c8735e8d4"
+          },
+          "fusion": {
+            "status": "completed",
+            "validation_passed": true,
+            "architecture": 1853,
+            "furniture": 277,
+            "spaces": 193,
+            "buildings": 1,
+            "storeys": 7,
+            "furniture_types": {
+              "toilet": 20,
+              "washbasin": 70,
+              "sanitary": 91,
+              "chair": 2,
+              "unknown": 94
+            },
+            "reviewed_building_components": 0,
+            "reviewed_furniture": 94,
+            "ai_typed_furniture": 0,
+            "intake_evidenced_items": 33,
+            "stages": {
+              "drawing_intake": "success",
+              "drawing_understanding": "failed_or_partial",
+              "furniture_semantics": "success"
+            },
+            "llm_status": "failed_or_partial",
+            "api_attempts": 14,
+            "api_successes": 6,
+            "tool_calls": 20,
+            "failed_calls": [
+              {
+                "stage": "architectural_source_understanding",
+                "http_status": 200,
+                "error_type": "ValidationError",
+                "validation_error": "Additional properties are not allowed ('note' was unexpected)\n\nFailed validating 'additionalProperties' in schema:\n    {'type': 'object',\n     'additionalProperties': False,\n     'required': ['groups', 'issues'],\n     'properties': {'groups': {'type': 'array',\n                               'items': {'type': 'object',\n                                         'additionalProperties': False,\n                                         'required': ['group_id',\n                                          ",
+                "failure_hint": null
+              },
+              {
+                "stage": "architectural_source_understanding",
+                "http_status": 200,
+                "error_type": "ValueError",
+                "validation_error": "Truncated model output",
+                "failure_hint": null
+              },
+              {
+                "stage": "architectural_source_understanding",
+                "http_status": 200,
+                "error_type": "ValueError",
+                "validation_error": "Only evidence-supported non-building source layers may be ignored",
+                "failure_hint": null
+              }
+            ],
+            "prompt_tokens": 569160,
+            "completion_tokens": 21730,
+            "estimated_usd_upper": 0.135709632,
+            "fallback_events": [],
+            "export_errors": [],
+            "elapsed_seconds": 340.431,
+            "ifc_sha256": "dcda3c303ddca5d7e363b5d5481b6298aa3d0e73e8f61223b3a2c83a39f35817"
+          },
+          "differences": {
+            "added_building_ids": [],
+            "removed_building_ids": [],
+            "changed_building_geometry_ids": [],
+            "added_furniture_ids": [
+              "furniture:1441e48f5a40fe",
+              "furniture:6342f0a2e1697c"
+            ],
+            "removed_furniture_ids": [],
+            "furniture_type_changes": []
+          },
+          "intake": {
+            "status": "success",
+            "stage": "drawing_intake",
+            "model": "deepseek-flash",
+            "applied": [
+              {
+                "group_id": "S0004",
+                "role": "sanitary",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "694/6AC",
+                  "694/6A3"
+                ],
+                "reason": "0-TOL（toilet）图层椭圆/圆，采样为洁具端部圆角与圆形配件（扶手端头等），与同层洁具线共同构成卫生间器具符号。",
+                "entity_count": 10
+              },
+              {
+                "group_id": "S0006",
+                "role": "sanitary",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "685/68D",
+                  "685/68E",
+                  "685/68F",
+                  "685/690"
+                ],
+                "reason": "0-TOL 图层 Line 组成 450×450 规整小矩形及洁具外轮廓，位于卫生间详图内（同视图可见『更衣』『洗衣房』），判为卫生洁具/配件线。",
+                "entity_count": 108
+              },
+              {
+                "group_id": "S0101",
+                "role": "furniture",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "DD/E5",
+                  "DD/E9",
+                  "DD/ED",
+                  "DD/EE"
+                ],
+                "reason": "『医疗设备-电』图层 ARC 组在局部视图中组成 3×3 重复的圆角矩形+弧线设备/床位符号（成组重复符号化排布），判为医疗设备/家具类符号；该层为设备专业层，构件属性不能确证。",
+                "entity_count": 624
+              },
+              {
+                "group_id": "S0102",
+                "role": "furniture",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "DD/EA",
+                  "DD/EB",
+                  "DD/EC",
+                  "DD/F1"
+                ],
+                "reason": "与 S0101 同层同符号的 LINE 部分（床头板横线、侧边竖线等），与弧线共同构成同一设备/家具符号，非墙梁构件。",
+                "entity_count": 336
+              },
+              {
+                "group_id": "S0085",
+                "role": "wall",
+                "confidence": 0.8,
+                "scope": "entities",
+                "evidence_uids": [
+                  "BCB/BDE",
+                  "BCB/BDF",
+                  "BCB/BD0/BD5",
+                  "BCB/BD0/BD8"
+                ],
+                "reason": "块 $plan$00001613 内部：BCB/BDE 与 BCB/BDF 为相距 25mm 的平行长线（约 1475mm），BD5/BD8 为同向短竖线，构成卫生间隔断双线；该组为混合组（含门扇、洁具线），故仅对上述隔断线做实体级判定。",
+                "entity_count": 4
+              }
+            ],
+            "skipped": [
+              {
+                "group_id": "S0007",
+                "role": "annotation",
+                "confidence": 0.95,
+                "evidence_uids": [
+                  "1486",
+                  "1493"
+                ],
+                "reason": "A-AXIS 图层上的 DIMENSION 实体，三点构型为轴网/总尺寸标注链，非建筑构件。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0015",
+                "role": "annotation",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "26",
+                  "41",
+                  "45"
+                ],
+                "reason": "A-DOTE 图层 INSERT（块 A$C6C9B3719）位于轴网端点处，属轴号/定位符号块。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0016",
+                "role": "annotation",
+                "confidence": 0.85,
+                "evidence_uids": [
+                  "26/32",
+                  "26/33",
+                  "26/34",
+                  "26/35"
+                ],
+                "reason": "A-DOTE 图层长直线沿轴网位置贯通整个图幅，为定位轴线（点划线轴网），非实体墙线。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0031",
+                "role": "annotation",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "12A",
+                  "139"
+                ],
+                "reason": "A-面积-建筑 图层 INSERT，块名为面积类块（含『面积』块），配合面积文字使用，属面积统计标注对象。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0032",
+                "role": "annotation",
+                "confidence": 0.85,
+                "evidence_uids": [
+                  "208",
+                  "209",
+                  "211"
+                ],
+                "reason": "A-面积-建筑 图层闭合多边形为房间/建筑面积统计轮廓（矩形或带凹口），用于面积计算与公摊说明，不表示实体墙板。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0033",
+                "role": "annotation",
+                "confidence": 0.9,
+                "evidence_uids": [
+                  "tch/AAA",
+                  "tch/AAB",
+                  "tch/AAC",
+                  "tch/AAD"
+                ],
+                "reason": "A-面积-建筑 图层 TCH_TEXT，内容为楼梯间/电梯间/走廊公摊说明文字，纯标注。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0035",
+                "role": "annotation",
+                "confidence": 0.85,
+                "evidence_uids": [
+                  "4F0/5FB",
+                  "625/610"
+                ],
+                "reason": "Defpoints 图层 DIMENSION，位于块实例坐标系内的门窗/洞口尺寸标注，属标注对象。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0036",
+                "role": "annotation",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "1398",
+                  "1399",
+                  "139A"
+                ],
+                "reason": "Defpoints 图层三根 Line 首尾相连构成三角形箭头轮廓，属索引/剖切符号或箭头标注，非构件。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0038",
+                "role": "annotation",
+                "confidence": 0.9,
+                "evidence_uids": [
+                  "9AD"
+                ],
+                "reason": "Defpoints 图层单行文字『B1图框为1.5倍首层图框』，为图框比例说明。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0039",
+                "role": "annotation",
+                "confidence": 0.9,
+                "evidence_uids": [
+                  "tch/203",
+                  "tch/206",
+                  "tch/207",
+                  "tch/212"
+                ],
+                "reason": "Defpoints 图层 TCH_TEXT，采样为『预留篮球场地条件』『有燃气』『18㎡』『正常留窗』等设计条件与面积注释。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0099",
+                "role": "annotation",
+                "confidence": 0.8,
+                "evidence_uids": [
+                  "12A/132",
+                  "12A/137"
+                ],
+                "reason": "『人数计算』图层闭合多边形，位于图幅外侧的统计框区域，用于人数/面积计算范围，非建筑构件。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              },
+              {
+                "group_id": "S0100",
+                "role": "annotation",
+                "confidence": 0.9,
+                "evidence_uids": [
+                  "tch/445",
+                  "tch/44E",
+                  "tch/44F"
+                ],
+                "reason": "『人数计算』图层 TCH_TEXT，内容为『公共卫生间』『办公-98人（人均6）』『养老床位数-30床』等人数统计文字。",
+                "skip_reason": "uncertain_or_nonmodel_geometry"
+              }
+            ],
+            "geometry_from_llm": false,
+            "prompt_version": "drawing-intake-v2",
+            "prompt_sha256": "c76a8cfc043a5c189c6078f5fe759a36ca02a2f298f71181fa953d14e714dffd",
+            "summary": "本文件为『03_社区公服楼』的三维/平面混合 DXF，可见多张平面（2#、3#、4#首层/二层/三层及机房层）叠加布置，图层中同时存在已锁定的天正墙体/门窗/柱/楼梯/家具层与大量自由图层（_0、0、0-TOL、Defpoints、医疗设备-电、人数计算、EVTR、LINE_T 等）。本次仅对可读证据充分的非锁定组给出角色：A-AXIS 尺寸、A-面积-建筑面积多边形与其文字、Defpoints 中的尺寸/文字/引线三角、A-DOTE 轴网线与轴号块、人数计算层文字与统计多边形均判为 annotation；0-TOL 卫生洁具线/椭圆与医疗设备-电的弧+线符号组按家具/设备类处理；_0 层内以块 $plan$00001613 实例展开的平行双线按墙（隔断）实体级判定。已锁定的墙体、门窗、柱、楼梯、家具层（S0008-S0014、S0021-S0030、S0034、S0042-S0080 等）按规则不再输出。所有判断均基于源图采样坐标，未进行尺寸、标高或楼层对齐推断。",
+            "concerns": [
+              "源 DXF 为可移植解析结果（PORTABLE_SOURCE_DXF），原始 DWG 才是权威；天正自定义对象仅部分恢复（TCH_WALL 692→671、TCH_OPENING 447→437，TCH_ELEVATION/TCH_ARROW/TCH_SPACE/TCH_MULTILEADER 等未恢复），可能丢失墙高、洞口、空间与标高信息。",
+              "单位仅按缺失声明假定为 mm，未经验证；未推断任何标高、层高、楼层对齐或缺失的天正几何。",
+              "S0101/S0102（医疗设备-电）为成组重复符号库式排布，具体是设备、床位还是电气点位无法从几何确证，故仅给家具类低限度判定，不应据此认定每件符号是哪一种设备。",
+              "S0085 为混合组（隔断线、门扇、洁具轮廓同组），仅对 4 个隔断线实体判墙，其余实体保持未定。",
+              "S0001（0 层 CIRCLE 48 个，含大圆与极小圆，混合了圆桌/转动弧/配件）、S0003（0 层 LWPOLYLINE 含大图框矩形与三角箭头）、S0037（Defpoints 含超大矩形与 2449 点闭合轮廓）、S0086（_0 层大矩形疑为图框）等为混合或图框/构造组，未作单一角色判定。",
+              "S0081/S0082/S0083（_0 层 ARC/CIRCLE/ELLIPSE，同一块实例内）与门扇弧、洁具圆环、椭圆混合，因工具预算用尽未取得局部视图确认，未给出判定。",
+              "S0040/S0041（EVTR 层，正方形内交叉对角线的电梯/竖井符号）在给定角色枚举中无对应项，未强行归类。",
+              "S0005/S0052（0-TOL 的块 yg400、LINE_T 的块 REFRER 内容，视图中可见无障碍卫生间、R750 门弧、轮椅符号）为块内混合内容，未逐符号判定。",
+              "S0103（基础1 层 2100×1050 规则矩形阵列）疑为基础/基坑布置而非建筑构件，未给角色。",
+              "S0087（_0 层 POINT 组）采样点坐标为空（point_count=0），无法进行任何几何判定。",
+              "S0034 等已锁定柱组、S0008/S0030 已锁定墙组按规则未在输出中重复，其洞口与墙体分段需以原始天正对象为准。"
+            ],
+            "tool_call_count": 12
+          }
+        }
+      ],
+      "same_pair_code_and_config_verified": true
+    },
+    {
+      "case_id": "04_州长别墅",
+      "source_sha256": "e36b0a09dab05f94800db34048df133e3c47dfddeb3f430ba75a1740baa1469e",
+      "model": "deepseek-flash",
+      "endpoint": "https://api.deepseek.com",
+      "rules": {
+        "status": "completed",
+        "validation_passed": true,
+        "architecture": 331,
+        "furniture": 165,
+        "spaces": 56,
+        "buildings": 1,
+        "storeys": 2,
+        "furniture_types": {
+          "unknown": 154,
+          "toilet": 11
+        },
+        "reviewed_building_components": 0,
+        "reviewed_furniture": 0,
+        "ai_typed_furniture": 0,
+        "intake_evidenced_items": 0,
+        "stages": {
+          "furniture_semantics": "not_run"
+        },
+        "llm_status": "not_requested",
+        "api_attempts": 0,
+        "api_successes": 0,
+        "api_http_successes": 0,
+        "tool_calls": 0,
+        "failed_calls": [],
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "estimated_usd_upper": 0,
+        "fallback_events": [],
+        "export_errors": [],
+        "elapsed_seconds": 83.358,
+        "ifc_sha256": "2d7044832b67f8a0d8d3927eaab4ea95e76d2f3fae4010e85fab0df3e3c6da71"
+      },
+      "fusion": {
+        "status": "completed",
+        "validation_passed": true,
+        "architecture": 331,
+        "furniture": 165,
+        "spaces": 56,
+        "buildings": 1,
+        "storeys": 2,
+        "furniture_types": {
+          "unknown": 153,
+          "toilet": 11,
+          "bed": 1
+        },
+        "reviewed_building_components": 302,
+        "reviewed_furniture": 154,
+        "ai_typed_furniture": 1,
+        "intake_evidenced_items": 3,
+        "stages": {
+          "drawing_intake": "success",
+          "drawing_understanding": "success",
+          "furniture_semantics": "success"
+        },
+        "llm_status": "success",
+        "api_attempts": 23,
+        "api_successes": 17,
+        "api_http_successes": 23,
+        "tool_calls": 16,
+        "failed_calls": [],
+        "prompt_tokens": 508331,
+        "completion_tokens": 19789,
+        "estimated_usd_upper": 0.103127124,
+        "fallback_events": [],
+        "export_errors": [],
+        "elapsed_seconds": 210.84,
+        "ifc_sha256": "e5b356c8e3c0f65174e8b8279b3ee1ece9081945bb2eaeabb5d4f7655c373a84"
+      },
+      "differences": {
+        "added_building_ids": [],
+        "removed_building_ids": [],
+        "changed_building_geometry_ids": [],
+        "added_furniture_ids": [],
+        "removed_furniture_ids": [],
+        "furniture_type_changes": [
+          {
+            "component_id": "furniture:2eb53a41387c15",
+            "before": "unknown",
+            "after": "bed",
+            "reason": "Large outline (1300x1560) with rounded pillow forms at both ends and internal mattress/pillow strokes, located in BEDROOM 1; geometry and room context together support a bed."
+          }
+        ]
+      },
+      "intake": {
+        "status": "success",
+        "stage": "drawing_intake",
+        "model": "deepseek-flash",
+        "applied": [
+          {
+            "group_id": "S0001",
+            "scope": "entities",
+            "role": "sanitary",
+            "confidence": 0.86,
+            "evidence_uids": [
+              "45E",
+              "A77"
+            ],
+            "reason": "局部视图显示这两个块插入分别为：45E 为并排双台盆浴室柜（含龙头、镜柜轮廓），A77 为双台盆台面式洗手台并右侧附带坐便器，均为典型卫生间洁具平面符号，位于首层卫生间区域，与同层给排水卫生洁具图层符号一致。",
+            "entity_count": 2
+          },
+          {
+            "group_id": "S0001",
+            "scope": "entities",
+            "role": "furniture",
+            "confidence": 0.85,
+            "evidence_uids": [
+              "49E",
+              "C15",
+              "11CF",
+              "88E3"
+            ],
+            "reason": "局部视图显示：49E 为 STUDY 房间内两把座椅加带弧线台面/圆几的组合；C15 为带扶手与靠背轮廓的单人沙发；11CF 为 MEETING 房间内椭圆会议长桌加环绕 14 把会议椅；88E3 为 BEDROOM 6 房间内的床组（枕部与弧形外墙窗台背景）。均为家具块插入符号，不是墙、柱等结构构件。",
+            "entity_count": 4
+          }
+        ],
+        "skipped": [],
+        "geometry_from_llm": false,
+        "prompt_version": "drawing-intake-v2",
+        "prompt_sha256": "c76a8cfc043a5c189c6078f5fe759a36ca02a2f298f71181fa953d14e714dffd",
+        "summary": "该文件为 04_州长别墅.dxf 的便携 DXF 解析结果，图中包含首层与二层平面图两部分，房间名称文字（STUDY、MEETING、BEDROOM 6 等）与图形位置对应良好。WALL、WINDOW、A-COLUMN、RAIL、STAIR、fur、洁具、木地板、屋顶轮廓线等图层已被锁定为对应角色，本次仅对派生图层 0 / 0-RefEdit0 / 面积 / DOTE 中的未锁定分组做出判断。经逐符号查看实际源几何：图层 0 的 INSERT 分组 S0001 是混合块插入组，其中 45E 与 A77 为双台盆+坐便器的卫生间洁具组合，49E、C15、11CF、88E3 分别为座椅+弧形台面、单人扶手沙发、会议长桌带会议椅、卧室 6 床组等家具组合，故对 S0001 采用 scope=entities 仅对已查看的证据实体给出行级判断，不对整个组外推。其余派生图层分组多为零散短线、与面积文字配套的面积闭合多段线及重复的引线，缺乏可确认的建筑构件证据，未给出角色判断。",
+        "concerns": [
+          "分组 S0001（图层 0，INSERT，共 10 个）为混合块插入组，仅对已实际查看的 6 个实体（45E、49E、C15、A77、11CF、88E3）给出判断；同组其余插入 F7A、885D、88A0、88CA 因工具预算耗尽未查看源几何，其角色仍不确定，不可由已判断符号外推。",
+          "分组 S0004（图层 0-RefEdit0，9 个 INSERT）与 S0005（同图层 3 条 LINE）与 S0001 结构相似，疑为块插入符号及其内含短线，但未做局部视图核验，故未给角色。",
+          "分组 S0002（图层 0，5 条 LINE）与 S0003（图层 0，5 条三点非闭合 LWPOLYLINE）为散落直线/折线，其中部分位于二层弧形外墙附近，可能是墙体或轮廓的辅助线，但缺少闭合双线墙厚特征，不能判定为墙体；空房间轮廓线不视为实墙。",
+          "分组 S0033（图层“面积”，6 条闭合 LWPOLYLINE）为与“本层面积：1190.39 / 939.81”文字配套的面积统计边界多边形，并非真实楼板或墙体几何，建议按面积标注/注释处理而不是 slab；因证据不足未在输出中定角色。",
+          "分组 S0008（图层 DOTE，2 条完全重合的 LINE）为重复的引线/示意线，非建筑构件，未给角色。",
+          "本文件为便携 DXF 解析，天正自定义对象仅部分恢复（TCH_WALL 241/295、TCH_OPENING 123/146、TCH_COLUMN 57/57 等），存在未解码对象；原始 DWG 仍为权威数据源。",
+          "图纸未声明单位与楼层标高，所有坐标为源采样平面坐标，不能据此推断层高、墙厚或楼层对齐关系。",
+          "洁具/家具中的双台盆、坐便器等细分种类仅按本组已查看符号判定为 sanitary 大类，未逐件区分具体器具型号。"
+        ],
+        "tool_call_count": 8
+      },
+      "same_pair_code_and_config_verified": true
+    },
+    {
+      "case_id": "05_客房别墅A",
+      "source_sha256": "dd08a9d7ed5ad0c76e071c320e75b78a1f3245510370702cb207517f8e912752",
+      "model": "deepseek-flash",
+      "endpoint": "https://api.deepseek.com",
+      "rules": {
+        "status": "completed",
+        "validation_passed": true,
+        "architecture": 152,
+        "furniture": 40,
+        "spaces": 19,
+        "buildings": 1,
+        "storeys": 2,
+        "furniture_types": {
+          "unknown": 36,
+          "toilet": 4
+        },
+        "reviewed_building_components": 0,
+        "reviewed_furniture": 0,
+        "ai_typed_furniture": 0,
+        "intake_evidenced_items": 0,
+        "stages": {
+          "furniture_semantics": "not_run"
+        },
+        "llm_status": "not_requested",
+        "api_attempts": 0,
+        "api_successes": 0,
+        "api_http_successes": 0,
+        "tool_calls": 0,
+        "failed_calls": [],
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "estimated_usd_upper": 0,
+        "fallback_events": [],
+        "export_errors": [],
+        "elapsed_seconds": 28.224,
+        "ifc_sha256": "be608d1b73ed3581b0d76849ad471bc002faea71e001a9d32d839ba2f764bb6f"
+      },
+      "fusion": {
+        "status": "completed",
+        "validation_passed": true,
+        "architecture": 152,
+        "furniture": 40,
+        "spaces": 19,
+        "buildings": 1,
+        "storeys": 2,
+        "furniture_types": {
+          "unknown": 35,
+          "toilet": 4,
+          "bed": 1
+        },
+        "reviewed_building_components": 125,
+        "reviewed_furniture": 36,
+        "ai_typed_furniture": 1,
+        "intake_evidenced_items": 0,
+        "stages": {
+          "drawing_intake": "success",
+          "drawing_understanding": "success",
+          "furniture_semantics": "success"
+        },
+        "llm_status": "success",
+        "api_attempts": 12,
+        "api_successes": 6,
+        "api_http_successes": 12,
+        "tool_calls": 13,
+        "failed_calls": [],
+        "prompt_tokens": 217778,
+        "completion_tokens": 9891,
+        "estimated_usd_upper": 0.054134183999999995,
+        "fallback_events": [],
+        "export_errors": [],
+        "elapsed_seconds": 106.141,
+        "ifc_sha256": "81fffe6efb671bea0f2f54d096ff0d1489234cd0aa40fb5295591afe379bc05b"
+      },
+      "differences": {
+        "added_building_ids": [],
+        "removed_building_ids": [],
+        "changed_building_geometry_ids": [],
+        "added_furniture_ids": [],
+        "removed_furniture_ids": [],
+        "furniture_type_changes": [
+          {
+            "component_id": "furniture:61f80c6c54158f",
+            "before": "unknown",
+            "after": "bed",
+            "reason": "Large 1890x2810 closed outline with rounded headboard-like curves, pillow/head region and repeated internal strokes in a BEDROOM room; geometry and room context agree on a bed/headboard item."
+          }
+        ]
+      },
+      "intake": {
+        "status": "success",
+        "stage": "drawing_intake",
+        "model": "deepseek-flash",
+        "applied": [
+          {
+            "group_id": "S0001",
+            "role": "sanitary",
+            "confidence": 0.8,
+            "scope": "entities",
+            "evidence_uids": [
+              "AD35"
+            ],
+            "reason": "0 层图块 $plan$00002586 的局部视图显示两个椭圆形台盆与坐便器等洁具组合，位于卫浴空间内，可判为洁具符号来源；同组另一插入 AD2A 内容混杂（含扶手椅与坐便器），未对其作整体判定。",
+            "entity_count": 1
+          }
+        ],
+        "skipped": [
+          {
+            "group_id": "S0005",
+            "role": "annotation",
+            "confidence": 0.8,
+            "scope": "group",
+            "evidence_uids": [
+              "A8C2",
+              "A8C5",
+              "A8CE",
+              "A8CF"
+            ],
+            "reason": "A-DOTE 图层 8 条 LINE 均为横贯或纵贯整幅图的长直线（如 A8CE 从 67028 至 98008 水平走向，A8C2 纵跨 -33462 至 -62250），线宽为零、无闭合轮廓、不成房间边界，几何特征符合定位辅助线/轴线类注释，不应作为墙体或板。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          },
+          {
+            "group_id": "S0023",
+            "role": "annotation",
+            "confidence": 0.85,
+            "scope": "group",
+            "evidence_uids": [
+              "B820",
+              "B834",
+              "B835",
+              "B836",
+              "B837",
+              "B838",
+              "B839"
+            ],
+            "reason": "图层名为「面积」，7 条闭合 LWPOLYLINE 为互不相接的矩形/四边形区域框（如 B835 为 8800×5800 的空矩形，视图仅见单一轮廓线），用于面积统计标注，且与同图文字「本层面积」相呼应；它们只是空房间轮廓，不能当实体墙或板。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          }
+        ],
+        "geometry_from_llm": false,
+        "prompt_version": "drawing-intake-v2",
+        "prompt_sha256": "c76a8cfc043a5c189c6078f5fe759a36ca02a2f298f71181fa953d14e714dffd",
+        "summary": "本 DXF 为「客房别墅」多层平面图（含两套首层平面图、面积标注与家具/洁具图块）。锁定图层已确认：A-COLUMN 为柱、WALL 为墙、WINDOW 图层内含门/窗开口、fur 与洁具为家具/洁具、木地板为板。未锁定组中：S0005（A-DOTE）为贯穿整幅图的长直线，几何上不具备墙体厚度，按注释/定位辅助线处理；S0023（面积图层）为闭合面积轮廓多边形，属注释性质，并非实体墙；S0001、S0002、S0003 位于 0 层，为图块插入与零散图元，仅对经视图核实为洁具图块的 AD35 给出判断，其余保持不确定。所有坐标与图层信息来自源文件解析结果，未推断层高或比例。",
+        "concerns": [
+          "S0001 中 AD2A（块 $plan$00003719）视图同时出现扶手椅、坐便器与线状边界，属混合内容图块，未给出整体角色，仅保留局部判读空间。",
+          "S0002 仅有一条长 600mm 的 LINE（uid AD2A/465），是其所在图块内部的碎片几何，无法单独支撑任何构件角色。",
+          "S0003（AE7F）为 0 层单个闭合矩形轮廓（约 8800×8800），与 COURTYARD 标注区域重合，按规则空房间轮廓不能视为实体墙，其确属房间边界、铺装范围还是面积框无法确定，故未作角色判定。",
+          "A-DOTE 图层语义未经图层表核实，按几何形态（横贯全图、零宽度、不闭合）判为注释类；若源图层实为轴线或其它专业标注，此处判断需由原 DWG 复核。",
+          "源文件为可移植 DXF，天正自定义对象（TCH_WALL 295、TCH_OPENING 146、TCH_COLUMN 57 等）仅部分恢复（墙 241、洞口 123、柱 57），转换状态 conversion 为空，可能存在未解码构件，本结果不代表完整转换。",
+          "单位假定（mm）来自缺失声明的推断，未经验证；未推导任何高度、层高、比例或楼层对齐关系。"
+        ],
+        "tool_call_count": 8
+      },
+      "same_pair_code_and_config_verified": true
+    },
+    {
+      "case_id": "06_客房别墅B",
+      "source_sha256": "64e218e7c2a60ea3fb5a342a5ef32d76bd14bc75458492e13996a7db758483b0",
+      "model": "deepseek-flash",
+      "endpoint": "https://api.deepseek.com",
+      "rules": {
+        "status": "completed",
+        "validation_passed": true,
+        "architecture": 94,
+        "furniture": 3,
+        "spaces": 9,
+        "buildings": 1,
+        "storeys": 2,
+        "furniture_types": {
+          "unknown": 1,
+          "toilet": 2
+        },
+        "reviewed_building_components": 0,
+        "reviewed_furniture": 0,
+        "ai_typed_furniture": 0,
+        "intake_evidenced_items": 0,
+        "stages": {
+          "furniture_semantics": "not_run"
+        },
+        "llm_status": "not_requested",
+        "api_attempts": 0,
+        "api_successes": 0,
+        "api_http_successes": 0,
+        "tool_calls": 0,
+        "failed_calls": [],
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "estimated_usd_upper": 0,
+        "fallback_events": [],
+        "export_errors": [],
+        "elapsed_seconds": 7.553,
+        "ifc_sha256": "f6f2a63fc457ea44e2f4463379c15516de2c7ec436a0f617bfb9661a50b24b81"
+      },
+      "fusion": {
+        "status": "completed",
+        "validation_passed": true,
+        "architecture": 94,
+        "furniture": 5,
+        "spaces": 9,
+        "buildings": 1,
+        "storeys": 2,
+        "furniture_types": {
+          "unknown": 3,
+          "toilet": 2
+        },
+        "reviewed_building_components": 69,
+        "reviewed_furniture": 3,
+        "ai_typed_furniture": 0,
+        "intake_evidenced_items": 2,
+        "stages": {
+          "drawing_intake": "success",
+          "drawing_understanding": "success",
+          "furniture_semantics": "success"
+        },
+        "llm_status": "success",
+        "api_attempts": 9,
+        "api_successes": 3,
+        "api_http_successes": 9,
+        "tool_calls": 13,
+        "failed_calls": [
+          {
+            "stage": "architectural_source_understanding",
+            "http_status": 200,
+            "error_type": "ValidationError",
+            "validation_error": "[] should be non-empty\n\nFailed validating 'minItems' in schema['properties']['issues']['items']['properties']['evidence_entity_ids']:\n    {'type': 'array', 'minItems': 1, 'items': {'type': 'string'}}\n\nOn instance['issues'][4]['evidence_entity_ids']:\n    []",
+            "failure_hint": null
+          }
+        ],
+        "prompt_tokens": 206540,
+        "completion_tokens": 9939,
+        "estimated_usd_upper": 0.041600543999999996,
+        "fallback_events": [],
+        "export_errors": [],
+        "elapsed_seconds": 79.825,
+        "ifc_sha256": "f1c4a815c102bc75456637745c2eaa94d7fe723f7b9150ec2fcdac1a091aad64"
+      },
+      "differences": {
+        "added_building_ids": [],
+        "removed_building_ids": [],
+        "changed_building_geometry_ids": [],
+        "added_furniture_ids": [
+          "furniture:7d3c34d497a052",
+          "furniture:f5dd0d3b827383"
+        ],
+        "removed_furniture_ids": [],
+        "furniture_type_changes": []
+      },
+      "intake": {
+        "status": "success",
+        "stage": "drawing_intake",
+        "model": "deepseek-flash",
+        "applied": [
+          {
+            "group_id": "S0001",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.8,
+            "evidence_uids": [
+              "D7A9",
+              "D7AD"
+            ],
+            "reason": "0 层两个 INSERT，块名同为 $plan$00003153，插入点分别为 (53143.6,-149209.3) 与 (53143.6,-152509.3)，正落在 GARAGE 车库区内，且其块内几何与 S0012/S0013/S0014 组成同一轿车轮廓，属配景车辆符号（家具类符号）。",
+            "entity_count": 2
+          },
+          {
+            "group_id": "S0013",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.8,
+            "evidence_uids": [
+              "D7A9/8297",
+              "D7AD/8297"
+            ],
+            "reason": "两个闭合 LWPOLYLINE（58 点）局部视图显示为圆角车身外轮廓及前窗转折线，尺度约 5.0m×2.8m，位于车库块 D7A9/D7AD 内，为轿车符号主体，判家具类配景符号。",
+            "entity_count": 2
+          },
+          {
+            "group_id": "S0012",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.8,
+            "evidence_uids": [
+              "D7A9/8295",
+              "D7A9/8296",
+              "D7A9/8298",
+              "D7A9/8299"
+            ],
+            "reason": "114 条 LINE 位于块实例 D7A9 路径下，坐标范围与同一车库内的轿车轮廓重合（约 x 49572~52324、y -147485~-149933），为车窗/车灯等车辆细节线，与 S0013 车身轮廓同属一个轿车符号。",
+            "entity_count": 114
+          },
+          {
+            "group_id": "S0014",
+            "role": "furniture",
+            "scope": "group",
+            "confidence": 0.8,
+            "evidence_uids": [
+              "D7A9/82A4",
+              "D7A9/829B",
+              "D7A9/829F",
+              "D7A9/82AB"
+            ],
+            "reason": "12 条 POLYLINE 分属 D7A9 与 D7AD 两个块实例，局部视图显示为车顶/风挡折面等曲线细节，坐标完全落在轿车轮廓之内，与 S0013 车身外轮廓同属一个车辆符号。",
+            "entity_count": 12
+          }
+        ],
+        "skipped": [
+          {
+            "group_id": "S0003",
+            "role": "annotation",
+            "scope": "group",
+            "confidence": 0.85,
+            "evidence_uids": [
+              "D5DF",
+              "D5E0",
+              "D7C7",
+              "D7C8"
+            ],
+            "reason": "A-DOTE 层 7 条直线均为极长水平/竖直贯穿线（如 x=50111/59111 从 -140546 延伸到 -170238，y=-146360/-155360 从 x=130378 到 151850），跨越整个平面图而非局部房间边界，符合轴线/定位辅助线特征，判为注记类辅助几何。",
+            "skip_reason": "uncertain_or_nonmodel_geometry"
+          }
+        ],
+        "geometry_from_llm": false,
+        "prompt_version": "drawing-intake-v2",
+        "prompt_sha256": "c76a8cfc043a5c189c6078f5fe759a36ca02a2f298f71181fa953d14e714dffd",
+        "summary": "本文件为「客房别墅B」DXF，含两个首层平面图（GARAGE/ACTIVITY 区域与 STUDIO/GYM/YOGA 区域），锁定图层提供 TCH_WALL 墙、TCH_COLUMN 柱、TCH_OPENING 门窗开口以及洁具、家具符号。本次仅对未锁定的 5 个组做判断：S0003（A-DOTE 长直线）为贯穿图纸的轴线/定位线，判为注记；S0001（块 $plan$00003153 的两处 INSERT）与 S0012、S0013、S0014（平面配景层内 LINE/LWPOLYLINE/POLYLINE，均位于 D7A9、D7AD 两个块实例路径下）经局部视图确认构成同一个轿车俯视/正面轮廓符号，置于车库内，属配景车形符号，按家具类符号处理。所有结论仅基于源几何位置与形状，未作任何尺寸、层高或坐标推断；TCH 对象存在未完全恢复的情况，转换不完整。",
+        "concerns": [
+          "单位仅按缺失声明推定源文件为 mm（20190820别墅平面2.dwg），未经实测验证；未作任何比例、层高或楼层对齐推断。",
+          "TCH 自定义对象未完全解码：源 TCH_WALL 295 vs 恢复 241、TCH_OPENING 146 vs 123，存在缺失墙/开口几何，本次分类不代表完整转换。",
+          "S0012（114 条 LINE）为同块内混合细节线，仅按样例与局部视图判断其在轿车符号内，未逐条核查，可能包含其他配景细部。",
+          "平面配景层（S0012/S0013/S0014）本质为图面配景/车辆符号，按‘家具’处理仅为便于符号提取，其语义并非室内家具。",
+          "未对锁定组（墙、柱、门窗、洁具、家具、楼梯、注记）重新判定，直接沿用锁定角色；其几何正确性需在本地进一步验证。",
+          "图纸含两个互不重叠的首层平面（GARAGE 区与 STUDIO 区），未建立两者楼层/位置对应关系，也未推断缺失的立面或高度信息。"
+        ],
+        "tool_call_count": 8
+      },
+      "same_pair_code_and_config_verified": true
+    }
+  ],
+  "note": "Actual paired experiment. Counts and self-reported confidence are not measured accuracy. Same CAD, geometry settings and code for both arms; cloud time budgets use ai-comparison.yaml."
+}

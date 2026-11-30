@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-30",
+  "model": "deepseek-flash",
+  "endpoint": "https://api.deepseek.com",
+  "actual_api_used_for_all_six": true,
+  "input_count": 6,
+  "actual_ifc_count": 12,
+  "all_ifc_schema_and_geometry_passed": true,
+  "paired_input_code_and_config_hashes_verified": true,
+  "manually_edited_predictions": false,
+  "source_baselines_unchanged": true,
+  "independent_accuracy_measured": false,
+  "html_relative_links_checked": 32,
+  "tests": {
+    "full": "350 passed, 32 warnings in 282.52s",
+    "focused": "30 passed, 7 warnings in 10.58s"
+  },
+  "final_api_requests": 92,
+  "final_http_200": 92,
+  "final_valid_json_answers": 46,
+  "final_estimated_usd_upper": 0.595660452,
+  "including_two_failed_full_attempts_estimated_usd_upper": 0.8556457559999999,
+  "billing_note": "Estimates from logged response usage only, not an account bill. Initial pilot and interrupted exploratory requests are excluded; their usage is not fully recorded.",
+  "cases": [
+    {
+      "case_id": "01_邻里中心",
+      "input_sha256": "441f770a54e733768fe140957f2f2f240d797a597d0573da7946a5dfdc18bc54",
+      "rules_ifc_sha256": "b33af28a52e6f60dee814652cfa0e04578fbd0140e8e778ad52cee6bc98a8f1c",
+      "fusion_ifc_sha256": "11c471bf60ede95d100ab6a478ea415a3ea718b9676e69ba018a83da5d374da4",
+      "stages": {
+        "drawing_intake": "success",
+        "drawing_understanding": "success",
+        "furniture_semantics": "success"
+      }
+    },
+    {
+      "case_id": "02_幼儿园",
+      "input_sha256": "5c26f80118c7520bcd5b7e3693d125318f3cddc040cb3ac492bdc374d6a7b65a",
+      "rules_ifc_sha256": "b501f6886ee76a7275f7a2fb7005ad3a17c2638b8cab7b9a7ca3c6a479b887b4",
+      "fusion_ifc_sha256": "3896d1adaea2841485a4cccefbb40a8a12dac26fba54d6092fc941a8e906d178",
+      "stages": {
+        "drawing_intake": "success",
+        "drawing_understanding": "failed_or_partial",
+        "furniture_semantics": "success"
+      }
+    },
+    {
+      "case_id": "03_社区公服楼",
+      "input_sha256": "eae4e5153a54a0019239d04e37a8df47d8ddfa08df199d6f73a9c298748dd8c2",
+      "rules_ifc_sha256": "918c19c4d13cd6a22d6b329cb1a15b1eacf5a890e12448f11cf6139e3a02ec64",
+      "fusion_ifc_sha256": "0de7743d2e4cca2f811e4aadb88cb3e338d728b4cd470e25d3a9f49ecd457500",
+      "stages": {
+        "drawing_intake": "success",
+        "drawing_understanding": "success",
+        "furniture_semantics": "success"
+      }
+    },
+    {
+      "case_id": "04_州长别墅",
+      "input_sha256": "e36b0a09dab05f94800db34048df133e3c47dfddeb3f430ba75a1740baa1469e",
+      "rules_ifc_sha256": "2d7044832b67f8a0d8d3927eaab4ea95e76d2f3fae4010e85fab0df3e3c6da71",
+      "fusion_ifc_sha256": "e5b356c8e3c0f65174e8b8279b3ee1ece9081945bb2eaeabb5d4f7655c373a84",
+      "stages": {
+        "drawing_intake": "success",
+        "drawing_understanding": "success",
+        "furniture_semantics": "success"
+      }
+    },
+    {
+      "case_id": "05_客房别墅A",
+      "input_sha256": "dd08a9d7ed5ad0c76e071c320e75b78a1f3245510370702cb207517f8e912752",
+      "rules_ifc_sha256": "be608d1b73ed3581b0d76849ad471bc002faea71e001a9d32d839ba2f764bb6f",
+      "fusion_ifc_sha256": "81fffe6efb671bea0f2f54d096ff0d1489234cd0aa40fb5295591afe379bc05b",
+      "stages": {
+        "drawing_intake": "success",
+        "drawing_understanding": "success",
+        "furniture_semantics": "success"
+      }
+    },
+    {
+      "case_id": "06_客房别墅B",
+      "input_sha256": "64e218e7c2a60ea3fb5a342a5ef32d76bd14bc75458492e13996a7db758483b0",
+      "rules_ifc_sha256": "f6f2a63fc457ea44e2f4463379c15516de2c7ec436a0f617bfb9661a50b24b81",
+      "fusion_ifc_sha256": "f1c4a815c102bc75456637745c2eaa94d7fe723f7b9150ec2fcdac1a091aad64",
+      "stages": {
+        "drawing_intake": "success",
+        "drawing_understanding": "success",
+        "furniture_semantics": "success"
+      }
+    }
+  ],
+  "limitations": [
+    "Kindergarten architectural group review rejected missing/conflicting model source classifications; local categories retained. Intake and furniture review succeeded.",
+    "Added symbols and inferred bed types are unverified. Counts/self-reported confidence are not accuracy.",
+    "Two failed cases were fully retried after a generic architectural prompt/schema improvement. Prompt versions and failed attempts are retained.",
+    "Vertical dimensions and detailed furniture geometry retain classroom assumptions."
+  ]
+}

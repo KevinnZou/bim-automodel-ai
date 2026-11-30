@@ -1,0 +1,782 @@
+{
+  "stage": "furniture_semantics",
+  "status": "success",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 11598,
+        "completion_tokens": 666,
+        "total_tokens": 12264,
+        "prompt_tokens_details": {
+          "cached_tokens": 11392
+        },
+        "prompt_cache_hit_tokens": 11392,
+        "prompt_cache_miss_tokens": 206
+      },
+      "estimated_usd": 0.0009293519999999998,
+      "estimated_usd_low": 0.0004646759999999999,
+      "estimated_usd_high": 0.0009293519999999998,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "0f29bc81-a999-4057-8bd3-13c606bb6b9a",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F004",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "C2"
+            ],
+            "reason": "Source name 12PPIA01 is anonymous; outline is a quadrilateral with internal parallel strokes that could resemble a chair-like shape, but a nearby single chair at 2013 mm radius is only context and does not establish the type. Remain unknown."
+          },
+          {
+            "group_id": "F005",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "C2"
+            ],
+            "reason": "Same anonymous 12PPIA01 block geometry in an unnamed space; the quadrilateral outline with parallel internal strokes and one nearby chair is insufficient to classify as table or chair. Remain unknown."
+          },
+          {
+            "group_id": "F006",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "C2"
+            ],
+            "reason": "Anonymous 12PPIA01 block with a rotated quadrilateral outline and stroke pattern; no source type or room context supporting a furniture class. Remain unknown."
+          },
+          {
+            "group_id": "F007",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "C2"
+            ],
+            "reason": "Anonymous 12PPIA01 geometry with no room name; quadrilateral outline and internal strokes alone are insufficient for chair or table classification. Remain unknown."
+          },
+          {
+            "group_id": "F008",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "C2"
+            ],
+            "reason": "Anonymous 12PPIA01 block in an unnamed space; geometry is a plain angled quadrilateral with no compound furniture detail, and the nearby chair is only context. Remain unknown."
+          },
+          {
+            "group_id": "F009",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "723",
+              "726",
+              "740"
+            ],
+            "reason": "Source name M_E11 is anonymous and outline is a small rectangle with several small circular strokes; despite the bathroom room name, this does not clearly match a sanitary fixture outline and could be an annotation or fitting. Remain unknown."
+          },
+          {
+            "group_id": "F014",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "6C0",
+              "6C1",
+              "774"
+            ],
+            "reason": "Source name _LV12 is anonymous; outline is a rotated rectangle with internal circle and diagonal strokes, somewhat suggestive of a basin but not definitive, and the nearby known washbasin is only context. Remain unknown."
+          },
+          {
+            "group_id": "F015",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "7D3",
+              "7D8",
+              "7E9"
+            ],
+            "reason": "Source name YIAZI is anonymous; outline is a small rounded rectangle with internal arcs and lines that do not clearly match a chair, table, or sanitary fixture. Remain unknown."
+          }
+        ]
+      },
+      "elapsed_seconds": 4.29,
+      "furniture_batch": 0
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 7200,
+        "completion_tokens": 936,
+        "total_tokens": 8136,
+        "prompt_tokens_details": {
+          "cached_tokens": 7040
+        },
+        "prompt_cache_hit_tokens": 7040,
+        "prompt_cache_miss_tokens": 160
+      },
+      "estimated_usd": 0.00121344,
+      "estimated_usd_low": 0.00060672,
+      "estimated_usd_high": 0.00121344,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "04d840ce-75b8-4196-9f00-0202d283294c",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F016",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "6C0",
+              "6C1",
+              "6C2",
+              "6C3",
+              "6C4",
+              "6C5",
+              "6C6",
+              "7EB"
+            ],
+            "reason": "Source name _LV12 (anonymous), single 500x600 block with a rounded internal detail, in an unnamed space near a washbasin; a plain small block/rectangle with one circular motif is insufficient to classify as chair, table or sanitary fixture."
+          },
+          {
+            "group_id": "F017",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "7D8",
+              "7DB",
+              "7DC",
+              "7DD",
+              "7DE",
+              "7DF",
+              "7E0",
+              "7E1",
+              "7E2",
+              "7E3",
+              "7E4",
+              "7E5",
+              "7E6",
+              "7E7",
+              "7E8",
+              "7E9",
+              "811"
+            ],
+            "reason": "Source name YIAZI (anonymous label), 460x500 oriented block with curved internal strokes in a guard/receiving room; geometry is a plain quadrilateral with curved marks and no supporting arrangement, so it stays unknown rather than being forced to a chair/plant/equipment type."
+          },
+          {
+            "group_id": "F018",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "812",
+              "816",
+              "818",
+              "819",
+              "81A",
+              "81B",
+              "81C",
+              "81D",
+              "81E",
+              "81F",
+              "820"
+            ],
+            "reason": "Source name $plan$00002359 (anonymous), 1000x2000 rectangle with internal partition-like strokes in the guard/receiving room; combined dimensions and strokes could suggest cabinet or desk, but a plain rectangle with linear strokes and no corroborating arrangement is insufficient."
+          },
+          {
+            "group_id": "F020",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "E351",
+              "E355",
+              "E356",
+              "E357",
+              "E358",
+              "E35A",
+              "E35B",
+              "E35C"
+            ],
+            "reason": "Source name $plan$00002413 (anonymous), 2400x2800 polygon repeated 4 times with no room name and no nearby known types; compound L/angular outline is ambiguous and must remain unknown rather than inferred as table or equipment."
+          },
+          {
+            "group_id": "F021",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "6C0",
+              "6C1",
+              "6C2",
+              "6C3",
+              "6C4",
+              "6C5",
+              "6C6",
+              "E897"
+            ],
+            "reason": "Source name _LV12 (anonymous), 500x600 block with a circle motif, in a washroom area; a small rectangle plus circle alone is insufficient to classify as washbasin, chair or table."
+          },
+          {
+            "group_id": "F022",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "6C0",
+              "6C1",
+              "6C2",
+              "6C3",
+              "6C4",
+              "6C5",
+              "6C6",
+              "E898"
+            ],
+            "reason": "Source name _LV12 (anonymous), 500x600 block with circular internal motif in a toilet room; no arrangement context and a plain rectangle with a circle is insufficient to assign a sanitary fixture or furniture type."
+          },
+          {
+            "group_id": "F024",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "7D2"
+            ],
+            "reason": "Source name A-家具 (furniture layer, generic), single 750x1500 quadrilateral outline with no internal detail and no room name; a plain closed rectangle is insufficient to distinguish cabinet, desk or sofa."
+          },
+          {
+            "group_id": "F026",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "E839"
+            ],
+            "reason": "Source name A-家具 (generic furniture layer), single 600x1920 closed quadrilateral with no internal strokes and an unnamed room; a plain polygon is insufficient to force a bed, cabinet or sofa classification."
+          }
+        ]
+      },
+      "elapsed_seconds": 5.067,
+      "furniture_batch": 1
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 6708,
+        "completion_tokens": 1578,
+        "total_tokens": 8286,
+        "prompt_tokens_details": {
+          "cached_tokens": 6528
+        },
+        "prompt_cache_hit_tokens": 6528,
+        "prompt_cache_miss_tokens": 180
+      },
+      "estimated_usd": 0.001986768,
+      "estimated_usd_low": 0.000993384,
+      "estimated_usd_high": 0.001986768,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "429c4a85-a88a-48d7-8c97-c3d6dbf4e0b9",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F027",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "7C6",
+              "7C7",
+              "7C9",
+              "7CA"
+            ],
+            "reason": "Source name A-家具 and small 600x1300 outline with internal strokes; nearby toilet and other unclassified groups do not establish a furniture type, and the shape is not a clear chair or table."
+          },
+          {
+            "group_id": "F029",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "7CE",
+              "7CF",
+              "7D0",
+              "7D1"
+            ],
+            "reason": "Source name A-家具 with a 500x1000 rectangle crossed by an internal diagonal; nearby washbasin context is insufficient, and the plain outline cannot be classified as chair, table, or other furniture."
+          },
+          {
+            "group_id": "F031",
+            "kind": "unknown",
+            "confidence": 0.25,
+            "evidence_entity_ids": [
+              "7C8",
+              "7CB"
+            ],
+            "reason": "Small 250x250 skewed rectangle from A-家具 group near a toilet; too plain and ambiguous to identify as a chair, table, or sanitary fixture."
+          },
+          {
+            "group_id": "F032",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "84",
+              "85",
+              "86",
+              "87",
+              "88",
+              "89",
+              "8A",
+              "8B",
+              "8C",
+              "8D",
+              "8E",
+              "8F",
+              "90",
+              "91",
+              "92",
+              "93",
+              "94",
+              "95",
+              "96",
+              "97",
+              "98",
+              "99",
+              "9A",
+              "9B",
+              "9C",
+              "9D",
+              "9E",
+              "9F",
+              "A0",
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8",
+              "A9",
+              "AA",
+              "AB",
+              "AC",
+              "AD",
+              "AE",
+              "AF",
+              "B0",
+              "B1",
+              "B2",
+              "B3",
+              "B4",
+              "B5",
+              "B6",
+              "B7",
+              "B8",
+              "B9",
+              "BA",
+              "BB",
+              "BC",
+              "BD",
+              "BE",
+              "BF",
+              "C0",
+              "C1",
+              "C2"
+            ],
+            "reason": "Block 12PPIA01 with a complex multi-stroke outline; a nearby chair is context only and does not confirm this compound item as a chair or table."
+          },
+          {
+            "group_id": "F033",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "84",
+              "85",
+              "86",
+              "87",
+              "88",
+              "89",
+              "8A",
+              "8B",
+              "8C",
+              "8D",
+              "8E",
+              "8F",
+              "90",
+              "91",
+              "92",
+              "93",
+              "94",
+              "95",
+              "96",
+              "97",
+              "98",
+              "99",
+              "9A",
+              "9B",
+              "9C",
+              "9D",
+              "9E",
+              "9F",
+              "A0",
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8",
+              "A9",
+              "AA",
+              "AB",
+              "AC",
+              "AD",
+              "AE",
+              "AF",
+              "B0",
+              "B1",
+              "B2",
+              "B3",
+              "B4",
+              "B5",
+              "B6",
+              "B7",
+              "B8",
+              "B9",
+              "BA",
+              "BB",
+              "BC",
+              "BD",
+              "BE",
+              "BF",
+              "C0",
+              "C1",
+              "C2"
+            ],
+            "reason": "Same 12PPIA01 block geometry with internal parallel strokes; no room name and only a nearby chair, insufficient to assign a definitive furniture type."
+          },
+          {
+            "group_id": "F034",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "84",
+              "85",
+              "86",
+              "87",
+              "88",
+              "89",
+              "8A",
+              "8B",
+              "8C",
+              "8D",
+              "8E",
+              "8F",
+              "90",
+              "91",
+              "92",
+              "93",
+              "94",
+              "95",
+              "96",
+              "97",
+              "98",
+              "99",
+              "9A",
+              "9B",
+              "9C",
+              "9D",
+              "9E",
+              "9F",
+              "A0",
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8",
+              "A9",
+              "AA",
+              "AB",
+              "AC",
+              "AD",
+              "AE",
+              "AF",
+              "B0",
+              "B1",
+              "B2",
+              "B3",
+              "B4",
+              "B5",
+              "B6",
+              "B7",
+              "B8",
+              "B9",
+              "BA",
+              "BB",
+              "BC",
+              "BD",
+              "BE",
+              "BF",
+              "C0",
+              "C1",
+              "C2"
+            ],
+            "reason": "12PPIA01 block in an unnamed room with repeated internal strokes; nearby chair does not override the ambiguous compound outline."
+          },
+          {
+            "group_id": "F035",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83",
+              "84",
+              "85",
+              "86",
+              "87",
+              "88",
+              "89",
+              "8A",
+              "8B",
+              "8C",
+              "8D",
+              "8E",
+              "8F",
+              "90",
+              "91",
+              "92",
+              "93",
+              "94",
+              "95",
+              "96",
+              "97",
+              "98",
+              "99",
+              "9A",
+              "9B",
+              "9C",
+              "9D",
+              "9E",
+              "9F",
+              "A0",
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8",
+              "A9",
+              "AA",
+              "AB",
+              "AC",
+              "AD",
+              "AE",
+              "AF",
+              "B0",
+              "B1",
+              "B2",
+              "B3",
+              "B4",
+              "B5",
+              "B6",
+              "B7",
+              "B8",
+              "B9",
+              "BA",
+              "BB",
+              "BC",
+              "BD",
+              "BE",
+              "BF",
+              "C0",
+              "C1",
+              "C2"
+            ],
+            "reason": "12PPIA01 block with multiple internal strokes; only a nearby chair as context, so the compound geometry remains unknown."
+          },
+          {
+            "group_id": "F036",
+            "kind": "unknown",
+            "confidence": 0.3,
+            "evidence_entity_ids": [
+              "6BD",
+              "6C0",
+              "6C1",
+              "6C2",
+              "6C3",
+              "6C4",
+              "6C5",
+              "6C6"
+            ],
+            "reason": "_LV12 block with a 500x600 outline and circular internal strokes; near a washbasin but not identifiable as chair, table, or sanitary fixture from this mixed geometry."
+          }
+        ]
+      },
+      "elapsed_seconds": 6.313,
+      "furniture_batch": 2
+    },
+    {
+      "stage": "furniture_semantics",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 6630,
+        "completion_tokens": 442,
+        "total_tokens": 7072,
+        "prompt_tokens_details": {
+          "cached_tokens": 6400
+        },
+        "prompt_cache_hit_tokens": 6400,
+        "prompt_cache_miss_tokens": 230
+      },
+      "estimated_usd": 0.0006378,
+      "estimated_usd_low": 0.0003189,
+      "estimated_usd_high": 0.0006378,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "2031dae2-d10c-4aee-b7f0-ed85069bed11",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "F040",
+            "kind": "unknown",
+            "confidence": 0.15,
+            "evidence_entity_ids": [
+              "6ED",
+              "6EE",
+              "6EF",
+              "6F1",
+              "6F2"
+            ],
+            "reason": "Source name is generic furniture in an unnamed room; outline is a curved closed shape with a flat chord, not a clearly identifiable chair/table/sanitary symbol. Nearby known sanitary types are only context and do not permit type change."
+          },
+          {
+            "group_id": "F041",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83"
+            ],
+            "reason": "Source block named 12PPIA01 is anonymous; quadrilateral outline with internal parallel strokes resembles a generic symbol but lacks sufficient distinctive detail to confirm as chair or table despite a nearby chair."
+          },
+          {
+            "group_id": "F042",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83"
+            ],
+            "reason": "Same anonymous 12PPIA01 block geometry in an unnamed room; repeated internal strokes and quadrilateral outline alone are insufficient without a confirmed source type, nearby chair is context only."
+          },
+          {
+            "group_id": "F043",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83"
+            ],
+            "reason": "Anonymous 12PPIA01 block in unnamed space 06; identical quadrilateral/stroke pattern, no reliable source-name or geometric confirmation of chair/table, remains unknown."
+          },
+          {
+            "group_id": "F044",
+            "kind": "unknown",
+            "confidence": 0.2,
+            "evidence_entity_ids": [
+              "7A",
+              "80",
+              "81",
+              "82",
+              "83"
+            ],
+            "reason": "Anonymous 12PPIA01 block in unnamed space 11; same generic symbol geometry, insufficient evidence to assign a furniture type; nearby chair does not override unknown."
+          }
+        ]
+      },
+      "elapsed_seconds": 3.316,
+      "furniture_batch": 3
+    }
+  ],
+  "geometry_from_llm": false,
+  "prompt_version": "furniture-v3",
+  "prompt_sha256": "c05cffd1951ff1d8bea4c0bce19e3eb70055ff73c03feac060278897cbe385cb",
+  "group_count": 44,
+  "inferred_type_min_confidence": 0.7,
+  "confidence_is_calibrated": false,
+  "review_group_count": 29,
+  "retained_known_group_count": 15,
+  "adoption_rejections": [],
+  "completed_group_count": 29
+}
