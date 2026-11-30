@@ -41,6 +41,9 @@ Named layers and native classes are locked; do not contradict them. Focus on gro
 whose locked_role is null. Omit locked groups from the output. Use exactly the supplied
 short group IDs; never invent group names. Return only supported decisions; put remaining
 uncertainty in concerns. Furniture/sanitary decisions enable source symbol extraction;
+Evidence UIDs must be copied exactly from the same group's samples or inspected entities.
+An entity_id alone is not a UID when the UID includes a block path. Do not mix LINE and
+POLYLINE evidence even when they belong to the same drawing symbol.
 they do not identify every symbol as a particular chair or toilet. Empty room outlines
 are NOT solid walls. Never invent coordinates, heights, scales, floor alignments or
 missing Tianzheng geometry. If decoding omitted objects, report that limitation.
@@ -159,8 +162,12 @@ def apply_plan(payload, groups):
         gid = item['group_id']
         if not math.isfinite(item['confidence']):raise ValueError('Confidence must be finite')
         if gid not in groups: raise ValueError('Unknown source group')
-        if not set(item['evidence_uids']) <= {e['uid'] for e in groups[gid]}:
-            raise ValueError('Evidence must belong to the same source group')
+        allowed={e['uid'] for e in groups[gid]}
+        invalid=set(item['evidence_uids'])-allowed
+        if invalid:
+            raise ValueError(f'Evidence must belong to the same source group: {gid}; '
+                f'invalid UIDs={sorted(invalid)}; valid examples={sorted(allowed)[:20]}. '
+                'Use inspect_source_group for further valid UIDs; do not copy UIDs from another group.')
         targets = groups[gid] if item.get('scope', 'group')=='group' else [e for e in groups[gid] if e['uid'] in item['evidence_uids']]
         identifiers = {(gid, e['uid']) for e in targets}
         if identifiers & seen: raise ValueError('Duplicate or overlapping source decisions')
@@ -186,7 +193,7 @@ def analyze_drawing(drawing, out, allow_cloud=False, settings=None):
     from .preview import render_plan
     out = Path(out); config = model_config()
     log = dict(status='not_run', stage='drawing_intake', model=config.model, calls=[],
-               applied=[], skipped=[], geometry_from_llm=False, prompt_version='drawing-intake-v1',
+               applied=[], skipped=[], geometry_from_llm=False, prompt_version='drawing-intake-v2',
                prompt_sha256=hashlib.sha256(PROMPT.encode()).hexdigest())
     if not allow_cloud or not config.configured:
         log['reason'] = 'Cloud opt-in or model credentials missing; local route retained.'

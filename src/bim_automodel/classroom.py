@@ -17,6 +17,22 @@ from .common import CATEGORIES,dump_json,write_csv
 from .cad import DrawingError
 
 
+def stage_settings(config,stage,defaults):
+    """Allow slower, bounded comparison experiments without changing UI defaults."""
+    result=dict(defaults)
+    overrides=config.get('llm',{}).get('classroom_stages',{}).get(stage,{})
+    limits={'timeout_seconds':(1,180),'budget_seconds':(1,900),'max_attempts':(1,3),
+            'max_tool_rounds':(0,6),'max_tool_calls':(0,24),'furniture_groups_per_request':(1,60)}
+    for name,(lo,hi) in limits.items():
+        if name not in overrides:continue
+        value=overrides[name]
+        if not isinstance(value,(int,float)) or isinstance(value,bool) or not math.isfinite(value) or not lo<=value<=hi:
+            raise ValueError(f'Invalid classroom stage setting: {stage}.{name}')
+        if name=='budget_seconds':result['_deadline']=time.monotonic()+value
+        else:result[name]=value
+    return result
+
+
 def expand_archives(paths,root):
     expanded=[]
     for index,path in enumerate(paths):
@@ -128,6 +144,7 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
         intake_settings={**config.get('llm',{}),'max_attempts':2,'timeout_seconds':35,
                          'max_tool_rounds':2,'max_tool_calls':6,'thinking_enabled':True,
                          '_deadline':time.monotonic()+75}
+        intake_settings=stage_settings(config,'intake',intake_settings)
         intake=attempt('drawing_intake',lambda:analyze_drawing(drawing,out,allow_cloud=True,settings=intake_settings),None)
         if intake:
             llm.update(status=intake['status'],model=intake.get('model'))
@@ -163,6 +180,7 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
     export_ifc(components,out/'model.ifc',case_id,topology=topology,unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=modeling,tolerant=True,export_errors=export_errors)
     preview(components)
     settings={**config.get('llm',{}),'max_attempts':1,'timeout_seconds':15,'max_tool_rounds':1,'max_tool_calls':3,'repair_associations':False,'_deadline':time.monotonic()+35}
+    settings=stage_settings(config,'review',settings)
     if cloud:
         before=deepcopy(components)
         if demo:
@@ -217,6 +235,7 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
     attempt('interior_fixture_context',lambda:complete_interior_context(interior,furniture,components),None)
     furniture_settings={**settings,'_deadline':time.monotonic()+25,'furniture_unknown_only':True,
                         'furniture_text_only':True,'furniture_require_detail':True,'furniture_groups_per_request':8,'timeout_seconds':12}
+    furniture_settings=stage_settings(config,'furniture',furniture_settings)
     log=attempt('furniture_review',lambda:review_furniture(furniture,out,allow_cloud=cloud,settings=furniture_settings),dict(calls=[],status='failed'))
     attempt('reviewed_interior_fixture_context',lambda:complete_interior_context(interior,furniture,components),None)
     llm['calls'].extend(log.get('calls',[]));llm['stages']['furniture_semantics']=log['status']

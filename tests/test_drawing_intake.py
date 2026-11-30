@@ -193,3 +193,17 @@ def test_invalid_model_json_is_corrected_before_any_source_is_changed(tmp_path,m
     assert log['calls'][0]['status']=='failed' and log['calls'][1]['status']=='success'
     assert len(log['applied'])==1 and drawing['entities'][0]['intake_hint']['role']=='wall'
     assert 'intake_hint' not in drawing['entities'][1]
+
+
+def test_cross_group_evidence_feedback_identifies_the_bad_reference():
+    drawing=source_drawing()
+    drawing['entities'][1]['type']='POLYLINE'
+    groups=intake.source_groups(drawing)
+    (gid,rows),(other,other_rows)=list(groups.items())
+    payload=dict(summary='test',concerns=[],groups=[decision(gid,rows)])
+    payload['groups'][0]['evidence_uids']=[other_rows[0]['uid']]
+    import pytest
+    with pytest.raises(ValueError) as error:intake.apply_plan(payload,groups)
+    assert gid in str(error.value) and other_rows[0]['uid'] in str(error.value)
+    assert 'valid examples' in str(error.value)
+    assert not any(e.get('intake_hint') for e in drawing['entities'])
