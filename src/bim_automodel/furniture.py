@@ -31,6 +31,20 @@ POLICY=dict(version='furniture-v1',min_short_mm=200.,max_long_mm=6500.,max_area_
             heights_mm=HEIGHTS,geometry='source footprint; simplified 3D template, all vertical dimensions unverified')
 
 
+def inferred_kind_size_ok(kind,length_mm,width_mm):
+    """Broad physical lower bounds, using measured source extents, never AI numbers.
+
+    These reject tiny glyph fragments masquerading as full furniture. They are
+    plausibility checks rather than product dimensions or engineering standards.
+    """
+    short,long=sorted((length_mm,width_mm))
+    if not all(math.isfinite(v) and v>0 for v in (short,long)):return False
+    minimum={'bed':(400,900),'sofa':(300,600),'chair':(200,250),'table':(200,350),
+             'cabinet':(150,350),'equipment':(250,400),'toilet':(180,300),
+             'squat_toilet':(200,250),'urinal':(150,200),'washbasin':(180,250)}.get(kind,(0,0))
+    return short>=minimum[0] and long>=minimum[1]
+
+
 def kind_from_name(name):
     if re.search(r'床|\bBED\b|EXAM.?BED',name,re.I):return 'bed'
     if re.search(r'健身器|跑步机|EXERCISE|TREADMILL',name,re.I):return 'equipment'
@@ -172,6 +186,10 @@ def detect_furniture(drawing,components,interior,metadata=None):
             if add(poly,rows,'ai_selected_source_closed_assembly',kind,obj['object_id']):
                 accepted[-1].update(type_basis='llm_source_assembly_inference_requires_review',semantic_confidence=obj['confidence'],ai_source_object=obj)
                 accepted[-1]['warnings'].append('AI_SOURCE_ASSEMBLY_REQUIRES_REVIEW')
+                c=accepted[-1]
+                if kind!='unknown' and not inferred_kind_size_ok(kind,c['length_mm'],c['width_mm']):
+                    c.update(furniture_kind='unknown',ai_source_type_rejection=dict(reason='SOURCE_SIZE_INCOMPATIBLE_WITH_TYPE',proposed_kind=kind,measured_size_mm=[c['length_mm'],c['width_mm']]))
+                    c['warnings'].append('AI_TYPE_REJECTED_SOURCE_SIZE')
         # Named nested symbols take priority over compound parent assemblies.
         ordered=sorted(inserts.items(),key=lambda pair:(kind_from_name(pair[1]['block_name'])=='unknown',-len(pair[0]),pair[0]))
         for path,e in ordered:
@@ -425,6 +443,7 @@ def review_furniture(result,out,allow_cloud=False,settings=None):
             if len(payload['groups'])!=len(batch) or {r['group_id'] for r in payload['groups']}!={g['group_id'] for g in batch}:raise ValueError('Omitted, duplicate or invented furniture group')
             for row in payload['groups']:
                 items=bindings[row['group_id']];known={h for c in items for h in c['source_entity_ids']}
+                if not math.isfinite(row['confidence']):raise ValueError('Furniture confidence must be finite')
                 if not set(row['evidence_entity_ids'])<=known:raise ValueError('Furniture evidence must belong to its source group')
                 if items[0]['furniture_kind']!='unknown' and (not deep or all(c.get('type_basis')=='source_name' for c in items)) and row['kind'] not in ('unknown',items[0]['furniture_kind']):raise ValueError('Source or library furniture type cannot be contradicted')
         size=max(1,min(60,int(settings.get('furniture_groups_per_request',60))))
@@ -464,6 +483,8 @@ def review_furniture(result,out,allow_cloud=False,settings=None):
                     if deep and row['kind']==c['furniture_kind']:continue
                     if settings.get('furniture_require_detail') and not detailed(c):
                         log['adoption_rejections'].append(dict(component_id=c['component_id'],reason='PLAIN_OUTLINE_WITHOUT_DISTINCTIVE_SOURCE_DETAIL',proposed_kind=row['kind']));continue
+                    if deep and not inferred_kind_size_ok(row['kind'],c['length_mm'],c['width_mm']):
+                        log['adoption_rejections'].append(dict(component_id=c['component_id'],reason='SOURCE_SIZE_INCOMPATIBLE_WITH_TYPE',proposed_kind=row['kind'],measured_size_mm=[c['length_mm'],c['width_mm']]));continue
                     log['adopted_type_changes'].append(dict(component_id=c['component_id'],before=c['furniture_kind'],after=row['kind'],evidence_entity_ids=row['evidence_entity_ids'],reason=row['reason']))
                     c.update(furniture_kind=row['kind'],type_basis='llm_source_symbol_inference_not_calibrated')
                     c['warnings']=[w for w in c['warnings'] if w!='FURNITURE_TYPE_UNCERTAIN']+['FURNITURE_TYPE_INFERRED_REQUIRES_REVIEW']

@@ -180,3 +180,21 @@ def test_source_object_plan_drives_real_beam_ifc_from_neutral_linework(tmp_path,
     predictions=json.loads((run/'cases'/c['case_id']/'predictions.json').read_text())
     beam=next(p for p in predictions if p['category']=='beam')
     assert beam['length_mm']==6000 and beam['width_mm']==250 and beam['height_mm']==500
+
+
+@pytest.mark.parametrize('assembly',[False,True])
+def test_tiny_source_fragments_cannot_become_full_beds(tmp_path,monkeypatch,assembly):
+    drawing=furniture_source()
+    for e in drawing['entities']:
+        e['points_mm']=[[v*.2 for v in p] for p in e['points_mm']]
+    drawing['intake_objects']=[dict(object_id='tiny',role='furniture',kind='bed' if assembly else 'unknown',source_uids=['outer','pillow','blanket'],confidence=.98,reason='Small glyph looks like a bed')]
+    result=detect_furniture(drawing,[],dict(spaces=[]),furniture_metadata());c=result['items'][0];before=deepcopy(c['footprint_mm'])
+    assert c['furniture_kind']=='unknown'
+    def request(prompt,context,image,settings,accept,stage):
+        g=context['groups'][0];p=dict(groups=[dict(group_id=g['group_id'],kind='bed',confidence=.99,evidence_entity_ids=g['evidence_entity_ids'][:1],reason='Visible pillow-like line')]);accept(p);return [dict(status='success',response=p)]
+    monkeypatch.setattr('bim_automodel.llm.request_json',request)
+    with model_scope(ModelConfig('test')):log=review_furniture(result,tmp_path,True,dict(deep_recognition=True,furniture_require_detail=True))
+    assert c['furniture_kind']=='unknown' and c['footprint_mm']==before
+    assert log['adoption_rejections'][0]['reason']=='SOURCE_SIZE_INCOMPATIBLE_WITH_TYPE'
+    export_ifc([],tmp_path/'tiny.ifc','test',furniture=result)
+    assert all(e.PredefinedType!='BED' for e in ifcopenshell.open(str(tmp_path/'tiny.ifc')).by_type('IfcFurniture'))
