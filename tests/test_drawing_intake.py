@@ -113,7 +113,7 @@ def test_visual_intake_runs_before_recognition_and_changes_exported_ifc(tmp_path
                     arguments=json.dumps(dict(group_id=groups[0]['group_id']))))]))
         assert body['messages'][2]['reasoning_content']=='private reasoning is request-memory only'
         assert any(m['role']=='tool' for m in body['messages'])
-        plan=dict(summary='G01 为墙，G02 为室内符号。',concerns=['高度未标注，需使用演示参数。'],groups=[
+        plan=dict(regions=[],objects=[],summary='G01 为墙，G02 为室内符号。',concerns=['高度未标注，需使用演示参数。'],groups=[
             dict(group_id=g['group_id'],role='wall' if g['layer']=='G01' else 'furniture',scope='group',
                  confidence=.95,evidence_uids=[g['samples'][0]['uid']],reason='已查看对应源图轮廓') for g in groups])
         return Response(dict(content=json.dumps(plan)))

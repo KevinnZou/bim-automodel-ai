@@ -118,7 +118,12 @@ def result_details(folder,predictions,case,manifest):
             st.write('本次使用本地建模，没有发送图纸或调用大模型。')
         else:
             st.write(f'模型：{log.get("model","未记录")} · 实际 API 请求：{len(log.get("calls",[]))} 次')
-            if log['status']!='success':st.warning('部分智能处理未完成，已保留可用的规则结果。')
+            if log['status']!='success' or any(v=='failed_or_partial' for v in log.get('stages',{}).values()):st.warning('部分智能处理未完成，已保留有效的识别与建模结果。')
+            actions=log.get('effective_actions')
+            if actions is not None:
+                st.write(f'图纸范围判断 {len(actions.get("plan_decisions",[]))} 项 · 建筑类别采纳 {len(actions.get("building_category_changes",[]))} 处 · 家具类型采纳 {len(actions.get("furniture_type_changes",[]))} 处')
+                st.caption(f'家具源图元组合采用 {actions.get("source_objects_adopted",0)} 个；楼层分组'+('已采用并通过本地配准' if actions.get('plan_grouping_applied') else '保留源图或本地配准结果')+'。这些数量是实际动作，不是准确率。')
+                st.download_button('下载 AI 建模动作记录',__import__('json').dumps(actions,ensure_ascii=False,indent=2),file_name=f'{case["case_id"]}_AI建模动作.json',mime='application/json',key=f'ai_actions_{folder}')
             if (folder/'intake_log.json').exists():
                 intake=read_json(folder/'intake_log.json')
                 st.write('建模前图纸分析：'+('已完成' if intake['status']=='success' else '未完成，使用本地解析'))
@@ -229,9 +234,11 @@ def results():
     if case.get('recognition_quality',{}).get('missing_source_classes'):heading='模型已导出，部分建筑对象未读取'
     a.title(heading)
     b.button('新建模型',width='stretch',on_click=navigate,args=('new',),key='result_new')
-    st.caption(f'{case_title(case)} · '+('合成示例' if case['dataset_kind'].startswith('synthetic') else '上传图纸')+' · '+
-        (('源对象建模 + 智能复核' if manifest['mode']=='fusion' and manifest['allow_cloud'] else '源对象建模') if native else
-            ('基础演示建模' if case.get('architectural_demo') else ('智能辅助' if manifest['mode']=='fusion' else '本地建模'))))
+    deep_ai=(manifest['mode']=='fusion' and manifest['allow_cloud'] and (folder/'llm_log.json').is_file()
+             and read_json(folder/'llm_log.json').get('effective_actions') is not None)
+    label='AI 识图与语义建模' if deep_ai else (('源对象建模 + 智能复核' if manifest['mode']=='fusion' and manifest['allow_cloud'] else '源对象建模') if native else
+            ('基础演示建模' if case.get('architectural_demo') else ('智能辅助' if manifest['mode']=='fusion' else '本地建模')))
+    st.caption(f'{case_title(case)} · '+('合成示例' if case['dataset_kind'].startswith('synthetic') else '上传图纸')+' · '+label)
     steps(1 if case['status']=='failed' else (3 if case['ifc_count'] else 2))
     if case.get('reference_only'):
         st.warning('已按图纸的实际线条生成可导出的轮廓参考模型。建筑类别和高度尚未可靠识别，这份结果不能视为完整建筑 BIM。')

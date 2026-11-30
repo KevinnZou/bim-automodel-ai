@@ -13,6 +13,7 @@ from shapely.geometry import Point, Polygon
 from shapely.ops import unary_union
 from .recognition import category_from_layer, rectangle
 from .schedules import extract_tables
+from .plan_semantics import eligible_floor
 
 DEFAULTS={'wall_height_mm':3000.,'column_height_mm':3000.,'beam_height_mm':500.,
     'slab_height_mm':150.,'door_height_mm':2100.,'window_height_mm':1500.,'window_sill_mm':900.}
@@ -26,9 +27,11 @@ def architectural_category(layer):
 
 
 def entity_architectural_category(entity):
+    hint = entity.get('intake_hint', {})
+    if hint.get('basis')=='llm_source_group_inference_requires_review' and hint.get('role') in ('annotation','furniture','sanitary'):return None
+    if hint.get('basis')=='llm_source_group_inference_requires_review' and hint.get('role') in NAMES:return hint['role']
     category = architectural_category(entity['layer'])
     if category:return category
-    hint = entity.get('intake_hint', {})
     if hint.get('role') in NAMES and hint.get('basis') == 'llm_source_group_inference_requires_review':
         return hint['role']
     return None
@@ -53,14 +56,14 @@ def complete_mixed_outlines(components,drawing,metadata,case_id):
     inserts={tuple([*e.get('block_path',[]),e['entity_id']]):e for e in drawing['entities'] if e['type']=='INSERT'}
     regions={r['region_id']:Polygon(r['boundary_mm']) for r in metadata.get('available_regions',[]) if r.get('boundary_mm')}
     result=[]
-    from .plan_outlines import source_plan_outlines
-    candidates=[*drawing['entities'],*source_plan_outlines(drawing)]
+    from .plan_outlines import source_plan_outlines,ai_source_outlines
+    candidates=[*drawing['entities'],*source_plan_outlines(drawing),*ai_source_outlines(drawing)]
     levels=metadata.get('storeys') or [dict(label=sid,elevation_mm=next(c.get('storey_elevation_mm',0.) for c in components if c['storey_id']==sid),
         height_mm=metadata.get('parameters',{}).get('wall_height_mm',3000.),region_id=metadata.get('selected_region',{}).get('region_id'),
         alignment={'translation_mm':[0.,0.]}) for sid in dict.fromkeys(c['storey_id'] for c in components)]
     for level in levels:
         scope=regions.get(level.get('region_id'));tx,ty=level['alignment']['translation_mm']
-        occupied={cat:unary_union([polygon_of(c) for c in components if c['storey_id']==level['label'] and c['category']==cat and c['geometry_status']=='resolved']) for cat in ('wall','column')}
+        occupied={cat:unary_union([polygon_of(c) for c in components if c['storey_id']==level['label'] and c['category']==cat and c['geometry_status']=='resolved']) for cat in NAMES}
         for e in candidates:
             if e.get('native_component') or e.get('status')=='parse_error':continue
             category=entity_architectural_category(e)
@@ -74,6 +77,9 @@ def complete_mixed_outlines(components,drawing,metadata,case_id):
             if not pts or not (e.get('closed') or math.dist(pts[0][:2],pts[-1][:2])<.5):continue
             p,basis=outline_polygon(e)
             if p is None or (category=='wall' and 2*p.area/p.length>1000):continue
+            if category not in ('wall','column') and not e.get('intake_hint'):continue
+            if category in ('door','window') and not (100<=min(p.bounds[2]-p.bounds[0],p.bounds[3]-p.bounds[1])<=1200 and max(p.bounds[2]-p.bounds[0],p.bounds[3]-p.bounds[1])<=12000):continue
+            if category=='beam' and 2*p.area/p.length>1500:continue
             if scope is not None and not scope.buffer(1).covers(p):continue
             p=translate(p,tx,ty)
             additional=p.difference(occupied[category].buffer(.5))
@@ -83,8 +89,11 @@ def complete_mixed_outlines(components,drawing,metadata,case_id):
                 basis=e.get('outline_basis','source_additional_closed_outline_with_assumed_height')
                 assumptions=[dict(parameter='additional_outline_height_mm',value=level.get('height_mm',3000.),verified=False)]
                 if 'derived_end_caps' in basis:assumptions.append(dict(parameter='wall_end_caps',value='measured aligned LINE endpoints; caps derived',verified=False))
-                c=make_component(part,category,level,e.get('source_entities',[e]),case_id,basis,level['elevation_mm'],level.get('height_mm',3000.),assumptions)
-                c['label']=('补充源墙' if category=='wall' else '补充源柱')+' '+c['candidate_uid'][-5:]
+                height=level.get('height_mm',3000.) if category in ('wall','column') else metadata.get('parameters',{}).get(f'{category}_height_mm',DEFAULTS[f'{category}_height_mm'])
+                z=level['elevation_mm']+(metadata.get('parameters',{}).get('window_sill_mm',900.) if category=='window' else max(0.,level.get('height_mm',3000.)-height) if category=='beam' else 0.)
+                assumptions[0]['value']=height
+                c=make_component(part,category,level,e.get('source_entities',[e]),case_id,basis,z,height,assumptions)
+                c['label']='补充源'+NAMES[category][2:]+' '+c['candidate_uid'][-5:]
                 result.append(c)
             occupied[category]=unary_union([occupied[category],p])
     return result
@@ -137,7 +146,8 @@ def plan_regions(drawing):
             frame_entity_ids=frame['source_entity_ids']))
     if not result:
         result=title_plan_regions(drawing,plan_titles)
-    return result or [dict(region_id='modelspace',label='模型空间',bounds=None,title_entity_id=None,frame_entity_ids=[])]
+    from .plan_semantics import decorate
+    return decorate(result or [dict(region_id='modelspace',label='模型空间',bounds=None,title_entity_id=None,frame_entity_ids=[])],drawing)
 
 
 def title_plan_regions(drawing,titles):
@@ -262,7 +272,7 @@ def _build_architectural_demo(drawing,case_id,options=None):
         parameters['storey_height_mm']=height
     if any(e.get('native_component') for e in drawing['entities']):
         return build_native_architecture(drawing,case_id,options,parameters)
-    from .plan_outlines import source_plan_outlines
+    from .plan_outlines import source_plan_outlines,ai_source_outlines
     inserts={tuple([*e.get('block_path',[]),e['entity_id']]):e for e in drawing['entities'] if e['type']=='INSERT'}
     def eligible_source(e):
         parents=[inserts.get(tuple(e.get('block_path',[])[:i])) for i in range(1,len(e.get('block_path',[]))+1)]
@@ -272,8 +282,8 @@ def _build_architectural_demo(drawing,case_id,options=None):
     for region in regions:
         scope=Polygon(region['boundary_mm']) if region['bounds'] else None
         region['architectural_entity_count']=sum(scope is None or all(scope.buffer(.5).covers(Point(p[:2])) for p in e['points_mm']) for e in eligible)
-    available=[r for r in regions if r['architectural_entity_count'] and not re.search('屋顶|roof|立面图|剖面图',r['label'],re.I)]
-    if any(re.search(r'平面图|floor\s*plan',r['label'],re.I) for r in available):
+    available=[r for r in regions if r['architectural_entity_count'] and eligible_floor(r)]
+    if not any(r.get('ai_plan_decision') for r in available) and any(re.search(r'平面图|floor\s*plan',r['label'],re.I) for r in available):
         available=[r for r in available if re.search(r'平面图|floor\s*plan',r['label'],re.I)]
     if not available:return None
     region_id=options.get('region_id') or available[0]['region_id']
@@ -284,7 +294,7 @@ def _build_architectural_demo(drawing,case_id,options=None):
     # dense multi-plan layer must not exhaust a single plan's pairing budget.
     scoped=[e for e in drawing['entities'] if e['type']=='INSERT' or scope is None or
             (e.get('points_mm') and all(scope.buffer(.5).covers(Point(p[:2])) for p in e['points_mm']))]
-    eligible=[e for e in [*scoped,*source_plan_outlines({**drawing,'entities':scoped})] if eligible_source(e)]
+    eligible=[e for e in [*scoped,*source_plan_outlines({**drawing,'entities':scoped}),*ai_source_outlines(drawing)] if eligible_source(e)]
     grouped={};rejected=[]
     for e in eligible:
         if scope is not None and not all(scope.buffer(.5).covers(Point(p[:2])) for p in e['points_mm']):continue
@@ -357,8 +367,8 @@ def _build_native_plan(drawing,case_id,options,parameters):
         boundary=Polygon(region['boundary_mm']) if region['bounds'] else None
         region['architectural_entity_count']=sum(boundary is None or
             boundary.buffer(.5).covers(Polygon(e['native_component']['footprint_mm'])) for e in entities)
-    available=[r for r in regions if r['architectural_entity_count'] and not re.search('屋顶|roof|立面图|剖面图',r['label'],re.I)]
-    if any(re.search(r'平面图|floor\s*plan',r['label'],re.I) for r in available):
+    available=[r for r in regions if r['architectural_entity_count'] and eligible_floor(r)]
+    if not any(r.get('ai_plan_decision') for r in available) and any(re.search(r'平面图|floor\s*plan',r['label'],re.I) for r in available):
         available=[r for r in available if re.search(r'平面图|floor\s*plan',r['label'],re.I)]
     if not available:return None
     selected=options.get('region_id') or available[0]['region_id']
@@ -446,6 +456,13 @@ def build_native_architecture(drawing,case_id,options,parameters):
     if all(isinstance(k,int) for k in keys) and len(set(keys))==len(keys):
         plans=sorted(plans,key=lambda p:floor_key(p['label']))
     if len(plans)==1:return _build_native_plan(drawing,case_id,options,parameters)
+    ai_groups={p.get('ai_plan_decision',{}).get('building_ref') for p in plans if p.get('ai_plan_decision')}
+    # A region reference is a grouping anchor, not evidence of distinct projects.
+    heading_uids={e['uid'] for e in drawing['entities'] if e.get('text') and re.fullmatch(r'.{0,40}(?:别墅|住宅楼|办公楼|教学楼|宿舍楼|公寓楼|号楼|栋|building|villa)',e['text'].strip(),re.I)}
+    if len(ai_groups)>1 and ai_groups<=heading_uids:
+        result=_build_native_plan(drawing,case_id,options,parameters)
+        result[1]['independent_plans']=True
+        return result
     # Duplicate floor titles indicate alternatives / multiple buildings. Keep
     # them individually selectable, never silently turn them into six storeys.
     if len(set(keys))!=len(keys):

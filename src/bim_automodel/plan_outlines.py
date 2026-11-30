@@ -85,3 +85,42 @@ def source_plan_outlines(drawing):
             emit(Polygon([p[:2] for p in pair['points_mm']]), sources,
                  'source_paired_wall_lines_with_derived_end_caps')
     return result
+
+
+def ai_source_outlines(drawing):
+    """A model chooses actual entity membership; closed source ink computes the polygon."""
+    from .common import CATEGORIES
+    by_uid={e['uid']:e for e in drawing['entities']};result=[]
+    for obj in drawing.get('intake_objects',[]):
+        if obj['role'] not in CATEGORIES or obj['confidence']<.85:continue
+        sources={}
+        for uid in obj['source_uids']:
+            e=by_uid[uid]
+            if e['type']=='INSERT':
+                prefix=[*e.get('block_path',[]),e['entity_id']]
+                for child in drawing['entities']:
+                    if child.get('source_file')==e.get('source_file') and child.get('block_path',[])[:len(prefix)]==prefix:sources[child['uid']]=child
+            else:sources[uid]=e
+        rows=[e for e in sources.values() if e['type'] in ('LINE','LWPOLYLINE','POLYLINE','ARC','CIRCLE','ELLIPSE','SPLINE') and e.get('status')!='parse_error' and not e.get('native_component')]
+        if not rows or len({e.get('source_file',drawing['source_file']) for e in rows})!=1:continue
+        lines=[];polys=[]
+        for e in rows:
+            pts=[p[:2] for p in (e.get('curve_points_mm') or e.get('points_mm',[]))]
+            if len(pts)<2:continue
+            if e.get('closed') and len(pts)>2:
+                p=Polygon(pts)
+                if p.is_valid:polys.append(p)
+                if pts[-1]!=pts[0]:pts.append(pts[0])
+            lines.append(LineString(pts))
+        if not lines:continue
+        polys.extend(polygonize(unary_union(lines)))
+        outer=[p for p in polys if p.is_valid and p.area>=2500 and all(p.buffer(.5).covers(line) for line in lines)]
+        if not outer:continue
+        p=min(outer,key=lambda p:p.area)
+        key='ai-outline-'+hashlib.sha256((obj['role']+'|'+','.join(sorted(sources))+'|'+p.wkt).encode()).hexdigest()[:16]
+        result.append(dict(uid=key,entity_id=key,layer=rows[0]['layer'],type='LWPOLYLINE',closed=True,
+            points_mm=[[*xy,0.] for xy in p.exterior.coords[:-1]],footprint_holes_mm=[list(r.coords) for r in p.interiors],
+            block_path=[],source_file=rows[0].get('source_file',drawing['source_file']),status='derived',source_entities=rows,
+            outline_basis='ai_selected_source_closed_assembly',intake_hint=dict(role=obj['role'],basis='llm_source_group_inference_requires_review',
+                group_id=obj['object_id'],confidence=obj['confidence'],reason=obj['reason'],evidence_uids=obj['source_uids'])))
+    return result

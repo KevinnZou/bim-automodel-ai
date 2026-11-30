@@ -42,8 +42,10 @@ def request_json(prompt,context,image_path,settings,accept,stage,source_tools=No
     endpoint=config.base_url.rstrip('/')+'/chat/completions'
     content=[{'type':'text','text':json.dumps(context,ensure_ascii=False)}]
     if image_path is not None:
-        encoded=base64.b64encode(Path(image_path).read_bytes()).decode()
-        content.append({'type':'image_url','image_url':{'url':f'data:image/png;base64,{encoded}'}})
+        images=list(image_path) if isinstance(image_path,(list,tuple)) else [image_path]
+        for path in images[:12]:
+            encoded=base64.b64encode(Path(path).read_bytes()).decode()
+            content.append({'type':'image_url','image_url':{'url':f'data:image/png;base64,{encoded}'}})
     body=dict(model=model,response_format={'type':'json_object'},messages=[
         {'role':'system','content':prompt},
         {'role':'user','content':content}])
@@ -111,6 +113,11 @@ def request_json(prompt,context,image_path,settings,accept,stage,source_tools=No
         except Exception as exc:
             failures+=1
             call.update(status='failed',error_type=type(exc).__name__)
+            if isinstance(exc,requests.RequestException):
+                call['error_message']=str(exc).replace(key or '\0','[redacted]')[:500]
+                # A brief bounded retry delay handles transient edge/TLS failures.
+                if failures<max_attempts and (call.get('http_status') is None or call.get('http_status',0)>=500):
+                    time.sleep(max(0.,min(.5*2**(failures-1),settings.get('_deadline',float('inf'))-time.monotonic())))
             if isinstance(exc,(ValueError,ValidationError)) and not isinstance(exc,requests.RequestException):
                 feedback=str(exc).replace(key or '\0','[redacted]')[:500]
                 call['validation_error']=feedback

@@ -144,6 +144,8 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
         intake_settings={**config.get('llm',{}),'max_attempts':2,'timeout_seconds':35,
                          'max_tool_rounds':2,'max_tool_calls':6,'thinking_enabled':True,
                          '_deadline':time.monotonic()+75}
+        if config.get('llm',{}).get('deep_recognition'):
+            intake_settings.update(timeout_seconds=60,max_attempts=3,max_tool_rounds=4,max_tool_calls=12,_deadline=time.monotonic()+180)
         intake_settings=stage_settings(config,'intake',intake_settings)
         intake=attempt('drawing_intake',lambda:analyze_drawing(drawing,out,allow_cloud=True,settings=intake_settings),None)
         if intake:
@@ -180,6 +182,8 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
     export_ifc(components,out/'model.ifc',case_id,topology=topology,unit_assumptions=drawing.get('unit_assumptions'),modeling_metadata=modeling,tolerant=True,export_errors=export_errors)
     preview(components)
     settings={**config.get('llm',{}),'max_attempts':1,'timeout_seconds':15,'max_tool_rounds':1,'max_tool_calls':3,'repair_associations':False,'_deadline':time.monotonic()+35}
+    if config.get('llm',{}).get('deep_recognition'):
+        settings.update(timeout_seconds=60,max_attempts=3,max_tool_rounds=3,max_tool_calls=9,_deadline=time.monotonic()+180)
     settings=stage_settings(config,'review',settings)
     if cloud:
         before=deepcopy(components)
@@ -235,11 +239,21 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
     attempt('interior_fixture_context',lambda:complete_interior_context(interior,furniture,components),None)
     furniture_settings={**settings,'_deadline':time.monotonic()+25,'furniture_unknown_only':True,
                         'furniture_text_only':True,'furniture_require_detail':True,'furniture_groups_per_request':8,'timeout_seconds':12}
+    if config.get('llm',{}).get('deep_recognition'):
+        furniture_settings.update(timeout_seconds=60,max_attempts=2,furniture_text_only=False,furniture_unknown_only=False,
+                                  furniture_groups_per_request=12,_deadline=time.monotonic()+300,_drawing=drawing)
     furniture_settings=stage_settings(config,'furniture',furniture_settings)
     log=attempt('furniture_review',lambda:review_furniture(furniture,out,allow_cloud=cloud,settings=furniture_settings),dict(calls=[],status='failed'))
     attempt('reviewed_interior_fixture_context',lambda:complete_interior_context(interior,furniture,components),None)
     llm['calls'].extend(log.get('calls',[]));llm['stages']['furniture_semantics']=log['status']
-    if llm['stages'].get('drawing_intake')=='failed_or_partial':llm['status']='failed_or_partial'
+    llm['effective_actions']=dict(plan_decisions=drawing.get('ai_plan_decisions',[]),
+        plan_grouping_applied=bool(annotation_metadata.get('ai_grouping_applied')),
+        source_objects_proposed=len(drawing.get('intake_objects',[])),
+        source_objects_adopted=sum(bool(c.get('ai_source_object')) for c in furniture['items']),
+        building_category_changes=json.loads((out/'understanding_log.json').read_text(encoding='utf-8')).get('adopted_category_changes',[]) if (out/'understanding_log.json').exists() else [],
+        furniture_type_changes=log.get('adopted_type_changes',[]))
+    dump_json(out/'model_actions.json',llm['effective_actions'])
+    if any(value=='failed_or_partial' for value in llm['stages'].values()):llm['status']='failed_or_partial'
     from .furniture import reconcile_building_candidates
     components,furniture_candidates=attempt('furniture_candidate_reconciliation',lambda:reconcile_building_candidates(components,furniture),(components,[]))
     from .drawing_intake import attach_intake_evidence

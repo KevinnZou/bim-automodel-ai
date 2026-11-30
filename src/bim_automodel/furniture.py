@@ -138,6 +138,40 @@ def detect_furniture(drawing,components,interior,metadata=None):
                 accepted[-1]['symbol_lines_mm'].append(pts)
             if claim:claimed.update(paths)
             return True
+        # AI supplies membership/kind only; source topology and local size/overlap checks build the object.
+        uid_lookup={e['uid']:e for e in entities}
+        for obj in drawing.get('intake_objects',[]):
+            if obj['role'] not in ('furniture','sanitary') or obj['confidence']<.85:continue
+            rows=[]
+            for uid in obj['source_uids']:
+                entity=uid_lookup[uid]
+                if entity['type']=='INSERT':rows.extend(by_insert.get(tuple([*entity.get('block_path',[]),entity['entity_id']]),[]))
+                elif source_points(entity):rows.append(entity)
+            rows=list({e['uid']:e for e in rows}.values())
+            if not rows or any(e['uid'] in claimed for e in rows):continue
+            lines=[];outlines=[]
+            for entity in rows:
+                pts=[p[:2] for p in source_points(entity)]
+                if len(pts)<2:continue
+                if entity.get('closed') and len(pts)>=3:
+                    poly=Polygon(pts)
+                    if poly.is_valid:outlines.append(poly)
+                    pts=[*pts,pts[0]] if pts[-1]!=pts[0] else pts
+                lines.append(LineString(pts))
+            if lines:outlines.extend(polygonize(unary_union(lines)))
+            outer=[p for p in outlines if p.is_valid and _acceptable(p) and all(p.buffer(.5).covers(line) for line in lines)]
+            if not outer:
+                result['rejected'].append(dict(storey_id=sid,source_entity_ids=[e['entity_id'] for e in rows],reason='AI_SOURCE_ASSEMBLY_HAS_NO_CLOSED_OUTLINE'));continue
+            poly=min(outer,key=lambda p:p.area)
+            kind=obj['kind']
+            if kind!='unknown':
+                from .symbol_library import detailed
+                # Ink has to contain actual internal detail, not only an outer rectangle.
+                detail=unary_union(lines).difference(poly.boundary.buffer(max(poly.bounds[2]-poly.bounds[0],poly.bounds[3]-poly.bounds[1])*.02)).length
+                if len(lines)<2 or detail<max(poly.bounds[2]-poly.bounds[0],poly.bounds[3]-poly.bounds[1])*.08:kind='unknown'
+            if add(poly,rows,'ai_selected_source_closed_assembly',kind,obj['object_id']):
+                accepted[-1].update(type_basis='llm_source_assembly_inference_requires_review',semantic_confidence=obj['confidence'],ai_source_object=obj)
+                accepted[-1]['warnings'].append('AI_SOURCE_ASSEMBLY_REQUIRES_REVIEW')
         # Named nested symbols take priority over compound parent assemblies.
         ordered=sorted(inserts.items(),key=lambda pair:(kind_from_name(pair[1]['block_name'])=='unknown',-len(pair[0]),pair[0]))
         for path,e in ordered:
@@ -331,11 +365,11 @@ def template_parts(item):
 PROMPT=(Path(__file__).resolve().parents[2]/'prompts/furniture-v3.txt').read_text(encoding='utf-8')
 
 
-def furniture_groups(result):
+def furniture_groups(result,review_weak=False):
     from .symbol_library import fingerprint
     grouped=defaultdict(list)
     for c in result['items']:
-        dims=sorted([c['length_mm'],c['width_mm']]);context=(c.get('space_name'),fingerprint(c)) if c['furniture_kind']=='unknown' else None
+        dims=sorted([c['length_mm'],c['width_mm']]);context=(c.get('space_name'),fingerprint(c)) if c['furniture_kind']=='unknown' or (review_weak and c.get('type_basis')!='source_name') else None
         key=(c['source_name'],c['footprint_basis'],c['furniture_kind'],tuple(round(v/10)*10 for v in dims),context)
         grouped[key].append(c)
     return grouped
@@ -344,14 +378,16 @@ def furniture_groups(result):
 def review_furniture(result,out,allow_cloud=False,settings=None):
     from jsonschema import validate
     from .llm import request_json
-    settings=dict(settings or {})
-    out=Path(out);grouped=furniture_groups(result);groups=[];bindings={}
+    settings=dict(settings or {});deep=bool(settings.get('deep_recognition'))
+    prompt=(Path(__file__).resolve().parents[2]/'prompts/furniture-v4.txt').read_text(encoding='utf-8') if deep else PROMPT
+    out=Path(out);grouped=furniture_groups(result,review_weak=deep);groups=[];bindings={}
     for index,(key,items) in enumerate(grouped.items()):
         gid=f'F{index+1:03}';bindings[gid]=items
         groups.append(dict(group_id=gid,source_name=key[0],footprint_basis=key[1],source_type=key[2],size_mm=key[3],
-            count=len(items),evidence_entity_ids=sorted({h for c in items for h in c['source_entity_ids']}),
+            source_type_locked=all(c.get('type_basis')=='source_name' for c in items),
+            type_basis=list(dict.fromkeys(c.get('type_basis') for c in items)),count=len(items),evidence_entity_ids=sorted({h for c in items for h in c['source_entity_ids']}),
             example_outlines_local_mm=[[[round(p[0]-c['x_mm'],1),round(p[1]-c['y_mm'],1)] for p in c['footprint_mm']] for c in items[:1]]))
-        if key[2]=='unknown':
+        if key[2]=='unknown' or deep:
             c=items[0]
             groups[-1]['source_internal_strokes_local_mm']=[[[round(p[0]-c['x_mm'],1),round(p[1]-c['y_mm'],1)] for p in line[::max(1,math.ceil(len(line)/80))]] for line in c['symbol_lines_mm'][:30]]
     group_by_item={c['component_id']:gid for gid,items in bindings.items() for c in items}
@@ -366,13 +402,15 @@ def review_furniture(result,out,allow_cloud=False,settings=None):
                 and math.dist((cx,cy),centers[c['component_id']])<=radius]
             group['nearby_arrangement_examples'].append(dict(radius_mm=round(radius),nearby_group_counts=dict(Counter(group_by_item[c['component_id']] for c in neighbors)),known_type_counts=dict(Counter(c['furniture_kind'] for c in neighbors if c['furniture_kind']!='unknown'))))
     log=dict(stage='furniture_semantics',status='not_run',model=model_config().model,calls=[],geometry_from_llm=False,
-             prompt_version='furniture-v3',prompt_sha256=hashlib.sha256(PROMPT.encode()).hexdigest(),group_count=len(groups),
+             prompt_version='furniture-v4' if deep else 'furniture-v3',prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),group_count=len(groups),
              inferred_type_min_confidence=POLICY['inferred_type_min_confidence'],confidence_is_calibrated=False)
-    (out/'furniture-prompt.txt').write_text(PROMPT,encoding='utf-8')
+    (out/'furniture-prompt.txt').write_text(prompt,encoding='utf-8')
     render_groups(result,bindings,out/'furniture-symbols.png')
     dump_json(out/'furniture-context.json',dict(groups=groups))
-    if settings.get('furniture_unknown_only'):
+    if settings.get('furniture_unknown_only') and not deep:
         groups=[g for g in groups if g['source_type']=='unknown']
+    if deep:groups=[g for g in groups if not g['source_type_locked']]
+    if deep:groups.sort(key=lambda g:g['source_type']!='unknown')
     log['review_group_count']=len(groups);log['retained_known_group_count']=log['group_count']-len(groups)
     if not allow_cloud:log['reason']='Cloud transmission not enabled.'
     elif not groups:log['reason']='No source furniture candidates.'
@@ -388,13 +426,27 @@ def review_furniture(result,out,allow_cloud=False,settings=None):
             for row in payload['groups']:
                 items=bindings[row['group_id']];known={h for c in items for h in c['source_entity_ids']}
                 if not set(row['evidence_entity_ids'])<=known:raise ValueError('Furniture evidence must belong to its source group')
-                if items[0]['furniture_kind']!='unknown' and row['kind'] not in ('unknown',items[0]['furniture_kind']):raise ValueError('Source or library furniture type cannot be contradicted')
+                if items[0]['furniture_kind']!='unknown' and (not deep or all(c.get('type_basis')=='source_name' for c in items)) and row['kind'] not in ('unknown',items[0]['furniture_kind']):raise ValueError('Source or library furniture type cannot be contradicted')
         size=max(1,min(60,int(settings.get('furniture_groups_per_request',60))))
-        completed=0;log['adoption_rejections']=[]
+        completed=0;log['adoption_rejections']=[];log['adopted_type_changes']=[]
         for start in range(0,len(groups),size):
             if time.monotonic()>=settings.get('_deadline',float('inf')):break
             batch=groups[start:start+size]
-            calls=request_json(PROMPT,dict(groups=batch),None if settings.get('furniture_text_only') else out/'furniture-symbols.png',settings,accept,'furniture_semantics')
+            image=None if settings.get('furniture_text_only') and not deep else out/'furniture-symbols.png'
+            if deep:
+                image=out/f'furniture-batch-{start//size+1:03}.png'
+                render_groups(result,{g['group_id']:bindings[g['group_id']] for g in batch},image,readable=True)
+            images=[image] if image else None
+            drawing=settings.get('_drawing')
+            if deep and drawing:
+                from .visual_evidence import source_gallery
+                examples=[]
+                for g in batch[:2]:
+                    c=bindings[g['group_id']][0]
+                    examples.append((g['group_id'],dict(uid=c['source_entity_paths'][0],points_mm=c.get('source_footprint_mm',c['footprint_mm']))))
+                context_image=source_gallery(drawing,examples,out/f'furniture-context-{start//size+1:03}.png')
+                if context_image:images.append(context_image)
+            calls=request_json(prompt,dict(output_schema=schema,groups=batch),images if deep else image,settings,accept,'furniture_semantics')
             for call in calls:call['furniture_batch']=start//size
             log['calls'].extend(calls)
             if not calls or calls[-1]['status']!='success':continue
@@ -405,9 +457,14 @@ def review_furniture(result,out,allow_cloud=False,settings=None):
             for row in calls[-1]['response']['groups']:
                 for c in bindings[row['group_id']]:
                     c['semantic_review']=row;c['semantic_confidence']=row['confidence']
-                    if c['furniture_kind']!='unknown' or row['kind']=='unknown' or row['confidence']<POLICY['inferred_type_min_confidence']:continue
+                    locked=c.get('type_basis')=='source_name'
+                    changing=c['furniture_kind']!='unknown' and c['furniture_kind']!=row['kind']
+                    threshold=(.9 if changing else .8) if deep else POLICY['inferred_type_min_confidence']
+                    if (c['furniture_kind']!='unknown' and (not deep or locked)) or row['kind']=='unknown' or row['confidence']<threshold:continue
+                    if deep and row['kind']==c['furniture_kind']:continue
                     if settings.get('furniture_require_detail') and not detailed(c):
                         log['adoption_rejections'].append(dict(component_id=c['component_id'],reason='PLAIN_OUTLINE_WITHOUT_DISTINCTIVE_SOURCE_DETAIL',proposed_kind=row['kind']));continue
+                    log['adopted_type_changes'].append(dict(component_id=c['component_id'],before=c['furniture_kind'],after=row['kind'],evidence_entity_ids=row['evidence_entity_ids'],reason=row['reason']))
                     c.update(furniture_kind=row['kind'],type_basis='llm_source_symbol_inference_not_calibrated')
                     c['warnings']=[w for w in c['warnings'] if w!='FURNITURE_TYPE_UNCERTAIN']+['FURNITURE_TYPE_INFERRED_REQUIRES_REVIEW']
         log['completed_group_count']=completed
@@ -417,7 +474,7 @@ def review_furniture(result,out,allow_cloud=False,settings=None):
     return log
 
 
-def render_groups(result,bindings,path):
+def render_groups(result,bindings,path,readable=False):
     from PIL import Image,ImageDraw
     from .preview import font
     groups=list(bindings.items());columns=5;rows=max(1,math.ceil(len(groups)/columns));image=Image.new('RGB',(1100,rows*190),'white');pen=ImageDraw.Draw(image)
@@ -430,4 +487,5 @@ def render_groups(result,bindings,path):
         pen.text((ox+10,oy+5),f'{gid} / {len(items)} symbols',font=font(13),fill='#233c40')
         pen.text((ox+10,oy+158),c['source_name'][:24],font=font(12),fill='#233c40')
         pen.text((ox+10,oy+174),f'{c["length_mm"]:.0f} x {c["width_mm"]:.0f} mm',font=font(11),fill='#667777')
+    if readable:image=image.resize((image.width*2,image.height*2))
     image.save(path)

@@ -70,10 +70,18 @@ def locked_role(e):
     return 'furniture' if POSITIVE.search(layer + ' ' + e.get('block_name', '')) else None
 
 
+OBJECT_SCHEMA={'type':'array','maxItems':80,'items':{'type':'object','additionalProperties':False,
+    'required':['object_id','role','kind','source_uids','confidence','reason'], 'properties':{
+        'object_id':{'type':'string','maxLength':80},'role':{'enum':[*CATEGORIES,'furniture','sanitary']},
+        'kind':{'enum':['unknown','table','chair','cabinet','sofa','bed','equipment','toilet','squat_toilet','urinal','washbasin','sanitary']},
+        'source_uids':{'type':'array','minItems':1,'maxItems':64,'uniqueItems':True,'items':{'type':'string'}},
+        'confidence':{'type':'number','minimum':0,'maximum':1},'reason':{'type':'string','maxLength':800}}}}
+
+
 def source_groups(drawing):
     groups = defaultdict(list)
     for e in drawing['entities']:
-        key = (e.get('source_file', drawing['source_file']), e.get('layer', ''), e['type'], e.get('custom_class', ''), locked_role(e))
+        key = (e.get('source_file', drawing['source_file']), e.get('layer', ''), e['type'], e.get('custom_class', ''), e.get('source_family',''), locked_role(e))
         groups[key].append(e)
     # Short run-scoped IDs reduce transcription failures on dense real drawings.
     return {f'S{index:04}': rows for index, (_, rows) in enumerate(
@@ -96,15 +104,16 @@ def source_record(e):
 def group_record(gid, rows):
     first = rows[0]
     return dict(group_id=gid, source_file=first.get('source_file'), layer=first.get('layer'),
-                type=first['type'], source_class=first.get('custom_class'), count=len(rows),
+                type=first['type'], source_class=first.get('custom_class'), source_family=first.get('source_family'),count=len(rows),
+                role_policy='native_explicit' if first.get('native_component',{}).get('category') not in (None,'unknown') else 'semantic_prior',
                 locked_role=locked_role(first),
                 samples=[source_record(e) for e in rows[:4]], samples_truncated=len(rows) > 4)
 
 
 class IntakeTools:
     """Bounded source inspection without a dependency on recognized candidates."""
-    def __init__(self, drawing, groups, out):
-        self.drawing = drawing; self.groups = groups; self.out = Path(out); self.events = []
+    def __init__(self, drawing, groups, out, regions=None):
+        self.drawing = drawing; self.groups = groups; self.out = Path(out); self.events = []; self.regions=regions or []
         group_arg = {'group_id': dict(type='string')}
         self.definitions = [
             definition('list_source_groups', 'List source groups, including those omitted from the initial inventory. Up to 40 per page.',
@@ -112,7 +121,9 @@ class IntakeTools:
             definition('inspect_source_group', 'Read actual source geometry in a group. Up to 20 entities per page; truncation is explicit.',
                        {**group_arg, 'offset': dict(type='integer', minimum=0)}, ('group_id',)),
             definition('view_source_group', 'View actual source lines and text near one group sample. Supply an existing entity_uid to inspect another location.',
-                       {**group_arg, 'entity_uid': dict(type='string')}, ('group_id',))]
+                       {**group_arg, 'entity_uid': dict(type='string')}, ('group_id',)),
+            definition('view_plan_region','View one existing source plan at readable scale, with its actual source title and lines.',
+                       {'region_id':dict(type='string')},('region_id',))]
 
     def execute(self, name, args):
         spec = next((d['function'] for d in self.definitions if d['function']['name'] == name), None)
@@ -122,6 +133,14 @@ class IntakeTools:
             items = list(self.groups.items()); offset = args['offset']
             result = dict(groups=[group_record(gid, rows) for gid, rows in items[offset:offset+40]],
                           total_groups=len(items), next_offset=offset+40 if offset+40 < len(items) else None)
+        elif name=='view_plan_region':
+            region=next((r for r in self.regions if r['region_id']==args['region_id']),None)
+            if region is None:raise ValueError('Unknown source plan region')
+            from .preview import render_plan
+            self.out.mkdir(parents=True,exist_ok=True);image=self.out/f'plan_view_{len(self.events)+1:03}.png'
+            render_plan(self.drawing,[],image,bounds_mm=region.get('bounds'),show_source_text=True)
+            result=dict(region_id=region['region_id'],title=region.get('source_title'),title_uid=region.get('title_uid'),
+                        bounds_mm=region.get('bounds'),image_file=str(image.relative_to(self.out.parent)))
         else:
             rows = self.groups.get(args['group_id'])
             if not rows: raise ValueError('Unknown source group')
@@ -154,7 +173,7 @@ class IntakeTools:
         return result, image
 
 
-def apply_plan(payload, groups):
+def apply_plan(payload, groups, semantic_corrections=False, inspected_uids=None):
     """Validate the entire response before adding any semantic hints."""
     validate(payload, SCHEMA)
     seen = set()
@@ -176,9 +195,14 @@ def apply_plan(payload, groups):
     for item in payload['groups']:
         rows = groups[item['group_id']]
         if item.get('scope', 'group')=='entities':rows = [e for e in rows if e['uid'] in item['evidence_uids']]
-        if item['role'] in ('unknown', 'annotation') or item['confidence'] < .8:
+        if item['role']=='unknown' or (item['role']=='annotation' and not semantic_corrections) or item['confidence'] < .8:
             skipped.append({**item, 'skip_reason': 'uncertain_or_nonmodel_geometry'}); continue
-        eligible = [e for e in rows if not locked_role(e) and e.get('status') != 'parse_error'
+        def eligible_role(e):
+            prior=locked_role(e)
+            if not prior:return True
+            return (semantic_corrections and not e.get('native_component') and prior!='annotation'
+                and item.get('scope')=='entities' and item['confidence']>=.85 and e['uid'] in (inspected_uids or set()))
+        eligible = [e for e in rows if eligible_role(e) and e.get('status') != 'parse_error'
                     and e['type'] in ('LINE', 'LWPOLYLINE', 'POLYLINE', 'ARC', 'CIRCLE', 'ELLIPSE', 'SPLINE', 'INSERT')]
         if not eligible:
             skipped.append({**item, 'skip_reason': 'source_role_locked_or_no_supported_geometry'}); continue
@@ -191,21 +215,29 @@ def apply_plan(payload, groups):
 def analyze_drawing(drawing, out, allow_cloud=False, settings=None):
     from .llm import request_json
     from .preview import render_plan
-    out = Path(out); config = model_config()
+    from copy import deepcopy
+    from .plan_semantics import REGION_SCHEMA,inventory,apply_decisions
+    out = Path(out); config = model_config(); settings=settings or {};deep=bool(settings.get('deep_recognition'))
+    prompt=(Path(__file__).resolve().parents[2]/'prompts/drawing-intake-v3.txt').read_text(encoding='utf-8') if deep else PROMPT
+    schema=deepcopy(SCHEMA)
+    if deep:
+        schema['properties'].update(regions=REGION_SCHEMA,objects=OBJECT_SCHEMA)
+        schema['required']+=['regions','objects']
     log = dict(status='not_run', stage='drawing_intake', model=config.model, calls=[],
-               applied=[], skipped=[], geometry_from_llm=False, prompt_version='drawing-intake-v2',
-               prompt_sha256=hashlib.sha256(PROMPT.encode()).hexdigest())
+               applied=[], skipped=[], geometry_from_llm=False, prompt_version='drawing-intake-v3' if deep else 'drawing-intake-v2',
+               prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest())
     if not allow_cloud or not config.configured:
         log['reason'] = 'Cloud opt-in or model credentials missing; local route retained.'
     else:
         groups = source_groups(drawing)
         # Prioritize ambiguous groups; inventory paging keeps large drawings inspectable.
-        inventory = sorted(((gid,rows) for gid,rows in groups.items() if not locked_role(rows[0])), key=lambda pair: (-len(pair[1]), pair[0]))
+        source_inventory = sorted(((gid,rows) for gid,rows in groups.items() if deep or not locked_role(rows[0])), key=lambda pair: (bool(locked_role(pair[1][0])), -len(pair[1]), pair[0]))
         image = out/'intake_source.png'
         render_plan(drawing, [], image, show_source_text=True)
-        context = dict(output_schema=SCHEMA, source_file=drawing['source_file'],
-                       source_groups=[group_record(gid, rows) for gid, rows in inventory[:80]],
-                       total_groups=len(groups), ambiguous_group_count=len(inventory), inventory_truncated=len(inventory)>80,
+        regions,headings=inventory(drawing) if deep else ([],[])
+        context = dict(output_schema=schema,plan_regions=regions,building_headings=headings, source_file=drawing['source_file'],
+                       source_groups=[group_record(gid, rows) for gid, rows in source_inventory[:80]],
+                       total_groups=len(groups), ambiguous_group_count=len(source_inventory), inventory_truncated=len(source_inventory)>80,
                        locked_source_inventory=[dict(group_id=gid,layer=rows[0]['layer'],type=rows[0]['type'],count=len(rows),role=locked_role(rows[0]))
                                                 for gid,rows in groups.items() if locked_role(rows[0])],
                        unit_assumptions=drawing.get('unit_assumptions', []),
@@ -213,14 +245,48 @@ def analyze_drawing(drawing, out, allow_cloud=False, settings=None):
                        text_samples=[source_record(e) for e in drawing['entities'] if e.get('text')][:120],
                        total_text_count=sum(bool(e.get('text')) for e in drawing['entities']))
         dump_json(out/'intake_context.json',context)
-        (out/'intake_prompt.txt').write_text(PROMPT,encoding='utf-8')
+        (out/'intake_prompt.txt').write_text(prompt,encoding='utf-8')
         accepted = []
+        tools = IntakeTools(drawing, groups, out/'intake_views',regions)
         def accept(payload):
-            # apply_plan validates every group/evidence ID before any mutation.
-            result = apply_plan(payload, groups)
-            accepted.append({**result, 'summary': payload['summary'], 'concerns': payload['concerns']})
-        tools = IntakeTools(drawing, groups, out/'intake_views')
-        log['calls'] = request_json(PROMPT, context, image, settings or {}, accept, 'drawing_intake', source_tools=tools)
+            validate(payload,schema)
+            base={k:payload[k] for k in ('summary','groups','concerns')}
+            # Work on a copy: malformed objects/regions must never partially mutate source hints.
+            trial=deepcopy(groups)
+            viewed=set()
+            for event in tools.events:
+                if event['name']=='view_source_group':
+                    uid=event['result'].get('entity_uid')
+                    if uid:viewed.add(uid)
+            result = apply_plan(base,trial,semantic_corrections=deep,inspected_uids=viewed)
+            decisions,rejections=apply_decisions(drawing,payload.get('regions',[]),regions,headings) if deep else ([],[])
+            by_uid={e['uid']:e for rows in trial.values() for e in rows};objects=[];seen=set()
+            for obj in payload.get('objects',[]):
+                if not math.isfinite(obj['confidence']):raise ValueError('Object confidence must be finite')
+                if obj['object_id'] in seen:raise ValueError('Duplicate source object ID')
+                seen.add(obj['object_id'])
+                if not set(obj['source_uids'])<=set(by_uid):raise ValueError('Object cites nonexistent source UID')
+                if obj['confidence']<.85:continue
+                if any(by_uid[u].get('native_component') for u in obj['source_uids']):
+                    result['skipped'].append({**obj,'skip_reason':'NATIVE_SOLID_CANNOT_BECOME_ANOTHER_OBJECT'});continue
+                if any(locked_role(by_uid[u])=='annotation' for u in obj['source_uids']):
+                    result['skipped'].append({**obj,'skip_reason':'ANNOTATION_CANNOT_BECOME_SOLID'});continue
+                conflicting=[u for u in obj['source_uids'] if locked_role(by_uid[u]) and locked_role(by_uid[u]) not in (obj['role'],'unknown')]
+                if conflicting and not (set(obj['source_uids'])&viewed):
+                    result['skipped'].append({**obj,'skip_reason':'CONTRADICTING_SOURCE_ROLE_REQUIRES_VISUAL_INSPECTION'});continue
+                objects.append(obj)
+                for uid in obj['source_uids']:
+                    e=by_uid[uid]
+                    if locked_role(e) and e['uid'] not in viewed:continue
+                    e['intake_hint']=dict(group_id='object:'+obj['object_id'],role=obj['role'],confidence=obj['confidence'],
+                        evidence_uids=obj['source_uids'],reason=obj['reason'],basis='llm_source_group_inference_requires_review')
+            for gid,rows in groups.items():
+                for e,new in zip(rows,trial[gid]):
+                    if new.get('intake_hint'):e['intake_hint']=new['intake_hint']
+            drawing['ai_plan_decisions']=decisions;drawing['intake_objects']=objects
+            accepted.append({**result,'plan_decisions':decisions,'plan_rejections':rejections,'source_objects':objects,
+                             'summary':payload['summary'],'concerns':payload['concerns']})
+        log['calls'] = request_json(prompt, context, image, settings, accept, 'drawing_intake', source_tools=tools)
         log['status'] = 'success' if accepted else 'failed_or_partial'
         if accepted:
             log.update(accepted[-1]); drawing['intake_analysis'] = {k: v for k, v in log.items() if k != 'calls'}

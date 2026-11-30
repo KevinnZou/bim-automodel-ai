@@ -47,6 +47,8 @@ def wall_translation(reference,target):
 def group_buildings(components,metadata,drawing,options):
     """Semantic row headings + geometric registration; never just pair neighbors."""
     if not metadata.get('all_independent_plans') or options.get('group_buildings') is False:return
+    from .plan_semantics import group_registered_plans
+    if group_registered_plans(components,metadata,drawing,options):return
     from .architectural import column_translation
     from .vertical_annotations import floor_key
     entities={e['entity_id']:e for e in drawing['entities']}
