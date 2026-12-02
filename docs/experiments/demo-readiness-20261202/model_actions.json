@@ -1,0 +1,84 @@
+{
+  "plan_decisions": [],
+  "plan_grouping_applied": false,
+  "source_objects_proposed": 0,
+  "source_objects_adopted": 0,
+  "building_category_changes": [],
+  "furniture_type_changes": [
+    {
+      "component_id": "furniture:800ddea7baef17",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85"
+      ],
+      "reason": "长方形台面轮廓内有多条平行短横线（格栅/百叶状排列），另有斜向横杆，符合长桌/操作台示意；周边邻近已知椅。"
+    },
+    {
+      "component_id": "furniture:4706382f8414df",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85"
+      ],
+      "reason": "与F007同一符号，矩形条案内平行细线阵列和横杆，按同一长桌类型处理。"
+    },
+    {
+      "component_id": "furniture:4449360e558727",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85"
+      ],
+      "reason": "同一平行细线阵列的长矩形符号，仅旋转角度不同，判为同类长桌。"
+    },
+    {
+      "component_id": "furniture:cdc0c219e4bbcb",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85"
+      ],
+      "reason": "同F007的条状细线阵列轮廓，属重复长桌符号。"
+    },
+    {
+      "component_id": "furniture:3777678a0fe27d",
+      "before": "unknown",
+      "after": "table",
+      "evidence_entity_ids": [
+        "7A",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85"
+      ],
+      "reason": "与F009相同内部细节，重复长桌模板。"
+    }
+  ]
+}

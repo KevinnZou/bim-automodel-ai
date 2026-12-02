@@ -4,6 +4,8 @@
 
 实际工程样本的输出数量、准确率边界、未支持内容及 Git 里程碑见 [当前技术状态](docs/current-status.md)。
 
+课堂现场操作见 [演示顺序](docs/demo-script.md)，本轮修复和实测见 [演示前核验](docs/demo-readiness.md)。
+
 组员试用、DWG 依赖和部署方式见 [组员试用说明](TEAM_TRIAL.md)。网页侧栏「DeepSeek 设置」支持每人填写自己的 Key，未保存时按会话隔离；单机可点“保存到本机”，下次启动自动载入，点“清除 Key”可删除记忆。不填也可本地建模。当前程序需要 Python 后端，不能直接部署到 GitHub Pages。
 
 ## 组员交接（六套固定案例）

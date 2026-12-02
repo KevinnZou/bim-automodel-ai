@@ -62,11 +62,27 @@ def test_help_is_reachable_and_cloud_is_explicit_opt_in():
     ui=app()
     next(r for r in ui.radio if r.label=='建模方式').set_value('智能辅助').run()
     assert not next(c for c in ui.checkbox if '发送给 DeepSeek' in c.label).value
+    assert any('仅使用本地建模' in message.value for message in ui.info)
     ui.button(key='help_nav').click().run()
     assert not ui.exception and ui.title[0].value=='用三步完成建模'
     nav(ui,'new')
     next(r for r in ui.radio if r.label=='建模方式').set_value('本地快速建模').run()
     assert not ui.exception and not any('发送给 DeepSeek' in c.label for c in ui.checkbox)
+
+
+def test_failed_ai_request_is_not_presented_as_success_and_model_still_downloads(tmp_path):
+    from bim_automodel.pipeline import run_batch
+    run=run_batch([ROOT/'data/classroom_demo/社区服务中心_含家具.dxf'],output_root=tmp_path,classroom=True)
+    manifest=json.loads((run/'manifest.json').read_text());manifest.update(mode='fusion',allow_cloud=True)
+    (run/'manifest.json').write_text(json.dumps(manifest))
+    folder=run/'cases'/manifest['cases'][0]['case_id']
+    (folder/'llm_log.json').write_text(json.dumps(dict(status='failed_or_partial',calls=[dict(status='failed',http_status=402)],effective_actions={})))
+    ui=AppTest.from_file(ROOT/'app/main.py',default_timeout=90)
+    ui.session_state['page']='result';ui.session_state['active_run']=str(run);ui.run()
+    assert not ui.exception
+    assert any('AI 请求未取得有效识别结果' in warning.value for warning in ui.warning)
+    assert not any('AI 识图与语义建模' in caption.value for caption in ui.caption)
+    assert any(b.label=='下载 IFC 模型' and not b.disabled for b in ui.get('download_button'))
 
 
 def test_old_unit_required_result_can_continue_without_confirming_units(tmp_path):

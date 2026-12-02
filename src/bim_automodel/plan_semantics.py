@@ -38,7 +38,12 @@ def apply_decisions(drawing,decisions,regions,headings):
         rid=d['region_id']
         if rid not in known or rid in seen:raise ValueError('Unknown/duplicate plan region')
         seen.add(rid)
-        if not set(d['evidence_uids'])<=uids:raise ValueError('Plan decision cites unknown source UID')
+        invalid=set(d['evidence_uids'])-uids
+        if invalid:
+            raise ValueError(f'Plan {rid} cites unknown source UID(s): {sorted(invalid)[:5]}. '
+                             f'Copy full source UIDs, not region IDs or bare handles. '
+                             f'This region title_uid={known[rid].get("title_uid")}; '
+                             'use only existing source UIDs from the supplied inventory or source tools.')
         if d['building_ref'] is not None and d['building_ref'] not in refs:raise ValueError('Use an existing region ID or source heading UID for building_ref')
         title=known[rid].get('title_uid')
         if title and title not in d['evidence_uids']:raise ValueError(f'Plan {rid} must cite its own title_uid {title}')

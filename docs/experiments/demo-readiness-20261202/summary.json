@@ -1,0 +1,2409 @@
+{
+  "case_id": "南辛庄北地块_幼儿园平立剖面图0316_t8",
+  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+  "status": "completed",
+  "error": null,
+  "dataset_kind": "user_supplied_unverified",
+  "predicted_count": 1735,
+  "ifc_count": 1729,
+  "unresolved_count": 66,
+  "llm_status": "failed_or_partial",
+  "input_sha256": "6905d1efd2799eaab8f5d927ad19dfdc3348f5e4c1e1d9d2058d7b36a773b409",
+  "recognition_quality": {
+    "status": "no_critical_class_loss_detected",
+    "missing_source_classes": [],
+    "source_class_counts": {
+      "TCH_WALL": 1163,
+      "TCH_ARROW": 11,
+      "TCH_ELEVATION": 114,
+      "TCH_DRAWINGNAME": 9,
+      "TCH_MULTILEADER": 10,
+      "TCH_SYMB_SECTION": 1,
+      "TCH_BLOCK_INSERT": 66,
+      "TCH_OPENING": 349,
+      "TCH_CURTAIN_WALL": 6,
+      "TCH_COLUMN": 288,
+      "TCH_RUPTURE": 1,
+      "TCH_AXIS_LABEL": 224,
+      "TCH_DIMENSION2": 9,
+      "TCH_RECTSTAIR": 10,
+      "TCH_TEXT": 2
+    },
+    "recovered_class_counts": {
+      "TCH_WALL": 1171,
+      "TCH_DRAWINGNAME": 9,
+      "TCH_OPENING": 349,
+      "TCH_COLUMN": 288,
+      "TCH_TEXT": 2,
+      "TCH_CURTAIN_WALL": 6,
+      "TCH_RECTSTAIR": 9
+    },
+    "modeled_categories": {
+      "wall": 1064,
+      "window": 162,
+      "door": 106,
+      "unknown": 60,
+      "curtain_wall": 6,
+      "column": 192,
+      "stair": 9,
+      "railing": 121,
+      "slab": 6,
+      "roof": 2,
+      "beam": 1
+    },
+    "unrecovered_custom_object_count": 373,
+    "note": "Class-loss diagnostic only. Valid IFC geometry and recovered object counts do not measure recognition accuracy or completeness."
+  },
+  "entity_count": 31680,
+  "categories": {
+    "wall": 1064,
+    "window": 165,
+    "door": 109,
+    "unknown": 60,
+    "curtain_wall": 6,
+    "column": 192,
+    "stair": 9,
+    "railing": 121,
+    "slab": 6,
+    "roof": 2,
+    "beam": 1
+  },
+  "topology_edges": 2596,
+  "unit_assumptions": [
+    {
+      "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+      "assumed_unit": "mm",
+      "reason": "missing_declaration",
+      "verified": false
+    }
+  ],
+  "interior_summary": {
+    "space_count": 130,
+    "named_space_count": 15,
+    "source_name_count": 15,
+    "door_connection_counts": {
+      "unresolved": 12,
+      "one_side": 53,
+      "two_spaces": 41
+    },
+    "excluded_region_count": 2,
+    "unassociated_label_count": 8,
+    "context_named_space_count": 36,
+    "partition_compartment_count": 0,
+    "exported_count": 130
+  },
+  "furniture_summary": {
+    "count": 964,
+    "types": {
+      "toilet": 80,
+      "squat_toilet": 6,
+      "washbasin": 19,
+      "table": 5,
+      "unknown": 30,
+      "bed": 360,
+      "sanitary": 100,
+      "chair": 364
+    },
+    "unclassified_count": 30,
+    "associated_space_count": 867,
+    "unsupported_count": 0,
+    "rejected_count": 4,
+    "vertical_dimensions_verified": false,
+    "candidate_budget_reached": false,
+    "candidate_budget_rejected_attempts": 0,
+    "type_basis_counts": {
+      "source_name": 175,
+      "sanitary_geometry_inference_requires_review": 30,
+      "llm_source_symbol_inference_not_calibrated": 5,
+      "unclassified_source_symbol": 30,
+      "plan_symbol_inference_requires_review": 724
+    },
+    "exported_count": 964
+  },
+  "intake_status": "failed_or_partial",
+  "understanding_status": "success",
+  "building_completion_summary": {
+    "count": 139,
+    "categories": {
+      "stair": 9,
+      "railing": 121,
+      "slab": 6,
+      "roof": 2,
+      "beam": 1
+    },
+    "inferred_count": 27,
+    "source_based_count": 112
+  },
+  "split_plans": [],
+  "annotation_summary": {
+    "accepted_count": 0,
+    "applied_field_count": 0,
+    "conflict_count": 0,
+    "contextual_floor_count": 0,
+    "full_height_reconciliation_count": 0,
+    "changed_floor_count": 0,
+    "source_symbols_requiring_review": 0
+  },
+  "building_connection_summary": {
+    "stair_count": 9,
+    "step_top_mismatch_count": 0,
+    "unique_stack_count": 5,
+    "plate_conflict_count": 0,
+    "source_beam_conflict_count": 0
+  },
+  "source_comparison_summary": {
+    "floor_count": 3,
+    "report": "source-ifc-comparison.json"
+  },
+  "inferred_component_count": 27,
+  "validation_passed": true,
+  "ids_pass_rate": 1.0,
+  "geometry_numeric_evidence_ratio": 0.9237907761529809,
+  "warnings": [
+    "UNIT_ASSUMED_MM: source unit declaration missing or unrecognized; processing assumes millimetres, unverified.",
+    "UNIT_ASSUMED_MM: source unit declaration missing or unrecognized; processing assumes millimetres, unverified.",
+    "CUSTOM_RECOVERY_EXPERIMENTAL: recovered 1890 native custom entities; verify against enabled CAD.",
+    "LibreDWG conversion may not preserve all custom/proxy CAD objects; compare converted geometry with the original drawing.",
+    "CUSTOM_OBJECTS_SKIPPED: 2122 custom entities were omitted by DXF conversion; native recovery is required."
+  ],
+  "excluded_candidate_count": 0,
+  "fallback_events": [],
+  "export_errors": [],
+  "reference_only": false,
+  "modeling_profile": "source_architectural",
+  "architectural_demo": {
+    "profile": "source_architectural",
+    "parameters": {
+      "wall_height_mm": 3000.0,
+      "column_height_mm": 3000.0,
+      "beam_height_mm": 500.0,
+      "slab_height_mm": 150.0,
+      "door_height_mm": 2100.0,
+      "window_height_mm": 1500.0,
+      "window_sill_mm": 900.0,
+      "storey_height_mm": 3000.0
+    },
+    "selected_region": {
+      "region_id": "building",
+      "label": "整栋建筑（按柱网对齐）",
+      "bounds": null,
+      "frame_entity_ids": [
+        "E481",
+        "E482",
+        "E483"
+      ],
+      "title_entity_id": null,
+      "architectural_entity_count": 1584
+    },
+    "available_regions": [
+      {
+        "region_id": "building",
+        "label": "整栋建筑（按柱网对齐）",
+        "bounds": null,
+        "frame_entity_ids": [
+          "E481",
+          "E482",
+          "E483"
+        ],
+        "title_entity_id": null,
+        "architectural_entity_count": 1584
+      },
+      {
+        "region_id": "plan_1",
+        "label": "首层平面图",
+        "bounds": [
+          245459.8422709275,
+          -63313.65629079585,
+          369200.8618200404,
+          27833.3876294309
+        ],
+        "boundary_mm": [
+          [
+            245459.8422709275,
+            -56007.61426125078
+          ],
+          [
+            364034.9735163226,
+            -63313.65629079585
+          ],
+          [
+            369200.8618200404,
+            20527.345599885826
+          ],
+          [
+            250625.73057464536,
+            27833.3876294309
+          ],
+          [
+            245459.8422709275,
+            -56007.61426125078
+          ]
+        ],
+        "title_entity_id": "15B",
+        "frame_entity_ids": [
+          "E481"
+        ],
+        "architectural_entity_count": 765
+      },
+      {
+        "region_id": "plan_2",
+        "label": "二层平面图",
+        "bounds": [
+          364034.9735163226,
+          -70619.69832034073,
+          487775.99306543556,
+          20527.345599886015
+        ],
+        "boundary_mm": [
+          [
+            364034.9735163226,
+            -63313.656290795676
+          ],
+          [
+            482610.10476171767,
+            -70619.69832034073
+          ],
+          [
+            487775.99306543556,
+            13221.303570340955
+          ],
+          [
+            369200.8618200404,
+            20527.345599886015
+          ],
+          [
+            364034.9735163226,
+            -63313.656290795676
+          ]
+        ],
+        "title_entity_id": "15C",
+        "frame_entity_ids": [
+          "E482"
+        ],
+        "architectural_entity_count": 452
+      },
+      {
+        "region_id": "plan_3",
+        "label": "三层平面图",
+        "bounds": [
+          482610.1047617178,
+          -77925.74034988541,
+          606351.1243108308,
+          13221.303570341319
+        ],
+        "boundary_mm": [
+          [
+            482610.1047617178,
+            -70619.69832034035
+          ],
+          [
+            601185.2360071129,
+            -77925.74034988541
+          ],
+          [
+            606351.1243108308,
+            5915.2615407962585
+          ],
+          [
+            487775.9930654357,
+            13221.303570341319
+          ],
+          [
+            482610.1047617178,
+            -70619.69832034035
+          ]
+        ],
+        "title_entity_id": "15D",
+        "frame_entity_ids": [
+          "E483"
+        ],
+        "architectural_entity_count": 367
+      }
+    ],
+    "ignored_regions": [
+      {
+        "region_id": "plan_4",
+        "label": "屋顶层平面图",
+        "bounds": [
+          601185.236007113,
+          -85231.78237943046,
+          724926.255556226,
+          5915.261540796295
+        ],
+        "boundary_mm": [
+          [
+            601185.236007113,
+            -77925.74034988541
+          ],
+          [
+            719760.3672525082,
+            -85231.78237943046
+          ],
+          [
+            724926.255556226,
+            -1390.7804887487728
+          ],
+          [
+            606351.1243108311,
+            5915.261540796295
+          ],
+          [
+            601185.236007113,
+            -77925.74034988541
+          ]
+        ],
+        "title_entity_id": "15E",
+        "frame_entity_ids": [
+          "E484"
+        ],
+        "architectural_entity_count": 50
+      },
+      {
+        "region_id": "plan_5",
+        "label": "图幅 5",
+        "bounds": [
+          719760.3672525084,
+          -92537.8244089744,
+          843501.3868016214,
+          -1390.7804887476523
+        ],
+        "boundary_mm": [
+          [
+            719760.3672525084,
+            -85231.78237942937
+          ],
+          [
+            838335.4984979036,
+            -92537.8244089744
+          ],
+          [
+            843501.3868016214,
+            -8696.822518292727
+          ],
+          [
+            724926.2555562264,
+            -1390.7804887476523
+          ],
+          [
+            719760.3672525084,
+            -85231.78237942937
+          ]
+        ],
+        "title_entity_id": null,
+        "frame_entity_ids": [
+          "E485"
+        ],
+        "architectural_entity_count": 0
+      },
+      {
+        "region_id": "plan_6",
+        "label": "南立面图",
+        "bounds": [
+          225026.6230384835,
+          -201295.6274131299,
+          348767.6425875964,
+          -110148.5834929033
+        ],
+        "boundary_mm": [
+          [
+            225026.6230384835,
+            -193989.5853835849
+          ],
+          [
+            343601.7542838786,
+            -201295.6274131299
+          ],
+          [
+            348767.6425875964,
+            -117454.6255224482
+          ],
+          [
+            230192.5113422012,
+            -110148.5834929033
+          ],
+          [
+            225026.6230384835,
+            -193989.5853835849
+          ]
+        ],
+        "title_entity_id": "167",
+        "frame_entity_ids": [
+          "163"
+        ],
+        "architectural_entity_count": 0
+      },
+      {
+        "region_id": "plan_7",
+        "label": "东立面图",
+        "bounds": [
+          343601.7542838787,
+          -208601.6694426748,
+          467342.7738329917,
+          -117454.6255224482
+        ],
+        "boundary_mm": [
+          [
+            343601.7542838787,
+            -201295.6274131298
+          ],
+          [
+            462176.8855292738,
+            -208601.6694426748
+          ],
+          [
+            467342.7738329917,
+            -124760.6675519931
+          ],
+          [
+            348767.6425875964,
+            -117454.6255224482
+          ],
+          [
+            343601.7542838787,
+            -201295.6274131298
+          ]
+        ],
+        "title_entity_id": "187",
+        "frame_entity_ids": [
+          "185"
+        ],
+        "architectural_entity_count": 0
+      },
+      {
+        "region_id": "plan_8",
+        "label": "1-1剖面图",
+        "bounds": [
+          462176.8855292739,
+          -215907.7114722187,
+          585917.9050783869,
+          -124760.6675519921
+        ],
+        "boundary_mm": [
+          [
+            462176.8855292739,
+            -208601.6694426738
+          ],
+          [
+            580752.016774669,
+            -215907.7114722187
+          ],
+          [
+            585917.9050783869,
+            -132066.709581537
+          ],
+          [
+            467342.7738329917,
+            -124760.6675519921
+          ],
+          [
+            462176.8855292739,
+            -208601.6694426738
+          ]
+        ],
+        "title_entity_id": "18D",
+        "frame_entity_ids": [
+          "18A"
+        ],
+        "architectural_entity_count": 156
+      }
+    ],
+    "rejected_source_entities": [
+      {
+        "source_entity_path": "tch/758",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/759",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/75A",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/75C",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/75D",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/75E",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/760",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/763",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/764",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/768",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/770",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/67A",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/67B",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/67C",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/692",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/693",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/694",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/696",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/699",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/69A",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/6B1",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      },
+      {
+        "source_entity_path": "tch/6B9",
+        "reason": "SOURCE_NON_BUILDING_LAYER",
+        "layer": "A-家具"
+      }
+    ],
+    "component_counts": {
+      "wall": 1064,
+      "window": 165,
+      "door": 109,
+      "unknown": 60,
+      "curtain_wall": 6,
+      "column": 192,
+      "stair": 9,
+      "railing": 121,
+      "slab": 6,
+      "roof": 2,
+      "beam": 1
+    },
+    "verified": false,
+    "custom_object_recovery": {
+      "adapter_version": "tch-v5-v6-v10-experimental-3",
+      "experimental": true,
+      "independently_verified": false,
+      "source_class_counts": {
+        "TCH_WALL": 1163,
+        "TCH_ARROW": 11,
+        "TCH_ELEVATION": 114,
+        "TCH_DRAWINGNAME": 9,
+        "TCH_MULTILEADER": 10,
+        "TCH_SYMB_SECTION": 1,
+        "TCH_BLOCK_INSERT": 66,
+        "TCH_OPENING": 349,
+        "TCH_CURTAIN_WALL": 6,
+        "TCH_COLUMN": 288,
+        "TCH_RUPTURE": 1,
+        "TCH_AXIS_LABEL": 224,
+        "TCH_DIMENSION2": 9,
+        "TCH_RECTSTAIR": 10,
+        "TCH_TEXT": 2
+      },
+      "recovered_class_counts": {
+        "TCH_WALL": 1156,
+        "TCH_DRAWINGNAME": 9,
+        "TCH_OPENING": 349,
+        "TCH_COLUMN": 58,
+        "TCH_TEXT": 2,
+        "TCH_CURTAIN_WALL": 6,
+        "TCH_RECTSTAIR": 9,
+        "TCH_BLOCK_INSERT": 66
+      },
+      "unrecovered_count": 373,
+      "limitation": "Observed Tianzheng v5/v6/v10 wall, rectangular column, typed opening and text layouts only. Source object fields recovered experimentally; verify in Tianzheng/AutoCAD before engineering use. Unsupported classes/layouts and nested objects are retained in the raw JSON inventory.",
+      "extended_adapter": "source-stairs-curves-curtain-and-blocks-v1",
+      "block_restoration": {
+        "restored_count": 66,
+        "by_block": {
+          "$plan$00004031": 11,
+          "$plan$00002359": 1,
+          "$plan$00001610": 50,
+          "$plan$00002413": 4
+        },
+        "objects": [
+          {
+            "entity_id": "1E1",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00004031",
+            "field_offsets": {
+              "point": 0,
+              "scale": 198,
+              "rotation": 264
+            },
+            "source_payload_sha256": "ccf0601ab16412abb44d16a074e8ffd23bdc6e32555378dc890e8f3a77946286"
+          },
+          {
+            "entity_id": "26A",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00004031",
+            "field_offsets": {
+              "point": 0,
+              "scale": 198,
+              "rotation": 264
+            },
+            "source_payload_sha256": "626f33548a1ec1afa4dc95a2bc69d9b41cc71fc4b03ba3a5d5d46f46a9f1fb4d"
+          },
+          {
+            "entity_id": "26B",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00004031",
+            "field_offsets": {
+              "point": 0,
+              "scale": 198,
+              "rotation": 264
+            },
+            "source_payload_sha256": "91f34a21d6d358bcd29742b52f5732623ea691be4c42e7e1a679826ca6c6614a"
+          },
+          {
+            "entity_id": "26C",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00004031",
+            "field_offsets": {
+              "point": 0,
+              "scale": 198,
+              "rotation": 264
+            },
+            "source_payload_sha256": "9dda423d8a8ad2197bc12df28375c40180beecaf52a16d98f87f4cf12005d964"
+          },
+          {
+            "entity_id": "27B",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00004031",
+            "field_offsets": {
+              "point": 0,
+              "scale": 198,
+              "rotation": 264
+            },
+            "source_payload_sha256": "879433f7dcf6f7b5c063f74115c5d4c36b1b9c5fc738cb918d525d580bf6674e"
+          },
+          {
+            "entity_id": "281",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00004031",
+            "field_offsets": {
+              "point": 0,
+              "scale": 198,
+              "rotation": 264
+            },
+            "source_payload_sha256": "1b99cd138ea1bffe4ec87877ed024ba8d112e208f5ebdc49cd4360be0ddc1ae0"
+          },
+          {
+            "entity_id": "285",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00004031",
+            "field_offsets": {
+              "point": 0,
+              "scale": 198,
+              "rotation": 264
+            },
+            "source_payload_sha256": "963723c72082e997725f0abac3300927cbca05b70069649b7a7ecd3fbac6b873"
+          },
+          {
+            "entity_id": "28C",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00004031",
+            "field_offsets": {
+              "point": 0,
+              "scale": 198,
+              "rotation": 264
+            },
+            "source_payload_sha256": "d792c2e1589d4a411bf0d7ba468b54cdb7d6479f0626b1dc68d5e754f95f6b5d"
+          },
+          {
+            "entity_id": "294",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00004031",
+            "field_offsets": {
+              "point": 0,
+              "scale": 198,
+              "rotation": 264
+            },
+            "source_payload_sha256": "3525680e4638ba7bd1fa07d0586f6d6b7d0245b2a912a7d59de57f77c46bf51a"
+          },
+          {
+            "entity_id": "298",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00004031",
+            "field_offsets": {
+              "point": 0,
+              "scale": 198,
+              "rotation": 264
+            },
+            "source_payload_sha256": "2747567d9de0e5e8abb3b5305819c77cf381c3456dd18548152503680aecb332"
+          },
+          {
+            "entity_id": "299",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00004031",
+            "field_offsets": {
+              "point": 0,
+              "scale": 198,
+              "rotation": 264
+            },
+            "source_payload_sha256": "43c4035940719c930f058f14d74b977c391f315386d004939f57131f06fa1bde"
+          },
+          {
+            "entity_id": "812",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00002359",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "15ff4bc4e330177a417029a87256f2f3d6be6dd46d9fc467b141cc8ee6883842"
+          },
+          {
+            "entity_id": "92E",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "25c7a6dd1abb76a3898e04a66be1c972126e245188b9846f35e4ae26a5626d69"
+          },
+          {
+            "entity_id": "970",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "90f577e5be38549bf920749b66dfb2ee9cb94190949aebf89c65831865898615"
+          },
+          {
+            "entity_id": "972",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "ace696f168f578dc3439be879cbac7c8ed360252d2be69abab0d679a2a68e0a3"
+          },
+          {
+            "entity_id": "975",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "852c8ff59bfd9430a22d31ed4ffd3298826950927acd1aee06b306dce8fe0d59"
+          },
+          {
+            "entity_id": "9C9",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "0b3c402722c247b89a26d074c60876ebc0660b4735dbdb643c94e7539234f689"
+          },
+          {
+            "entity_id": "A42",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "fdcf0d774276c02269244f17a63c165650bb2b68bf798c30cc38143a79054e75"
+          },
+          {
+            "entity_id": "A44",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "3be387fb53248ee3ac3fe40ddfb0c87d1193867e33b428c23b0af0ab5c893bd4"
+          },
+          {
+            "entity_id": "A47",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "7306fb090bcd9483d073734620657999f2ada3294e349eb1842e513fbd74bd60"
+          },
+          {
+            "entity_id": "A9E",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "fe45ca968313f725bfb2cc046233d70291fea19384b45b2af48e64ebc7039d8d"
+          },
+          {
+            "entity_id": "AA0",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "297b40e41892136d1b49cbdaf69b60154cf970902e762417fb37e73d1aa75646"
+          },
+          {
+            "entity_id": "AA3",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "11c18dd3d33176e10662b92b134e44d53990d425daf481cb80a85f1099a65d1c"
+          },
+          {
+            "entity_id": "AD4",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "6fb371a30fcc6b3069e500353fe3d5c45f22c3a5548307a10e523c5e1ca4c533"
+          },
+          {
+            "entity_id": "B54",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "ef0b82a1b5550eb96fa61154e394c67aa743ba5e6d7f9d71ac2b1887e78ce50e"
+          },
+          {
+            "entity_id": "B56",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "14e2df784274157c9e2e64ec51e0c54551e25185fb1050aef2edd5bc187f6c70"
+          },
+          {
+            "entity_id": "B59",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "0194e66f37bec68bc63f8a986e03a1e7b11cea579bd462eb6872e005ff91574b"
+          },
+          {
+            "entity_id": "BAD",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "d76241ade9d2d9ec5a5de49398fffd699e6e75c6f1455e1abf041ed0315ffe62"
+          },
+          {
+            "entity_id": "BD8",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "a340dcbfb6d9f9ed275e6c4f1d30d686c422072737b6b7b4dbfdf5d77dad6996"
+          },
+          {
+            "entity_id": "BF7",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "bc95aeca321cdbad1bb41e1f3b7db827018b3977d18dfd7c1d7a08d1f54b8105"
+          },
+          {
+            "entity_id": "BFF",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "4cf664b98656215362557fff9a691d31fa285aa346385acd69e81f4cde589962"
+          },
+          {
+            "entity_id": "C01",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "ed4436c0c4c5bd67a744d0a9ab97c0e2ed9a6b4c34e366629cdf34ed5ccaae8b"
+          },
+          {
+            "entity_id": "C03",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "810c25cda89fb138cf5b50a8473fe6240cd11b8c090913ce90ea35c36eb77e75"
+          },
+          {
+            "entity_id": "C06",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "82ff1d58a38a7439ccdb2d146ad2a41e803368cbd2647037f54361b2a750f22b"
+          },
+          {
+            "entity_id": "C08",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "5ba73fac6b03a1938ec6aa44207cefb3c1f6fac7132347ee4f1e58dad8fac9fd"
+          },
+          {
+            "entity_id": "C0F",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "5bf6faa9b902e27b818c19337f2cbf6e045e5713d2dc2ff33bb575fa7287f476"
+          },
+          {
+            "entity_id": "C40",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "ce346a2bfbfcdfe4ee505e8ac9e7678bb80169a37b2c3f58fc7828f2e1d35978"
+          },
+          {
+            "entity_id": "C42",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "258a94d082770ffdafc90543d36dfc28ed81e90ac3c0319232cf59a708c93352"
+          },
+          {
+            "entity_id": "C45",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "6d76d7f627b586ad43aed7b8db94c57a5096d02f5b2011ce859d45769050c00b"
+          },
+          {
+            "entity_id": "C4D",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "60839c581d4f308cf0d09fd885d6b4996bd78fb1d0ceb191390337941ecbf8e5"
+          },
+          {
+            "entity_id": "C78",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "fbb867e9f48c35813e0605e3f67dfd45f442f54c2dba3ae4fd842187e5b17b43"
+          },
+          {
+            "entity_id": "C7A",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "b0265a96ab0efca37b78f2bcd0d8dc3ea4e58c28363ae91c7ad126c18c415345"
+          },
+          {
+            "entity_id": "C7D",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "1a32e56527fa449580ee9d793969c9f2b276ea1813c389dda62f72abb04878b9"
+          },
+          {
+            "entity_id": "C84",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "575e749f2ad0037ffa3f88e6c4b237ff8c2e5d7844a470eeb0b2454f50344867"
+          },
+          {
+            "entity_id": "D3D",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "fe143ebb4556b18aec8907fd78144e5ed12fc5bef6975005fd8fc7644488f60c"
+          },
+          {
+            "entity_id": "D3F",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "2ec279ca6524cf571b335e837b3eadd723e410f7cd2b34b38b76c27d65e887fa"
+          },
+          {
+            "entity_id": "D42",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "c5de37a5f080c2c6501dbab23b48f956566fd48940032f2a74b3161382722550"
+          },
+          {
+            "entity_id": "D4A",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "7fe26e76862d71ceea88721a785df5cd7a99c1af5f135c12ebcbeaeac1f11ae3"
+          },
+          {
+            "entity_id": "D72",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "22f85090741bc7c3cbbcedee59fdebd61f506b93dc66a10602b8b18c3983f694"
+          },
+          {
+            "entity_id": "D74",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "dcab92e7c15de087d8f895494eb2a906cd65d55ffb91ebee040de20517c5f51c"
+          },
+          {
+            "entity_id": "D77",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "42a7f667f86b2760a00f9fa7bceb9e9fa8546bf113282d95bb4a889ed33cf7bc"
+          },
+          {
+            "entity_id": "D7E",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "cd9eb998472f95d84bb437ca7be304d914a188a2d499ac46931372ec178179a7"
+          },
+          {
+            "entity_id": "E0A",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "a4f9d3dccbe3ae4002e3d54020d3ef054303297c283f9ffc7cfed9454a6bacb0"
+          },
+          {
+            "entity_id": "E0C",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "15eb3ca364d55801c0087dce26bbd2e4fbac1f79be6a583f26562cdbf05a3840"
+          },
+          {
+            "entity_id": "E0F",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "83004b61e8f06019f7f43cda182969c085ba3691cb2bfc0bbd2d8dd12a14a509"
+          },
+          {
+            "entity_id": "E67",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "2566cd94af19c50133304bed2d84a563aea00e0eed1e6e148515e4c010f4a19e"
+          },
+          {
+            "entity_id": "E93",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 200
+            },
+            "source_payload_sha256": "549fb4e8d49a067e9c69fd991923fe4ee28fedad38dbccdc51cecc46071a872a"
+          },
+          {
+            "entity_id": "E9E",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "064e1a459b9148ec818fbc191290060b854f82cf00d3126e5bef20bb9b489016"
+          },
+          {
+            "entity_id": "EA0",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "987953892281dc5c51c06b911085697478ef8d4c7d11a8801458ce646c036c68"
+          },
+          {
+            "entity_id": "EA2",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "16197db6f379bf3e16d6b77f06266f0bb85a0ab807e0a735cca6039e7d889286"
+          },
+          {
+            "entity_id": "E351",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00002413",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 136
+            },
+            "source_payload_sha256": "019ba341dea9f86ca9b0754cf3c56c852544b66f4f1034cab86809f427b52ab9"
+          },
+          {
+            "entity_id": "E35A",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00002413",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 136
+            },
+            "source_payload_sha256": "6f9424921b8697ac9871901fac68ffa6d5ed437dfbfdd57c9633bd291e981045"
+          },
+          {
+            "entity_id": "E35B",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00002413",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 136
+            },
+            "source_payload_sha256": "1ddb20950c7d7d20cc8bb40665c9f9d3fe0cd45180b164aa4ac41ee05922fe59"
+          },
+          {
+            "entity_id": "E35C",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00002413",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 136
+            },
+            "source_payload_sha256": "3e5c94c0ec21a54410ef0c4255c3adc10da4eb04acc3fd28046d5e1813493927"
+          },
+          {
+            "entity_id": "E89E",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "7e7aea5b786b8770cd605504b0b8a365966019a7e5b1136d3643bb1498616932"
+          },
+          {
+            "entity_id": "E8A0",
+            "source_class": "TCH_BLOCK_INSERT",
+            "block_name": "$plan$00001610",
+            "field_offsets": {
+              "point": 0,
+              "scale": 134,
+              "rotation": 268
+            },
+            "source_payload_sha256": "6d0a5cf5662e943140a66ad7f4539c7de3596a2201220be8dc9a112ac3da4e4d"
+          }
+        ],
+        "skipped": [],
+        "experimental": true
+      },
+      "nested_restoration": {
+        "instance_count": 245,
+        "definition_count": 235,
+        "skipped": []
+      },
+      "recovered_instance_class_counts": {
+        "TCH_WALL": 1171,
+        "TCH_DRAWINGNAME": 9,
+        "TCH_OPENING": 349,
+        "TCH_COLUMN": 288,
+        "TCH_TEXT": 2,
+        "TCH_CURTAIN_WALL": 6,
+        "TCH_RECTSTAIR": 9
+      },
+      "status": "partial_recovery",
+      "recovered_count": 1890,
+      "raw_json_sha256": "cf1ed2dc0ed5f3c1ccfdc39042e5f0dd23555d82397ccad5aa7f007f2abd4772",
+      "raw_json_file": "source-objects.json"
+    },
+    "note": "Source architectural components retained; source roof/stair/railing additions and explicitly inferred floor/beam completion are separately archived in building_completion.json. Inferred structure and vertical parameters are unverified.",
+    "storeys": [
+      {
+        "region_id": "plan_1",
+        "label": "首层平面图",
+        "elevation_mm": 0.0,
+        "elevation_verified": false,
+        "alignment": {
+          "translation_mm": [
+            0.0,
+            0.0
+          ],
+          "matched_columns": 0,
+          "reference_plan": true
+        },
+        "old_elevation_mm": 0.0,
+        "height_mm": 3000.0,
+        "height_verified": false,
+        "height_inferred": false,
+        "height_evidence": []
+      },
+      {
+        "region_id": "plan_2",
+        "label": "二层平面图",
+        "elevation_mm": 3000.0,
+        "elevation_verified": false,
+        "alignment": {
+          "translation_mm": [
+            -118575.13124539517,
+            7306.0420295450895
+          ],
+          "matched_columns": 52,
+          "max_residual_mm": 1.165431493401509e-10,
+          "source_entity_pairs": [
+            [
+              [
+                "E422",
+                "E516"
+              ],
+              [
+                "E422",
+                "E668"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E517"
+              ],
+              [
+                "E422",
+                "E669"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E518"
+              ],
+              [
+                "E422",
+                "E66A"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E519"
+              ],
+              [
+                "E422",
+                "E66B"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E51A"
+              ],
+              [
+                "E422",
+                "E66C"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E51B"
+              ],
+              [
+                "E422",
+                "E66D"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E51C"
+              ],
+              [
+                "E422",
+                "E66E"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E51D"
+              ],
+              [
+                "E422",
+                "E66F"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E51E"
+              ],
+              [
+                "E422",
+                "E670"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E51F"
+              ],
+              [
+                "E422",
+                "E671"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E520"
+              ],
+              [
+                "E422",
+                "E672"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E521"
+              ],
+              [
+                "E422",
+                "E673"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E525"
+              ],
+              [
+                "E422",
+                "E674"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E526"
+              ],
+              [
+                "E422",
+                "E675"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E527"
+              ],
+              [
+                "E422",
+                "E676"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E528"
+              ],
+              [
+                "E422",
+                "E677"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E52B"
+              ],
+              [
+                "E422",
+                "E678"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E52C"
+              ],
+              [
+                "E422",
+                "E679"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E52D"
+              ],
+              [
+                "E422",
+                "E67A"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E52E"
+              ],
+              [
+                "E422",
+                "E67B"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E52F"
+              ],
+              [
+                "E422",
+                "E67C"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E530"
+              ],
+              [
+                "E422",
+                "E67D"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E531"
+              ],
+              [
+                "E422",
+                "E67E"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E535"
+              ],
+              [
+                "E422",
+                "E67F"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E536"
+              ],
+              [
+                "E422",
+                "E680"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E537"
+              ],
+              [
+                "E422",
+                "E681"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E538"
+              ],
+              [
+                "E422",
+                "E682"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E539"
+              ],
+              [
+                "E422",
+                "E683"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E53A"
+              ],
+              [
+                "E422",
+                "E684"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E53B"
+              ],
+              [
+                "E422",
+                "E685"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E53C"
+              ],
+              [
+                "E422",
+                "E686"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E53D"
+              ],
+              [
+                "E422",
+                "E687"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E53E"
+              ],
+              [
+                "E422",
+                "E688"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E53F"
+              ],
+              [
+                "E422",
+                "E689"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E540"
+              ],
+              [
+                "E422",
+                "E68A"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E541"
+              ],
+              [
+                "E422",
+                "E68B"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E542"
+              ],
+              [
+                "E422",
+                "E68C"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E543"
+              ],
+              [
+                "E422",
+                "E68D"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E544"
+              ],
+              [
+                "E422",
+                "E68E"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E545"
+              ],
+              [
+                "E422",
+                "E68F"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E546"
+              ],
+              [
+                "E422",
+                "E690"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E547"
+              ],
+              [
+                "E422",
+                "E691"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E548"
+              ],
+              [
+                "E422",
+                "E692"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E549"
+              ],
+              [
+                "E422",
+                "E693"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E54A"
+              ],
+              [
+                "E422",
+                "E694"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E563"
+              ],
+              [
+                "E422",
+                "E695"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E564"
+              ],
+              [
+                "E422",
+                "E696"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E565"
+              ],
+              [
+                "E422",
+                "E697"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E566"
+              ],
+              [
+                "E422",
+                "E698"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E56D"
+              ],
+              [
+                "E422",
+                "E699"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E56E"
+              ],
+              [
+                "E422",
+                "E69A"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E56F"
+              ],
+              [
+                "E422",
+                "E69B"
+              ]
+            ]
+          ],
+          "method": "unique non-collinear repeated column constellation; translation only",
+          "verified": false
+        },
+        "old_elevation_mm": 3000.0,
+        "height_mm": 3000.0,
+        "height_verified": false,
+        "height_inferred": false,
+        "height_evidence": []
+      },
+      {
+        "region_id": "plan_3",
+        "label": "三层平面图",
+        "elevation_mm": 6000.0,
+        "elevation_verified": false,
+        "alignment": {
+          "translation_mm": [
+            -237150.1939705959,
+            14613.196293703266
+          ],
+          "matched_columns": 38,
+          "max_residual_mm": 1.7530613593991123e-10,
+          "source_entity_pairs": [
+            [
+              [
+                "E422",
+                "E668"
+              ],
+              [
+                "E422",
+                "E7AD"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E669"
+              ],
+              [
+                "E422",
+                "E7AE"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E66A"
+              ],
+              [
+                "E422",
+                "E7AF"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E66B"
+              ],
+              [
+                "E422",
+                "E7B0"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E66C"
+              ],
+              [
+                "E422",
+                "E7B1"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E66D"
+              ],
+              [
+                "E422",
+                "E7B2"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E66E"
+              ],
+              [
+                "E422",
+                "E7B3"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E66F"
+              ],
+              [
+                "E422",
+                "E7B4"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E670"
+              ],
+              [
+                "E422",
+                "E7B5"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E671"
+              ],
+              [
+                "E422",
+                "E7B6"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E672"
+              ],
+              [
+                "E422",
+                "E7B7"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E673"
+              ],
+              [
+                "E422",
+                "E7B8"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E675"
+              ],
+              [
+                "E422",
+                "E7B9"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E676"
+              ],
+              [
+                "E422",
+                "E7BA"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E678"
+              ],
+              [
+                "E422",
+                "E7BB"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E679"
+              ],
+              [
+                "E422",
+                "E7BC"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E67A"
+              ],
+              [
+                "E422",
+                "E7BD"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E67C"
+              ],
+              [
+                "E422",
+                "E7BE"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E67D"
+              ],
+              [
+                "E422",
+                "E7BF"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E67E"
+              ],
+              [
+                "E422",
+                "E7C0"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E67F"
+              ],
+              [
+                "E422",
+                "E7C1"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E680"
+              ],
+              [
+                "E422",
+                "E7C2"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E681"
+              ],
+              [
+                "E422",
+                "E7C3"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E682"
+              ],
+              [
+                "E422",
+                "E7C4"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E683"
+              ],
+              [
+                "E422",
+                "E7C5"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E684"
+              ],
+              [
+                "E422",
+                "E7C6"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E685"
+              ],
+              [
+                "E422",
+                "E7C7"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E686"
+              ],
+              [
+                "E422",
+                "E7C8"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E687"
+              ],
+              [
+                "E422",
+                "E7C9"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E688"
+              ],
+              [
+                "E422",
+                "E7CA"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E689"
+              ],
+              [
+                "E422",
+                "E7CB"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E68A"
+              ],
+              [
+                "E422",
+                "E7CC"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E68B"
+              ],
+              [
+                "E422",
+                "E7CD"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E68C"
+              ],
+              [
+                "E422",
+                "E7CE"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E68D"
+              ],
+              [
+                "E422",
+                "E7CF"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E68E"
+              ],
+              [
+                "E422",
+                "E7D0"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E68F"
+              ],
+              [
+                "E422",
+                "E7D1"
+              ]
+            ],
+            [
+              [
+                "E422",
+                "E690"
+              ],
+              [
+                "E422",
+                "E7D2"
+              ]
+            ]
+          ],
+          "method": "unique non-collinear repeated column constellation; translation only",
+          "verified": false,
+          "reference_plan_region_id": "plan_2",
+          "chained_alignment": true
+        },
+        "old_elevation_mm": 6000.0,
+        "height_mm": 3000.0,
+        "height_verified": false,
+        "height_inferred": false,
+        "height_evidence": []
+      }
+    ],
+    "annotation_parameters": {
+      "首层平面图": {},
+      "二层平面图": {},
+      "三层平面图": {}
+    },
+    "full_height_reconciliation": [],
+    "completion_spans": {},
+    "source_model_note": "Plans aligned by a unique repeated column constellation. Storey elevations are adjustable demonstration assumptions, not recovered annotated elevations. Individual object heights/depths remain source values. No structural beams/slabs invented."
+  },
+  "limitation": "Source-derived classroom model. Missing vertical dimensions are explicit assumptions; neutral reference proxies do not certify architectural recognition.",
+  "elapsed_seconds": 449.586
+}

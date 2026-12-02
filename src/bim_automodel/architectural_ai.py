@@ -139,7 +139,8 @@ Keep explicit native classes intact, but an unknown native opening has NO known 
                                 if ev['field']=='height_mm':ev.update(value=c['height_mm'],source_type='DEMO_PARAMETER',entity_ids=[],calculation='Local category default after AI semantic correction, not an LLM dimension.')
                             adopted.append(dict(component_id=c['component_id'],before=old,after=new,source_entity_ids=row['evidence_entity_ids']))
                     c['semantic_review']=row
-                    c['semantic_confidence']=row['confidence'];c['confidence_basis']='llm_self_report_not_calibrated'
+                    if row['decision']=='include' and new==c['category'] and new!='unknown':
+                        c['semantic_confidence']=row['confidence'];c['confidence_basis']='llm_self_report_not_calibrated'
                     # A model suggestion alone cannot resolve an undocumented
                     # custom opening family. Archive it for source verification.
                     c['semantic_reason']=row['reason'];c['semantic_evidence']=row['evidence_entity_ids']

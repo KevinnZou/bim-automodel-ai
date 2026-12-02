@@ -3,6 +3,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 from app.model_view import model_chart
+from app.ai_status import ai_state,AI_NOTICES
 from bim_automodel.validation import mesh_figure
 from app.ui import LABELS,navigate,steps,case_title,read_json,zipped_folder
 
@@ -234,12 +235,13 @@ def results():
     if case.get('recognition_quality',{}).get('missing_source_classes'):heading='模型已导出，部分建筑对象未读取'
     a.title(heading)
     b.button('新建模型',width='stretch',on_click=navigate,args=('new',),key='result_new')
-    deep_ai=(manifest['mode']=='fusion' and manifest['allow_cloud'] and (folder/'llm_log.json').is_file()
-             and read_json(folder/'llm_log.json').get('effective_actions') is not None)
-    label='AI 识图与语义建模' if deep_ai else (('源对象建模 + 智能复核' if manifest['mode']=='fusion' and manifest['allow_cloud'] else '源对象建模') if native else
-            ('基础演示建模' if case.get('architectural_demo') else ('智能辅助' if manifest['mode']=='fusion' else '本地建模')))
+    log=read_json(folder/'llm_log.json') if (folder/'llm_log.json').is_file() else {}
+    state=ai_state(manifest,log)
+    label={'success':'AI 识图与语义建模','partial':'AI 部分完成 · 保留有效结果'}.get(state,
+        '源对象建模' if native else ('基础演示建模' if case.get('architectural_demo') else '本地建模'))
     st.caption(f'{case_title(case)} · '+('合成示例' if case['dataset_kind'].startswith('synthetic') else '上传图纸')+' · '+label)
     steps(1 if case['status']=='failed' else (3 if case['ifc_count'] else 2))
+    if state in AI_NOTICES:st.warning(AI_NOTICES[state])
     if case.get('reference_only'):
         st.warning('已按图纸的实际线条生成可导出的轮廓参考模型。建筑类别和高度尚未可靠识别，这份结果不能视为完整建筑 BIM。')
     if case['status']=='validation_failed':

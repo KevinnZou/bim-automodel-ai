@@ -1,0 +1,2177 @@
+{
+  "schema_issue_count": 0,
+  "schema_issues": [],
+  "geometry_error_count": 0,
+  "geometry_errors": [],
+  "mesh_count": 1531,
+  "reference_mesh_count": 0,
+  "extended_mesh_count": 138,
+  "furniture_mesh_count": 964,
+  "total_mesh_count": 2633,
+  "ids_status": "passed",
+  "ids_applicable_components": 1669,
+  "ids_passed_components": 1669,
+  "ids_component_pass_rate": 1.0,
+  "ids_note": "Information requirements only; does not certify recognition or engineering correctness.",
+  "opening_relations": [
+    {
+      "guid": "086jrEyUHDbQ9Tmcltv9ay",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2Ck2lbzPPBzgt6Fdszo$eA",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "08J1EJyID08g5PbCasbSAj",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2sJaQK1x92YB0HY5IRxnH0",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0vz6UFc99Fpx6YcxshYjIm",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2Wftb2M0r4uvMoQ72mX1i7",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3ZvEWJ8A9A$wkXHYfVARH0",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1WxBs8oWb3pRO$GJtKHSWv",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "05rA2gLIfDch5dx8VJppVc",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "11NuPnFUD7Vf34Yxvz8B2$",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1nwmfTrvL9kBZHRCbA9JJg",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2QkQP8w0z1HulNepMwPR0R",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1a2VD1FbP0EQw4riUxaV9S",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0G88iz1CvF4h94ACiwfLzP",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2N14bAT253XhXpNV29stO0",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2crfSLRunD4w1hDNMvkfmW",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1lKIDlUQ94_A4Z0O83ceCl",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0eycOULBXBpgAOocJjLy0X",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2akHq0eq90swy5qp16YZ55",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1bnBrOrOvFbPgsJ$M10g3n",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1nsSM7FzzFaAvZcvfoNwYx",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2ENjtkMHX19uVObxuzdDsC",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1kdrB9HCv4zB8EX7zAAyfv",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "24jwgQROHDGwWmBlRkisFK",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3NwTfpDYnA8B7p8Y15SinJ",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3$JE5KoGz5e8zLnrDUmMb7",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0c2JlcCQH4bAz1BWLwWJJC",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "06FsD3CIDBKRzJFCen87mM",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2_ZBCqQP9EmOleqcs$QhLo",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2KRMTAf_j1shjwtiWIlcLN",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1C0eI6kfv6lvrAOpp2Cc4E",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3Bwy6ghyv1_g47vZVsJ1gU",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3X1HkwrEL5ABl5ne72zVRD",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3tcBvT08929Q8NhJwca6z5",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1c6laU34b7aQo4nJa1QI62",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0PQimvlNr2A8xM7E3y0BhS",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0Yo6MvejjFnP8VDlBxCJG0",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3QUkGwezr7Rv1O1WHZ5Qmc",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2uHBxID0n86BGsN2K9u3mp",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3sp$nUf$P9yfDPioLOn5f1",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1CEcXonTj8$xh21JKohAVK",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3uCLketmX0Jvp2K_500mDI",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3SV4TCxpzBEeGrFmcxUGlx",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1Xel9Vbw5D2P567JUevbpP",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1Ub1FYFdXB3hAR2E9L6XLG",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "03TFG2me9CiABDw0yKwYKk",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "136fpqoBH8_xon3tzppjSt",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2Qacw1E19EaBPXb4snHigD",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0wUIx9sZr759$2qLHID9$o",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3U9qS7rmv21O7ChbtvVScB",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "33paCYTNnBSOfAtP4gG5Gi",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1oXjPgQm5FS8A8MP4Rvh2_",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "32LgszYSj9PAyyM6Xh9iS$",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1Z6x1bAhH8URpPuxDmZQOX",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0RHTxCibP6zvswiaSKYuIx",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3pR$CkqAX93QDE7XjAL1OD",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3_A6myptb0QOBjPzXvqwht",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "01ILtpKbb7S8IWJFTF_EUJ",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0xKmlOhzD8bgBTLhJPrPxK",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0DJ81vgQL7182nV5OOP79s",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1NiXVgHn1D4RSZB5uklBr$",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "16IwBFeDX95fjEFX8tCrOm",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2pD58Hgmv2RRf9kp4pYUfH",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1qsjpfi8X2rhu1InXWqB7y",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2Qe10pk5D7zgXvnTuS97y9",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3Rla$rerPDYxNIWQmzL8Az",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "079JhbqRz649u8ImvEuKoy",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0a4dD3nqL3FwGP4qfRsp7V",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0dSdU3JJH0WQADWoXRJ9Cw",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "01TVm$L5DC6wJ2zgGgM4bo",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2_0WdEJjj4oAKKOB643nNa",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "21D2Q4xVHAruwaRffOp7p2",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3X56ZhivnBZxMiPS$ByL71",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1CxIFwaMjBCgdtStV8Etcu",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2ib4RKvyb6JBJlsTr8u3Wr",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2ST9vekTD67PUHuAdBbnqK",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0MIPMqCyz5kBOAfnvrpe4d",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0ymp32$Y58vw6yrBkJOyqR",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "02cM6VytrCbvMhjFTNgKXA",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1BNc1WNIr5PPshaSTN95Fc",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0x_rkIhKP2Cvb6tDSrmLKM",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0x8v4iPhv0KQTib4chmVMr",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3yWEQVtkHAUxLXqRyZbR3o",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1VTAT6Ac938Ais4C6Al2eX",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2xngM37UDFlBua47cZAtbW",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "061QP7BCXEoR3NDQSa1YzC",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1xuwiXXlTB_O1FnYcToRLT",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "35ngIJX910tgEzuJqSvN4z",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2nDU7Y5Tr6Cxcp58OdSvFy",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "131QZKnFfACvdabCa9Fc2K",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1nx6stssj0hAlMl3nhlqKk",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "39qcLtaZr83PbE6Ygk0gjF",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2B4ZC01dTFDQmyr9SXEdRZ",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2$yBIMTzD9PPfos$n4Ch4d",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0m3p00NRj0AhieIVm9JTcJ",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "39T5iFJlr7xBObTrXBvPpv",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0GOYtpgjL4lf7LuryyRVz_",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0htKnUxnv20vH1mNtTiFAG",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2WwCLQO$jCLfK7_s446whh",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0Brlz5XSH07O19x7e1KQWm",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "12mFsETjj7VQNhgMT_R3R5",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3aShjpqdv0yBhDqWdTD85O",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2Pc6Yf7PbDzeX4B8qzS0vZ",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0HWubT49XBcA5buAuOJ938",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3GS0NqJij60x6mHT$FihwZ",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1$CwEzWMfFWRAesxax3iq5",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "17tez3OA9BUgUZUmayVEOB",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3G6i2D9Rb5G9l1lx0f4fBU",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0x9e3vAh160fUTWOjb0V1y",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2t0D67GMr0YRyS1oJwMfvP",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0bc95B4o18IvlDRgklO5OA",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1aemjosvb5ZgPSXV2j2SGb",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1ib5WwKKTDtO7ILKmpQvMb",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3gyQd5QPfDkPRyqr$zc_Ya",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0PRF7gtv53A8XCX8$3_uJa",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3iuq44muHFBR7ZCQ5ebpTx",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2nBgrrx9P6ogczgPdI5IBI",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3x_BEj2qL7rf_Spa5amzjo",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "29$srfc7P6Kxy6qriNCSNA",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "36vGiS_PP11O0UFq_WWt8R",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1$2UFafgL3bx0p_DJVnUM3",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0BuLxduR9CW8Pp9hJ$w$LZ",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3mGjUt4_vBMuQHYLxw4YW3",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3q8LvCURr4OgN7mVRfunL5",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3_QBIRtGb4FhpfC1kEo4dX",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3XbXEPxTH4Mf5MFwOcN0$S",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2xXcKilOP1rAuL6aDYT_6U",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0WJqzlK0zFzP62XV_PI4JK",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1IJVC1iqTBcfniiDNDlq3T",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3aoi7omgL6bwH__r6ru3Qv",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0aLrPePGbFVP9n8BIdXaMQ",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2xk6DR9Dn2n9V9GZk4tA5p",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2XcAqovO98zvBRD63x5dG0",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3OfyVLDSXBVO9Es1_RetXQ",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "33uHCk3ijEywi2xeAkap8M",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "24O4KGx517qu7RJTqX4qNU",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2XVk2ABw1BQRPauDKDG_YU",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2vcv0GU7jDhw2lXCc6Whi1",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3OGcV06S58ZRTPX3yUogss",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3F2_xjGuH7PhkP3mIVln06",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3npUzOlRPC5RcNqp_5hgSr",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1qfN3KG3vAl8O$ZuINYgfd",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0EQ0z2ZHLCDBcAZQsa14CT",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2z0DB4N6HD09lIGc_D3GS3",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0OQNn7dCbCtgoRrKzRNMx9",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0qHiorqlbA0wl3Wm1qYZFO",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "09K0tRTaLAxeILYSqSeI7_",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2AIgOH7UP63xX5QtLlRn6C",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1ZV9V54Wf3rQ45tJz2I7B_",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1c1uMx79nDZQWYcTmvyjkE",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1PfbYlQ3j0v8jgJ_mj2NB7",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1uqU1$thTCQOczy9sD3o09",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3TdHH7l$T3ngoFbwArA5HR",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "33xjyM4Bf0Gemd8CXNVEAp",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0rO5nV_N1AwgnRCDQQyCei",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2SCdib1Nj9_viXJiAcNCEo",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3kaF$aLxz5bfRe1l1XRTlc",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3BXBJaf1L0MvZczhXXIdSH",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0jn8cjhuD0885LdDhHb46k",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1AxrKNlhP2mR2FDfQ_rzwl",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0S38Zb7mj2iPXzBEq9QlYr",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0s4dWFl7T4BRKeWIu2z1EZ",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2CxkNt_prA_QTDn8R949mb",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2a2bMUSKj2LOFr3wf5umEK",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1bQB$ZiAH7vuQqqaxcFIfQ",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2gdtL09V19d8FYsJQm7niL",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2KatICY0fC0PFpRgINdVVL",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2yzsJfuNP35hLDwuOwXm09",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2BjwRlpIDEFxGBub6hYeFu",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2z5J61evHDrAQoIeQxSD0o",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1T_cF9Itr3OgVFY1aDyh$F",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0YTDdA3o13RxNnJRp7rGAP",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3JHqHMrYr3cR0Qx7rqxRKf",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1nPVBDfO18oxz1idF$ubXC",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2avCydVuH2Dfd0fkV7ao$C",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2dAzsQyG5CXglCYKNF_H5U",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0nqexO4Y5AtugFek$6r0yz",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "17LOB3ufXEhQ8C3tQXm3tY",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "33BY2qHUDAaAH9Ns0U3Iu0",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2NuqhqMkXEnPDFbGdzG9rO",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "35mY5Q$nL2txWjSUWAwYkw",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0QHSY39R16HvC2_3JTXVjG",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0jrfQ$hFH0jw0hZxMYjsau",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1CLZudtwTCsBUs9138OSLX",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3rsX8WsAH3TuOtZDQlv$7f",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0B6km0kcz1qAmg73wfmaWk",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0T4S$WDuDEVRSB2ivZ0XZq",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3j5Ch2ETP22e3slSPCdgMo",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2gBNi_zcv5p8BZDYr0pFQ2",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "260X8_Y4z7cBczPcWnj77i",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1G0oXXSTPFYPwchEavVh$S",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1tF24Bk9b9MfbiP0xm0v7J",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2Z1aMt6t52Xu0SeRHdrXmO",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0DSEBXLQP2bPAxDrg6Td99",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3$4j0Euan7gfUpcRskTgdU",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0SCfOoI9jF2h2134niZf1e",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "19JPzDGxXEPPsP5e20qecD",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1TC5tjGVT1hwPa$BJ0Te0u",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2$ADn8lzL3_AGtErGDquoD",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2nlIiv6SL1_xlGxSnVwvE3",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3rpONOfGLF8BUyPeBnh7U2",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3M8fUogGDFtPaBogiX0Te9",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0ql3uP6_T1mgltkxJE8LDe",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "315shdrgz5bRNwncjf3lsk",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3SP85nACz50O$nJ5ACfwFO",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "29J_OsFl9BsPZzHuL6tzId",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0TA$fsYvjBkeevkPSzOQTK",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1IsfGd5sz8AwTZ6hOATmo6",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0WN5upR0D2UPhnRzD$o0mC",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3C8a2wI0X7aA7hR3FMN1Kz",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0rMnFbiv9FUPjCcE4tKbjx",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3_QzgeAGz2ZQkBbnvNSrqp",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2cMejNP3zFM95eFLiUJEzj",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2B4q5_EX57zud7Lxz5VYnZ",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1a1HAwPwLC7RhGw9eeR91i",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "05skFetTX8ee4ipgxPKXlm",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3yinY7GKfFHPg9__XEO39b",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "05Du_nO6bA591SijZAd65x",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1tnz2fwzXB287gDV5f08Oz",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1C76UOXe5229J1zU9KiVVW",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0iiH41t6v07QS5WzI5Qr$9",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2WVw8zT0fFguGlfy1$kKP2",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1u_NzHqoPDT8rvuDQE4i8l",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1bZB$XHJ5ApvxCkJmeXfEZ",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2mr7uSl5nEVOMRmrY5bmdl",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1Ph0FFtNr0lOzIOKL0fia9",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3JhrcgT95C9uB482jMeA7F",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0zGmmCzXf4MAgoQhptK968",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "13pb3bMab7DfhfxgViX7$2",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1vb_GlMBnE2wps5ipzAZO4",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2dDLQ8oB9A4RdS2CXgEOrE",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2ggvYZiyv1fgq7uXY10suk",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "34kgYbCff7$PM0zFOqD_lJ",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0NT1A5byPAgPxHUPo108T9",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2vx19sAvz4ZRHPFEHgUCOM",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3azxUawu5ARfO0WAeFt1MJ",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1ZgWSM$6n7Qgf$wIYG2Yuz",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1JOH$fAiL68gcjoqs9p2GR",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "09FuqBWuD5$PAW4yf9$eu3",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1V1VmO2DjDY8U2WpN1MBvo",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2_THrLjhbB0QfqqpUSfrB9",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1Ja$jh3Cv2zfhylJBwxXL9",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0WibaDSs1C6OW_14k_weHC",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0lTjIVrijCng1CFQX9atyP",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "028TvVgzDBXBZO_08joqoe",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "29AEPWmtz5NfJqBGq5dluX",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3gmbgoHIv3rAyIsomKa$YQ",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2MmK9xPSr7ufN$wdtPNi$T",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "06CyHrL8LCpxMjbF5VHs2Z",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3A$FbJM8X3iP$NtMfQgL10",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1Q3vDVsSf4Eu8xe7pSLH3c",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0lvP_Phrv6RAQGaWpPJVf_",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "20IbPozkHF8hjSk7aBbjqx",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "11kIRlsPrE_eV7LuRQAGbo",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1Z9ANg8I1FIPj63UmeQavs",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2ZpyLNmsD4KvRw_bgdo$fG",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3YResflmH4OBpRKm3nAgP$",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1fgiQDF1PEiRlq_OkkdHOA",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "1W5P_B4a18B9kMA6N_uaAZ",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "08Dz2lzXHELOcbR0g00SSE",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3l1LwnNRf7qe22DPvLiNk8",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0Zaa70my54e9V4vU_p8li0",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "3cxI1sSOvDfg17q0UAo5Wr",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2B$zDELB54CvW5v9KMlVMq",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "2LD4OTy6z1og_E_MLJQW_Z",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "33ky33Aq56RukyVsgcQpVh",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "28xcvow_1AwQdUtSPk$MwP",
+      "opening_and_wall_valid": true
+    },
+    {
+      "guid": "0TfRto62z2R8k6CyrklDXA",
+      "opening_and_wall_valid": true
+    }
+  ],
+  "unclassified_openings": [
+    {
+      "guid": "1xrbC_SUj4SgQbKF_Y$n4b",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "2e8kKpYFfA7fyC4P5UTCju",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0k8XdhMkv0KgI5Wkr90yA3",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0uxI8DEYrEcvYyBZH6OEE_",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "05gGl3JB10ofwya8cBf7EX",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "32ifxy3rf3_QlnkWD1bujj",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "3IqIX2mPb4tO9RBncxlmww",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "03WFbDnJn778iiBgbGP0ua",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "01MwvhjO15Zfx1mxmCdL8B",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0rt7iBkEr4yf9oCiXV1M4O",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0ldKbv3Y53GggiZlkBRH1b",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "3Om1k1bdr1pf5vHhRf2AUn",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "02kCjHKIf04wymcTS3Cn62",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "3fFEZOOl52VgvVMzfVaI3n",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "2o_kH7x4PDGRVU1MQ$XmQs",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "2VHBwegFP8PArx0OCQFB_I",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "3N4eVrat18fhLjAes6LjME",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "33NH5Moc19pgP9Ao9EEavb",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0D9cSQggb7tBJ3MZZVP_PB",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "2fnHUzZsfCKwfwXhBaPhJ$",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0PpnTKUMj5XxF6kJTlGbPd",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0MWXFdhsjA6QfG5nf96f$1",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "2A$Qu$kb5ATvGTQ2QjcJLb",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "09c8PCySj828q_dfOTiv9Q",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "08QQm8JDDEIwz8qo0m_UWz",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "1gdYH3y$LDBxbzYpKLSsyU",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "3lXzGoLeP2ieMdpXyZoKf_",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "14kZuDFC55JvHTjPAvn4Gt",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0tlgRpENL6B9qkpJjF9$mh",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0gk$SsFA1E08XEQK2pLwtY",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "2X78nIMLj8KvHNwQCxfMHR",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "3z1HzYsXPDbP81vGnAi392",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0$NouDHF937erghJMmScX0",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0xE3PIsW13497SUftxcy8E",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "1kr6FvIH15A9yk9Pqbt27x",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "1dwkHsnuH2kQ9Sq6w8SXVq",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0sliZ6gt59HRl2mWKp5v_V",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0TRKFb9wjBrOSEOCa2E2EM",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "1XYGp3chjEMR3ZTcVdTpkG",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "27MGCoq6T5NOFZ18ELBUyI",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "2JQF76X1n0VOB1mXNdZD0I",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "2KQPz_rLf1cwx5djBsnxQ3",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "1ZBmreCxn6qgWFyAi4p30Y",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "39G8Nedi5EoReyW4mj6Wl2",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "2u3E1mfnP9YA8yTUvu887z",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "2YRJjPJFrFzRHSk$tNTV_u",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "25rgD4B3j2VwXIZ_kta8PI",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "2WM6yVQN59dQeSdQuWpPK2",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "3XSqlnmwb2GfO2p6xWSTZQ",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "3xAEc54y57JOIJzPnXgIIV",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "1wV26avu921u8jT_wXwnZV",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "19O$DIARHFMgp8mXcr7vwM",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "3kMgkLY096fekoj4u2gtUD",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "3n$b3Jf5f45BGVElSImg8o",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0i5ARC5DT3AglQW0HQyZPN",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0IKJzOaJr0NhLxhw9Pc3Qd",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0b7cUvsCz1muGRvyNNt_fh",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0_ZY$9LtPFaPwrTeFeuRjf",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0bJvGsZarEUw8hrZqcemug",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    },
+    {
+      "guid": "0aTAGheNr9VRImwF4mWazs",
+      "host_valid": true,
+      "note": "Source opening retained without inventing a door/window filling type."
+    }
+  ],
+  "spaces": [
+    {
+      "guid": "2fJ5rSF9b6WBFKgIqP1bZq",
+      "name": "卫生间",
+      "volume_m3": 16.17394670999874,
+      "valid": true
+    },
+    {
+      "guid": "0d5D88x6fDIASSw0qCJANE",
+      "name": "卫生间",
+      "volume_m3": 15.025924905000537,
+      "valid": true
+    },
+    {
+      "guid": "2zd1kDzLj5XOdyR591Kmjq",
+      "name": "未命名空间 03",
+      "volume_m3": 53.26725165000021,
+      "valid": true
+    },
+    {
+      "guid": "38Wqm7o$1FZfiPd7_5RU6Z",
+      "name": "消防控制室",
+      "volume_m3": 43.782205394656394,
+      "valid": true
+    },
+    {
+      "guid": "07f5CzsZP2WgLKkbYZ3WVL",
+      "name": "未命名空间 05",
+      "volume_m3": 47.56072728000107,
+      "valid": true
+    },
+    {
+      "guid": "2bC2Z3$YDCdA2chLmKRYto",
+      "name": "未命名空间 06",
+      "volume_m3": 51.11272615499874,
+      "valid": true
+    },
+    {
+      "guid": "22xQ0cQrfBvOEk9nlerXWG",
+      "name": "盥洗室",
+      "volume_m3": 18.24017900999848,
+      "valid": true
+    },
+    {
+      "guid": "1Y9er0vMb9Xg7Mg32sv54V",
+      "name": "未命名空间 08",
+      "volume_m3": 13.933576170000896,
+      "valid": true
+    },
+    {
+      "guid": "3$w5$Q0Wn31hN7etb2EfmJ",
+      "name": "教具制作室",
+      "volume_m3": 74.89971488624927,
+      "valid": true
+    },
+    {
+      "guid": "3tlQ9sqlXBmh4yO8zJ8_jJ",
+      "name": "办公室",
+      "volume_m3": 74.29958515499754,
+      "valid": true
+    },
+    {
+      "guid": "0xX$U1Ijv8lvYivk4NE3VB",
+      "name": "资料室",
+      "volume_m3": 148.81622668500464,
+      "valid": true
+    },
+    {
+      "guid": "3vipSjfoLEDxNSVbKYkpG0",
+      "name": "卫生间",
+      "volume_m3": 14.51905573499965,
+      "valid": true
+    },
+    {
+      "guid": "00I1mE0IfC0RqlHZOUiwhy",
+      "name": "开水间",
+      "volume_m3": 8.859042104998938,
+      "valid": true
+    },
+    {
+      "guid": "28U0DuDCD3gf1$kt6l9eso",
+      "name": "未命名空间 14",
+      "volume_m3": 1.647315119999811,
+      "valid": true
+    },
+    {
+      "guid": "1iB7ul5yDAqOMpGCtaHPhD",
+      "name": "未命名空间 15",
+      "volume_m3": 32.60828309999802,
+      "valid": true
+    },
+    {
+      "guid": "12KHTavx11JAqAwD8Ol7tm",
+      "name": "未命名空间 16",
+      "volume_m3": 21.00068841000075,
+      "valid": true
+    },
+    {
+      "guid": "3xpdnHOTT4qe2BT7UnsK0A",
+      "name": "未命名空间 17",
+      "volume_m3": 40.59315084000129,
+      "valid": true
+    },
+    {
+      "guid": "0Z7GTcHcb96hYhz8JfboIw",
+      "name": "未命名空间 18",
+      "volume_m3": 16.23333510000073,
+      "valid": true
+    },
+    {
+      "guid": "2eM_4m_i5A6QPg357RTgEm",
+      "name": "未命名空间 19",
+      "volume_m3": 45.77831640000096,
+      "valid": true
+    },
+    {
+      "guid": "2w5bV_w0H8B9Do$HYHdmXo",
+      "name": "未命名空间 20",
+      "volume_m3": 41.79686887500035,
+      "valid": true
+    },
+    {
+      "guid": "3cT7M1dtv3Oxis4y$Yzugg",
+      "name": "卫生间",
+      "volume_m3": 34.16520510000038,
+      "valid": true
+    },
+    {
+      "guid": "2vdZ0a7UH8FvCJrWEjvWkd",
+      "name": "未命名空间 22",
+      "volume_m3": 23.594724719999835,
+      "valid": true
+    },
+    {
+      "guid": "0C_0sheF1CDedVP2LsoJvJ",
+      "name": "未命名空间 23",
+      "volume_m3": 13.394916404999892,
+      "valid": true
+    },
+    {
+      "guid": "0dSNR_jOX7Ke6t$UolByvv",
+      "name": "未命名空间 24",
+      "volume_m3": 28.55897975999992,
+      "valid": true
+    },
+    {
+      "guid": "3e3jY_4Cj7YvuC23g11Dgd",
+      "name": "未命名空间 25",
+      "volume_m3": 27.75131572499909,
+      "valid": true
+    },
+    {
+      "guid": "3JVvGX9rXCYAcRvrLiV2Rf",
+      "name": "未命名空间 26",
+      "volume_m3": 1.725143099999626,
+      "valid": true
+    },
+    {
+      "guid": "1iHRiUwPr7DgvmO5DyWliF",
+      "name": "未命名空间 27",
+      "volume_m3": 1.725296489998075,
+      "valid": true
+    },
+    {
+      "guid": "0Jl7fAyYb8DxPZJcTM_xKW",
+      "name": "未命名空间 28",
+      "volume_m3": 317.25990594000154,
+      "valid": true
+    },
+    {
+      "guid": "2yk9SJVmLBlO35SkG6jNVx",
+      "name": "卫生间",
+      "volume_m3": 30.68450459999908,
+      "valid": true
+    },
+    {
+      "guid": "1sRkPbcqTDZuF9ESPfrDcq",
+      "name": "未命名空间 30",
+      "volume_m3": 38.116550340001396,
+      "valid": true
+    },
+    {
+      "guid": "1di3BbmWT0WBbmnFHHIG5t",
+      "name": "未命名空间 31",
+      "volume_m3": 383.7949833000089,
+      "valid": true
+    },
+    {
+      "guid": "01yC93pfr4Cg96VGcN4uFD",
+      "name": "未命名空间 32",
+      "volume_m3": 74.14323295500091,
+      "valid": true
+    },
+    {
+      "guid": "3OSIT6mWjAhhQbnxpLf$Tl",
+      "name": "未命名空间 33",
+      "volume_m3": 31.079411414998958,
+      "valid": true
+    },
+    {
+      "guid": "3zWTO61WH3lRLciLlAzMww",
+      "name": "卫生间",
+      "volume_m3": 30.685161495001996,
+      "valid": true
+    },
+    {
+      "guid": "0kSYnmxU50IANwJIWkGqQU",
+      "name": "卫生间",
+      "volume_m3": 36.00028025999983,
+      "valid": true
+    },
+    {
+      "guid": "0Bl7oRwMT6hAOjB30NDxNp",
+      "name": "未命名空间 36",
+      "volume_m3": 28.559371260000262,
+      "valid": true
+    },
+    {
+      "guid": "3JgRzUYE915OBabu0QUp9L",
+      "name": "未命名空间 37",
+      "volume_m3": 41.588023815000795,
+      "valid": true
+    },
+    {
+      "guid": "1lqDT$1B91Y895uvp43aMg",
+      "name": "未命名空间 38",
+      "volume_m3": 15.675138945000146,
+      "valid": true
+    },
+    {
+      "guid": "2q3LMUQJb01v2f1lCBhY26",
+      "name": "未命名空间 39",
+      "volume_m3": 32.84155463999741,
+      "valid": true
+    },
+    {
+      "guid": "0yzmh_VWX4_fPbsD7DuMYt",
+      "name": "未命名空间 40",
+      "volume_m3": 321.38903712001814,
+      "valid": true
+    },
+    {
+      "guid": "19AId1gPL0PR1JPlOGPkVg",
+      "name": "未命名空间 41",
+      "volume_m3": 26.399150534998547,
+      "valid": true
+    },
+    {
+      "guid": "14qmCZJGzA_hWE7$O5JtYQ",
+      "name": "未命名空间 42",
+      "volume_m3": 17.62465035000059,
+      "valid": true
+    },
+    {
+      "guid": "2ez5Z2QLr7awHWC9jtxICt",
+      "name": "未命名空间 43",
+      "volume_m3": 2.2318130550020214,
+      "valid": true
+    },
+    {
+      "guid": "3e9i7dTVr8cw0iqD19rC09",
+      "name": "未命名空间 44",
+      "volume_m3": 9.153911579999658,
+      "valid": true
+    },
+    {
+      "guid": "3T8m3BDC9D7x7yl6cfXXxE",
+      "name": "未命名空间 45",
+      "volume_m3": 30.209848154996507,
+      "valid": true
+    },
+    {
+      "guid": "3jcIZDo7nFkQo6_LOW6PXN",
+      "name": "未命名空间 46",
+      "volume_m3": 46.86062671500454,
+      "valid": true
+    },
+    {
+      "guid": "2OHGDPltX5Iv2jjU_iYc_4",
+      "name": "卫生间",
+      "volume_m3": 34.166650920005864,
+      "valid": true
+    },
+    {
+      "guid": "0EiSvhaJL2JxMu706lwjXG",
+      "name": "未命名空间 48",
+      "volume_m3": 28.560066600000937,
+      "valid": true
+    },
+    {
+      "guid": "1qgPDgLE53jgcQiA3dMqhl",
+      "name": "未命名空间 49",
+      "volume_m3": 1.7251082699967613,
+      "valid": true
+    },
+    {
+      "guid": "0KmtLzUlb5je8xY78TCkfD",
+      "name": "卫生间",
+      "volume_m3": 12.913844310006782,
+      "valid": true
+    },
+    {
+      "guid": "0rzHmZ3lPCVPLwvzpgkOZ5",
+      "name": "未命名空间 51",
+      "volume_m3": 12.539795069995908,
+      "valid": true
+    },
+    {
+      "guid": "1sX1gmRx97yfv6t7BYmFyX",
+      "name": "未命名空间 52",
+      "volume_m3": 1.7246986649988616,
+      "valid": true
+    },
+    {
+      "guid": "1yx1UKYUT649QDt_zf$aVC",
+      "name": "未命名空间 53",
+      "volume_m3": 11.938910129991848,
+      "valid": true
+    },
+    {
+      "guid": "0LYhZB5759$eMEod8gnKnb",
+      "name": "母婴室",
+      "volume_m3": 23.96050117501725,
+      "valid": true
+    },
+    {
+      "guid": "37BiQCiMn7sOzAg0P0PsHK",
+      "name": "未命名空间 55",
+      "volume_m3": 315.27998632501703,
+      "valid": true
+    },
+    {
+      "guid": "0mQS31FZ1DWf2HsQ26nI97",
+      "name": "卫生间",
+      "volume_m3": 30.684438584994478,
+      "valid": true
+    },
+    {
+      "guid": "1GI58oST94wQdBGcBfnAde",
+      "name": "盥洗区",
+      "volume_m3": 20.88661717500342,
+      "valid": true
+    },
+    {
+      "guid": "0eSXxd00z7LO9nUhC0AjcD",
+      "name": "卫生间",
+      "volume_m3": 7.199688030003036,
+      "valid": true
+    },
+    {
+      "guid": "04m59wNRP2XBTmWA7rg9mF",
+      "name": "卫生间",
+      "volume_m3": 12.387353220001408,
+      "valid": true
+    },
+    {
+      "guid": "2Ie22iUgj3px_BElG8cGGV",
+      "name": "卫生间",
+      "volume_m3": 11.836192244994812,
+      "valid": true
+    },
+    {
+      "guid": "0DkDpkrx19EeXzSYkKaaKo",
+      "name": "卫生间",
+      "volume_m3": 30.684738810000717,
+      "valid": true
+    },
+    {
+      "guid": "0dg17oMI934AipWBHrV0vx",
+      "name": "未命名空间 62",
+      "volume_m3": 37.319428260001665,
+      "valid": true
+    },
+    {
+      "guid": "2a3wmH6CbE$uFiCYaHhkaV",
+      "name": "卫生间",
+      "volume_m3": 34.16428206000143,
+      "valid": true
+    },
+    {
+      "guid": "0n2tG_9hH0UAKi0pBYRZBY",
+      "name": "未命名空间 64",
+      "volume_m3": 28.55843820000393,
+      "valid": true
+    },
+    {
+      "guid": "2OcAF2cvDCAOP3EKWaercp",
+      "name": "门卫/收发室",
+      "volume_m3": 56.465202165018184,
+      "valid": true
+    },
+    {
+      "guid": "3b9F_tr7XA1RYG_HUg1tcQ",
+      "name": "门厅",
+      "volume_m3": 118.12033334999798,
+      "valid": true
+    },
+    {
+      "guid": "2NbNwcvd1AVvH31TtnAEfD",
+      "name": "盥洗区",
+      "volume_m3": 24.750865139994854,
+      "valid": true
+    },
+    {
+      "guid": "0j6bLI31X4l9k_dksiTZtx",
+      "name": "未命名空间 68",
+      "volume_m3": 37.32187283999873,
+      "valid": true
+    },
+    {
+      "guid": "1UTVIwBmHEGP6G_7xwarjA",
+      "name": "卫生间",
+      "volume_m3": 8.270779514998091,
+      "valid": true
+    },
+    {
+      "guid": "2YxHpgNCHDZvguOScGQejh",
+      "name": "卫生间",
+      "volume_m3": 8.269847370003848,
+      "valid": true
+    },
+    {
+      "guid": "0njZKmzU5AIQXPN3jHtl91",
+      "name": "未命名空间 71",
+      "volume_m3": 15.513953505003963,
+      "valid": true
+    },
+    {
+      "guid": "3NAbDoLxz4i9RfeqFQv4Py",
+      "name": "未命名空间 72",
+      "volume_m3": 235.86943899003387,
+      "valid": true
+    },
+    {
+      "guid": "29p7JnQhjEnulRLeayQrl7",
+      "name": "未命名空间 73",
+      "volume_m3": 13.44051882000347,
+      "valid": true
+    },
+    {
+      "guid": "3tK4YFm0f0gfW5k70Bi1n_",
+      "name": "未命名空间 74",
+      "volume_m3": 315.28165265995386,
+      "valid": true
+    },
+    {
+      "guid": "0$gjq_8wz2dOR80pyIumVP",
+      "name": "未命名空间 75",
+      "volume_m3": 215.40090501004656,
+      "valid": true
+    },
+    {
+      "guid": "15_RIwmCXC8AlfvjVl79GL",
+      "name": "卫生间",
+      "volume_m3": 16.173946709998138,
+      "valid": true
+    },
+    {
+      "guid": "1ZwXRlaQjDphVPcYsAonex",
+      "name": "卫生间",
+      "volume_m3": 15.025844796551608,
+      "valid": true
+    },
+    {
+      "guid": "2B$VJ1IMj70fJx79AGVlMI",
+      "name": "未命名空间 03",
+      "volume_m3": 47.55967561499678,
+      "valid": true
+    },
+    {
+      "guid": "29NxcA2Oz1_Bqh$7ANHi9Q",
+      "name": "未命名空间 04",
+      "volume_m3": 85.24426362000331,
+      "valid": true
+    },
+    {
+      "guid": "1hxT7cFZX19RXdtygl6$LM",
+      "name": "未命名空间 05",
+      "volume_m3": 57.320965065002,
+      "valid": true
+    },
+    {
+      "guid": "2wqO6iI6n51xhcP$K0hQzZ",
+      "name": "未命名空间 06",
+      "volume_m3": 57.31844836500065,
+      "valid": true
+    },
+    {
+      "guid": "3BRGrufv98TOL9hgBFPOa9",
+      "name": "盥洗室",
+      "volume_m3": 18.2405894850008,
+      "valid": true
+    },
+    {
+      "guid": "1l$lkqTOb8uRzjMoUAyPk4",
+      "name": "卫生间",
+      "volume_m3": 36.50289450000759,
+      "valid": true
+    },
+    {
+      "guid": "2JdhTijDj0h9xQ4juq1IwM",
+      "name": "未命名空间 09",
+      "volume_m3": 13.933297710000609,
+      "valid": true
+    },
+    {
+      "guid": "3xhoD6bHvFk8MCiI6GWsZo",
+      "name": "未命名空间 10",
+      "volume_m3": 153.33781060684487,
+      "valid": true
+    },
+    {
+      "guid": "3UDLNxKff1PAiHEBAnh3Sd",
+      "name": "开水间",
+      "volume_m3": 8.859030224998033,
+      "valid": true
+    },
+    {
+      "guid": "2Le81KKFb70vlRnYnyTwZq",
+      "name": "未命名空间 12",
+      "volume_m3": 1.647315119999811,
+      "valid": true
+    },
+    {
+      "guid": "3jBHAz6jP7eerRy67U0Idr",
+      "name": "未命名空间 13",
+      "volume_m3": 28.560592064999714,
+      "valid": true
+    },
+    {
+      "guid": "2zkWevOcXAF8F2Bm111lgy",
+      "name": "卫生间",
+      "volume_m3": 29.954494380001158,
+      "valid": true
+    },
+    {
+      "guid": "1tJcU2vL19ffBAmgKn4bGU",
+      "name": "未命名空间 15",
+      "volume_m3": 322.66938136499476,
+      "valid": true
+    },
+    {
+      "guid": "1DqldqxYLD9PEqLe_bQ376",
+      "name": "卫生间",
+      "volume_m3": 36.29027412000057,
+      "valid": true
+    },
+    {
+      "guid": "0WVj1c1q1AX9QUou3EdP5l",
+      "name": "卫生间",
+      "volume_m3": 30.799706879999835,
+      "valid": true
+    },
+    {
+      "guid": "14WOqxi9HDUwkulDozAHnX",
+      "name": "未命名空间 18",
+      "volume_m3": 28.56079689000008,
+      "valid": true
+    },
+    {
+      "guid": "1ug4kLJ7j2NvE1qNCOo9BH",
+      "name": "多功能活动室",
+      "volume_m3": 844.3565027850018,
+      "valid": true
+    },
+    {
+      "guid": "0tNTTBZqb6ehvfl_iw0Z0n",
+      "name": "未命名空间 20",
+      "volume_m3": 2.2318704450011544,
+      "valid": true
+    },
+    {
+      "guid": "3CKx$ZYUL6ZP71rys9hY7W",
+      "name": "未命名空间 21",
+      "volume_m3": 9.153410399999036,
+      "valid": true
+    },
+    {
+      "guid": "12oztFyXn1yRi6maYdQ0Ot",
+      "name": "未命名空间 22",
+      "volume_m3": 31.04950499999597,
+      "valid": true
+    },
+    {
+      "guid": "3EgnZdfK1EQRABBbRftuM$",
+      "name": "未命名空间 23",
+      "volume_m3": 46.86062671500568,
+      "valid": true
+    },
+    {
+      "guid": "1nnv1wXsX79QiTUpWQd7p7",
+      "name": "卫生间",
+      "volume_m3": 36.504273449999076,
+      "valid": true
+    },
+    {
+      "guid": "1WqxxTn_T1uhEu$6907Nd8",
+      "name": "未命名空间 25",
+      "volume_m3": 28.560398880003074,
+      "valid": true
+    },
+    {
+      "guid": "2bY4yJHb5CSQSIIztpEEBC",
+      "name": "卫生间",
+      "volume_m3": 29.954715915002406,
+      "valid": true
+    },
+    {
+      "guid": "3zOpNI8X58Au9w_4jeHXJW",
+      "name": "未命名空间 27",
+      "volume_m3": 323.5766897090887,
+      "valid": true
+    },
+    {
+      "guid": "2fPVdtw954cBeS0NkO_bPE",
+      "name": "卫生间",
+      "volume_m3": 30.800510745001397,
+      "valid": true
+    },
+    {
+      "guid": "13hlxACn12RRLTxoAYAHCV",
+      "name": "未命名空间 29",
+      "volume_m3": 28.560217814998392,
+      "valid": true
+    },
+    {
+      "guid": "3bdAK998TAoxRDjnPWg8EQ",
+      "name": "未命名空间 30",
+      "volume_m3": 316.27544467494835,
+      "valid": true
+    },
+    {
+      "guid": "2GI0KFraTDdhyom3RdmaDU",
+      "name": "未命名空间 01",
+      "volume_m3": 50.70901663499781,
+      "valid": true
+    },
+    {
+      "guid": "3o8TxbIaj9bx568b6spPVk",
+      "name": "卫生间",
+      "volume_m3": 36.50352185999303,
+      "valid": true
+    },
+    {
+      "guid": "3gHaFfb59DPBbr08APhjka",
+      "name": "未命名空间 03",
+      "volume_m3": 28.560083595003256,
+      "valid": true
+    },
+    {
+      "guid": "2o3rJupejCifMCXrb3olKV",
+      "name": "过厅",
+      "volume_m3": 402.2926909200115,
+      "valid": true
+    },
+    {
+      "guid": "0ZCWnOcULAb8UgaMskwQ$r",
+      "name": "卫生间",
+      "volume_m3": 29.95524211500026,
+      "valid": true
+    },
+    {
+      "guid": "0zSuPvfRvBVxfIa$CFlK7k",
+      "name": "未命名空间 06",
+      "volume_m3": 322.67472503399887,
+      "valid": true
+    },
+    {
+      "guid": "2Vu9mCfvH4dQRJeEB8NrXJ",
+      "name": "卫生间",
+      "volume_m3": 36.289318155000366,
+      "valid": true
+    },
+    {
+      "guid": "2gotF79Sr7r9T1fYxnXwQd",
+      "name": "未命名空间 08",
+      "volume_m3": 80.17249516499757,
+      "valid": true
+    },
+    {
+      "guid": "2r90BG349AlO6ZRzwBOoIg",
+      "name": "卫生间",
+      "volume_m3": 30.800260799999656,
+      "valid": true
+    },
+    {
+      "guid": "2Rvkiz4o90Ge2VmCtPMKuD",
+      "name": "未命名空间 10",
+      "volume_m3": 28.55997968999937,
+      "valid": true
+    },
+    {
+      "guid": "0Lt2VNpqfBxxuT6vYFcB1V",
+      "name": "未命名空间 11",
+      "volume_m3": 315.99484545000195,
+      "valid": true
+    },
+    {
+      "guid": "0VNyVPRW11MB2krsX_J_3M",
+      "name": "教具制作室",
+      "volume_m3": 119.99608130999572,
+      "valid": true
+    },
+    {
+      "guid": "0JH4ZSi917XvKdDJKGuLTa",
+      "name": "未命名空间 13",
+      "volume_m3": 2.2319944049977303,
+      "valid": true
+    },
+    {
+      "guid": "2Fzm70McD3$xWJ4CTsFlX9",
+      "name": "未命名空间 14",
+      "volume_m3": 9.154587555004923,
+      "valid": true
+    },
+    {
+      "guid": "15DOYi8Yj1xwiCAWpH0riX",
+      "name": "未命名空间 15",
+      "volume_m3": 31.05037432500647,
+      "valid": true
+    },
+    {
+      "guid": "3nS_8gUYb3rOUXlXlurv4V",
+      "name": "未命名空间 16",
+      "volume_m3": 46.86039450000384,
+      "valid": true
+    },
+    {
+      "guid": "1TfD5Fm397QR1bY700ZRLb",
+      "name": "卫生间",
+      "volume_m3": 36.50264941502243,
+      "valid": true
+    },
+    {
+      "guid": "0$VtqcuR991uQeaQ_VeKxy",
+      "name": "未命名空间 18",
+      "volume_m3": 28.56108462000092,
+      "valid": true
+    },
+    {
+      "guid": "2oZysgJEv0nA453FXivpyQ",
+      "name": "过厅",
+      "volume_m3": 340.2273672900287,
+      "valid": true
+    },
+    {
+      "guid": "3OZI_Lx0D8sRntXh1m6Blo",
+      "name": "卫生间",
+      "volume_m3": 29.954421960010162,
+      "valid": true
+    },
+    {
+      "guid": "329Juz_2D8Yh7Qm_3XI1Wj",
+      "name": "未命名空间 21",
+      "volume_m3": 322.7327377289863,
+      "valid": true
+    },
+    {
+      "guid": "2MZBmfI4nBr9LG3k4r12Zy",
+      "name": "卫生间",
+      "volume_m3": 34.20098286000094,
+      "valid": true
+    },
+    {
+      "guid": "0I2kXFnxr2MvnKEyK67vVR",
+      "name": "卫生间",
+      "volume_m3": 30.799780575014026,
+      "valid": true
+    },
+    {
+      "guid": "1DK75xydf2OfrZCFXsGHPh",
+      "name": "未命名空间 24",
+      "volume_m3": 28.559757089988103,
+      "valid": true
+    },
+    {
+      "guid": "3DuJLIV452RxQ6GGsahTL4",
+      "name": "未命名空间 25",
+      "volume_m3": 315.9951388786928,
+      "valid": true
+    }
+  ],
+  "space_count": 130,
+  "space_geometry_error_count": 0,
+  "passed": true
+}

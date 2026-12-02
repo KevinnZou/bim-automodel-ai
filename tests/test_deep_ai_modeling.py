@@ -46,6 +46,7 @@ def test_ai_opening_classification_changes_actual_ifc_without_new_dimensions(tmp
     monkeypatch.setattr(architectural_ai,'request_json',request)
     with model_scope(ModelConfig('test')):log=architectural_ai.review_architecture([c],drawing,tmp_path,True,dict(deep_recognition=True,source_tools=False))
     assert c['category']=='door' and not c['is_untyped_opening']
+    assert c['semantic_confidence']==.95
     for field in ('footprint_mm','x_mm','y_mm','z_mm','height_mm','length_mm','width_mm'):assert c[field]==before[field]
     assert len(log['adopted_category_changes'])==1
     wall_source=entity('wall',[(0,0),(3000,0),(3000,200),(0,200)],'WALL')
@@ -93,6 +94,7 @@ def test_furniture_vision_can_correct_weak_guess_and_preserves_footprint(tmp_pat
     monkeypatch.setattr('bim_automodel.llm.request_json',request)
     with model_scope(ModelConfig('test')):log=review_furniture(result,tmp_path,True,dict(deep_recognition=True,furniture_require_detail=True))
     assert c['furniture_kind']=='bed' and c['footprint_mm']==before and log['adopted_type_changes'][0]['before']=='chair'
+    assert c['semantic_confidence']==.96
     export_ifc([],tmp_path/'model.ifc','test',furniture=result)
     assert ifcopenshell.open(str(tmp_path/'model.ifc')).by_type('IfcFurniture')[0].PredefinedType=='BED'
 
@@ -183,18 +185,49 @@ def test_source_object_plan_drives_real_beam_ifc_from_neutral_linework(tmp_path,
 
 
 @pytest.mark.parametrize('assembly',[False,True])
-def test_tiny_source_fragments_cannot_become_full_beds(tmp_path,monkeypatch,assembly):
+@pytest.mark.parametrize('retained_kind',['unknown','chair'])
+def test_tiny_source_fragments_cannot_become_full_beds(tmp_path,monkeypatch,assembly,retained_kind):
     drawing=furniture_source()
     for e in drawing['entities']:
         e['points_mm']=[[v*.2 for v in p] for p in e['points_mm']]
     drawing['intake_objects']=[dict(object_id='tiny',role='furniture',kind='bed' if assembly else 'unknown',source_uids=['outer','pillow','blanket'],confidence=.98,reason='Small glyph looks like a bed')]
     result=detect_furniture(drawing,[],dict(spaces=[]),furniture_metadata());c=result['items'][0];before=deepcopy(c['footprint_mm'])
     assert c['furniture_kind']=='unknown'
+    assert c['semantic_confidence'] is None
+    prior_score=.72 if retained_kind=='chair' else None
+    c.update(furniture_kind=retained_kind,semantic_confidence=prior_score)
     def request(prompt,context,image,settings,accept,stage):
         g=context['groups'][0];p=dict(groups=[dict(group_id=g['group_id'],kind='bed',confidence=.99,evidence_entity_ids=g['evidence_entity_ids'][:1],reason='Visible pillow-like line')]);accept(p);return [dict(status='success',response=p)]
     monkeypatch.setattr('bim_automodel.llm.request_json',request)
     with model_scope(ModelConfig('test')):log=review_furniture(result,tmp_path,True,dict(deep_recognition=True,furniture_require_detail=True))
-    assert c['furniture_kind']=='unknown' and c['footprint_mm']==before
+    assert c['furniture_kind']==retained_kind and c['footprint_mm']==before
+    assert c['semantic_confidence']==prior_score and c['semantic_review']['confidence']==.99
     assert log['adoption_rejections'][0]['reason']=='SOURCE_SIZE_INCOMPATIBLE_WITH_TYPE'
     export_ifc([],tmp_path/'tiny.ifc','test',furniture=result)
     assert all(e.PredefinedType!='BED' for e in ifcopenshell.open(str(tmp_path/'tiny.ifc')).by_type('IfcFurniture'))
+
+
+@pytest.mark.parametrize('decision,category,score',[('include','door',.6),('uncertain','door',.99),('include','unknown',.99)])
+def test_unadopted_architecture_proposal_cannot_score_retained_category(tmp_path,monkeypatch,decision,category,score):
+    e=entity('opening',[(0,0),(900,0),(900,150),(0,150)],'WINDOW')
+    c=make_component(box(0,0,900,150),'unknown',dict(label='L1',elevation_mm=0),[e],'test','source_custom_object',0,2100)
+    c.update(candidate_uid=e['uid'],is_untyped_opening=True,source_schedule_category=None)
+    drawing=dict(source_file='test.dxf',dataset_kind='user_supplied_unverified',entities=[e],architectural_demo=dict(selected_region={'region_id':'p1'}))
+    Image.new('RGB',(100,100),'white').save(tmp_path/'plan.png')
+    def request(prompt,context,image,settings,accept,stage,tools):
+        p=dict(groups=[dict(group_id=context['groups'][0]['group_id'],decision=decision,category=category,confidence=score,evidence_entity_ids=['opening'],reason='uncertain opening')],issues=[])
+        accept(p);return [dict(status='success',response=p)]
+    monkeypatch.setattr(architectural_ai,'request_json',request)
+    with model_scope(ModelConfig('test')):architectural_ai.review_architecture([c],drawing,tmp_path,True,dict(deep_recognition=True,source_tools=False))
+    assert c['category']=='unknown' and c['semantic_confidence'] is None
+    assert c['confidence_basis']=='source_or_explicit_completion_requires_review'
+    assert c['semantic_review']['confidence']==score
+
+
+def test_bad_plan_uid_feedback_identifies_the_region_and_real_title():
+    proposal=dict(region_id='p1',kind='floor',building_ref='p1',floor_order=1,confidence=.95,evidence_uids=['wrong-handle'],reason='test')
+    with pytest.raises(ValueError) as error:
+        apply_decisions(dict(entities=[dict(uid='block/title')]),[proposal],
+                        [dict(region_id='p1',title_uid='block/title')],[])
+    message=str(error.value)
+    assert 'p1' in message and 'wrong-handle' in message and 'block/title' in message

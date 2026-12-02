@@ -190,6 +190,10 @@ def detect_furniture(drawing,components,interior,metadata=None):
                 if kind!='unknown' and not inferred_kind_size_ok(kind,c['length_mm'],c['width_mm']):
                     c.update(furniture_kind='unknown',ai_source_type_rejection=dict(reason='SOURCE_SIZE_INCOMPATIBLE_WITH_TYPE',proposed_kind=kind,measured_size_mm=[c['length_mm'],c['width_mm']]))
                     c['warnings'].append('AI_TYPE_REJECTED_SOURCE_SIZE')
+                # Membership/role may be accepted while the proposed type is
+                # unknown or rejected. Keep its score in ai_source_object only.
+                c['semantic_confidence']=obj['confidence'] if c['furniture_kind']!='unknown' else None
+                c['confidence_basis']='llm_self_report_not_calibrated' if c['furniture_kind']!='unknown' else 'unclassified_source_geometry'
         # Named nested symbols take priority over compound parent assemblies.
         ordered=sorted(inserts.items(),key=lambda pair:(kind_from_name(pair[1]['block_name'])=='unknown',-len(pair[0]),pair[0]))
         for path,e in ordered:
@@ -475,7 +479,9 @@ def review_furniture(result,out,allow_cloud=False,settings=None):
             from .symbol_library import detailed
             for row in calls[-1]['response']['groups']:
                 for c in bindings[row['group_id']]:
-                    c['semantic_review']=row;c['semantic_confidence']=row['confidence']
+                    # The proposal score belongs to its proposed kind. It must
+                    # not overwrite the score of a different retained type.
+                    c['semantic_review']=row
                     locked=c.get('type_basis')=='source_name'
                     changing=c['furniture_kind']!='unknown' and c['furniture_kind']!=row['kind']
                     threshold=(.9 if changing else .8) if deep else POLICY['inferred_type_min_confidence']
@@ -486,7 +492,8 @@ def review_furniture(result,out,allow_cloud=False,settings=None):
                     if deep and not inferred_kind_size_ok(row['kind'],c['length_mm'],c['width_mm']):
                         log['adoption_rejections'].append(dict(component_id=c['component_id'],reason='SOURCE_SIZE_INCOMPATIBLE_WITH_TYPE',proposed_kind=row['kind'],measured_size_mm=[c['length_mm'],c['width_mm']]));continue
                     log['adopted_type_changes'].append(dict(component_id=c['component_id'],before=c['furniture_kind'],after=row['kind'],evidence_entity_ids=row['evidence_entity_ids'],reason=row['reason']))
-                    c.update(furniture_kind=row['kind'],type_basis='llm_source_symbol_inference_not_calibrated')
+                    c.update(furniture_kind=row['kind'],type_basis='llm_source_symbol_inference_not_calibrated',
+                             semantic_confidence=row['confidence'],confidence_basis='llm_self_report_not_calibrated')
                     c['warnings']=[w for w in c['warnings'] if w!='FURNITURE_TYPE_UNCERTAIN']+['FURNITURE_TYPE_INFERRED_REQUIRES_REVIEW']
         log['completed_group_count']=completed
         log['status']='success' if completed==len(groups) else 'failed_or_partial'

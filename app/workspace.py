@@ -56,6 +56,7 @@ def new_model():
                 st.caption('DeepSeek 已配置。' if configured else '在侧栏「DeepSeek 设置」填写自己的 API Key。')
                 cloud=st.checkbox('允许将本次图纸发送给 DeepSeek',value=False,key='new_cloud')
                 if cloud and not configured:st.info('尚未填写 Key，本次将使用本地建模。')
+                elif not cloud:st.info('尚未允许发送图纸；点击开始将仅使用本地建模。')
             else:st.caption('无需 API Key，图纸在本机解析和建模。')
             capabilities=conversion_capabilities()
             st.caption('DWG 转换器已就绪。' if capabilities['available'] else 'DXF 可直接建模；DWG 需安装转换器。')
@@ -67,7 +68,7 @@ def new_model():
             start=st.button('开始建模',type='primary',width='stretch',disabled=not uploads)
             st.caption('选择图纸后即可开始。' if not uploads else f'已选择 {len(uploads)} 份文件。')
             if start:
-                process(uploaded_paths(uploads),mode='fusion' if engine=='智能辅助' else 'expanded_rules',allow_cloud=cloud and configured,
+                process(uploaded_paths(uploads),mode='fusion' if cloud and configured else 'expanded_rules',allow_cloud=cloud and configured,
                     unit_override=None if unit.startswith('自动') else unit,demo_options={'enabled':demo_enabled,'wall_height_mm':demo_height})
     st.divider()
     with st.container(key='sample-action'):
@@ -100,7 +101,7 @@ def history():
     st.subheader('最近记录')
     st.dataframe(pd.DataFrame([{'时间':m.get('created_at','')[:19].replace('T',' '),'图纸':case_title(m['cases'][0]),'文件数':len(m['cases']),
         '状态':'未完成' if any(c['status']=='failed' for c in m['cases']) else ('待补充' if any(c['unresolved_count'] for c in m['cases']) else '已生成'),'已生成构件':sum(c['ifc_count'] for c in m['cases']),'待补充':sum(c['unresolved_count'] for c in m['cases']),
-        '建模方式':'智能辅助' if m['mode']=='fusion' else '本地建模'} for _,m in filtered[:20]]),hide_index=True,width='stretch')
+        '建模方式':'智能辅助（状态见结果）' if m['mode']=='fusion' and m.get('allow_cloud') else '本地建模'} for _,m in filtered[:20]]),hide_index=True,width='stretch')
 
 
 def help_page():

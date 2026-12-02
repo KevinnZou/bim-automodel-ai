@@ -253,7 +253,7 @@ def process_case(source,out,case_id,config,options,mode,allow_cloud,unit_overrid
         building_category_changes=json.loads((out/'understanding_log.json').read_text(encoding='utf-8')).get('adopted_category_changes',[]) if (out/'understanding_log.json').exists() else [],
         furniture_type_changes=log.get('adopted_type_changes',[]))
     dump_json(out/'model_actions.json',llm['effective_actions'])
-    if any(value=='failed_or_partial' for value in llm['stages'].values()):llm['status']='failed_or_partial'
+    if any(value in ('failed','failed_or_partial') for value in llm['stages'].values()):llm['status']='failed_or_partial'
     from .furniture import reconcile_building_candidates
     components,furniture_candidates=attempt('furniture_candidate_reconciliation',lambda:reconcile_building_candidates(components,furniture),(components,[]))
     from .drawing_intake import attach_intake_evidence

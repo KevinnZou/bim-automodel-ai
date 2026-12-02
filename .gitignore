@@ -10,3 +10,4 @@ data/human_sessions/
 .env.*
 !.env.example
 .playwright-cli/
+output/playwright/

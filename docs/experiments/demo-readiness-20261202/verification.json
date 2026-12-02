@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-02",
+  "platform": "macOS",
+  "run": "outputs/workspace/20261202_211057_2ea9b1e8",
+  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+  "elapsed_seconds": 449.592,
+  "status": "completed",
+  "ai_state": "partial",
+  "ai_stages": {
+    "drawing_intake": "failed_or_partial",
+    "drawing_understanding": "success",
+    "furniture_semantics": "success"
+  },
+  "api_requests": 23,
+  "accepted_json_responses": 8,
+  "total_tokens": 1597947,
+  "counts": {
+    "architecture_or_openings": 1729,
+    "furniture_or_sanitary": 964,
+    "spaces": 130,
+    "buildings": 1,
+    "storeys": 3
+  },
+  "pending": {
+    "architecture_candidates": 66,
+    "furniture_types": 30
+  },
+  "adopted_furniture_changes": 5,
+  "source_sha256": "6905d1efd2799eaab8f5d927ad19dfdc3348f5e4c1e1d9d2058d7b36a773b409",
+  "ifc_sha256": "41455228362ae42e1b755f7ecd5bfa80768b728aae23a156e2320c9e3e9bff65",
+  "validation_passed": true,
+  "browser_download_matches_run": true,
+  "download_zip_crc_passed": true,
+  "download_zip_members": 93,
+  "browser_checks": [
+    "real source DWG file chooser upload",
+    "saved host key auto-loaded in browser",
+    "explicit AI opt-in",
+    "actual DeepSeek requests",
+    "partial AI warning with valid IFC retained",
+    "third-floor selection",
+    "actual IFC and ZIP download",
+    "sample actual mouse rotation, wheel zoom and right-button pan",
+    "sample camera retained after wall visibility toggle"
+  ],
+  "pytest": {
+    "passed": 375,
+    "warnings": 32,
+    "seconds": 274.34
+  },
+  "limitations": [
+    "No independent accuracy ground truth",
+    "Vertical/furniture template assumptions retained",
+    "Pre-intake failed after real connection errors and an unknown UID; architecture and furniture reviews succeeded",
+    "Live run captured during the audit before the subsequent source-assembly confidence and UID retry-feedback refinements; final refinements verified by final full tests",
+    "Windows installation not re-tested on a Windows machine",
+    "Historical six-case comparison results were not regenerated or relabeled as this run"
+  ]
+}

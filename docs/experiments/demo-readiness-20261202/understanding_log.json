@@ -1,0 +1,3113 @@
+{
+  "status": "success",
+  "stage": "architectural_source_understanding",
+  "model": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 25141,
+        "completion_tokens": 90,
+        "total_tokens": 25231,
+        "prompt_tokens_details": {
+          "cached_tokens": 23552
+        },
+        "prompt_cache_hit_tokens": 23552,
+        "prompt_cache_miss_tokens": 1589
+      },
+      "estimated_usd": 0.000726012,
+      "estimated_usd_low": 0.000363006,
+      "estimated_usd_high": 0.000726012,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "073acfbf-e1c6-4f03-b3c0-21b003b7cd56",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 1,
+      "tool_events": [
+        {
+          "name": "inspect_layers",
+          "arguments": {},
+          "status": "success",
+          "result": {
+            "inventory": [
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "0",
+                "type": "DIMENSION",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "0",
+                "type": "INSERT",
+                "count": 148
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "0",
+                "type": "LINE",
+                "count": 5228
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "0",
+                "type": "LWPOLYLINE",
+                "count": 690
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "0",
+                "type": "POLYLINE",
+                "count": 824
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "0",
+                "type": "WIPEOUT",
+                "count": 132
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "0-内部道路",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "0-围墙",
+                "type": "LWPOLYLINE",
+                "count": 22
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "ARC",
+                "count": 553
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "CIRCLE",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "INSERT",
+                "count": 126
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "LINE",
+                "count": 202
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "LWPOLYLINE",
+                "count": 388
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "POINT",
+                "count": 50
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "01I-FF-卫生 隔断",
+                "type": "LWPOLYLINE",
+                "count": 60
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-AXIS",
+                "type": "DIMENSION",
+                "count": 56
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-AXIS",
+                "type": "TEXT",
+                "count": 36
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-DOOR-门窗",
+                "type": "LWPOLYLINE",
+                "count": 111
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-DOTE",
+                "type": "LINE",
+                "count": 207
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-DOTE",
+                "type": "LWPOLYLINE",
+                "count": 84
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-EVTR",
+                "type": "LINE",
+                "count": 30
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-PUB-DIM",
+                "type": "DIMENSION",
+                "count": 191
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-PUB-TEXT",
+                "type": "TEXT",
+                "count": 225
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-WALL-BLOK",
+                "type": "LINE",
+                "count": 18
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-WALL-填充墙",
+                "type": "LWPOLYLINE",
+                "count": 1101
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-WALL-玻璃幕墙",
+                "type": "LWPOLYLINE",
+                "count": 3
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-WALL-砖墙",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "ARC",
+                "count": 286
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "ATTDEF",
+                "count": 54
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "ATTRIB",
+                "count": 15
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "CIRCLE",
+                "count": 112
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "INSERT",
+                "count": 447
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "LINE",
+                "count": 2007
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "LWPOLYLINE",
+                "count": 1100
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "POINT",
+                "count": 18
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "POLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-面积-建筑",
+                "type": "LWPOLYLINE",
+                "count": 14
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "AXIS",
+                "type": "INSERT",
+                "count": 12
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "AXIS_TEXT",
+                "type": "LWPOLYLINE",
+                "count": 2
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A_FURN",
+                "type": "ARC",
+                "count": 22
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A_FURN",
+                "type": "LINE",
+                "count": 10
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "CAR_停车位",
+                "type": "INSERT",
+                "count": 14
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "CAR_停车位",
+                "type": "LWPOLYLINE",
+                "count": 24
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "COLUMN",
+                "type": "CIRCLE",
+                "count": 24
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "COLUMN",
+                "type": "LWPOLYLINE",
+                "count": 288
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "CURTWALL",
+                "type": "LINE",
+                "count": 61
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "CURTWALL",
+                "type": "LWPOLYLINE",
+                "count": 7
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "CURTWALL",
+                "type": "POLYLINE",
+                "count": 14
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "DIM_MODI",
+                "type": "DIMENSION",
+                "count": 2
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "DIM_MODI",
+                "type": "LINE",
+                "count": 8
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "DIM_MODI",
+                "type": "LWPOLYLINE",
+                "count": 6
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "DIM_MODI",
+                "type": "TEXT",
+                "count": 15
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "DIM_SYMB",
+                "type": "LINE",
+                "count": 37
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "DIM_SYMB",
+                "type": "LWPOLYLINE",
+                "count": 6
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "DIM_SYMB",
+                "type": "POINT",
+                "count": 9
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "DIM_SYMB",
+                "type": "TEXT",
+                "count": 9
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "EVTR",
+                "type": "LINE",
+                "count": 30
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "JG-景观",
+                "type": "LWPOLYLINE",
+                "count": 14
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "LSCP-ROAD",
+                "type": "CIRCLE",
+                "count": 22
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "LSCP-ROAD",
+                "type": "INSERT",
+                "count": 22
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "LSCP-ROAD",
+                "type": "LINE",
+                "count": 2910
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "LSCP-ROAD",
+                "type": "LWPOLYLINE",
+                "count": 150
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "LVTRY",
+                "type": "ARC",
+                "count": 40
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "LVTRY",
+                "type": "LINE",
+                "count": 5
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "LVTRY",
+                "type": "LWPOLYLINE",
+                "count": 5
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "LVTRY",
+                "type": "POINT",
+                "count": 5
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "PUB_DIM",
+                "type": "DIMENSION",
+                "count": 73
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "PUB_HATCH",
+                "type": "LWPOLYLINE",
+                "count": 13
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "PUB_TEXT",
+                "type": "TEXT",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "PUB_TITLE",
+                "type": "LWPOLYLINE",
+                "count": 8
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "RAIL",
+                "type": "INSERT",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "RAIL",
+                "type": "LINE",
+                "count": 2
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "RAIL",
+                "type": "LWPOLYLINE",
+                "count": 134
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "RD-红线",
+                "type": "LWPOLYLINE",
+                "count": 13
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "SURFACE",
+                "type": "LINE",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "SURFACE",
+                "type": "LWPOLYLINE",
+                "count": 146
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "SectionCutEdges",
+                "type": "LINE",
+                "count": 68
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "WALL",
+                "type": "LWPOLYLINE",
+                "count": 56
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "WINDOW",
+                "type": "3DFACE",
+                "count": 2
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "WINDOW",
+                "type": "INSERT",
+                "count": 3
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "WINDOW",
+                "type": "LINE",
+                "count": 5943
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "WINDOW",
+                "type": "LWPOLYLINE",
+                "count": 867
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "WINDOW",
+                "type": "POLYLINE",
+                "count": 473
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "WINDOW_TEXT",
+                "type": "ATTRIB",
+                "count": 3
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "_TCH_BOUNDARY",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "fur",
+                "type": "LINE",
+                "count": 21
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "fur",
+                "type": "LWPOLYLINE",
+                "count": 5
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "剖面看线",
+                "type": "LINE",
+                "count": 4191
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "剖面看线",
+                "type": "LWPOLYLINE",
+                "count": 156
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "剖面看线",
+                "type": "POLYLINE",
+                "count": 1151
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "图层层",
+                "type": "LINE",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "图层层",
+                "type": "LWPOLYLINE",
+                "count": 7
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "算绿地",
+                "type": "INSERT",
+                "count": 2
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "算绿地",
+                "type": "LINE",
+                "count": 6
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "算绿地",
+                "type": "LWPOLYLINE",
+                "count": 4
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "结构建议",
+                "type": "IMAGE",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "结构建议",
+                "type": "LWPOLYLINE",
+                "count": 8
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "结构建议",
+                "type": "TEXT",
+                "count": 3
+              }
+            ]
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "tch/486",
+            "radius_mm": 3000
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  267455.3742256998,
+                  -13186.330177627406
+                ],
+                [
+                  264804.271857159,
+                  -17187.78694129703
+                ],
+                [
+                  264887.63553973543,
+                  -17243.01824064163
+                ],
+                [
+                  267538.73790827626,
+                  -13241.561476972005
+                ]
+              ],
+              "x_mm": 267455.3742256998,
+              "y_mm": -13186.330177627406,
+              "length_mm": 4800.000000000017,
+              "width_mm": 100.00000000000563,
+              "rotation_deg": -123.52583914383482,
+              "height_mm": 100.0,
+              "z_mm": 0.0,
+              "category": "unknown",
+              "component_id": "南辛庄北地块_幼儿园平立剖面图0316_t8:tch-486",
+              "candidate_uid": "tch/486",
+              "case_id": "南辛庄北地块_幼儿园平立剖面图0316_t8",
+              "storey_id": "首层平面图",
+              "label": "未定类型洞口 486",
+              "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+              "source_entity_ids": [
+                "486"
+              ],
+              "source_entity_paths": [
+                "tch/486"
+              ],
+              "layer": "WINDOW",
+              "geometry_status": "unclassified_opening",
+              "is_untyped_opening": true,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "opening-v5@174",
+              "host_id": "南辛庄北地块_幼儿园平立剖面图0316_t8:tch-601",
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "CUSTOM_OPENING_FAMILY_UNKNOWN",
+                "STOREY_ELEVATION_ASSUMED"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 0.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 267455.3742256998,
+                  "source_type": "DERIVED",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": -13186.330177627406,
+                  "source_type": "DERIVED",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 4800.000000000017,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 100.00000000000563,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 100.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 0.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": -123.52583914383482,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "486"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": null,
+              "source_schedule_category_evidence": [
+                "486"
+              ],
+              "source_footprint_mm": [
+                [
+                  267455.3742256998,
+                  -13186.330177627406
+                ],
+                [
+                  264804.271857159,
+                  -17187.78694129703
+                ],
+                [
+                  264887.63553973543,
+                  -17243.01824064163
+                ],
+                [
+                  267538.73790827626,
+                  -13241.561476972005
+                ]
+              ],
+              "source_z_mm": 0.0,
+              "storey_elevation_mm": 0.0,
+              "opening_geometry": {
+                "footprint_kind": "polygon",
+                "footprint_mm": [
+                  [
+                    267455.2908620172,
+                    -13186.274946328049
+                  ],
+                  [
+                    264804.18849347637,
+                    -17187.731709997664
+                  ],
+                  [
+                    264971.0825859945,
+                    -17298.30477128559
+                  ],
+                  [
+                    267622.18495453533,
+                    -13296.848007615976
+                  ]
+                ],
+                "footprint_holes_mm": [],
+                "x_mm": 267455.2908620172,
+                "y_mm": -13186.274946328049,
+                "rotation_deg": 0.0,
+                "source_entity_ids": [
+                  "486",
+                  "601"
+                ],
+                "calculation": "Opening length from source filling; cut depth spans the source host footprint with 0.1mm Boolean tolerance."
+              },
+              "ifc_guid": "3sKE17QeDCxRu8rvPdn3AV",
+              "center_mm": [
+                266171.5048827176,
+                -15214.674209134519
+              ]
+            },
+            "nearby_text": [],
+            "total_matches": 0,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        }
+      ],
+      "elapsed_seconds": 1.22,
+      "architecture_batch": 0
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 31550,
+        "completion_tokens": 122,
+        "total_tokens": 31672,
+        "prompt_tokens_details": {
+          "cached_tokens": 25088
+        },
+        "prompt_cache_hit_tokens": 25088,
+        "prompt_cache_miss_tokens": 6462
+      },
+      "estimated_usd": 0.0022355279999999996,
+      "estimated_usd_low": 0.0011177639999999998,
+      "estimated_usd_high": 0.0022355279999999996,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "167fce66-5bbe-455c-a518-f806afdcabe9",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 2,
+      "tool_events": [
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "tch/4AC",
+            "radius_mm": 3000
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  312368.0339719446,
+                  -43135.380628917344
+                ],
+                [
+                  313201.6707977089,
+                  -43687.69362236365
+                ],
+                [
+                  313256.9020970536,
+                  -43604.329939787225
+                ],
+                [
+                  312423.2652712893,
+                  -43052.01694634092
+                ]
+              ],
+              "x_mm": 312368.0339719446,
+              "y_mm": -43135.380628917344,
+              "length_mm": 1000.0000000000148,
+              "width_mm": 100.00000000002555,
+              "rotation_deg": -33.52583914385505,
+              "height_mm": 100.0,
+              "z_mm": 0.0,
+              "category": "unknown",
+              "component_id": "南辛庄北地块_幼儿园平立剖面图0316_t8:tch-4AC",
+              "candidate_uid": "tch/4AC",
+              "case_id": "南辛庄北地块_幼儿园平立剖面图0316_t8",
+              "storey_id": "首层平面图",
+              "label": "未定类型洞口 4AC",
+              "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+              "source_entity_ids": [
+                "4AC"
+              ],
+              "source_entity_paths": [
+                "tch/4AC"
+              ],
+              "layer": "WINDOW",
+              "geometry_status": "unclassified_opening",
+              "is_untyped_opening": true,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "opening-v5@174",
+              "host_id": "南辛庄北地块_幼儿园平立剖面图0316_t8:tch-4AB",
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "CUSTOM_OPENING_FAMILY_UNKNOWN",
+                "STOREY_ELEVATION_ASSUMED"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 0.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 312368.0339719446,
+                  "source_type": "DERIVED",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "4AC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": -43135.380628917344,
+                  "source_type": "DERIVED",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "4AC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 1000.0000000000148,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "4AC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 100.00000000002555,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "4AC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 100.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "4AC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 0.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "4AC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": -33.52583914385505,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "4AC"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@174; field offsets={'center_length_depth_height_angle': 174}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": null,
+              "source_schedule_category_evidence": [
+                "4AC"
+              ],
+              "source_footprint_mm": [
+                [
+                  312368.0339719446,
+                  -43135.380628917344
+                ],
+                [
+                  313201.6707977089,
+                  -43687.69362236365
+                ],
+                [
+                  313256.9020970536,
+                  -43604.329939787225
+                ],
+                [
+                  312423.2652712893,
+                  -43052.01694634092
+                ]
+              ],
+              "source_z_mm": 0.0,
+              "storey_elevation_mm": 0.0,
+              "opening_geometry": {
+                "footprint_kind": "polygon",
+                "footprint_mm": [
+                  [
+                    312340.36309097294,
+                    -43177.14583388818
+                  ],
+                  [
+                    313173.9999167372,
+                    -43729.458827334456
+                  ],
+                  [
+                    313284.5729780252,
+                    -43562.564734816406
+                  ],
+                  [
+                    312450.9361522609,
+                    -43010.25174137013
+                  ]
+                ],
+                "footprint_holes_mm": [],
+                "x_mm": 312340.36309097294,
+                "y_mm": -43177.14583388818,
+                "rotation_deg": 0.0,
+                "source_entity_ids": [
+                  "4AB",
+                  "4AC"
+                ],
+                "calculation": "Opening length from source filling; cut depth spans the source host footprint with 0.1mm Boolean tolerance."
+              },
+              "ifc_guid": "0boD7gsaH29gWr3VUQzIFR",
+              "center_mm": [
+                312812.4680344991,
+                -43369.855284352285
+              ]
+            },
+            "nearby_text": [
+              {
+                "entity_id": "4BA",
+                "text": "衣帽",
+                "points_mm": [
+                  [
+                    310552.1854048085,
+                    -44224.96571230766,
+                    0.0
+                  ]
+                ],
+                "layer": "A-PUB-TEXT"
+              }
+            ],
+            "total_matches": 1,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "tch/2D5",
+            "radius_mm": 3000
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_mm": [
+                [
+                  299161.8498442808,
+                  2264.851775326115
+                ],
+                [
+                  301557.30704115744,
+                  2117.254966648926
+                ],
+                [
+                  301563.4569081857,
+                  2217.065683185454
+                ],
+                [
+                  299167.99971130904,
+                  2364.662491862643
+                ]
+              ],
+              "x_mm": 299161.8498442808,
+              "y_mm": 2264.851775326115,
+              "length_mm": 2399.9999999999536,
+              "width_mm": 100.00000000000048,
+              "rotation_deg": -3.5258391438317322,
+              "height_mm": 1100.0,
+              "z_mm": 900.0,
+              "category": "window",
+              "component_id": "南辛庄北地块_幼儿园平立剖面图0316_t8:tch-2D5",
+              "candidate_uid": "tch/2D5",
+              "case_id": "南辛庄北地块_幼儿园平立剖面图0316_t8",
+              "storey_id": "首层平面图",
+              "label": "普通窗 2D5",
+              "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+              "source_entity_ids": [
+                "2D5"
+              ],
+              "source_entity_paths": [
+                "tch/2D5"
+              ],
+              "layer": "WINDOW",
+              "geometry_status": "resolved",
+              "is_untyped_opening": false,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "opening-v5@340",
+              "host_id": "南辛庄北地块_幼儿园平立剖面图0316_t8:tch-2D4",
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "STOREY_ELEVATION_ASSUMED"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 0.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 299161.8498442808,
+                  "source_type": "DERIVED",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "2D5"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": 2264.851775326115,
+                  "source_type": "DERIVED",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "2D5"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 2399.9999999999536,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "2D5"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 100.00000000000048,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "2D5"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 1100.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "2D5"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 900.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "2D5"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": -3.5258391438317322,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "2D5"
+                  ],
+                  "calculation": "Experimental TCH_OPENING decoder tch-v5-v6-v10-experimental-3; layout=opening-v5@340; field offsets={'center_length_depth_height_angle': 340}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": "window",
+              "source_schedule_category_evidence": [
+                "2D5"
+              ],
+              "source_footprint_mm": [
+                [
+                  299161.8498442808,
+                  2264.851775326115
+                ],
+                [
+                  301557.30704115744,
+                  2117.254966648926
+                ],
+                [
+                  301563.4569081857,
+                  2217.065683185454
+                ],
+                [
+                  299167.99971130904,
+                  2364.662491862643
+                ]
+              ],
+              "source_z_mm": 900.0,
+              "storey_elevation_mm": 0.0,
+              "opening_geometry": {
+                "footprint_kind": "polygon",
+                "footprint_mm": [
+                  [
+                    299161.8436944138,
+                    2264.7519646095716
+                  ],
+                  [
+                    301557.3008912904,
+                    2117.155155932378
+                  ],
+                  [
+                    301569.6129250809,
+                    2316.9762104385227
+                  ],
+                  [
+                    299174.15572820423,
+                    2464.5730191157163
+                  ]
+                ],
+                "footprint_holes_mm": [],
+                "x_mm": 299161.8436944138,
+                "y_mm": 2264.7519646095716,
+                "rotation_deg": 0.0,
+                "source_entity_ids": [
+                  "2D4",
+                  "2D5"
+                ],
+                "calculation": "Opening length from source filling; cut depth spans the source host footprint with 0.1mm Boolean tolerance."
+              },
+              "ifc_guid": "2ez7P9aVbC$ejAoA9LVFAr",
+              "center_mm": [
+                300362.65337623324,
+                2240.9587292557844
+              ]
+            },
+            "nearby_text": [],
+            "total_matches": 0,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        }
+      ],
+      "elapsed_seconds": 2.161,
+      "architecture_batch": 0
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 35471,
+        "completion_tokens": 118,
+        "total_tokens": 35589,
+        "prompt_tokens_details": {
+          "cached_tokens": 31616
+        },
+        "prompt_cache_hit_tokens": 31616,
+        "prompt_cache_miss_tokens": 3855
+      },
+      "estimated_usd": 0.0014877959999999998,
+      "estimated_usd_low": 0.0007438979999999999,
+      "estimated_usd_high": 0.0014877959999999998,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "0ece61dd-45bc-4e1e-a54e-c39e2353f152",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 3,
+      "tool_events": [
+        {
+          "name": "view_region",
+          "arguments": {
+            "candidate_uid": "tch/486",
+            "padding_mm": 1200
+          },
+          "status": "success",
+          "result": {
+            "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+            "bounds_mm": [
+              263604.271857159,
+              -18443.01824064163,
+              268738.73790827626,
+              -11986.330177627406
+            ],
+            "image_file": "tool_views/view_005.png",
+            "note": "Rendered only from same-sheet source entities; no reference or generated building geometry."
+          }
+        },
+        {
+          "name": "view_region",
+          "arguments": {
+            "candidate_uid": "tch/4AC",
+            "padding_mm": 1200
+          },
+          "status": "success",
+          "result": {
+            "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+            "bounds_mm": [
+              311168.0339719446,
+              -44887.69362236365,
+              314456.9020970536,
+              -41852.01694634092
+            ],
+            "image_file": "tool_views/view_006.png",
+            "note": "Rendered only from same-sheet source entities; no reference or generated building geometry."
+          }
+        }
+      ],
+      "elapsed_seconds": 3.63,
+      "architecture_batch": 0
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 4,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 36991,
+        "completion_tokens": 651,
+        "total_tokens": 37642,
+        "prompt_tokens_details": {
+          "cached_tokens": 23040
+        },
+        "prompt_cache_hit_tokens": 23040,
+        "prompt_cache_miss_tokens": 13951
+      },
+      "estimated_usd": 0.00510474,
+      "estimated_usd_low": 0.00255237,
+      "estimated_usd_high": 0.00510474,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "427b5478-01d9-446a-a0d0-b9dd8b1929dd",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "G001",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.55,
+            "evidence_entity_ids": [
+              "E2A5",
+              "E2A6",
+              "E2A9"
+            ],
+            "reason": "源类为幕墙但图层为填充墙，与源类别冲突，仍保留为墙体待复核。"
+          },
+          {
+            "group_id": "G002",
+            "decision": "include",
+            "category": "window",
+            "confidence": 0.7,
+            "evidence_entity_ids": [
+              "827",
+              "829",
+              "82A"
+            ],
+            "reason": "玻璃幕墙图层，无幕墙类别可用，按窗类玻璃构件接收，尺寸不变。"
+          },
+          {
+            "group_id": "G003",
+            "decision": "uncertain",
+            "category": "unknown",
+            "confidence": 0.4,
+            "evidence_entity_ids": [
+              "486",
+              "4AC",
+              "4B1"
+            ],
+            "reason": "无类型洞口，裁剪看不清门扇或窗框，尺寸仅1m，保留未知待审。"
+          },
+          {
+            "group_id": "G004",
+            "decision": "include",
+            "category": "window",
+            "confidence": 0.92,
+            "evidence_entity_ids": [
+              "99F",
+              "9A9"
+            ],
+            "reason": "源族普通窗明确，图层为门窗层，确认为窗。"
+          },
+          {
+            "group_id": "G005",
+            "decision": "include",
+            "category": "window",
+            "confidence": 0.9,
+            "evidence_entity_ids": [
+              "2D5",
+              "31A",
+              "3C9"
+            ],
+            "reason": "源族普通窗，实体2D5高1100宽2400，确认为窗。"
+          },
+          {
+            "group_id": "G006",
+            "decision": "include",
+            "category": "door",
+            "confidence": 0.9,
+            "evidence_entity_ids": [
+              "31B",
+              "3CC",
+              "3DB"
+            ],
+            "reason": "源族普通门明确，图层A-DOOR-门窗，确认为门。"
+          },
+          {
+            "group_id": "G007",
+            "decision": "include",
+            "category": "door",
+            "confidence": 0.9,
+            "evidence_entity_ids": [
+              "442",
+              "E83D",
+              "E850"
+            ],
+            "reason": "源族电梯门，属门类，保留原尺寸。"
+          },
+          {
+            "group_id": "G008",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "30",
+              "14D",
+              "2D4"
+            ],
+            "reason": "源类TCH_WALL与A-WALL-填充墙图层一致，确认为墙。"
+          }
+        ],
+        "issues": [
+          {
+            "evidence_entity_ids": [
+              "E2A5",
+              "827"
+            ],
+            "description": "TCH_CURTAIN_WALL同时出现在填充墙与玻璃幕墙图层，类属与图层冲突需人工确认。"
+          },
+          {
+            "evidence_entity_ids": [
+              "486",
+              "4AC"
+            ],
+            "description": "G003无类型洞口共60个，几何显示为细长100mm填充，无法判定门或窗，需逐一看图。"
+          },
+          {
+            "evidence_entity_ids": [
+              "E2E9",
+              "E2EA"
+            ],
+            "description": "源文本提及钢梁搭翻边等结构建议，但未见对应梁实体，缺失梁几何不可补建。"
+          },
+          {
+            "evidence_entity_ids": [
+              "E8BD",
+              "644",
+              "646"
+            ],
+            "description": "多处为注释性文字（高差、吊顶、梁说明），非构件实体，不应作为构件采用。"
+          }
+        ]
+      },
+      "elapsed_seconds": 3.724,
+      "architecture_batch": 0
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 1,
+      "status": "failed",
+      "error_type": "ProxyError",
+      "error_message": "HTTPSConnectionPool(host='api.deepseek.com', port=443): Max retries exceeded with url: /chat/completions (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))",
+      "elapsed_seconds": 23.596,
+      "architecture_batch": 1
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19612,
+        "completion_tokens": 91,
+        "total_tokens": 19703,
+        "prompt_tokens_details": {
+          "cached_tokens": 18048
+        },
+        "prompt_cache_hit_tokens": 18048,
+        "prompt_cache_miss_tokens": 1564
+      },
+      "estimated_usd": 0.000686688,
+      "estimated_usd_low": 0.000343344,
+      "estimated_usd_high": 0.000686688,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "36fe1b33-fbbf-4e59-97e4-26a45b310e69",
+      "finish_reason": "tool_calls",
+      "status": "tool_calls",
+      "tool_round": 1,
+      "tool_events": [
+        {
+          "name": "inspect_layers",
+          "arguments": {},
+          "status": "success",
+          "result": {
+            "inventory": [
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "0",
+                "type": "DIMENSION",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "0",
+                "type": "INSERT",
+                "count": 148
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "0",
+                "type": "LINE",
+                "count": 5228
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "0",
+                "type": "LWPOLYLINE",
+                "count": 690
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "0",
+                "type": "POLYLINE",
+                "count": 824
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "0",
+                "type": "WIPEOUT",
+                "count": 132
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "0-内部道路",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "0-围墙",
+                "type": "LWPOLYLINE",
+                "count": 22
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "ARC",
+                "count": 553
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "CIRCLE",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "INSERT",
+                "count": 126
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "LINE",
+                "count": 202
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "LWPOLYLINE",
+                "count": 388
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "01I-FF-卫生 洁具",
+                "type": "POINT",
+                "count": 50
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "01I-FF-卫生 隔断",
+                "type": "LWPOLYLINE",
+                "count": 60
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-AXIS",
+                "type": "DIMENSION",
+                "count": 56
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-AXIS",
+                "type": "TEXT",
+                "count": 36
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-DOOR-门窗",
+                "type": "LWPOLYLINE",
+                "count": 111
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-DOTE",
+                "type": "LINE",
+                "count": 207
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-DOTE",
+                "type": "LWPOLYLINE",
+                "count": 84
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-EVTR",
+                "type": "LINE",
+                "count": 30
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-PUB-DIM",
+                "type": "DIMENSION",
+                "count": 191
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-PUB-TEXT",
+                "type": "TEXT",
+                "count": 225
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-WALL-BLOK",
+                "type": "LINE",
+                "count": 18
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-WALL-填充墙",
+                "type": "LWPOLYLINE",
+                "count": 1101
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-WALL-玻璃幕墙",
+                "type": "LWPOLYLINE",
+                "count": 3
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-WALL-砖墙",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "ARC",
+                "count": 286
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "ATTDEF",
+                "count": 54
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "ATTRIB",
+                "count": 15
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "CIRCLE",
+                "count": 112
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "INSERT",
+                "count": 447
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "LINE",
+                "count": 2007
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "LWPOLYLINE",
+                "count": 1100
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "POINT",
+                "count": 18
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-家具",
+                "type": "POLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A-面积-建筑",
+                "type": "LWPOLYLINE",
+                "count": 14
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "AXIS",
+                "type": "INSERT",
+                "count": 12
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "AXIS_TEXT",
+                "type": "LWPOLYLINE",
+                "count": 2
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A_FURN",
+                "type": "ARC",
+                "count": 22
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "A_FURN",
+                "type": "LINE",
+                "count": 10
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "CAR_停车位",
+                "type": "INSERT",
+                "count": 14
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "CAR_停车位",
+                "type": "LWPOLYLINE",
+                "count": 24
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "COLUMN",
+                "type": "CIRCLE",
+                "count": 24
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "COLUMN",
+                "type": "LWPOLYLINE",
+                "count": 288
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "CURTWALL",
+                "type": "LINE",
+                "count": 61
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "CURTWALL",
+                "type": "LWPOLYLINE",
+                "count": 7
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "CURTWALL",
+                "type": "POLYLINE",
+                "count": 14
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "DIM_MODI",
+                "type": "DIMENSION",
+                "count": 2
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "DIM_MODI",
+                "type": "LINE",
+                "count": 8
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "DIM_MODI",
+                "type": "LWPOLYLINE",
+                "count": 6
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "DIM_MODI",
+                "type": "TEXT",
+                "count": 15
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "DIM_SYMB",
+                "type": "LINE",
+                "count": 37
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "DIM_SYMB",
+                "type": "LWPOLYLINE",
+                "count": 6
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "DIM_SYMB",
+                "type": "POINT",
+                "count": 9
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "DIM_SYMB",
+                "type": "TEXT",
+                "count": 9
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "EVTR",
+                "type": "LINE",
+                "count": 30
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "JG-景观",
+                "type": "LWPOLYLINE",
+                "count": 14
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "LSCP-ROAD",
+                "type": "CIRCLE",
+                "count": 22
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "LSCP-ROAD",
+                "type": "INSERT",
+                "count": 22
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "LSCP-ROAD",
+                "type": "LINE",
+                "count": 2910
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "LSCP-ROAD",
+                "type": "LWPOLYLINE",
+                "count": 150
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "LVTRY",
+                "type": "ARC",
+                "count": 40
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "LVTRY",
+                "type": "LINE",
+                "count": 5
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "LVTRY",
+                "type": "LWPOLYLINE",
+                "count": 5
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "LVTRY",
+                "type": "POINT",
+                "count": 5
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "PUB_DIM",
+                "type": "DIMENSION",
+                "count": 73
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "PUB_HATCH",
+                "type": "LWPOLYLINE",
+                "count": 13
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "PUB_TEXT",
+                "type": "TEXT",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "PUB_TITLE",
+                "type": "LWPOLYLINE",
+                "count": 8
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "RAIL",
+                "type": "INSERT",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "RAIL",
+                "type": "LINE",
+                "count": 2
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "RAIL",
+                "type": "LWPOLYLINE",
+                "count": 134
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "RD-红线",
+                "type": "LWPOLYLINE",
+                "count": 13
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "SURFACE",
+                "type": "LINE",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "SURFACE",
+                "type": "LWPOLYLINE",
+                "count": 146
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "SectionCutEdges",
+                "type": "LINE",
+                "count": 68
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "WALL",
+                "type": "LWPOLYLINE",
+                "count": 56
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "WINDOW",
+                "type": "3DFACE",
+                "count": 2
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "WINDOW",
+                "type": "INSERT",
+                "count": 3
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "WINDOW",
+                "type": "LINE",
+                "count": 5943
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "WINDOW",
+                "type": "LWPOLYLINE",
+                "count": 867
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "WINDOW",
+                "type": "POLYLINE",
+                "count": 473
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "WINDOW_TEXT",
+                "type": "ATTRIB",
+                "count": 3
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "_TCH_BOUNDARY",
+                "type": "LWPOLYLINE",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "fur",
+                "type": "LINE",
+                "count": 21
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "fur",
+                "type": "LWPOLYLINE",
+                "count": 5
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "剖面看线",
+                "type": "LINE",
+                "count": 4191
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "剖面看线",
+                "type": "LWPOLYLINE",
+                "count": 156
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "剖面看线",
+                "type": "POLYLINE",
+                "count": 1151
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "图层层",
+                "type": "LINE",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "图层层",
+                "type": "LWPOLYLINE",
+                "count": 7
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "算绿地",
+                "type": "INSERT",
+                "count": 2
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "算绿地",
+                "type": "LINE",
+                "count": 6
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "算绿地",
+                "type": "LWPOLYLINE",
+                "count": 4
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "结构建议",
+                "type": "IMAGE",
+                "count": 1
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "结构建议",
+                "type": "LWPOLYLINE",
+                "count": 8
+              },
+              {
+                "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                "layer": "结构建议",
+                "type": "TEXT",
+                "count": 3
+              }
+            ]
+          }
+        },
+        {
+          "name": "inspect_candidate",
+          "arguments": {
+            "candidate_uid": "E422/E516",
+            "radius_mm": 2000
+          },
+          "status": "success",
+          "result": {
+            "candidate": {
+              "footprint_kind": "polygon",
+              "footprint_mm": [
+                [
+                  278470.8257856768,
+                  -33215.71303128822
+                ],
+                [
+                  278471.1923151718,
+                  -33186.27470838874
+                ],
+                [
+                  278468.67161950044,
+                  -33156.94221288738
+                ],
+                [
+                  278463.28797433997,
+                  -33127.99803275059
+                ],
+                [
+                  278455.0932271362,
+                  -33099.720916255596
+                ],
+                [
+                  278444.1662977845,
+                  -33072.38318749209
+                ],
+                [
+                  278430.6124185877,
+                  -33046.24812373237
+                ],
+                [
+                  278414.5621208119,
+                  -33021.56741992732
+                ],
+                [
+                  278396.16997759853,
+                  -32998.57876474646
+                ],
+                [
+                  278375.61311534105,
+                  -32977.503551506015
+                ],
+                [
+                  278353.08950786036,
+                  -32958.54474603041
+                ],
+                [
+                  278328.81606980925,
+                  -32941.884931980305
+                ],
+                [
+                  278303.0265676654,
+                  -32927.68455247217
+                ],
+                [
+                  278275.9693684323,
+                  -32916.08036492339
+                ],
+                [
+                  278247.90504772967,
+                  -32907.184124003565
+                ],
+                [
+                  278219.1038803073,
+                  -32901.081505375914
+                ],
+                [
+                  278189.84323715186,
+                  -32897.83128059387
+                ],
+                [
+                  278160.40491425234,
+                  -32897.46475109883
+                ],
+                [
+                  278131.072418751,
+                  -32899.985446770195
+                ],
+                [
+                  278102.1282386142,
+                  -32905.3690919307
+                ],
+                [
+                  278073.85112211923,
+                  -32913.56383913444
+                ],
+                [
+                  278046.5133933557,
+                  -32924.490768486154
+                ],
+                [
+                  278020.37832959596,
+                  -32938.04464768292
+                ],
+                [
+                  277995.69762579096,
+                  -32954.094945458746
+                ],
+                [
+                  277972.70897061005,
+                  -32972.48708867209
+                ],
+                [
+                  277951.63375736965,
+                  -32993.04395092962
+                ],
+                [
+                  277932.67495189403,
+                  -33015.56755841029
+                ],
+                [
+                  277916.0151378439,
+                  -33039.84099646138
+                ],
+                [
+                  277901.81475833576,
+                  -33065.63049860527
+                ],
+                [
+                  277890.210570787,
+                  -33092.68769783834
+                ],
+                [
+                  277881.3143298672,
+                  -33120.752018540996
+                ],
+                [
+                  277875.21171123954,
+                  -33149.55318596335
+                ],
+                [
+                  277871.9614864575,
+                  -33178.8138291188
+                ],
+                [
+                  277871.59495696245,
+                  -33208.252152018285
+                ],
+                [
+                  277874.11565263383,
+                  -33237.584647519645
+                ],
+                [
+                  277879.4992977943,
+                  -33266.52882765643
+                ],
+                [
+                  277887.69404499803,
+                  -33294.80594415143
+                ],
+                [
+                  277898.6209743498,
+                  -33322.14367291494
+                ],
+                [
+                  277912.17485354654,
+                  -33348.27873667466
+                ],
+                [
+                  277928.2251513224,
+                  -33372.959440479695
+                ],
+                [
+                  277946.6172945357,
+                  -33395.94809566057
+                ],
+                [
+                  277967.1741567932,
+                  -33417.023308901
+                ],
+                [
+                  277989.6977642739,
+                  -33435.9821143766
+                ],
+                [
+                  278013.971202325,
+                  -33452.64192842672
+                ],
+                [
+                  278039.7607044689,
+                  -33466.84230793485
+                ],
+                [
+                  278066.817903702,
+                  -33478.44649548363
+                ],
+                [
+                  278094.8822244046,
+                  -33487.34273640346
+                ],
+                [
+                  278123.683391827,
+                  -33493.4453550311
+                ],
+                [
+                  278152.9440349824,
+                  -33496.69557981315
+                ],
+                [
+                  278182.3823578819,
+                  -33497.06210930819
+                ],
+                [
+                  278211.71485338325,
+                  -33494.541413636834
+                ],
+                [
+                  278240.65903352003,
+                  -33489.15776847633
+                ],
+                [
+                  278268.93615001504,
+                  -33480.963021272575
+                ],
+                [
+                  278296.27387877856,
+                  -33470.03609192086
+                ],
+                [
+                  278322.40894253826,
+                  -33456.482212724106
+                ],
+                [
+                  278347.0896463433,
+                  -33440.431914948276
+                ],
+                [
+                  278370.07830152416,
+                  -33422.03977173493
+                ],
+                [
+                  278391.1535147646,
+                  -33401.4829094774
+                ],
+                [
+                  278410.11232024024,
+                  -33378.959301996736
+                ],
+                [
+                  278426.7721342903,
+                  -33354.68586394564
+                ],
+                [
+                  278440.97251379845,
+                  -33328.896361801744
+                ],
+                [
+                  278452.57670134725,
+                  -33301.83916256868
+                ],
+                [
+                  278461.4729422671,
+                  -33273.77484186603
+                ],
+                [
+                  278467.57556089474,
+                  -33244.97367444368
+                ]
+              ],
+              "x_mm": 277871.59495696245,
+              "y_mm": -33497.06210930819,
+              "length_mm": 599.597358209372,
+              "width_mm": 599.5973582093648,
+              "rotation_deg": 0.0,
+              "height_mm": 3000.0,
+              "z_mm": 0.0,
+              "category": "column",
+              "component_id": "南辛庄北地块_幼儿园平立剖面图0316_t8:tch-E516-2f4314d943",
+              "candidate_uid": "E422/E516",
+              "case_id": "南辛庄北地块_幼儿园平立剖面图0316_t8",
+              "storey_id": "首层平面图",
+              "label": "TCH_COLUMN E516",
+              "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+              "source_entity_ids": [
+                "E422",
+                "E516"
+              ],
+              "source_entity_paths": [
+                "E422/E516"
+              ],
+              "layer": "COLUMN",
+              "geometry_status": "resolved",
+              "is_untyped_opening": false,
+              "semantic_confidence": null,
+              "confidence_basis": "source_custom_class_experimental_requires_review",
+              "modeling_basis": "source_custom_object",
+              "geometry_derivation": "circular-two-source-arcs@110",
+              "host_id": null,
+              "warnings": [
+                "CUSTOM_OBJECT_ADAPTER_REQUIRES_REVIEW",
+                "STOREY_ELEVATION_ASSUMED"
+              ],
+              "modeling_assumptions": [
+                {
+                  "parameter": "storey_elevation_mm",
+                  "value": 0.0,
+                  "verified": false,
+                  "calculation": "plan order × adjustable storey height 3000 mm; not an annotated floor elevation"
+                }
+              ],
+              "dimension_evidence": [
+                {
+                  "field": "x_mm",
+                  "value": 277871.59495696245,
+                  "source_type": "DERIVED",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "E422",
+                    "E516"
+                  ],
+                  "calculation": "Experimental TCH_COLUMN decoder tch-v5-v6-v10-experimental-3; layout=circular-two-source-arcs@110; field offsets={'center': 110, 'profile': 262, 'height': 650}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "y_mm",
+                  "value": -33497.06210930819,
+                  "source_type": "DERIVED",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "E422",
+                    "E516"
+                  ],
+                  "calculation": "Experimental TCH_COLUMN decoder tch-v5-v6-v10-experimental-3; layout=circular-two-source-arcs@110; field offsets={'center': 110, 'profile': 262, 'height': 650}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json.; source column translation [0.0, 0.0], matches=0; source pairs in modeling metadata"
+                },
+                {
+                  "field": "length_mm",
+                  "value": 599.597358209372,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "E422",
+                    "E516"
+                  ],
+                  "calculation": "Experimental TCH_COLUMN decoder tch-v5-v6-v10-experimental-3; layout=circular-two-source-arcs@110; field offsets={'center': 110, 'profile': 262, 'height': 650}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "width_mm",
+                  "value": 599.5973582093648,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "E422",
+                    "E516"
+                  ],
+                  "calculation": "Experimental TCH_COLUMN decoder tch-v5-v6-v10-experimental-3; layout=circular-two-source-arcs@110; field offsets={'center': 110, 'profile': 262, 'height': 650}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "height_mm",
+                  "value": 3000.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "E422",
+                    "E516"
+                  ],
+                  "calculation": "Experimental TCH_COLUMN decoder tch-v5-v6-v10-experimental-3; layout=circular-two-source-arcs@110; field offsets={'center': 110, 'profile': 262, 'height': 650}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "z_mm",
+                  "value": 0.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "E422",
+                    "E516"
+                  ],
+                  "calculation": "Experimental TCH_COLUMN decoder tch-v5-v6-v10-experimental-3; layout=circular-two-source-arcs@110; field offsets={'center': 110, 'profile': 262, 'height': 650}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                },
+                {
+                  "field": "rotation_deg",
+                  "value": 0.0,
+                  "source_type": "CUSTOM_OBJECT",
+                  "source_file": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+                  "entity_ids": [
+                    "E422",
+                    "E516"
+                  ],
+                  "calculation": "Experimental TCH_COLUMN decoder tch-v5-v6-v10-experimental-3; layout=circular-two-source-arcs@110; field offsets={'center': 110, 'profile': 262, 'height': 650}; source units scale=1.0; original payload and hashes in input/converted/source-objects.json."
+                }
+              ],
+              "source_schedule_category": "column",
+              "source_schedule_category_evidence": [
+                "E422",
+                "E516"
+              ],
+              "source_footprint_mm": [
+                [
+                  278470.8257856768,
+                  -33215.71303128822
+                ],
+                [
+                  278471.1923151718,
+                  -33186.27470838874
+                ],
+                [
+                  278468.67161950044,
+                  -33156.94221288738
+                ],
+                [
+                  278463.28797433997,
+                  -33127.99803275059
+                ],
+                [
+                  278455.0932271362,
+                  -33099.720916255596
+                ],
+                [
+                  278444.1662977845,
+                  -33072.38318749209
+                ],
+                [
+                  278430.6124185877,
+                  -33046.24812373237
+                ],
+                [
+                  278414.5621208119,
+                  -33021.56741992732
+                ],
+                [
+                  278396.16997759853,
+                  -32998.57876474646
+                ],
+                [
+                  278375.61311534105,
+                  -32977.503551506015
+                ],
+                [
+                  278353.08950786036,
+                  -32958.54474603041
+                ],
+                [
+                  278328.81606980925,
+                  -32941.884931980305
+                ],
+                [
+                  278303.0265676654,
+                  -32927.68455247217
+                ],
+                [
+                  278275.9693684323,
+                  -32916.08036492339
+                ],
+                [
+                  278247.90504772967,
+                  -32907.184124003565
+                ],
+                [
+                  278219.1038803073,
+                  -32901.081505375914
+                ],
+                [
+                  278189.84323715186,
+                  -32897.83128059387
+                ],
+                [
+                  278160.40491425234,
+                  -32897.46475109883
+                ],
+                [
+                  278131.072418751,
+                  -32899.985446770195
+                ],
+                [
+                  278102.1282386142,
+                  -32905.3690919307
+                ],
+                [
+                  278073.85112211923,
+                  -32913.56383913444
+                ],
+                [
+                  278046.5133933557,
+                  -32924.490768486154
+                ],
+                [
+                  278020.37832959596,
+                  -32938.04464768292
+                ],
+                [
+                  277995.69762579096,
+                  -32954.094945458746
+                ],
+                [
+                  277972.70897061005,
+                  -32972.48708867209
+                ],
+                [
+                  277951.63375736965,
+                  -32993.04395092962
+                ],
+                [
+                  277932.67495189403,
+                  -33015.56755841029
+                ],
+                [
+                  277916.0151378439,
+                  -33039.84099646138
+                ],
+                [
+                  277901.81475833576,
+                  -33065.63049860527
+                ],
+                [
+                  277890.210570787,
+                  -33092.68769783834
+                ],
+                [
+                  277881.3143298672,
+                  -33120.752018540996
+                ],
+                [
+                  277875.21171123954,
+                  -33149.55318596335
+                ],
+                [
+                  277871.9614864575,
+                  -33178.8138291188
+                ],
+                [
+                  277871.59495696245,
+                  -33208.252152018285
+                ],
+                [
+                  277874.11565263383,
+                  -33237.584647519645
+                ],
+                [
+                  277879.4992977943,
+                  -33266.52882765643
+                ],
+                [
+                  277887.69404499803,
+                  -33294.80594415143
+                ],
+                [
+                  277898.6209743498,
+                  -33322.14367291494
+                ],
+                [
+                  277912.17485354654,
+                  -33348.27873667466
+                ],
+                [
+                  277928.2251513224,
+                  -33372.959440479695
+                ],
+                [
+                  277946.6172945357,
+                  -33395.94809566057
+                ],
+                [
+                  277967.1741567932,
+                  -33417.023308901
+                ],
+                [
+                  277989.6977642739,
+                  -33435.9821143766
+                ],
+                [
+                  278013.971202325,
+                  -33452.64192842672
+                ],
+                [
+                  278039.7607044689,
+                  -33466.84230793485
+                ],
+                [
+                  278066.817903702,
+                  -33478.44649548363
+                ],
+                [
+                  278094.8822244046,
+                  -33487.34273640346
+                ],
+                [
+                  278123.683391827,
+                  -33493.4453550311
+                ],
+                [
+                  278152.9440349824,
+                  -33496.69557981315
+                ],
+                [
+                  278182.3823578819,
+                  -33497.06210930819
+                ],
+                [
+                  278211.71485338325,
+                  -33494.541413636834
+                ],
+                [
+                  278240.65903352003,
+                  -33489.15776847633
+                ],
+                [
+                  278268.93615001504,
+                  -33480.963021272575
+                ],
+                [
+                  278296.27387877856,
+                  -33470.03609192086
+                ],
+                [
+                  278322.40894253826,
+                  -33456.482212724106
+                ],
+                [
+                  278347.0896463433,
+                  -33440.431914948276
+                ],
+                [
+                  278370.07830152416,
+                  -33422.03977173493
+                ],
+                [
+                  278391.1535147646,
+                  -33401.4829094774
+                ],
+                [
+                  278410.11232024024,
+                  -33378.959301996736
+                ],
+                [
+                  278426.7721342903,
+                  -33354.68586394564
+                ],
+                [
+                  278440.97251379845,
+                  -33328.896361801744
+                ],
+                [
+                  278452.57670134725,
+                  -33301.83916256868
+                ],
+                [
+                  278461.4729422671,
+                  -33273.77484186603
+                ],
+                [
+                  278467.57556089474,
+                  -33244.97367444368
+                ]
+              ],
+              "source_z_mm": 0.0,
+              "storey_elevation_mm": 0.0,
+              "ifc_guid": "09uLEUTjHBbxZSjb3npFPD",
+              "center_mm": [
+                278171.3936360671,
+                -33197.26343020351
+              ]
+            },
+            "nearby_text": [],
+            "total_matches": 0,
+            "truncated": false,
+            "parsed_source_schedules": []
+          }
+        }
+      ],
+      "elapsed_seconds": 1.112,
+      "architecture_batch": 1
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 28084,
+        "completion_tokens": 480,
+        "total_tokens": 28564,
+        "prompt_tokens_details": {
+          "cached_tokens": 19584
+        },
+        "prompt_cache_hit_tokens": 19584,
+        "prompt_cache_miss_tokens": 8500
+      },
+      "estimated_usd": 0.003243504,
+      "estimated_usd_low": 0.001621752,
+      "estimated_usd_high": 0.003243504,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "f7e02a4d-fac9-4a21-83b2-379699624696",
+      "finish_reason": "stop",
+      "status": "failed",
+      "error_type": "ValueError",
+      "validation_error": "Unknown issue evidence",
+      "rejected_response": {
+        "groups": [
+          {
+            "group_id": "G009",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "E3DD"
+            ],
+            "reason": "天正砖墙类，图层A-WALL-砖墙，原生类别即墙体"
+          },
+          {
+            "group_id": "G010",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.95,
+            "evidence_entity_ids": [
+              "401",
+              "406",
+              "407"
+            ],
+            "reason": "图层A-WALL-填充墙，为墙体填充，原生墙体类别成立"
+          },
+          {
+            "group_id": "G011",
+            "decision": "include",
+            "category": "column",
+            "confidence": 0.88,
+            "evidence_entity_ids": [
+              "E516",
+              "E422",
+              "E668"
+            ],
+            "reason": "COLUMN层实测为闭合圆柱轮廓，与柱网轴线交点吻合，确认柱"
+          }
+        ],
+        "issues": [
+          {
+            "evidence_entity_ids": [
+              "E516",
+              "E422"
+            ],
+            "description": "圆柱几何由实验性TCH解码器从两段弧推得，需在AutoCAD/天正中复核轮廓与直径"
+          },
+          {
+            "evidence_entity_ids": [
+              "E3DD"
+            ],
+            "description": "本次仅以单条砖墙实体为证据，缺乏与填充墙的交接核对"
+          },
+          {
+            "evidence_entity_ids": [
+              "E499"
+            ],
+            "description": "图层清单含WINDOW、A-DOOR-门窗、A-WALL-玻璃幕墙等实体，但原编组未覆盖，门窗类别未参与判定，这批几何既未采纳也未否定"
+          },
+          {
+            "evidence_entity_ids": [
+              "E2E9",
+              "E2EA"
+            ],
+            "description": "结构建议类文字（钢梁、隔振墙等）为注释说明，不构成梁板源几何，不能据此创建梁或板"
+          },
+          {
+            "evidence_entity_ids": [
+              "15B",
+              "15C",
+              "15D"
+            ],
+            "description": "多张平面图共用同一性坐标空间，楼层归属依平面图的次序推断，标高未经验证"
+          },
+          {
+            "evidence_entity_ids": [
+              "E2C2",
+              "EAB"
+            ],
+            "description": "房间名称文字仅用于确认墙体围合，未用于推断未给出的门窗类型"
+          }
+        ]
+      },
+      "elapsed_seconds": 5.479,
+      "architecture_batch": 1
+    },
+    {
+      "stage": "architectural_source_understanding",
+      "attempt": 4,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 28121,
+        "completion_tokens": 249,
+        "total_tokens": 28370,
+        "prompt_tokens_details": {
+          "cached_tokens": 27904
+        },
+        "prompt_cache_hit_tokens": 27904,
+        "prompt_cache_miss_tokens": 217
+      },
+      "estimated_usd": 0.0005313240000000001,
+      "estimated_usd_low": 0.00026566200000000006,
+      "estimated_usd_high": 0.0005313240000000001,
+      "currency": "USD",
+      "cost_basis": "published_rate_upper_bound_not_invoice",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "pricing_verified_date": "2026-11-25",
+      "cache_split_known": true,
+      "pricing_note": "Flash USD per 1M: cache hit 0.003–0.006, miss 0.15–0.30, output 0.60–1.20. Range covers peak/off-peak and unknown holiday tier; account discounts and invoice are not known.",
+      "request_id": "532bf051-71a4-4c7a-8f5f-8fb708aa572a",
+      "finish_reason": "stop",
+      "status": "success",
+      "response": {
+        "groups": [
+          {
+            "group_id": "G009",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.92,
+            "evidence_entity_ids": [
+              "E3DD"
+            ],
+            "reason": "源族/图层为砖墙，native_explicit墙体类，保留。"
+          },
+          {
+            "group_id": "G010",
+            "decision": "include",
+            "category": "wall",
+            "confidence": 0.92,
+            "evidence_entity_ids": [
+              "401",
+              "406",
+              "407"
+            ],
+            "reason": "A-WALL-填充墙内天正墙对象，显式墙体，保留。"
+          },
+          {
+            "group_id": "G011",
+            "decision": "include",
+            "category": "column",
+            "confidence": 0.78,
+            "evidence_entity_ids": [
+              "E422",
+              "E516",
+              "E517"
+            ],
+            "reason": "COLUMN层天正圆形柱，footprint为实圆，支持柱类。"
+          }
+        ],
+        "issues": [
+          {
+            "evidence_entity_ids": [
+              "E422",
+              "E516"
+            ],
+            "description": "柱为实验性天正解码，直径约600mm，需复核是否柱帽或装饰构件。"
+          },
+          {
+            "evidence_entity_ids": [
+              "E3CF",
+              "E3D0"
+            ],
+            "description": "图注要求二层三层靠窗设栏杆扶手，本批未见栏杆构件组，需补验。"
+          }
+        ]
+      },
+      "elapsed_seconds": 1.728,
+      "architecture_batch": 1
+    }
+  ],
+  "prompt_version": "architectural-source-v3",
+  "prompt_sha256": "435a9e65bc0adabf752f03460d5a8b7856f5df9473cb6cb89a80e17239a739f5",
+  "geometry_from_llm": false,
+  "cache_used": false,
+  "tool_call_count": 8,
+  "completed_group_count": 11,
+  "group_count": 11,
+  "component_count": 1596,
+  "issues": [
+    {
+      "evidence_entity_ids": [
+        "E2A5",
+        "827"
+      ],
+      "description": "TCH_CURTAIN_WALL同时出现在填充墙与玻璃幕墙图层，类属与图层冲突需人工确认。"
+    },
+    {
+      "evidence_entity_ids": [
+        "486",
+        "4AC"
+      ],
+      "description": "G003无类型洞口共60个，几何显示为细长100mm填充，无法判定门或窗，需逐一看图。"
+    },
+    {
+      "evidence_entity_ids": [
+        "E2E9",
+        "E2EA"
+      ],
+      "description": "源文本提及钢梁搭翻边等结构建议，但未见对应梁实体，缺失梁几何不可补建。"
+    },
+    {
+      "evidence_entity_ids": [
+        "E8BD",
+        "644",
+        "646"
+      ],
+      "description": "多处为注释性文字（高差、吊顶、梁说明），非构件实体，不应作为构件采用。"
+    },
+    {
+      "evidence_entity_ids": [
+        "E422",
+        "E516"
+      ],
+      "description": "柱为实验性天正解码，直径约600mm，需复核是否柱帽或装饰构件。"
+    },
+    {
+      "evidence_entity_ids": [
+        "E3CF",
+        "E3D0"
+      ],
+      "description": "图注要求二层三层靠窗设栏杆扶手，本批未见栏杆构件组，需补验。"
+    }
+  ],
+  "adopted_category_changes": [],
+  "adoption_rejections": [
+    {
+      "group_id": "G001",
+      "reason": "EXPLICIT_NATIVE_CATEGORY_CONFLICT",
+      "proposal": {
+        "group_id": "G001",
+        "decision": "include",
+        "category": "wall",
+        "confidence": 0.55,
+        "evidence_entity_ids": [
+          "E2A5",
+          "E2A6",
+          "E2A9"
+        ],
+        "reason": "源类为幕墙但图层为填充墙，与源类别冲突，仍保留为墙体待复核。"
+      }
+    },
+    {
+      "group_id": "G002",
+      "reason": "EXPLICIT_NATIVE_CATEGORY_CONFLICT",
+      "proposal": {
+        "group_id": "G002",
+        "decision": "include",
+        "category": "window",
+        "confidence": 0.7,
+        "evidence_entity_ids": [
+          "827",
+          "829",
+          "82A"
+        ],
+        "reason": "玻璃幕墙图层，无幕墙类别可用，按窗类玻璃构件接收，尺寸不变。"
+      }
+    }
+  ]
+}
