@@ -39,6 +39,13 @@ def process(paths,mode='expanded_rules',allow_cloud=False,unit_override=None,dem
 def new_model():
     st.title('从一张图纸，开始建模')
     st.markdown('<p class="lead">导入 CAD 图纸，查看建筑和内部布置，导出 IFC 模型。</p>',unsafe_allow_html=True)
+    from app.demo_case import ready_demo
+    demo=ready_demo(workspace_output_dir())
+    if demo:
+        with st.container(border=True):
+            st.subheader(demo['title'])
+            st.caption('已完成前置识图、建筑复核和家具复核。直接查看已生成结果，无需重新解析或调用 API；模型仍保留待核对项与尺寸假定。')
+            st.button('打开幼儿园演示模型',type='primary',on_click=navigate,args=('result',demo['run']),key='open_classroom_demo')
     steps(1)
     left,right=st.columns([1.75,1.05],gap='large')
     with left:

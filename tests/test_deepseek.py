@@ -72,3 +72,32 @@ def test_invalid_source_association_gets_specific_feedback(monkeypatch,tmp_path)
     assert len(calls)==2 and len(log)==2
     assert log[0]['rejected_response']=={'candidate':'bad-id'}
     assert 'test-only-key' not in json.dumps(log)
+
+
+def test_json_retry_receives_previous_answer_and_preserves_private_reasoning_only_in_memory(monkeypatch):
+    from copy import deepcopy
+    from bim_automodel.llm import request_json
+    from bim_automodel.llm_config import ModelConfig,model_scope
+    requests=[];accepted=[]
+    class Response:
+        status_code=200;headers={}
+        def __init__(self,payload):self.payload=payload
+        def raise_for_status(self):pass
+        def json(self):return {'choices':[{'message':{'content':json.dumps(self.payload),'reasoning_content':'private-retry-thought'},'finish_reason':'stop'}]}
+    def post(endpoint,**kw):
+        body=deepcopy(kw['json']);requests.append(body)
+        if len(requests)==1:return Response(dict(region='p1',uid='wrong',retained='valid-choice'))
+        previous=body['messages'][-2];feedback=body['messages'][-1]
+        assert previous['role']=='assistant' and json.loads(previous['content'])['retained']=='valid-choice'
+        assert previous['reasoning_content']=='private-retry-thought'
+        assert 'wrong' in previous['content'] and 'real/title' in feedback['content']
+        return Response(dict(region='p1',uid='real/title',retained='valid-choice'))
+    def accept(payload):
+        if payload['uid']!='real/title':raise ValueError('region p1 must copy title_uid=real/title')
+        accepted.append(payload)
+    monkeypatch.setattr('bim_automodel.llm.requests.post',post)
+    with model_scope(ModelConfig('test-only-key')):
+        calls=request_json('Return JSON',{},None,{'thinking_enabled':True,'max_attempts':2},accept,'drawing_intake')
+    assert [c['status'] for c in calls]==['failed','success']
+    assert accepted==[dict(region='p1',uid='real/title',retained='valid-choice')]
+    assert 'private-retry-thought' not in json.dumps(calls)

@@ -212,19 +212,42 @@ def apply_plan(payload, groups, semantic_corrections=False, inspected_uids=None)
     return dict(applied=applied, skipped=skipped)
 
 
+def check_source_references(payload,drawing,groups,regions,headings):
+    """Report all bad bindings together so bounded retries can repair one plan."""
+    errors=[];uids={e['uid'] for e in drawing['entities']};plans={r['region_id']:r for r in regions}
+    refs=set(plans)|{h['uid'] for h in headings}
+    for row in payload['groups']:
+        gid=row['group_id'];allowed={e['uid'] for e in groups.get(gid,[])}
+        if gid not in groups:errors.append(f'group {gid}: unknown group');continue
+        bad=set(row['evidence_uids'])-allowed
+        if bad:errors.append(f'group {gid}: invalid={sorted(bad)[:6]}; valid examples={sorted(allowed)[:3]}')
+    for row in payload.get('regions',[]):
+        rid=row['region_id'];plan=plans.get(rid)
+        if plan is None:errors.append(f'region {rid}: unknown region');continue
+        bad=set(row['evidence_uids'])-uids;title=plan.get('title_uid')
+        if bad or (title and title not in row['evidence_uids']):
+            errors.append(f'region {rid}: invalid={sorted(bad)[:6]}; copy title_uid={title}')
+        if row['building_ref'] is not None and row['building_ref'] not in refs:
+            errors.append(f'region {rid}: invalid building_ref={row["building_ref"]}; use a supplied region_id or heading UID')
+    for row in payload.get('objects',[]):
+        bad=set(row['source_uids'])-uids
+        if bad:errors.append(f'object {row["object_id"]}: nonexistent source_uids={sorted(bad)[:6]}')
+    if errors:raise ValueError('Source reference errors; copy full UIDs, never bare entity_id: '+'; '.join(errors))
+
+
 def analyze_drawing(drawing, out, allow_cloud=False, settings=None):
     from .llm import request_json
     from .preview import render_plan
     from copy import deepcopy
     from .plan_semantics import REGION_SCHEMA,inventory,apply_decisions
     out = Path(out); config = model_config(); settings=settings or {};deep=bool(settings.get('deep_recognition'))
-    prompt=(Path(__file__).resolve().parents[2]/'prompts/drawing-intake-v3.txt').read_text(encoding='utf-8') if deep else PROMPT
+    prompt=(Path(__file__).resolve().parents[2]/'prompts/drawing-intake-v4.txt').read_text(encoding='utf-8') if deep else PROMPT
     schema=deepcopy(SCHEMA)
     if deep:
         schema['properties'].update(regions=REGION_SCHEMA,objects=OBJECT_SCHEMA)
         schema['required']+=['regions','objects']
     log = dict(status='not_run', stage='drawing_intake', model=config.model, calls=[],
-               applied=[], skipped=[], geometry_from_llm=False, prompt_version='drawing-intake-v3' if deep else 'drawing-intake-v2',
+               applied=[], skipped=[], geometry_from_llm=False, prompt_version='drawing-intake-v4' if deep else 'drawing-intake-v2',
                prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest())
     if not allow_cloud or not config.configured:
         log['reason'] = 'Cloud opt-in or model credentials missing; local route retained.'
@@ -250,6 +273,7 @@ def analyze_drawing(drawing, out, allow_cloud=False, settings=None):
         tools = IntakeTools(drawing, groups, out/'intake_views',regions)
         def accept(payload):
             validate(payload,schema)
+            check_source_references(payload,drawing,groups,regions,headings)
             base={k:payload[k] for k in ('summary','groups','concerns')}
             # Work on a copy: malformed objects/regions must never partially mutate source hints.
             trial=deepcopy(groups)

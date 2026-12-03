@@ -66,7 +66,7 @@ def request_json(prompt,context,image_path,settings,accept,stage,source_tools=No
         elif 'tools' in body:
             body.pop('tools')
             body['messages'].append({'role':'user','content':'Tool budget reached. Return the complete final JSON association plan now using gathered source evidence. Keep unsupported items uncertain.'})
-        t0=time.perf_counter();call=dict(stage=stage,attempt=len(calls)+1);payload=None
+        t0=time.perf_counter();call=dict(stage=stage,attempt=len(calls)+1);payload=None;message=None
         try:
             response=requests.post(endpoint,headers={'Authorization':f'Bearer {key}'},json=body,
                 timeout=(min(10,max(1,remaining)),min(float(settings.get('timeout_seconds',45)),max(1,remaining))))
@@ -119,11 +119,18 @@ def request_json(prompt,context,image_path,settings,accept,stage,source_tools=No
                 if failures<max_attempts and (call.get('http_status') is None or call.get('http_status',0)>=500):
                     time.sleep(max(0.,min(.5*2**(failures-1),settings.get('_deadline',float('inf'))-time.monotonic())))
             if isinstance(exc,(ValueError,ValidationError)) and not isinstance(exc,requests.RequestException):
-                feedback=str(exc).replace(key or '\0','[redacted]')[:500]
+                feedback=str(exc).replace(key or '\0','[redacted]')[:2000]
                 call['validation_error']=feedback
                 if payload is not None:
                     call['rejected_response']=json.loads(json.dumps(payload,ensure_ascii=False).replace(key or '\0','[redacted]'))
-                body['messages'].append({'role':'user','content':'The previous JSON failed local validation: '+feedback+'. Correct the source associations/IDs or JSON shape. Return the complete required JSON object. Do not invent missing entities or numeric geometry.'})
+                # The API is stateless: without this message the next request
+                # cannot see the answer it is being asked to repair. Private
+                # reasoning stays in request memory, as on normal tool turns.
+                if message and not message.get('tool_calls'):
+                    previous={'role':'assistant','content':(message.get('content') or '').replace(key or '\0','[redacted]')}
+                    if message.get('reasoning_content') is not None:previous['reasoning_content']=message['reasoning_content']
+                    body['messages'].append(previous)
+                body['messages'].append({'role':'user','content':'The previous JSON failed local validation: '+feedback+'. Repair the reported invalid references while retaining already valid decisions. Return the complete required JSON object. Do not invent missing entities or numeric geometry.'})
             if isinstance(exc,SourceCategoryConflict):
                 call['failure_hint']='Proposed class contradicts the explicitly associated source schedule; existing predictions retained.'
                 body['messages'].append({'role':'user','content':'Previous output contradicted an explicitly associated source schedule category. Use source_schedule_category and its source evidence in each candidate. Re-evaluate all candidates and return complete JSON, without changing geometry.'})

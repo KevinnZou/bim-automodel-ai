@@ -41,6 +41,19 @@ def test_mixed_layer_entity_decisions_remain_separate_and_do_not_change_geometry
     assert components[0]['length_mm']==4000 and components[0]['width_mm']==200
 
 
+def test_reference_preflight_reports_group_region_and_object_errors_together():
+    drawing=source_drawing();before=deepcopy(drawing);groups=intake.source_groups(drawing)
+    gid,rows=next(iter(groups.items()))
+    payload=dict(groups=[{**decision(gid,rows),'evidence_uids':['bad-group-uid']}],
+                 regions=[dict(region_id='p1',evidence_uids=['bare-title'],building_ref='p1')],
+                 objects=[dict(object_id='O1',source_uids=['bad-object-uid'])])
+    with pytest.raises(ValueError) as error:
+        intake.check_source_references(payload,drawing,groups,[dict(region_id='p1',title_uid='a')],[])
+    message=str(error.value)
+    assert all(s in message for s in ['bad-group-uid','bare-title','title_uid=a','bad-object-uid'])
+    assert drawing==before
+
+
 @pytest.mark.parametrize('bad',['evidence','group','overlap','dimension','confidence'])
 def test_invalid_decision_rejects_entire_plan_without_partial_application(bad):
     drawing=source_drawing(); before=deepcopy(drawing); groups=intake.source_groups(drawing)

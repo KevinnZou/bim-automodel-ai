@@ -1,0 +1,67 @@
+{
+  "verified_date": "2026-12-03",
+  "run": "outputs/workspace/20261203_091357_e07d2e6a",
+  "source": "南辛庄北地块—幼儿园平立剖面图0316_t8.dwg",
+  "elapsed_seconds": 289.98,
+  "stages": {
+    "drawing_intake": "success",
+    "drawing_understanding": "success",
+    "furniture_semantics": "success"
+  },
+  "ai_status": "success",
+  "requests": 18,
+  "accepted_json_responses": 9,
+  "tokens": {
+    "prompt_tokens": 1536308,
+    "completion_tokens": 14750,
+    "total_tokens": 1551058
+  },
+  "counts": {
+    "architecture_and_openings": 1729,
+    "furniture_and_sanitary": 964,
+    "spaces": 130,
+    "storeys": 3
+  },
+  "pending": {
+    "architecture_candidates": 66,
+    "furniture_types": 35
+  },
+  "adopted_actions": {
+    "plan_decisions": 7,
+    "plan_grouping_applied": false,
+    "source_objects_proposed": 0,
+    "source_objects_adopted": 0,
+    "building_category_changes": 0,
+    "furniture_type_changes": 0
+  },
+  "actual_ifc_classes": {
+    "IfcBeam": 1,
+    "IfcColumn": 192,
+    "IfcCurtainWall": 6,
+    "IfcDoor": 106,
+    "IfcRailing": 121,
+    "IfcRoof": 2,
+    "IfcSlab": 6,
+    "IfcStair": 9,
+    "IfcWall": 1064,
+    "IfcWindow": 162,
+    "IfcSanitaryTerminal": 205,
+    "IfcOpeningElement": 328,
+    "IfcFurniture": 759,
+    "IfcBuilding": 1,
+    "IfcBuildingStorey": 3,
+    "IfcSite": 1,
+    "IfcSpace": 130
+  },
+  "ifc_sha256": "30f0703e80a7cc46acab4b5c90c3022845c1fea9b46bd19ccbcd90cd9e5bf2e9",
+  "validation_passed": true,
+  "source_code_hashes_match": true,
+  "note": "Actual official API run, not a relabeled historical or local-only result. Successful AI stages do not mean complete recognition accuracy. Vertical dimensions and template details retain assumptions.",
+  "automated_tests": {
+    "passed": 382,
+    "warnings": 32,
+    "seconds": 245.27
+  },
+  "browser_download_matches_ifc": true,
+  "open_demo_adds_no_api_calls": true
+}
