@@ -7,7 +7,7 @@ from .evaluation import evaluate_run
 
 
 def main():
-    parser=argparse.ArgumentParser(description='Evidence-backed DXF to IFC course prototype')
+    parser=argparse.ArgumentParser(description='CAD to IFC modeling with local geometry parsing and optional AI assistance')
     commands=parser.add_subparsers(dest='command',required=True)
     run=commands.add_parser('run')
     run.add_argument('files',nargs='*',type=Path)
@@ -15,7 +15,7 @@ def main():
     run.add_argument('--output-root',type=Path)
     run.add_argument('--mode',choices=['rules','expanded_rules','fusion','layer_baseline'],default='rules')
     run.add_argument('--allow-cloud',action='store_true',help='Explicitly permit sending rendered CAD and entity/text evidence to configured model service')
-    run.add_argument('--classroom',action='store_true',help='Resilient classroom route with explicit assumptions and source reference fallback')
+    run.add_argument('--classroom',action='store_true',help='Use the resilient modeling route with explicit assumptions and source reference fallback (legacy flag name)')
     run.add_argument('--units',choices=['mm','cm','m'])
     run.add_argument('--config',type=Path)
     ev=commands.add_parser('evaluate')

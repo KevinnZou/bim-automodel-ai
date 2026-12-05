@@ -1,43 +1,86 @@
-# DeepSeek 官方接口
+# DeepSeek 配置与排查
 
-在项目根目录的本地 `.env` 文件中填写：
+AI 为可选能力。本地快速建模不需要 API Key；智能辅助使用自己的 DeepSeek 官方账号，会产生实际 API 费用。
+
+## 网页配置
+
+1. 启动平台，展开侧栏「DeepSeek 设置」。
+2. 填写官方 API Key。单机运行可点击「保存到本机」，下次启动自动载入。
+3. 首页选择「智能辅助」，勾选「允许将本次图纸发送给 DeepSeek」。
+4. 上传图纸并点击「开始建模」。
+
+当前网页默认使用 `deepseek-flash` 和 `https://api.deepseek.com`。实际账号是否支持配置模型，以接口检查结果为准。保存 Key 不会自动发起分析，每次处理仍需选择并允许发送。
+
+未保存的 Key 保留在网页会话中。点击「保存到本机」会写入项目根目录 `.env` 并启用 `BIM_ALLOW_SERVER_KEY=1`；「清除 Key」删除本机记忆。`.env` 为明文文件，已被 Git 忽略，不应分享。
+
+本机记忆仅在服务监听 `127.0.0.1`、`localhost` 或 `::1` 时提供。绑定 `0.0.0.0` 的共享服务使用会话 Key，不载入、保存或删除本机 Key。
+
+## CLI 配置
+
+先复制模板，不覆盖已有配置：
+
+```sh
+# macOS
+cp -n .env.example .env
+```
+
+```bat
+rem Windows cmd
+if not exist .env copy .env.example .env
+```
+
+在编辑器中打开 `.env`，填写：
 
 ```dotenv
-LLM_API_KEY=在本机填写你自己的密钥
+LLM_API_KEY=your_api_key_here
 LLM_MODEL=deepseek-flash
 LLM_BASE_URL=https://api.deepseek.com
+BIM_ALLOW_SERVER_KEY=1
 ```
 
-`.env` 已被 Git 忽略，审阅包也排除真实配置文件。不要将密钥写进源码、截图、报告或测试日志。如果应用已在运行，填写后重新启动服务再测试。
+| 变量 | 用途 |
+| --- | --- |
+| `LLM_API_KEY` | 本人的 API Key |
+| `LLM_MODEL` | 请求模型标识 |
+| `LLM_BASE_URL` | API 根地址，程序会追加具体接口路径 |
+| `BIM_ALLOW_SERVER_KEY` | `1` 允许本机网页载入保存的 Key；CLI 不需要此开关 |
+| `LLM_INPUT_USD_PER_MILLION` | 可选，覆盖每百万输入 Token 的费用估算费率 |
+| `LLM_OUTPUT_USD_PER_MILLION` | 可选，覆盖每百万输出 Token 的费用估算费率 |
 
-## 先检查账号和模型
+环境变量优先于 CLI 的 `.env` 载入。修改文件后重启已运行的服务，避免旧进程持有原配置。网页新填 Key 的默认模型与地址由界面固定，网页保存也会写入默认值；CLI 则读取上述配置。
+
+## 检查接口与实际调用
+
+macOS 使用下列 Python 路径，Windows 替换为 `.venv\Scripts\python.exe`：
 
 ```sh
+# 仅查询模型列表，不发送图纸，不进行生成调用
 .venv/bin/python scripts/check_model.py
+
+# 配置完成后，对自己的图纸进行智能辅助建模
+.venv/bin/python -m bim_automodel.cli run --classroom --mode fusion --allow-cloud "drawing.dxf"
 ```
 
-此命令只向配置的服务查询模型列表，不发送图纸，也不进行生成调用。认证通过不代表已验证图像识别；认证失败会显示状态码和可读提示，不输出密钥或原始错误响应。
+模型列表检查成功只代表当前认证和模型可用，不证明图片输入或识别效果。CLI 需要显式传入 `--allow-cloud` 才允许发送源图证据。
 
-## 一张合成图实测
+可用 `scripts/check_model.py --sample --allow-cloud` 对仓库中的合成案例进行实际生成检查，会产生调用费用。该脚本的样例检查与网页容错建模入口不同。
 
-```sh
-.venv/bin/python scripts/check_model.py --sample --allow-cloud
-```
+## 实际行为与日志
 
-这会向模型服务发送 `course_01_lines` 合成案例的解析预览、构件候选和图中文字，产生实际 API 调用费用。输出保存在新运行目录，查看 `llm_status` 及 `cases/course_01_lines/llm_log.json`。只有 `success` 代表模型输出已通过当前结构及证据校验；识别效果还需与独立参考比较。
+AI 先分析源图，再参与建筑和家具复核；调用带时间与批次限制。API 失败时保留可用本地结果，未完成阶段如实标记。日志中的 `success` 表示相应阶段通过当前结构与证据校验，不代表识别完全正确。
 
-网页中选择「智能辅助」，勾选发送许可后点击「开始建模」也可调用。先只选一份样例。前置识图开启有预算限制的思考与只读工具调用，后续分类复核使用分批结构化输出；实际阶段配置、请求状态、耗时和 token 用量均有记录。Flash 已按 2026-11-25 核对的官方价格表提供缓存区分的峰谷估算区间与上界；这不是实际账单。
+结果中的 `intake_log.json`、`understanding_log.json`、`furniture_log.json` 和 `model_actions.json` 保存实际状态、用量与采用情况。费用由调用日志中的 Token 和估算费率推算，缓存、计费时段或费率差异可能影响实际金额，应以服务方账单为准。处理机制见[技术方案](ARCHITECTURE.md)与[深度识图机制](DEEP_RECOGNITION.md)。
 
-v0.3 模型先从图像、图元和源尺寸表提出编号关联、类别及排除建议；本地检查发现未解决的关联时最多再复核一次，之后进行类别复核。所有调用记录阶段和 token，首次计划与最终计划均保存。关联复核只在本地可完整建模的构件数不减少时采用；这项门槛不能保证分类正确，仍需要独立参考评测。坐标、长度、高度和 IFC 几何继续由本地程序从源图依据计算。
+## 常见错误
 
-官方接口依据：
+| 状态 | 排查 |
+| --- | --- |
+| 401 | 核对 Key、账号和复制是否完整 |
+| 402 | 检查账号余额或支付状态，恢复后重新处理需要 AI 的图纸 |
+| 403 | 检查账号权限 |
+| 404 / 模型不在列表 | 核对接口根地址与账号支持的模型 |
+| 429 | 服务限流，稍后重试 |
+| 超时 / 网络失败 | 检查网络及服务可达性，查看失败阶段；不要将未完成状态当作 AI 完成 |
+| JSON 修复后仍失败 | 保留相应阶段日志与错误，已生成的本地模型可继续查看 |
 
-- [图像输入](https://api-docs.deepseek.com/guides/vision/)
-- [JSON 输出](https://api-docs.deepseek.com/guides/json_mode/)
-- [思考模式参数](https://api-docs.deepseek.com/guides/thinking_mode/)
-
-大型建筑源对象采用构件族分组理解，可调用原图工具并按证据排除家具等非建筑对象。数值仍从本地源几何读取；原始自定义对象 JSON 和遗漏清单一并保留。
-
-## 深度识图
-
-当前默认智能辅助已启用 `llm.deep_recognition`，会将 AI 的源图判断接入实际模型。详见 [处理链路与采用规则](DEEP_RECOGNITION.md)。保存 Key 不会自行开始调用；网页仍需选择智能辅助并勾选发送许可。API 中断保留可用模型与已完成判断，日志如实标记未完成阶段。
+反馈时不要附真实 Key 或 `.env`。项目不提供 API Key，也不自动承担服务方费用。
